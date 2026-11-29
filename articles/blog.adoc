@@ -17471,9 +17471,10 @@ NBC News も、米国の当局者が侵入を認めた、と報じた。元: htt
 
 米国の政府の機関では、同じ月に、ほかの侵入も報じられている。どれも報道で、つながりがあるかは分かっていない(BleepingComputer)。
 
-* CIA など 3 つの情報機関が使う、公開されている情報を分析する仕組みに、侵入された。機密の情報ではない。ARTEX が使われた疑いがある。New York Times の 11 月 24 日の報道による。元: https://the-decoder.com/back-to-back-cyber-incidents-at-us-financial-investigators-and-spy-agencies-follow-a-string-of-federal-hacks-and-outages/[The Decoder(2026 年 11 月 25 日)]
-* 財務省の金融犯罪取締ネットワーク(FinCEN)が、システムの一部に不正なアクセスがあった、と発表した(The Decoder)。
-* FBI の犯罪情報の仕組み(NCIC)にも、侵入があった(The Decoder)。
+* *情報機関。* CIA と、国家情報長官室(ODNI)と、国家地理空間情報局(NGA)が使う、公開されている情報を分析する仕組みに、侵入された。11 月 24 日に報じられた。機密の仕組みと情報は関わっていない、とされる。ARTEX が使われた疑いがあるが、誰がしたかは決まっていない。元: https://the-decoder.com/back-to-back-cyber-incidents-at-us-financial-investigators-and-spy-agencies-follow-a-string-of-federal-hacks-and-outages/[The Decoder(2026 年 11 月 25 日。New York Times の報道を引く)]、https://breachnews.com/cyber-attacks/fbi-investigates-apparent-ncic-crime-database-breach/[BreachNews(2026 年 11 月 26 日更新)]
+* *財務省の金融犯罪取締ネットワーク(FinCEN)。* システムの一部に不正なアクセスがあり、念のため一部のシステムを止めた。マネーロンダリング対策の届け出などを受ける経路が止まった。銀行の届け出の記録や、会社の実質的な所有者の記録に入られた跡は、今のところ無い、とされる。元: https://techinformed.com/us-fincen-hit-by-cyberattack-takes-some-systems-offline/[TechInformed(2026 年 11 月 27 日。Reuters を引く)]。FinCEN は 11 月 24 日に命令を出し、11 月 18 日から 12 月 29 日までが期限の届け出を、12 月 30 日まで延ばした。延ばすのは、止まった経路で届けていた金融機関などである。元: https://www.fincen.gov/sites/default/files/100/ORDER-FIN-2026-R002.pdf[FinCEN「ORDER FIN-2026-R002」(2026 年 11 月 24 日)]
+* *FBI。* 全国の犯罪の記録の仕組み(NCIC)への侵入を調べている。FBI の長官は 11 月 24 日に、調べている事を認めたが、誰がしたか、何を取られたかは言っていない(BreachNews)。
+* *NSA。* 11 月 17 日、機密の通信に使う内の網(NSA Net)が止まった。NSA は、決まった保守の作業の中で一時的に落ちた、としている。当局者は、攻撃の跡は無い、と話した。元: https://www.cbsnews.com/news/nsa-network-down-classified-fort-meade/[CBS News(2026 年 11 月 17 日)]
 
 === ARTEX
 
@@ -17488,6 +17489,15 @@ NBC News も、米国の当局者が侵入を認めた、と報じた。元: htt
 * ARTEX は、外の AI のモデルにつないで動く。Claude や GPT にもつなげる。攻撃する側の使う物では、中国のモデルが一番多い。
 
 Microsoft も 11 月 25 日に、ARTEX の分析を出した。ARTEX は、新しい攻撃の手口を持ち込む物ではない。今ある道具を組み合わせて、速く進める物である。国が支える集団も使っている。守る側には、網を分ける事などを勧めている。元: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/[Microsoft Threat Intelligence(2026 年 11 月 25 日)]
+
+=== 守る側の道具: Shirudo
+
+2026 年 11 月 23 日、OpenAI と、Cisco の Isovalent が、Shirudo を出した。オープンソースである。元: https://openai.com/index/introducing-shirudo[OpenAI「Introducing Shirudo」(2026 年 11 月 23 日)]、https://isovalent.com/blog/post/cisco-openai-shirudo/[Isovalent(2026 年 11 月 23 日)]、https://github.com/shirudo-dev/shirudo[GitHub「shirudo」]
+
+* 動いている Linux に、再起動せずに、一時の守り(shield)を入れる。穴のある処理を止めるか、直した処理に置き換える。
+* 守りには署名があり、入れる前に確かめる。入れるのは、人が承認してからである。
+* 試しでは、Codex が書いた守りが、動いている Elasticsearch への攻撃を止めた。Elasticsearch は止まらなかった。
+* 本当の修正には、何日も何週間も掛かる事がある。その間を埋めるための物である。まだ正式な版ではない。
 
 == AI 革命は、どこまで進んだか
 
@@ -17504,6 +17514,7 @@ Microsoft も 11 月 25 日に、ARTEX の分析を出した。ARTEX は、新�
 * Cloud One は、4 つの会社のクラウドを組み合わせた、多くのアプリの基盤である。侵入は、作業の中で初めて見つかった。
 * 大きく、多くの会社の物を組み合わせた仕組みほど、中のコードと設定を後から調べ切れない。これは、link:/blog/cyber-war-mythos-and-humans/[ブログ 053] の第 4 部と同じ問題である。
 * ARTEX が使うのは、今ある穴である。*知られた穴を早く直し、網を分ける事が、そのまま守りになる。* 守る側も AI で穴を探し、人が確かめて、どれから直すかを決める(ブログ 053 の第 4 部)。
+* 直すまでの間は、Shirudo の様に、AI が書いた一時の守りで埋められる様になった。入れるかを決めるのは、人である。
 
 === 持っていない物は、取られない
 
@@ -17534,7 +17545,7 @@ Microsoft も 11 月 25 日に、ARTEX の分析を出した。ARTEX は、新�
 
 * *証明の評価。* 人が読める説明と査読が出れば、評価が変わる事がある。
 * *空軍の侵入の範囲と、誰がしたか。* 調べが進めば、分かる事が増える。
-* *ほかの侵入。* CIA など、FinCEN、FBI の件は、The Decoder の報道で確かめた。New York Times などの元の記事は、開いていない。
+* *ほかの侵入。* 情報機関、FinCEN、FBI の件は、報道で確かめた(FinCEN の期限は、FinCEN の命令で確かめた)。New York Times、AP、CNN の元の記事は、開けなかった。
 
 === 開けなかった頁
 
@@ -17560,6 +17571,8 @@ Microsoft も 11 月 25 日に、ARTEX の分析を出した。ARTEX は、新�
 * CNBC(Reuters、2026 年 11 月 27 日) https://www.cnbc.com/2026/11/27/hackers-breach-us-air-force-flagship-cloud-one-computing-platform.html
 * FBI FLASH-20261113-001(2026 年 11 月 13 日) https://www.ic3.gov/CSA/2026/261113.pdf
 * Microsoft Threat Intelligence「ARTEX」(2026 年 11 月 25 日) https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+* FinCEN「ORDER FIN-2026-R002」(2026 年 11 月 24 日) https://www.fincen.gov/sites/default/files/100/ORDER-FIN-2026-R002.pdf
+* OpenAI「Introducing Shirudo」(2026 年 11 月 23 日) https://openai.com/index/introducing-shirudo
 * TidBITS「1Password Breach」(2026 年 11 月 27 日) https://tidbits.com/2026/11/27/1password-breach-exposes-some-customer-names-and-email-addresses-but-not-passwords/
 endif::[]
 ifdef::lang-en[]
@@ -17637,9 +17650,10 @@ NBC News also reported that a US official confirmed the breach. Source: https://
 
 Other breaches at US government agencies were reported in the same month. All are press reports, and whether they are connected is not known (BleepingComputer).
 
-* A system used by the CIA and two other intelligence agencies to analyze publicly available information was breached. It does not hold classified information. ARTEX is suspected. This is from a New York Times report of November 24. Source: https://the-decoder.com/back-to-back-cyber-incidents-at-us-financial-investigators-and-spy-agencies-follow-a-string-of-federal-hacks-and-outages/[The Decoder (November 25, 2026)]
-* The Treasury's Financial Crimes Enforcement Network (FinCEN) announced unauthorized access to part of its systems (The Decoder).
-* The FBI's crime information system (NCIC) was also breached (The Decoder).
+* *Intelligence agencies.* A system used by the CIA, the Office of the Director of National Intelligence (ODNI), and the National Geospatial-Intelligence Agency (NGA) to analyze publicly available information was breached. It was reported on November 24. Classified systems and information are said not to be involved. ARTEX is suspected, but no one has been named. Sources: https://the-decoder.com/back-to-back-cyber-incidents-at-us-financial-investigators-and-spy-agencies-follow-a-string-of-federal-hacks-and-outages/[The Decoder (November 25, 2026, citing the New York Times)], https://breachnews.com/cyber-attacks/fbi-investigates-apparent-ncic-crime-database-breach/[BreachNews (updated November 26, 2026)]
+* *The Treasury's Financial Crimes Enforcement Network (FinCEN).* Part of its systems was accessed without authorization, and some systems were taken offline as a precaution. The channel that receives anti-money-laundering reports and other filings stopped. So far there is said to be no sign of access to the bank-report records or the beneficial-ownership records. Source: https://techinformed.com/us-fincen-hit-by-cyberattack-takes-some-systems-offline/[TechInformed (November 27, 2026, citing Reuters)]. On November 24, FinCEN issued an order moving filings due from November 18 to December 29 to December 30. It covers financial institutions and others that filed through the channel that stopped. Source: https://www.fincen.gov/sites/default/files/100/ORDER-FIN-2026-R002.pdf[FinCEN, "ORDER FIN-2026-R002" (November 24, 2026)]
+* *The FBI.* It is investigating an intrusion into its national crime-records system (NCIC). On November 24 the FBI Director acknowledged the investigation but did not say who did it or what was taken (BreachNews).
+* *The NSA.* On November 17, its internal network for classified communications (NSA Net) went down. The NSA says it degraded temporarily during scheduled routine maintenance. Officials said there is no sign of an attack. Source: https://www.cbsnews.com/news/nsa-network-down-classified-fort-meade/[CBS News (November 17, 2026)]
 
 === ARTEX
 
@@ -17654,6 +17668,15 @@ On November 13, 2026, the FBI issued an alert on ARTEX. Source: https://www.ic3.
 * ARTEX works by connecting to outside AI models. It can connect to Claude and GPT. Among attacker instances, Chinese models are the most common.
 
 Microsoft also published an analysis of ARTEX on November 25. ARTEX does not bring new attack techniques. It combines existing tools and runs them faster. State-backed groups use it too. For defenders, Microsoft recommends measures such as dividing the network. Source: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/[Microsoft Threat Intelligence (November 25, 2026)]
+
+=== A defenders' tool: Shirudo
+
+On November 23, 2026, OpenAI and Cisco's Isovalent released Shirudo. It is open source. Sources: https://openai.com/index/introducing-shirudo[OpenAI, "Introducing Shirudo" (November 23, 2026)], https://isovalent.com/blog/post/cisco-openai-shirudo/[Isovalent (November 23, 2026)], https://github.com/shirudo-dev/shirudo[GitHub, "shirudo"]
+
+* It loads a temporary protection (a shield) into a running Linux system without a restart. A shield blocks the vulnerable code path or replaces it with fixed code.
+* Shields are signed and checked before loading. They are loaded only after a person approves them.
+* In a test, a shield written by Codex stopped an attack on a running Elasticsearch server. Elasticsearch kept running.
+* A real fix can take days or weeks. Shirudo is meant to fill that gap. It is not yet a stable release.
 
 == How far has the AI revolution come?
 
@@ -17670,6 +17693,7 @@ From here on, this is our view.
 * Cloud One combines the clouds of four companies and carries many applications. The breach was found only during upgrade work.
 * The larger a system is, and the more companies' products it combines, the less its code and settings can be inspected afterwards. This is the same problem as in Part 4 of link:/en/blog/cyber-war-mythos-and-humans/[blog 053].
 * ARTEX uses existing holes. *Fixing known holes quickly and dividing the network is itself the defense.* Defenders also use AI to find holes, and people check them and decide which to fix first (Part 4 of blog 053).
+* The time until the fix can now be covered by a temporary protection written by AI, as with Shirudo. A person decides whether to load it.
 
 === What you do not hold cannot be taken
 
@@ -17700,7 +17724,7 @@ We checked the facts on the source pages on November 28, 2026. The following may
 
 * *The assessment of the proof.* It may change once a human-readable account and peer review appear.
 * *The scope of the Air Force breach, and who did it.* More will be known as the investigation goes on.
-* *The other breaches.* We checked the CIA-related, FinCEN, and FBI cases through The Decoder's report. We did not open the original New York Times and other articles.
+* *The other breaches.* We checked the intelligence-agency, FinCEN, and FBI cases through press reports (FinCEN's deadline through FinCEN's own order). We could not open the original New York Times, AP, and CNN articles.
 
 === Pages we did not read
 
@@ -17726,5 +17750,7 @@ We checked the facts on the source pages on November 28, 2026. The following may
 * CNBC (Reuters, November 27, 2026) https://www.cnbc.com/2026/11/27/hackers-breach-us-air-force-flagship-cloud-one-computing-platform.html
 * FBI FLASH-20261113-001 (November 13, 2026) https://www.ic3.gov/CSA/2026/261113.pdf
 * Microsoft Threat Intelligence, "ARTEX" (November 25, 2026) https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+* FinCEN, "ORDER FIN-2026-R002" (November 24, 2026) https://www.fincen.gov/sites/default/files/100/ORDER-FIN-2026-R002.pdf
+* OpenAI, "Introducing Shirudo" (November 23, 2026) https://openai.com/index/introducing-shirudo
 * TidBITS, "1Password Breach" (November 27, 2026) https://tidbits.com/2026/11/27/1password-breach-exposes-some-customer-names-and-email-addresses-but-not-passwords/
 endif::[]

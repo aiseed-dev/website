@@ -16989,11 +16989,13 @@ Microsoft 365 の会社向けのクラウドの売上は、2026 年 7 月から 
 * *11 月 10 日。* 月例の更新で直した穴は、1,094 件だった。そのうち Windows は 726 件である。2 か月続けて 1,000 件を超えた。元: 同じ https://forest.watch.impress.co.jp/docs/news/2155377.html[窓の杜]。Microsoft は 11 月 5 日に、更新を早く当てる様に呼び掛けている。
 * *11 月 12 日。* Outlook のメール(Exchange Online)が、約 24 時間止まった。Microsoft の暫定の事後報告では、23 時間 50 分である。元: https://office365itpros.com/2026/11/16/exchange-online-outage-nov26/[Office 365 for IT Pros](2026 年 11 月 16 日)。原因の一つは、Microsoft が 7 月に、自分のサーバー(Microsoft 365 のネットワークの入口のサーバー)に入れた変更に隠れていた不具合である。元: https://www.theregister.com/2026/11/16/microsoft-blames-monster-email-outage-on-software-defect-introduced-in-july-fix/5310026[The Register](2026 年 11 月 16 日)
 * *11 月 18 日。* ナデラ氏は対談で、これからは修正を、試す間もなくすぐに当てる、それが不安定さを生む、と話した(2:43 ごろ。まとめ)。
+* *11 月 24 日。* Reuters が、社内のメモを元に、Microsoft が社内に「コードレッド」(一番上の緊急の合図)を出したと報じた。Microsoft 365 Core の責任者の Jason Henderson のメモは、11 月 12 日からの障害を、Exchange Online の歴史で利用者への影響が一番大きい障害だと書いている。目標は、急ぎの修正を、見つけてから 1 時間で、世界中に安全に届ける事である。同じメモには、最近の別の件では、急ぎの修正が全部の地域に届くまで、5 日から 6 日掛かったとある。元: https://www.howtogeek.com/microsoft-outages-hits-code-red-and-promises-quicker-recovery/[How-To Geek](2026 年 11 月 24 日。Reuters の報道を引いている)。Microsoft は企業に、99.9% 動くと約束している。1 年に止まってよいのは、9 時間弱である。24 時間の停止は、その約 3 年分に当たる。これは Yahoo Finance の計算で、全部の利用者がそれだけ止まった訳ではない。元: https://finance.yahoo.com/markets/article/microsoft-declares-a-code-red-in-the-middle-of-a-patchpocalypse-193740712.html[Yahoo Finance](2026 年 11 月 25 日)
 
 ここから先は、*私たちの考えである。*
 
 * 穴だらけの物を、売って来たのである。
 * 穴は、1 か月に 1,000 件を超える。ナデラ氏の答えは、6 万人への退職の申し出だった。それで本当に、Windows と Microsoft 365 を守れるのだろうか。
+* 急ぎの修正に 5 日から 6 日掛かっていたから、1 時間を目標にした。穴が見つかってから攻撃されるまでの時間は、もっと短くなっている(link:/blog/riemann-proof-and-cloud-one/[ブログ 056] の ARTEX)。
 
 === 社会的な責任
 
@@ -17104,7 +17106,7 @@ AI を使えば、自分で作れる時代になった。ナデラ氏の三つ�
 
 == 確かめた日と、変わる所
 
-事実は、2026 年 11 月 27 日に、元の頁で確かめた。次の所は変わる。
+事実は、2026 年 11 月 27 日に、元の頁で確かめた。コードレッドは、11 月 29 日に確かめた。Reuters の元の記事は開いておらず、引いている記事で確かめた。次の所は変わる。
 
 * *Word のクラウドへの保存。* 試験の版から始まった。全部の利用者に届いたかは、確かめていない。
 * *OneDrive のフォルダーの写し。* 報道だけで、Microsoft の頁では確かめていない。
@@ -17124,6 +17126,7 @@ AI を使えば、自分で作れる時代になった。ナデラ氏の三つ�
 * 対談の動画「Satya Nadella on the New Algorithm」(DealBook Summit 2026、2026 年 11 月 18 日) https://www.youtube.com/watch?v=MsZmV9wzEZ8
 * Microsoft「FY27 Q1 の決算の発表」(2026 年 10 月 28 日) https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast
 * 窓の杜「11 月の更新」(2026 年 11 月 11 日) https://forest.watch.impress.co.jp/docs/news/2155377.html
+* How-To Geek「Microsoft の Code Red」(2026 年 11 月 24 日) https://www.howtogeek.com/microsoft-outages-hits-code-red-and-promises-quicker-recovery/
 * TNW「Microsoft buyouts」(2026 年 10 月 26 日) https://thenextweb.com/news/microsoft-buyouts-60000-employees-voluntary-exit-offer
 * Microsoft「Microsoft Entra の価格」 https://www.microsoft.com/ja-jp/security/business/microsoft-entra-pricing
 * PocketBase「Authentication」 https://pocketbase.io/docs/authentication/
@@ -17236,11 +17239,13 @@ In date order:
 * *November 10.* The monthly update fixed 1,094 vulnerabilities, 726 of them in Windows. It was over 1,000 for the second month running. Source: the same https://forest.watch.impress.co.jp/docs/news/2155377.html[Mado no Mori]. On November 5, Microsoft urged people to apply updates early.
 * *November 12.* Outlook mail (Exchange Online) stopped for about 24 hours: 23 hours 50 minutes in Microsoft's preliminary post-incident report. Source: https://office365itpros.com/2026/11/16/exchange-online-outage-nov26/[Office 365 for IT Pros] (November 16, 2026). One cause was a defect hidden in a change Microsoft made in July to its own servers (the Microsoft 365 network gateway servers). Source: https://www.theregister.com/2026/11/16/microsoft-blames-monster-email-outage-on-software-defect-introduced-in-july-fix/5310026[The Register] (November 16, 2026)
 * *November 18.* In the interview, Nadella said that from now on patches will be applied immediately, without time to test, and that this creates instability (around 2:43; summary).
+* *November 24.* Reuters reported, from internal memos, that Microsoft had declared an internal "code red" (its highest emergency signal). A memo by Jason Henderson, head of Microsoft 365 Core, calls the outage from November 12 the most customer-impacting outage in Exchange Online's history. The goal is to move the most urgent fixes from detection to safe worldwide deployment within one hour. The same memo says that in a recent separate incident, an urgent fix took five to six days to reach every region. Source: https://www.howtogeek.com/microsoft-outages-hits-code-red-and-promises-quicker-recovery/[How-To Geek] (November 24, 2026, citing Reuters). Microsoft promises business customers 99.9% uptime, which allows a little under nine hours of downtime a year. A 24-hour outage is about three years of that allowance. This is Yahoo Finance's calculation, and not every customer was down that long. Source: https://finance.yahoo.com/markets/article/microsoft-declares-a-code-red-in-the-middle-of-a-patchpocalypse-193740712.html[Yahoo Finance] (November 25, 2026)
 
 What follows is *our view.*
 
 * Microsoft has been selling products full of holes.
 * Over 1,000 holes a month. Nadella's answer was a voluntary exit offer to 60,000 people. Can that really protect Windows and Microsoft 365?
+* Urgent fixes were taking five to six days, so the goal became one hour. Meanwhile, the time from finding a hole to being attacked through it keeps getting shorter (ARTEX in link:/en/blog/riemann-proof-and-cloud-one/[blog 056]).
 
 === Social responsibility
 
@@ -17351,7 +17356,7 @@ If it does not exist, build it with AI. We are building an Office compatible wit
 
 == Checked on, and what will change
 
-The facts were checked against the source pages on November 27, 2026. The following will change.
+The facts were checked against the source pages on November 27, 2026. The code red was checked on November 29; we did not open Reuters' original article and checked it through articles that cite it. The following will change.
 
 * *Word saving to the cloud.* It began in test builds. We have not confirmed whether it has reached all users.
 * *OneDrive folder backup.* Only reported in the press; not confirmed on Microsoft's pages.
@@ -17371,6 +17376,7 @@ The facts were checked against the source pages on November 27, 2026. The follow
 * Interview video, "Satya Nadella on the New Algorithm" (DealBook Summit 2026, November 18, 2026) https://www.youtube.com/watch?v=MsZmV9wzEZ8
 * Microsoft, FY27 Q1 earnings release (October 28, 2026) https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast
 * Mado no Mori, on the November update (November 11, 2026) https://forest.watch.impress.co.jp/docs/news/2155377.html
+* How-To Geek, "Microsoft hits Code Red" (November 24, 2026) https://www.howtogeek.com/microsoft-outages-hits-code-red-and-promises-quicker-recovery/
 * TNW, "Microsoft buyouts" (October 26, 2026) https://thenextweb.com/news/microsoft-buyouts-60000-employees-voluntary-exit-offer
 * Microsoft, "Microsoft Entra pricing" https://www.microsoft.com/ja-jp/security/business/microsoft-entra-pricing
 * PocketBase, "Authentication" https://pocketbase.io/docs/authentication/
@@ -17499,6 +17505,13 @@ Microsoft も 11 月 25 日に、ARTEX の分析を出した。ARTEX は、新�
 * 大きく、多くの会社の物を組み合わせた仕組みほど、中のコードと設定を後から調べ切れない。これは、link:/blog/cyber-war-mythos-and-humans/[ブログ 053] の第 4 部と同じ問題である。
 * ARTEX が使うのは、今ある穴である。*知られた穴を早く直し、網を分ける事が、そのまま守りになる。* 守る側も AI で穴を探し、人が確かめて、どれから直すかを決める(ブログ 053 の第 4 部)。
 
+=== 持っていない物は、取られない
+
+2026 年 11 月、パスワードを預かる 1Password も、侵入された。従業員の会社の GitHub のアカウントに入られ、裏のサービスに悪いコードを入れられて、利用者の名前とメールアドレスなどを持ち出された。調べ始めたのは 11 月 19 日である。保管庫の中身は、取られていない。中身は、利用者だけが持つ鍵で暗号にしてあり、鍵の一部(Secret Key)は利用者の機械で作られて、会社に送られないからである。元: https://tidbits.com/2026/11/27/1password-breach-exposes-some-customer-names-and-email-addresses-but-not-passwords/[TidBITS](2026 年 11 月 27 日)
+
+* *守る側が持っていない物は、守る側に入られても取られない。* 侵入を無くす事は出来なくても、取られる物を無くす事は、作りで出来る。
+* 入口は、従業員一人のアカウントだった。一人のアカウントから本番のサービスまで届く作りは、変える(link:/ai-native-software/ai-pc/[2-02])。
+
 === 決める、確かめる、責任を持つ、は人間に残る
 
 * 証明の向きを決めたのは Alpöge で、発表し、説明する責任を負うのも Alpöge である。
@@ -17547,6 +17560,7 @@ Microsoft も 11 月 25 日に、ARTEX の分析を出した。ARTEX は、新�
 * CNBC(Reuters、2026 年 11 月 27 日) https://www.cnbc.com/2026/11/27/hackers-breach-us-air-force-flagship-cloud-one-computing-platform.html
 * FBI FLASH-20261113-001(2026 年 11 月 13 日) https://www.ic3.gov/CSA/2026/261113.pdf
 * Microsoft Threat Intelligence「ARTEX」(2026 年 11 月 25 日) https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+* TidBITS「1Password Breach」(2026 年 11 月 27 日) https://tidbits.com/2026/11/27/1password-breach-exposes-some-customer-names-and-email-addresses-but-not-passwords/
 endif::[]
 ifdef::lang-en[]
 = AI Proved the Riemann Hypothesis, and the US Air Force Cloud Was Breached
@@ -17657,6 +17671,13 @@ From here on, this is our view.
 * The larger a system is, and the more companies' products it combines, the less its code and settings can be inspected afterwards. This is the same problem as in Part 4 of link:/en/blog/cyber-war-mythos-and-humans/[blog 053].
 * ARTEX uses existing holes. *Fixing known holes quickly and dividing the network is itself the defense.* Defenders also use AI to find holes, and people check them and decide which to fix first (Part 4 of blog 053).
 
+=== What you do not hold cannot be taken
+
+In November 2026, 1Password, which keeps people's passwords, was breached too. An attacker got into an employee's corporate GitHub account, pushed malicious code to backend services, and took users' names, email addresses, and other data. The investigation began on November 19. The vault contents were not taken. They are encrypted with keys only the user holds, and part of the key (the Secret Key) is generated on the user's device and never sent to the company. Source: https://tidbits.com/2026/11/27/1password-breach-exposes-some-customer-names-and-email-addresses-but-not-passwords/[TidBITS] (November 27, 2026)
+
+* *What the defender does not hold cannot be taken even when the defender is breached.* You cannot rule out intrusion, but you can design a system so that there is nothing to take.
+* The way in was a single employee's account. A design in which one person's account reaches production services must change (link:/en/ai-native-software/ai-pc/[2-02]).
+
 === Deciding, checking, and carrying responsibility stay with people
 
 * It was Alpöge who set the direction of the proof, and it is Alpöge who carries the responsibility to announce and explain it.
@@ -17705,4 +17726,5 @@ We checked the facts on the source pages on November 28, 2026. The following may
 * CNBC (Reuters, November 27, 2026) https://www.cnbc.com/2026/11/27/hackers-breach-us-air-force-flagship-cloud-one-computing-platform.html
 * FBI FLASH-20261113-001 (November 13, 2026) https://www.ic3.gov/CSA/2026/261113.pdf
 * Microsoft Threat Intelligence, "ARTEX" (November 25, 2026) https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+* TidBITS, "1Password Breach" (November 27, 2026) https://tidbits.com/2026/11/27/1password-breach-exposes-some-customer-names-and-email-addresses-but-not-passwords/
 endif::[]

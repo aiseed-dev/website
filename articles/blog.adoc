@@ -17556,6 +17556,7 @@ Microsoft も 11 月 25 日に、ARTEX の分析を出した。ARTEX は、新�
 
 == 関連
 
+* link:/blog/mythos-inspection-seed/[Mythos で、検査が出来る] ── この記事の続き。seed の検査と、抜けない形
 * link:/blog/cyber-war-mythos-and-humans/[サイバー戦争は、もう始まっています] ── Mythos と人間で守る
 * link:/blog/vba-cannot-be-fixed/[VBA は直せない] ── 直せる物と、止めるしかない物
 * link:/ai-native-software/coder-top/[1-01 AI は、世界で最も難しいコーディング問題を解く]
@@ -17735,6 +17736,7 @@ We checked the facts on the source pages on November 28, 2026. The following may
 
 == Related
 
+* link:/en/blog/mythos-inspection-seed/[Mythos Makes Inspection Possible] — the continuation: inspecting seed, and building so data does not leak
 * link:/en/blog/cyber-war-mythos-and-humans/[The Cyber War Has Already Begun] — defending with Mythos and people
 * link:/en/blog/vba-cannot-be-fixed/[VBA Cannot Be Fixed] — what can be fixed, and what can only be stopped
 * link:/en/ai-native-software/coder-top/[1-01 AI Solves the World's Hardest Coding Problems]
@@ -17753,4 +17755,555 @@ We checked the facts on the source pages on November 28, 2026. The following may
 * FinCEN, "ORDER FIN-2026-R002" (November 24, 2026) https://www.fincen.gov/sites/default/files/100/ORDER-FIN-2026-R002.pdf
 * OpenAI, "Introducing Shirudo" (November 23, 2026) https://openai.com/index/introducing-shirudo
 * TidBITS, "1Password Breach" (November 27, 2026) https://tidbits.com/2026/11/27/1password-breach-exposes-some-customer-names-and-email-addresses-but-not-passwords/
+endif::[]
+
+// ===== article: 057-mythos-inspection-seed =====
+---
+slug: mythos-inspection-seed
+title.ja: Mythos で、検査が出来る ── 入られても、データが抜けない形に作る
+title.en: Mythos Makes Inspection Possible — Build So Data Does Not Leak Even When Someone Gets In
+subtitle.ja: 自分たちのアプリ seed を Claude Mythos で検査し、3 回の検査の後から新しく 13 件を見つけた。一般的な CMS と業務システムは、入られると全部のデータが抜ける。入られる事を前提に、守る体制を作り、守れる形に作り直す
+subtitle.en: We inspected our own app, seed, with Claude Mythos and found 13 new issues after three earlier inspections. A typical CMS or business system loses all its data once someone gets in. Assume intrusion, set up who defends, and rebuild into a shape that can be defended
+date: 2026.12.01
+description.ja: 畑の記録アプリ seed を、Claude Mythos で一晩検査した記録と、そこから分かった事。Mythos の前の検査で 56 件、Mythos で新しく 13 件、11 月 27 日の時点で計 69 件のうち 41 件を直して確かめた。WordPress の周りでは、2025 年に 1 万 1,334 件の穴が新しく見つかり、よく狙われる穴は中央の値で 5 時間で攻撃が始まる。入られても抜けない形として、seed が設計している 7 つの形を書いた。
+description.en: A record of inspecting our field-notes app seed with Claude Mythos in one night, and what we learned. Earlier inspections found 56 issues, Mythos found 13 more, and as of November 27, 41 of the 69 had been fixed and confirmed. Around WordPress, 11,334 new vulnerabilities were found in 2025, and heavily targeted ones are exploited after a median of 5 hours. We describe the seven design forms seed is building so that data does not leak even after an intrusion.
+label: Blog
+category.ja: 構造分析ノート
+category.en: Structural Analysis Notes
+---
+ifdef::lang-ja[]
+= Mythos で、検査が出来る
+
+// TODO(3 本目の動画の公開の後): ここに、この記事が動画「Mythos で、検査が出来ます」の第 2 部から第 4 部(3:09 から)の文章版である事と、動画の URL を書く。第 1 部は 056 と対。「参考」の初めにも、動画の URL を入れる。英語版も同じ。
+
+この記事は、11 月の出来事を書いた link:/blog/riemann-proof-and-cloud-one/[ブログ 056] の続きである。056 には、AI がリーマン予想を証明した事と、米空軍のクラウドに侵入された事を書いた。優秀な AI は、ソフトウェアの穴を探せる。攻撃する側だけではない。守る側にも、優秀な AI がある。この記事には、自分たちのアプリを Claude Mythos で検査した記録と、入られても、データが抜けない形に作る話を書く。
+
+数は、2026 年 11 月 27 日の時点の物である。外の頁は、2026 年 12 月 1 日に開いて確かめた。
+
+== 結論
+
+* *Mythos で、検査が出来る。* 自分たちのアプリ seed を、一晩、Mythos で検査した。それまでに 3 回検査していたが、新しく 13 件が見つかった。検査したのも、直したのも、ほとんど AI である。人は、決める所を受け持った。
+* *検査したから、穴は無い、とは言えない。* 3 回検査した後に、13 件が出た。攻撃する側も AI で穴を探す。だから、1 回で終わらず、毎日検査して、穴を減らす。
+* *一般的な CMS と業務システムは、入られると、全部のデータが抜ける。* 守りは「入られない」事だけで、入られた後を止める物が無い。
+* *入られても、データが抜けない形に作る。* 先に守る体制を作り、持たないデータを決め、人ごと、サービスごとに分ける。seed は、ほかの人の記録を預かる仕組みを、この形で設計して、作っている。
+
+== Mythos で seed を検査した
+
+=== seed と、検査の形
+
+seed は、Claude のハッカソン(Built with Claude: Japan 2026)で作った、畑の記録アプリである。写真を撮ると、Claude が読む。アプリのほかに、小さなサーバーが 2 つある。コードは公開している。元: https://github.com/aiseed-dev/seed[GitHub「aiseed-dev/seed」]
+
+検査で主に見たのは、認証と、誰が何をしたかの記録である。
+
+seed での AI の作業は、2 つに分けている。どちらも Claude で、別々のセッションで動かしている。
+
+* *開発と運用の担当。* 作る、動かす、直す。
+* *検査の担当。* 読むだけ。コードも設定も変えない。鍵も、利用者のデータも持たない。
+
+検査の担当は、見つけた事を、1 件ずつ、同じ形で書く。
+
+. 何が。
+. どこで。
+. どう確かめたか。
+. どのぐらい重いか。
+. 直し方の案。
+
+開発と運用の担当が直す。直したら、検査の担当が、もう一度確かめる。
+
+=== Mythos の前に
+
+Mythos を使う前に、検査は 3 回していた。検査の担当は、Claude Fable である。外の協力者が Mythos で読んだレポートも合わせると、56 件が見つかっていた。32 件は、直した事を確かめていた。テストは、982 件から 1,665 件に増えていた。
+
+この記事の seed の数は、検査の担当の記録による。
+
+=== Mythos と、申し込み
+
+Mythos と Fable は、同じモデルから作られている。Fable には、攻撃にも守りにも使える力について、追加の安全策が付いている。Mythos は、それが無いモデルである。元: https://www.anthropic.com/claude/fable[Anthropic「Claude Fable」]
+
+使うには、Anthropic の審査が要る。Cyber Verification Program という制度に申し込む。元: https://support.claude.com/en/articles/14604842-cyber-verification-program[Anthropic「Cyber Verification Program」]
+
+* システムを守る仕事のための種類は、個人でも申し込める。
+* 組織は、組織ごとに申し込む。承認は、ほかの組織には移らない。
+* お客さんのための仕事には、別の承認が要る。
+* 条件は変わる。申し込む前に、Anthropic の頁を読む。申し込み方は、link:/blog/cyber-war-mythos-and-humans/[ブログ 053] の第 5 部に詳しく書いた。
+
+私たちの場合、申し込んでから承認まで、30 分も掛からなかった。
+
+=== 一晩でした事
+
+審査が通ったので、新しいセッションを Mythos で開いた。決まりは 3 つである。
+
+* 読むだけ。
+* ダミーデータを使う。
+* この PC の中だけ。
+
+11 月 26 日の夜、一晩で、4 つの事をした。
+
+. 前の指摘を見ないで、自分の目で読む。
+. サーバーを立てて、加工した要求を、外から送る。
+. 直しそのものを読む。直した所は、新しいコードである。
+. 残りの範囲を読む。
+
+=== 見つかった物
+
+新しく、13 件が見つかった。
+
+|===
+| 重さ | 件数
+| 重い | 1
+| 重い寄りの中くらい | 1
+| 中くらい | 6
+| 軽い | 5
+|===
+
+直した物の例を挙げる。
+
+* *本文の大きさに、上限の無い受け口があった。* 認証を通る前に、送られた本文を全部、メモリに読んでいた。直した後は、決めた大きさを超えたら拒否する。
+* *本文を少し送って止める相手を、サーバーがいつまでも待っていた。* 直した後は、20 秒で切断する。
+* *パスキーで入ろうとしている本人が、巻き添えで止まった。* 別の相手が入口を続けて叩くと、本人の方が 10 分止まった。前の検査では「軽い」とした所である。Mythos は、2 つの処理を繋げて読んで、「中くらい」に上げた。
+* *取り下げた記録の頁が、公開のサイトに残る事があった。* 「見せて良いと決めた物だけが、外に出る」という約束に当たる所である。
+
+直していない物もある。中身は、直ってから書く。
+
+=== 前の検査と比べて
+
+* Mythos が何も見ずに見つけた物のうち、7 つは、前の 56 件にあった。
+* 直しの抜けが、2 つ見つかった。そのうちの 1 つは、検査の担当が「確かめた」と記録した所だった。
+* 直すために足したコードが、別の所を壊していた物も、2 つあった。
+* 新しい物の半分は、誰も読んでいなかった所から出た。残りの半分は、前に読んだはずのサーバーのコードから出た。
+* モデルの違いから来たのか、進め方の違いから来たのかは、この 1 回では分けられない。
+
+=== 破れなかった所
+
+試した形では通らなかった、という事である。保証ではない。
+
+* *トークンの台帳。* 同じ名前で 16 本を同時に出しても、通るのは 1 本だった。
+* *パスキー。* 細工した答えを、全部拒否した。
+* *公開の前の確認。* 管理人が確認した後に中身を差し替えても、確認していない版は、30 回試して一度も公開されなかった。
+
+=== 直して、確かめ直す
+
+11 月 27 日に、設計を変えずに直せる物を直した。Mythos は、穴を確かめる小さなプログラムを 15 本作っていた。直した後に、検査の担当が同じプログラムをもう一度走らせた。問題は起きなくなっていた。その後、Mythos が直したコードをもう一度読み、問題を 3 つ見つけた。それも直した。
+
+11 月 27 日の時点で、検査で見つかった問題は 69 件である。ハッカソンで作ったコードの問題の数である。
+
+|===
+| 状態 | 件数
+| 直して、確かめた | 41
+| 一部を直した所か、公開のサーバーで確かめる所 | 10
+| まだ直していない | 18
+|===
+
+今回は、コードの検査である。動いているサーバーとマシンは見ていない。
+
+=== やってみて分かった事
+
+* *直す人と、確かめる人を分ける。* 直した人のテストは通っていた。別の目で確かめ直して、抜けが見つかった。
+* *確かめた人の後に、もう 1 つ別の目を置く。* 同じ目は、同じ所を見落とす。
+* *読むだけでなく、立てて動かす。* コードを読んで「大丈夫」と見えた所から、動かしたら 2 つ見つかった。
+* *直したコードを読む。* 初めの 3 回の直しで、直したコードから 4 つの問題が見つかった。
+* *試すプログラムを書いて残す。* 直した後に、同じプログラムをもう一度走らせるだけで済む。
+* *破れなかった所も書く。* 次に読む人の出発点になる。
+
+まとめると、申し込んでから承認まで 30 分、一晩で、読んで、サーバーを立てて、送って、直しまで読んだ。3 回検査した後から、新しく 13 件を見つけた。*個人の開発者でも、小さな組織でも、Mythos で検査が出来る。*
+
+== 入られたら、全部抜ける
+
+ここからは、私たちの考えを含む。事実には、元の頁を付けた。
+
+=== お問い合わせの頁
+
+どの会社にも、お問い合わせの頁がある。資料の請求、予約、見積もり、採用の応募も同じである。多くは、WordPress などの CMS で作られている。届くのは、名前と、連絡先と、相談の中身である。ほかの人の個人情報である。
+
+WordPress の周りの穴を数えた報告がある。元: https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/[Patchstack「State of WordPress Security In 2026」(2026 年 2 月 25 日更新)]
+
+* 2025 年に新しく見つかった穴は、1 万 1,334 件である。
+* その 91% は、プラグインの物である。
+* 46% は、公表の時に、直しが出ていなかった。
+* よく狙われる穴では、攻撃が始まるまでの時間は、重みを付けた中央の値で 5 時間である。
+* 報告の試しでは、ホスティングの会社の今までの守りが止めた攻撃は、26% だった。
+
+*私たちの考え: 更新していれば大丈夫、とは、もう言えない。今の作りのままでは、攻撃に耐えられない。*
+
+=== 一般的な CMS の作り
+
+一般的な CMS は、そのマシンに侵入されると、簡単に、全部のデータが抜ける。
+
+* データベースに入るための ID とパスワードが、設定のファイルにある。プラグインの穴 1 つで、それが読める。
+* データベースには、全部のデータが入っている。お問い合わせも、会員も、パスワードの控えもである。
+* 管理の画面も、同じマシンにある。管理者は、そのマシンの全部を読める様に作ってある。
+
+=== 業務システムも、同じ作り
+
+私たちの考えでは、業務システムも、同じ作りの物が殆どである。入っている物は、もっと重い。住所、口座、給与、取引先である。
+
+* アプリのサーバーの管理者 ID で、全部のデータが読める。
+* 人ごと、部署ごとに見える物を分けているのは、画面の側だけである。データベースの側では、分かれていない。
+* サーバーを運用する人は、全部読める。
+* 社内の PC も、安全とは言えない。メールも Web も AI も、インターネットで繋がっている。1 か所入られると、後は CMS と同じである。
+
+入られた事に、気づかない事もある。米空軍の Cloud One への侵入は、基盤を新しくする作業の中で、初めて見つかった(link:/blog/riemann-proof-and-cloud-one/[ブログ 056])。
+
+CMS も、業務システムも、「入られない」事だけで守っている。入られた後を止める物が無い。
+
+____
+「入られない様に、守る」から、「入られても、データが抜けない様に、作る」へ。
+____
+
+== 抜けない形に作る
+
+=== 先に、守る体制
+
+個人や組織の秘密の情報、ほかの人の個人情報を扱うなら、作りの前に、守る体制が要る。
+
+* *誰が責任を持つかを決める。*
+* *1 人で運用しない。* 作る人と、確かめる人を分ける。seed の検査でも、別の目で確かめ直して、抜けが出た。
+* *何を持っているかを知る。* マシンと、預かっているデータの台帳を持つ。
+* *預からないデータを決める。* 持たないデータは、漏れない。
+
+=== seed の 7 つの形
+
+seed では、ほかの人の記録を預かる仕組みを、この考えで設計して、作っている。まだ使い始めていない。形は 7 つである。
+
+. *暗号のまま通して、置く。* 預かるデータは、暗号のまま通って、置かれる。途中のサーバーには、開く鍵が無い。
+. *サービスごとに分ける。* 置き場と権限を、サービスごとに分ける。1 つの穴から、ほかのサービスに届かない様にする。
+. *人ごとに分ける。* 人ごとにデータを分けて、ほかの人から見えない様にする。仲間と一緒にやる畑は、グループごとに分けて、ほかのグループから見えない形を設計している。
+. *入るのは、パスキー。* パスワードは使わない。
+. *管理の操作では、中身を開けない。*
+. *スマートフォンで、暗号にして預ける。* 鍵は、本人のスマートフォンで作り、預かる側には渡さない。預かる側では、運営する人も読めない。
+. *データの所有者が、持ち出せて、消せる。* 記録は、本人の物である。
+
+=== 一般的な CMS と比べる
+
+|===
+| | 一般的な CMS | seed の預かりの設計
+| 暗号 | サーバーで平文に戻して、保存する | 暗号のまま預かる
+| 分け方 | 全部が 1 つのデータベースに入る | 人ごとに分ける
+| 入り方 | 多くはパスワード | パスキー
+| 管理 | 管理の画面で、全部読める | 管理の操作では、中身を開けない
+|===
+
+=== 暗号が解かれたら
+
+私たちの考えでは、優秀な AI は、そのうち、暗号も解くかもしれない。
+
+7 つのうち 3 つは、暗号に頼っている。通信の暗号、パスキー、スマートフォンでの暗号化である。暗号が解かれた時に残るのは、漏れる範囲を狭くする形と、持たない事である。
+
+* 人ごとに分け、サービスごとに分ける。一度に漏れる範囲が、狭くなる。
+* 本人の手元に置ける物は、預からない。*持たない物は、暗号が解かれても漏れない。*
+
+seed は、初めから、この形である。
+
+* 記録は、本人の手元に、平文のファイルで残る。アプリが無くても読める。
+* 写真は、スマートフォンから家の PC に送る。自分のマシンに置く。
+* 公開されるのは、本人が見せて良いと決めた物だけである。
+* 預かるのは、スマートフォンしか持たない人の記録である。
+
+=== 作る前に読む。作った後にも読む
+
+データを預かる仕組みは、コードを書く前に、設計書を、Fable と Mythos の 2 つの目で、別々に読んだ。19 件の問題が見つかり、全部、設計に入れてから作った。作ったコードも、2 つの目で確かめ、18 件の問題を見つけた。
+
+今までは、分けて作るのは手間が掛かった。だから、CMS も業務システムも、殆どが同じ作りになった。*私たちの考え: その手間は、AI で小さくなった。守りを足すのではなく、守れる形に作り直す。*
+
+== 今すぐ、Mythos の検査を
+
+ここは、私たちの考えである。
+
+. *今ある物を、検査して直す。*
+. *守る体制を作る。*
+. *守れる形に作り直す。*
+
+業者も、会社の情報システム部門も、Mythos で検査が出来るとは言わない。*Mythos で、検査が出来る。必ず、検査をしないといけない。*
+
+検査と修正は、今も続けている。seed のコードは、GitHub で公開している。
+
+== 確かめた日と、変わる所
+
+seed の数は、11 月 27 日の時点の物である。外の頁は、2026 年 12 月 1 日に開いて確かめた。次の所は変わる。
+
+* *seed の検査の数。* 検査と修正を続けているので、数は変わる。
+* *seed の 7 つの形。* 設計して、作っている所である。預かった物の置き場は、まだ決めていない。動き始めたら、「動かしている」と書き換える。
+* *Cyber Verification Program の条件。* Anthropic が変える事がある。
+
+== 関連
+
+* link:/blog/riemann-proof-and-cloud-one/[AI がリーマン予想を証明し、米空軍のクラウドに侵入された] ── この記事の前の半分
+* link:/blog/cyber-war-mythos-and-humans/[サイバー戦争は、もう始まっています] ── Mythos と人間で守る。申し込み方
+* link:/blog/vba-cannot-be-fixed/[VBA は直せない] ── 作るより、守る
+* link:/ai-native-software/auth/[2-05 門番を立てる] ── PocketBase で認証を一つに
+
+== 参考
+
+* GitHub「aiseed-dev/seed」 https://github.com/aiseed-dev/seed
+* Anthropic「Claude Fable」 https://www.anthropic.com/claude/fable
+* Anthropic「Cyber Verification Program」 https://support.claude.com/en/articles/14604842-cyber-verification-program
+* Patchstack「State of WordPress Security In 2026」(2026 年 2 月 25 日更新) https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/
+endif::[]
+ifdef::lang-en[]
+= Mythos Makes Inspection Possible
+
+// TODO (after the third video is published): say here that this article is the written version of Parts 2–4 (from 3:09) of the video "Mythos makes inspection possible" (Japanese title 「Mythos で、検査が出来ます」) and give its URL. Part 1 pairs with 056. Also put the video URL first in References. The Japanese version has the same note.
+
+This article continues link:/en/blog/riemann-proof-and-cloud-one/[blog 056], which covered the events of November: AI proved the Riemann hypothesis, and the US Air Force cloud was breached. Capable AI can find holes in software. That is true not only for attackers. Defenders have capable AI too. This article records how we inspected our own app with Claude Mythos, and describes how to build so that data does not leak even when someone gets in.
+
+Figures are as of November 27, 2026. Outside pages were opened and checked on December 1, 2026.
+
+== Conclusion
+
+* *Mythos makes inspection possible.* We inspected our own app, seed, with Mythos in one night. We had inspected it three times before, yet 13 new issues were found. Almost all of the inspecting and fixing was done by AI. People handled the decisions.
+* *Inspecting does not mean there are no holes.* After three inspections, 13 more came out. Attackers also use AI to find holes. So do not stop at one inspection: inspect every day, and reduce the holes.
+* *A typical CMS or business system loses all its data once someone gets in.* Its only defense is keeping people out, and nothing stops what happens after they get in.
+* *Build so that data does not leak even when someone gets in.* First set up who defends, decide what data not to hold, and divide by person and by service. seed is designing and building its system for holding other people's records in this shape.
+
+== We inspected seed with Mythos
+
+=== seed, and how we inspect
+
+seed is a field-notes app we built at a Claude hackathon (Built with Claude: Japan 2026). When you take a photo, Claude reads it. Besides the app there are two small servers. The code is public. Source: https://github.com/aiseed-dev/seed[GitHub, "aiseed-dev/seed"]
+
+The inspection looked mainly at authentication and the record of who did what.
+
+AI work on seed is split in two. Both are Claude, running in separate sessions.
+
+* *Development and operations.* Builds, runs, fixes.
+* *Inspection.* Only reads. It changes neither code nor settings. It holds no keys and no user data.
+
+The inspector writes each finding in the same form.
+
+. What.
+. Where.
+. How it was confirmed.
+. How serious it is.
+. A proposed fix.
+
+Development and operations fixes it. After the fix, the inspector checks again.
+
+=== Before Mythos
+
+Before using Mythos, we had inspected three times. The inspector was Claude Fable. Together with a report from an outside collaborator who read the code with Mythos, 56 issues had been found. 32 had been confirmed fixed. Tests had grown from 982 to 1,665.
+
+The seed figures in this article come from the inspector's records.
+
+=== Mythos, and applying
+
+Mythos and Fable are made from the same model. Fable has extra safeguards around abilities usable for both attack and defense. Mythos is the model without them. Source: https://www.anthropic.com/claude/fable[Anthropic, "Claude Fable"]
+
+To use it, you need Anthropic's vetting. You apply to a program called the Cyber Verification Program. Source: https://support.claude.com/en/articles/14604842-cyber-verification-program[Anthropic, "Cyber Verification Program"]
+
+* The type for work that defends systems is open to individuals too.
+* Organizations apply one organization at a time. An approval does not carry over to another organization.
+* Work for customers needs a separate approval.
+* The conditions change. Read Anthropic's page before applying. How to apply is covered in detail in Part 5 of link:/en/blog/cyber-war-mythos-and-humans/[blog 053].
+
+In our case, approval took less than 30 minutes from applying.
+
+=== What we did in one night
+
+Once vetting passed, we opened a new session with Mythos. There were three rules.
+
+* Read only.
+* Use dummy data.
+* Stay inside this PC.
+
+On the night of November 26, we did four things in one night.
+
+. Read with our own eyes, without looking at earlier findings.
+. Stand up the servers and send crafted requests from outside.
+. Read the fixes themselves. A fix is new code.
+. Read the remaining areas.
+
+=== What was found
+
+13 new issues were found.
+
+|===
+| Severity | Count
+| High | 1
+| Medium, leaning high | 1
+| Medium | 6
+| Low | 5
+|===
+
+Examples of what was fixed:
+
+* *An endpoint had no limit on body size.* Before authentication, it read the whole body into memory. After the fix, anything over the set size is refused.
+* *The server waited forever for a client that sent a little of the body and stopped.* After the fix, it disconnects after 20 seconds.
+* *A person signing in with a passkey got blocked as collateral.* When someone else kept hitting the entrance, the person was the one blocked for 10 minutes. An earlier inspection had rated this "low". Mythos read two processes together and raised it to "medium".
+* *Pages of withdrawn records could remain on the public site.* This touches the promise that only what the person decided to show goes out.
+
+Some issues are not yet fixed. We will describe them once they are.
+
+=== Compared with earlier inspections
+
+* Of what Mythos found without looking, 7 were among the earlier 56.
+* Two gaps in earlier fixes were found. One was a place the inspector had recorded as "confirmed".
+* In two cases, code added for a fix had broken something else.
+* Half of the new issues came from areas no one had read. The other half came from server code that had supposedly been read.
+* Whether the difference came from the model or from the method cannot be separated from this one run.
+
+=== What held
+
+This means the attempts we tried did not get through. It is not a guarantee.
+
+* *The token ledger.* Issuing 16 under the same name at once, only one went through.
+* *Passkeys.* Every crafted response was refused.
+* *Review before publishing.* Swapping content after the administrator's review, the unreviewed version was never published in 30 tries.
+
+=== Fixing, and checking again
+
+On November 27, we fixed what could be fixed without changing the design. Mythos had written 15 small programs that confirm the holes. After the fixes, the inspector ran the same programs again. The problems no longer occurred. Then Mythos read the fixed code again and found 3 more problems. Those were fixed too.
+
+As of November 27, the inspections had found 69 problems. These are problems in the code built at the hackathon.
+
+|===
+| Status | Count
+| Fixed and confirmed | 41
+| Partly fixed, or to be confirmed on the public server | 10
+| Not yet fixed | 18
+|===
+
+This was an inspection of the code. Running servers and machines were not examined.
+
+=== What we learned
+
+* *Separate the person who fixes from the person who checks.* The fixer's tests passed. Checking again with different eyes found gaps.
+* *After the checker, put one more pair of eyes.* The same eyes miss the same spots.
+* *Do not only read; stand it up and run it.* Running it found two problems in code that looked fine when read.
+* *Read the fixed code.* In the first three rounds of fixes, four problems came from the fixed code.
+* *Write test programs and keep them.* After a fix, you only need to run the same program again.
+* *Also write down what held.* It becomes the starting point for the next reader.
+
+In short: 30 minutes from applying to approval, and in one night we read, stood up servers, sent requests, and read the fixes. After three inspections, we found 13 new issues. *Even an individual developer or a small organization can inspect with Mythos.*
+
+== Once someone gets in, everything leaks
+
+From here on, this includes our views. Facts carry their source pages.
+
+=== The contact page
+
+Every company has a contact page. Requests for materials, bookings, quotes, and job applications are the same. Many are built with a CMS such as WordPress. What arrives is a name, contact details, and the content of the inquiry. It is other people's personal information.
+
+There is a report that counts the holes around WordPress. Source: https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/[Patchstack, "State of WordPress Security In 2026" (updated February 25, 2026)]
+
+* 11,334 new vulnerabilities were found in 2025.
+* 91% of them were in plugins.
+* 46% had no fix available at the time of disclosure.
+* For heavily targeted vulnerabilities, the weighted median time until exploitation begins is 5 hours.
+* In the report's test, hosting companies' existing defenses blocked 26% of attacks.
+
+*Our view: "keep it updated and you are fine" can no longer be said. As built today, these systems cannot withstand attack.*
+
+=== How a typical CMS is built
+
+With a typical CMS, once someone gets into the machine, all the data leaks easily.
+
+* The ID and password for the database are in a settings file. One plugin hole is enough to read them.
+* The database holds all the data: inquiries, members, and stored password hashes.
+* The admin screen is on the same machine. The administrator is set up to read everything on it.
+
+=== Business systems are built the same way
+
+In our view, most business systems are built the same way. What they hold is heavier: addresses, bank accounts, salaries, business partners.
+
+* The app server's administrator ID can read all the data.
+* What each person or department can see is divided only on the screen side. On the database side, nothing is divided.
+* The people who run the server can read everything.
+* PCs inside the company are not safe either. Mail, the web, and AI are all connected over the internet. Once one place is breached, the rest is the same as a CMS.
+
+Sometimes you do not notice the intrusion. The breach of the US Air Force's Cloud One was found only during work to upgrade the platform (link:/en/blog/riemann-proof-and-cloud-one/[blog 056]).
+
+Both CMSs and business systems defend only by keeping people out. Nothing stops what happens after they get in.
+
+____
+From "defend so no one gets in" to "build so data does not leak even when someone gets in."
+____
+
+== Build so it does not leak
+
+=== First, who defends
+
+If you handle the secrets of a person or an organization, or other people's personal information, you need a defense setup before the build.
+
+* *Decide who is responsible.*
+* *Do not run it alone.* Separate the people who build from those who check. In seed's inspection, too, checking again with different eyes found gaps.
+* *Know what you hold.* Keep a ledger of machines and of the data you hold.
+* *Decide what data not to hold.* Data you do not hold cannot leak.
+
+=== seed's seven forms
+
+seed is designing and building its system for holding other people's records on this idea. It is not in use yet. There are seven forms.
+
+. *Pass it through and store it encrypted.* Held data passes through and is stored still encrypted. The servers along the way have no key to open it.
+. *Divide by service.* Storage and permissions are divided per service, so that one hole cannot reach other services.
+. *Divide by person.* Data is divided per person so that others cannot see it. For fields worked together with others, we are designing a form divided per group, invisible to other groups.
+. *Sign in with passkeys.* No passwords.
+. *Administrative operations cannot open the contents.*
+. *Encrypt on the smartphone, then hand it over.* The key is made on the person's own smartphone and is not given to the holder. On the holder's side, not even the operators can read it.
+. *The owner of the data can take it out and delete it.* The records belong to the person.
+
+=== Compared with a typical CMS
+
+|===
+| | Typical CMS | seed's design for holding records
+| Encryption | Decrypted to plain text on the server and stored | Held encrypted
+| Division | Everything in one database | Divided per person
+| Sign-in | Mostly passwords | Passkeys
+| Administration | The admin screen can read everything | Administrative operations cannot open the contents
+|===
+
+=== If encryption is broken
+
+In our view, capable AI may eventually break encryption too.
+
+Three of the seven forms rely on encryption: encryption in transit, passkeys, and encryption on the smartphone. What remains when encryption is broken is the forms that narrow what leaks, and not holding the data.
+
+* Divide per person and per service. What can leak at once becomes narrower.
+* Do not hold what the person can keep at hand. *What you do not hold cannot leak even if encryption is broken.*
+
+seed has had this shape from the start.
+
+* Records stay at hand with the person, as plain-text files. They can be read without the app.
+* Photos are sent from the smartphone to the home PC, and kept on one's own machine.
+* Only what the person decided to show is published.
+* What we hold is the records of people who have only a smartphone.
+
+=== Read before building, and read after
+
+For the system that holds data, before writing any code, two sets of eyes, Fable and Mythos, read the design document separately. They found 19 problems, all of which went into the design before building. The built code was also checked by two sets of eyes, which found 18 problems.
+
+Until now, building things divided took effort. That is why almost every CMS and business system ended up built the same way. *Our view: AI has made that effort small. Do not bolt on defenses; rebuild into a shape that can be defended.*
+
+== Start inspecting with Mythos now
+
+This is our view.
+
+. *Inspect what you have now, and fix it.*
+. *Set up who defends.*
+. *Rebuild into a shape that can be defended.*
+
+Neither contractors nor corporate IT departments say that inspection is possible with Mythos. *Mythos makes inspection possible. You must inspect.*
+
+We are still inspecting and fixing. seed's code is public on GitHub.
+
+== What was checked, and what will change
+
+The seed figures are as of November 27. Outside pages were opened and checked on December 1, 2026. The following will change.
+
+* *seed's inspection figures.* Inspection and fixing continue, so the figures will change.
+* *seed's seven forms.* They are being designed and built. Where held data will be stored has not been decided. Once it is running, we will rewrite this as "running".
+* *Cyber Verification Program conditions.* Anthropic may change them.
+
+== Related
+
+* link:/en/blog/riemann-proof-and-cloud-one/[AI Proved the Riemann Hypothesis, and the US Air Force Cloud Was Breached] — the first half of this story
+* link:/en/blog/cyber-war-mythos-and-humans/[The Cyber War Has Already Begun] — defending with Mythos and people; how to apply
+* link:/en/blog/vba-cannot-be-fixed/[VBA Cannot Be Fixed] — protecting matters more than building
+* link:/en/ai-native-software/auth/[2-05 Stand Up the Gate] — one login with PocketBase
+
+== References
+
+* GitHub, "aiseed-dev/seed" https://github.com/aiseed-dev/seed
+* Anthropic, "Claude Fable" https://www.anthropic.com/claude/fable
+* Anthropic, "Cyber Verification Program" https://support.claude.com/en/articles/14604842-cyber-verification-program
+* Patchstack, "State of WordPress Security In 2026" (updated February 25, 2026) https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/
 endif::[]

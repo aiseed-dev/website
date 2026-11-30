@@ -17399,6 +17399,8 @@ category.en: Structural Analysis Notes
 ifdef::lang-ja[]
 = AI がリーマン予想を証明し、米空軍のクラウドに侵入された
 
+// TODO(3 本目の動画の公開の後): ここに、この記事が動画「Mythos で、検査が出来ます」の第 1 部(0:29 から 3:09 まで)の文章版である事と、動画の URL を書く。第 2 部から第 4 部は 057 と対。「参考」の初めにも、動画の URL を入れる。英語版も同じ。
+
 事実と日付は、2026 年 11 月 28 日に元の頁を開いて確かめた。開けなかった頁は、終わりの「確かめた日と、変わる所」に書いた。
 
 == 結論
@@ -17578,6 +17580,8 @@ Microsoft も 11 月 25 日に、ARTEX の分析を出した。ARTEX は、新�
 endif::[]
 ifdef::lang-en[]
 = AI Proved the Riemann Hypothesis, and the US Air Force Cloud Was Breached
+
+// TODO (after the third video is published): say here that this article is the written version of Part 1 (0:29 to 3:09) of the video "Mythos makes inspection possible" (Japanese title 「Mythos で、検査が出来ます」) and give its URL. Parts 2–4 pair with 057. Also put the video URL first in References. The Japanese version has the same note.
 
 We checked the facts and dates on the source pages on November 28, 2026. Pages we could not open are listed at the end, under "What was checked, and what will change".
 

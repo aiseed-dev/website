@@ -17399,7 +17399,9 @@ category.en: Structural Analysis Notes
 ifdef::lang-ja[]
 = AI がリーマン予想を証明し、米空軍のクラウドに侵入された
 
-// TODO(3 本目の動画の公開の後): ここに、この記事が動画「Mythos で、検査が出来ます」の第 1 部(0:29 から 3:09 まで)の文章版である事と、動画の URL を書く。第 2 部から第 4 部は 057 と対。「参考」の初めにも、動画の URL を入れる。英語版も同じ。
+この記事の前半は、YouTube の動画「Mythos で、検査が出来ます。侵入される事を、前提にする時代の、ソフトウェアの守り方」(20 分 50 秒)の第 1 部(0:29 から 3:09 まで)の文章版である。第 2 部から第 4 部は link:/blog/mythos-inspection-seed/[ブログ 057] に書いた。
+
+* 動画(YouTube): https://www.youtube.com/watch?v=YMMRln9XW3E[Mythos で、検査が出来ます。侵入される事を、前提にする時代の、ソフトウェアの守り方]
 
 事実と日付は、2026 年 11 月 28 日に元の頁を開いて確かめた。開けなかった頁は、終わりの「確かめた日と、変わる所」に書いた。
 
@@ -17567,6 +17569,7 @@ Microsoft も 11 月 25 日に、ARTEX の分析を出した。ARTEX は、新�
 
 == 参考
 
+* 動画「Mythos で、検査が出来ます。侵入される事を、前提にする時代の、ソフトウェアの守り方」(2026 年 12 月 1 日) https://www.youtube.com/watch?v=YMMRln9XW3E
 * Alpöge「remark」(2026 年 11 月 20 日) https://alpo.ge/remark.pdf
 * Lean FRO と Mathlib Initiative の共同声明(2026 年 11 月 21 日) https://leanprover-community.github.io/blog/posts/riemann-hypothesis/
 * Sernau「grh-lean」 https://github.com/lsernau/grh-lean
@@ -17581,7 +17584,9 @@ endif::[]
 ifdef::lang-en[]
 = AI Proved the Riemann Hypothesis, and the US Air Force Cloud Was Breached
 
-// TODO (after the third video is published): say here that this article is the written version of Part 1 (0:29 to 3:09) of the video "Mythos makes inspection possible" (Japanese title 「Mythos で、検査が出来ます」) and give its URL. Parts 2–4 pair with 057. Also put the video URL first in References. The Japanese version has the same note.
+The first half of this article is the written version of Part 1 (0:29 to 3:09) of the YouTube video "Mythos Makes Inspection Possible — How to Protect Software in an Age When Intrusion Is a Given (Japanese)" (20 min 50 s). Parts 2–4 are in link:/en/blog/mythos-inspection-seed/[blog 057].
+
+* Video (YouTube): https://www.youtube.com/watch?v=YMMRln9XW3E[Mythos Makes Inspection Possible — How to Protect Software in an Age When Intrusion Is a Given (Japanese)]
 
 We checked the facts and dates on the source pages on November 28, 2026. Pages we could not open are listed at the end, under "What was checked, and what will change".
 
@@ -17749,6 +17754,7 @@ We checked the facts on the source pages on November 28, 2026. The following may
 
 == References
 
+* Video, "Mythos Makes Inspection Possible — How to Protect Software in an Age When Intrusion Is a Given (Japanese)" (December 1, 2026) https://www.youtube.com/watch?v=YMMRln9XW3E
 * Alpöge, "remark" (November 20, 2026) https://alpo.ge/remark.pdf
 * Joint statement by the Lean FRO and the Mathlib Initiative (November 21, 2026) https://leanprover-community.github.io/blog/posts/riemann-hypothesis/
 * Sernau, "grh-lean" https://github.com/lsernau/grh-lean
@@ -17778,7 +17784,9 @@ category.en: Structural Analysis Notes
 ifdef::lang-ja[]
 = Mythos で、検査が出来る
 
-// TODO(3 本目の動画の公開の後): ここに、この記事が動画「Mythos で、検査が出来ます」の第 2 部から第 4 部(3:09 から)の文章版である事と、動画の URL を書く。第 1 部は 056 と対。「参考」の初めにも、動画の URL を入れる。英語版も同じ。
+この記事は、YouTube の動画「Mythos で、検査が出来ます。侵入される事を、前提にする時代の、ソフトウェアの守り方」(20 分 50 秒)の第 2 部から第 4 部(3:09 から)の文章版である。第 1 部は link:/blog/riemann-proof-and-cloud-one/[ブログ 056] に書いた。
+
+* 動画(YouTube): https://www.youtube.com/watch?v=YMMRln9XW3E[Mythos で、検査が出来ます。侵入される事を、前提にする時代の、ソフトウェアの守り方]
 
 この記事は、11 月の出来事を書いた link:/blog/riemann-proof-and-cloud-one/[ブログ 056] の続きである。056 には、AI がリーマン予想を証明した事と、米空軍のクラウドに侵入された事を書いた。優秀な AI は、ソフトウェアの穴を探せる。攻撃する側だけではない。守る側にも、優秀な AI がある。この記事には、自分たちのアプリを Claude Mythos で検査した記録と、入られても、データが抜けない形に作る話を書く。
 
@@ -18038,6 +18046,7 @@ seed の数は、11 月 27 日の時点の物である。外の頁は、2026 年
 
 == 参考
 
+* 動画「Mythos で、検査が出来ます。侵入される事を、前提にする時代の、ソフトウェアの守り方」(2026 年 12 月 1 日) https://www.youtube.com/watch?v=YMMRln9XW3E
 * GitHub「aiseed-dev/seed」 https://github.com/aiseed-dev/seed
 * Anthropic「Claude Fable」 https://www.anthropic.com/claude/fable
 * Anthropic「Cyber Verification Program」 https://support.claude.com/en/articles/14604842-cyber-verification-program
@@ -18046,7 +18055,9 @@ endif::[]
 ifdef::lang-en[]
 = Mythos Makes Inspection Possible
 
-// TODO (after the third video is published): say here that this article is the written version of Parts 2–4 (from 3:09) of the video "Mythos makes inspection possible" (Japanese title 「Mythos で、検査が出来ます」) and give its URL. Part 1 pairs with 056. Also put the video URL first in References. The Japanese version has the same note.
+This article is the written version of Parts 2–4 (from 3:09) of the YouTube video "Mythos Makes Inspection Possible — How to Protect Software in an Age When Intrusion Is a Given (Japanese)" (20 min 50 s). Part 1 is in link:/en/blog/riemann-proof-and-cloud-one/[blog 056].
+
+* Video (YouTube): https://www.youtube.com/watch?v=YMMRln9XW3E[Mythos Makes Inspection Possible — How to Protect Software in an Age When Intrusion Is a Given (Japanese)]
 
 This article continues link:/en/blog/riemann-proof-and-cloud-one/[blog 056], which covered the events of November: AI proved the Riemann hypothesis, and the US Air Force cloud was breached. Capable AI can find holes in software. That is true not only for attackers. Defenders have capable AI too. This article records how we inspected our own app with Claude Mythos, and describes how to build so that data does not leak even when someone gets in.
 
@@ -18306,6 +18317,7 @@ The seed figures are as of November 27. Outside pages were opened and checked on
 
 == References
 
+* Video, "Mythos Makes Inspection Possible — How to Protect Software in an Age When Intrusion Is a Given (Japanese)" (December 1, 2026) https://www.youtube.com/watch?v=YMMRln9XW3E
 * GitHub, "aiseed-dev/seed" https://github.com/aiseed-dev/seed
 * Anthropic, "Claude Fable" https://www.anthropic.com/claude/fable
 * Anthropic, "Cyber Verification Program" https://support.claude.com/en/articles/14604842-cyber-verification-program

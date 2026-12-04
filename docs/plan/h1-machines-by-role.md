@@ -15,7 +15,7 @@ digitaldoor からの指摘(docs/memo/ai-native-software/2026-10-18-digitaldoor�
 | 機械 | 載せる物 | 外から | 秘密 |
 |---|---|---|---|
 | 1. 外に向く口 | Caddy、公開の Web、API の受け口、IoT の受け口 | 80・443 | 証明書 |
-| 2. メールと会議 | Stalwart、Jitsi、Cal.com | 25・465・587・993、Jitsi の UDP | DKIM の秘密鍵 |
+| 2. メールと会議 | Postfix、Dovecot、Jitsi、Cal.com | 465・993、受け口の HTTPS、Jitsi の UDP | DKIM の秘密鍵 |
 | 3. 認証・データ | PocketBase、PostgreSQL、Forgejo、文書の置き場 | 届かない(社内からだけ) | 署名の秘密、DB のパスワード |
 | 4. AI の作業機 | Claude Code、課題のフォルダー、CI のランナー | 届かない | AI のサービスの鍵、Forgejo に送る鍵 |
 | 予備 | 何も載せずに置いておく | ― | ― |

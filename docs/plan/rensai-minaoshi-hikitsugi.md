@@ -222,6 +222,15 @@
   (発注者:「Microsoft 365 はその中で処理すればいい。Stalwart で Thunderbird が
   使えればそれでいい」)。逆引きの言い方を
   2-02 に揃えた。**実機では未確認。**
+- 2-08(2026-12-04 書き直し):Stalwart をやめ、Postfix・Dovecot 2.4・OpenDKIM・
+  certbot(DNS-01、Cloudflare のプラグイン)の Debian のパッケージに替えた(本人:
+  「こちらの方がStalwartよりも安定している」。org の管理者が実機で立て、Gmail で
+  dkim/spf/dmarc=pass を確かめた)。受けるのは MX を Cloudflare Email Routing にし、
+  Email Worker が HTTPS で受け口(Python)に渡し、Dovecot の LMTP へ。25 番は外から
+  受けない(借り物と明記し、25 番の受信が通る回線なら直に受ける道を書いた)。保管は
+  PostgreSQL ではなく Maildir。JMAP の記述は消した。Stalwart をやめた理由(DNS を
+  断りなく書き換えた等)は章の一節に残した。口は 465・993 と受け口の HTTPS に
+  なり、2-01・2-02・1-05・2-09 の名前と口を揃えた。
 - 2-09:Cal.com の自前版は「Cal.diy」に分かれ、公式が「個人の、本番でない用途」
   に限って勧めている(2026-10-05 確認)。だから予約の受付は章から外し、**2-12 で
   FastAPI の小さなアプリとして書く**(発注者の判断)。2-12 の番で、予約(枠と予約は

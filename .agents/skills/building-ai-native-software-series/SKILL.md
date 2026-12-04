@@ -33,7 +33,7 @@ The series subtitle: 「SIer に頼まない ── 自分で立てて、自分�
 | 2-05 | `auth` | 門番を立てる ── PocketBase で認証を一つに |
 | 2-06 | `code` | コードを手元に ── Forgejo と Zed |
 | 2-07 | `documents` | 文書を取り戻す ── 読む物は adoc、触る表は格子、刷る紙はテンプレート |
-| 2-08 | `mail` | メールを自分の側に ── Stalwart と Thunderbird |
+| 2-08 | `mail` | メールを自分の側に ── Postfix・Dovecot と Thunderbird |
 | 2-09 | `meetings` | 会議とカレンダーを自分の側に ── Jitsi と CalDAV |
 | 2-10 | `web-build` | Web を作る ── HTML と CSS と JavaScript に戻る |
 | 2-11 | `web` | Web を公開する ── 自分の一台か、Cloudflare Pages か |

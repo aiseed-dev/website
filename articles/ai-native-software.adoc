@@ -2775,6 +2775,12 @@ AI の作業機には、ほかの人のデータを置かない。AI に渡す�
 自分の物だけにする。機械を分けるには、PC とルーターを買うしかない。ルーターは、
 網を分けられる物にする。
 
+ルーターに小さな PC を使う時は、作る会社と、BIOS の更新を誰が出すかが見える物に
+する。2024 年には、安い小型 PC がマルウェアの入ったまま出荷された
+(link:https://www.theregister.com/2024/02/29/acemagic_chinese_pc_malware_infection/[The Register])。BIOS に試し用の鍵が入ったまま出荷された機種も、数百
+あった(link:https://binarly.io/blog/pkfail-untrusted-platform-keys-undermine-secure-boot-on-uefi-ecosystem[Binarly「PKfail」])。ルーターは網の出口なので、ここを破られると、
+分けた網が意味を失う。
+
 == ブラウザーとメールは、守る物の無い機械で見る
 
 外から来た物を開くのは、メールとブラウザーだ。だから、*仕事の PC では、ブラウザーを使わず、メールを見ない*。見るのは、守る物の無い、別の機械にする。スマートフォンでも、タブレットでも、画面の大きな PC でもよい。字の大きさは人によるので、読める物を選ぶ。高いセキュリティが要る業務でなければ、社内で私物のスマートフォンを使ってよい。厳しい決まりだが、「気を付ける」に頼るより確かだ。
@@ -2907,7 +2913,7 @@ AI は、この八つを「やる前に言う」。AI が一行ずつ意味を�
 人が持つ。
 
 * *鍵と認証* ── ドメインの登録と、契約・支払いの管理は、どの機械にも置かない。秘密は、それを使う機械にだけ置く。作業機に置くのは、AI のサービスの鍵と、コードを送る鍵だけだ
-* *データの写し* ── データベース・ファイル・メール・リポジトリを、毎日、機械の外へ写す。写しは外の側から取りに来させて、どの機械の root からも消せないようにする(2-01 の「守るのは、データと仕様だけ」)
+* *データの写し* ── データベース・ファイル・メール・リポジトリを、毎日、機械の外へ写す。写しは外の側から取りに来させて、どの機械の root からも消せないようにする。取りに行く鍵は、向こうの機械で読むだけに縛る(`rrsync -ro`)(2-01 の「守るのは、データと仕様だけ」)
 * *鍵と秘密の一覧* ── どの秘密が、どの機械にあり、いつまで使い、どう作り直すかを一覧にする。値は書かない
 * *誰が何をしたかの記録* ── 人も AI も外の人も、やったことを記録に残す。追記だけにして、書き換えたら分かる形にする
 * *立て直しと鍵の作り直し* ── 予備の機械に一台を立て直すことと、DKIM の秘密鍵・署名の秘密・ssh の鍵・API の鍵を作り直すことを、年に何度か人が実際にやって確かめる
@@ -3152,6 +3158,12 @@ Do not put other people's data on the AI workstation. Give the AI only the task 
 and your own things. Splitting machines means buying PCs and a router; there is no other
 way. Choose a router that can split the network.
 
+When a small PC serves as the router, choose one whose maker, and whoever issues
+its BIOS updates, can be seen. In 2024, cheap small PCs were shipped with malware
+already inside (link:https://www.theregister.com/2024/02/29/acemagic_chinese_pc_malware_infection/[The Register]). Hundreds of models were also shipped
+with a test key left in the BIOS (link:https://binarly.io/blog/pkfail-untrusted-platform-keys-undermine-secure-boot-on-uefi-ecosystem[Binarly, "PKfail"]). The router is the
+exit of the network; if it is broken, the split networks lose their meaning.
+
 == Read the browser and mail on a machine with nothing to protect
 
 What opens things that come from outside is mail and the browser. So *on work PCs, do not use the browser and do not read mail*. Read them on a separate machine with nothing to protect. A smartphone, a tablet, or a PC with a large screen will do. How large the text must be differs by person, so choose something you can read. Unless the work requires high security, personal smartphones may be used inside the company. The rule is strict, but more reliable than relying on "being careful."
@@ -3295,7 +3307,7 @@ it is rebuilt on the spare from that folder and the copies of the data. The huma
 only what a reinstall cannot restore.
 
 * *Keys and accounts* — domain registration and the management of contracts and payment live on no machine. Each secret lives only on the machine that uses it. The workstation holds only the AI service's key and the key for pushing code
-* *Copies of the data* — databases, files, mail, and repositories are copied off the machines every day. The copy is pulled from outside, so root on no machine can delete it (2-01: "protect only the data and the spec")
+* *Copies of the data* — databases, files, mail, and repositories are copied off the machines every day. The copy is pulled from outside, so root on no machine can delete it. The key used to pull is restricted to read-only on the other machine (`rrsync -ro`) (2-01: "protect only the data and the spec")
 * *The list of keys and secrets* — which secret sits on which machine, until when it is used, and how it is regenerated. The values are not written down
 * *The record of who did what* — people, the AI, and outsiders alike leave what they did in a record. Append only, so that any rewrite shows
 * *Rebuilding and regenerating keys* — a few times a year, a person actually rebuilds a machine on the spare, and regenerates the DKIM private key, the signing secret, the ssh keys, and the API keys, to confirm it all works
@@ -6400,8 +6412,9 @@ sudo apt install postfix dovecot-imapd dovecot-lmtpd opendkim opendkim-tools \
 * 1.x は出たばかりで、設定の作りが変わったばかりだ。Debian の更新にも乗らない
 * 管理画面は HTTPS でないと入れず、443 番が要る。口(Listeners)は画面で書き換えられず、直す時の形と API で替えた
 
-*DNS を変えるのは、人が通す操作だ。* 道具が自分で DNS を書き換える作りは、
-この連載の線引き(2-02 の「やる前に言う」)と合わない。
+*DNS は、道具が書き換える事がある。* 次の節の Cloudflare も、有効にすると DNS を
+書き換える。DNS を変えるのは、人が通す操作だ(2-02 の「やる前に言う」)。道具が
+書き換えた後は、人が外から引いて、中身を確かめる。
 
 == 受けるのは Cloudflare に借りる ── 25 番を外に開けない
 
@@ -6426,6 +6439,14 @@ flowchart LR
     class R,D,T,P good
     class CF bad
 ```
+
+Email Routing は、DNS を自分で書き換える。2026 年 12 月 4 日に、次の二つが起きた。
+
+* *MX を独り占めする。* Google の MX が残っていると、有効にできなかった。Google の MX を消すしかない。Email Routing を有効にすると、MX は Cloudflare が持ち、ほかのメールの事業者の MX とは並べられない(link:https://developers.cloudflare.com/dns/troubleshooting/email-issues/[Cloudflare の文書「Troubleshooting email issues」])
+* *SPF を自分の分だけに書き替える。* 有効にした後、SPF が Cloudflare の include だけになり、サーバーの分が抜けた。サーバーから送るメールは softfail になった。Email Routing の設定で SPF の記録の固定を外し(Unlock)、サーバーの分を足し直した
+
+受け口が止まっている間に届いたメールに、Cloudflare が送り手へ何を返すかは、まだ
+確かめていない(2026 年 12 月 4 日)。
 
 これは借り物だ。届くメールは、一度 Cloudflare を通る。自分で持つ道は、回線が
 25 番の受信を通すなら、MX をサーバーに向けて Postfix で直に受ける事だ。その時は
@@ -6489,8 +6510,10 @@ Thunderbird の自動設定は、MX がまだ Google を指していると、Gma
 Thunderbird で開ける(どちらも OAuth2 で入る。Microsoft Learn と Mozilla の
 サポート頁、2026-10-05 に確認)。
 
-MX を切り替えるのは、受信が確かめられてからでよい。旧サーバを解約するときに、
-残したいフォルダだけ Thunderbird で新しい側へ引きずって写す。
+Email Routing は、ほかの MX と並べられない(前の前の節)。MX を切り替えると、新しい
+メールは旧サーバに届かなくなる。切り替えは一度に済ませ、直後に外から送って、届く事と
+SPF を確かめる。旧サーバを解約するときに、残したいフォルダだけ Thunderbird で新しい
+側へ引きずって写す。
 
 == 保存も安全も、決まりごとは数行
 
@@ -6536,7 +6559,7 @@ dig +short -x <サーバの IP>                     # 逆引き(PTR)が引ける
 *AI が「やる前に言う」操作*
 
 * 465・993 と、受け口の口を開ける
-* DNS のレコードを変える。とくに MX の切り替え。DNS を自分で書き換える道具は使わない
+* DNS のレコードを変える。とくに MX の切り替えと、Email Routing を有効にする事。その後に、人が外から引いて確かめる
 * 外のアドレス宛にメールを送る
 * メールボックスを消す
 
@@ -6552,11 +6575,11 @@ dig +short -x <サーバの IP>                     # 逆引き(PTR)が引ける
 受信箱を、自分の側に。
 
 * *Postfix・Dovecot・OpenDKIM・certbot* ── 全部 Debian のパッケージで、apt の更新に乗る。設定は文字のファイル
-* *受けるのは Cloudflare に借りる* ── MX は Email Routing、Worker が HTTPS で受け口に渡し、LMTP で Dovecot へ。25 番の受信が通る回線なら、直に受ける
+* *受けるのは Cloudflare に借りる* ── MX は Email Routing、Worker が HTTPS で受け口に渡し、LMTP で Dovecot へ。Email Routing は MX を独り占めし、SPF を書き替えるので、有効にした後に引いて確かめる。25 番の受信が通る回線なら、直に受ける
 * *DNS(MX・SPF・DKIM・DMARC)* ── メールの本体はここ。SPF は一行にまとめ、逆引きは回線の事業者に申し込んで合わせる
 * *送信は条件が揃えば自分で* ── 固定 IP・逆引き・SPF/DKIM/DMARC・25 番が通る回線。届かない相手が出たら送信だけ借りる
 * *Thunderbird* ── 無料・全 OS 共通の IMAP クライアント。設定は手動で
-* *いまのサーバは残す* ── 過去のメールはその中で処理する。Thunderbird で両方を並べ、受信が確かめられたら MX を切り替える
+* *いまのサーバは残す* ── 過去のメールはその中で処理する。Thunderbird で両方を並べる。MX の切り替えは一度に済ませ、直後に確かめる
 
 次章では、会議とカレンダー(Jitsi・Radicale)を立て、Teams とカレンダーの共有を
 自分の側に置く。
@@ -6617,9 +6640,10 @@ release of 2026-11-30), and dropped it. There were three reasons.
 * 1.x had just been released, and its configuration structure had just changed. It is not updated through Debian
 * The admin UI could only be entered over HTTPS, which needs port 443. The ports (Listeners) could not be changed in the UI; they were changed through the recovery mode and the API
 
-*Changing DNS is an action the human passes.* A tool that rewrites DNS on its
-own does not fit the line this series draws (2-02's "state it before
-performing").
+*Tools sometimes rewrite DNS.* Cloudflare, in the next section, also rewrites
+DNS when it is turned on. Changing DNS is an action the human passes (2-02's
+"state it before performing"). After a tool has rewritten it, the human queries
+it from outside and checks what is there.
 
 == Borrow receiving from Cloudflare — keep port 25 closed inward
 
@@ -6646,6 +6670,14 @@ flowchart LR
     class R,D,T,P good
     class CF bad
 ```
+
+Email Routing rewrites DNS on its own. On December 4, 2026, two things happened.
+
+* *It takes the MX for itself.* With Google's MX still present, it could not be turned on. The only way was to delete Google's MX. Once Email Routing is on, Cloudflare holds the MX, and it cannot sit beside another mail provider's MX (link:https://developers.cloudflare.com/dns/troubleshooting/email-issues/[Cloudflare's documentation, "Troubleshooting email issues"])
+* *It rewrites SPF to its own part only.* After it was turned on, SPF held only Cloudflare's include, and the server's part was gone. Mail sent from the server became softfail. In the Email Routing settings the SPF record was unlocked (Unlock), and the server's part was added back
+
+What Cloudflare returns to the sender for mail that arrives while the receiver is
+down has not been checked yet (December 4, 2026).
 
 This is borrowed. Incoming mail passes through Cloudflare once. The self-held
 route, if the line lets port 25 in, is to point the MX at the server and receive
@@ -6715,9 +6747,11 @@ several accounts side by side, so when you look back, you see both there.
 Microsoft 365 and Gmail both open in Thunderbird (both sign in with OAuth2;
 Microsoft Learn and Mozilla's support pages, checked 2026-10-05).
 
-Switch the MX once receiving has been confirmed. When the old server is
-cancelled, drag only the folders worth keeping across to the new side in
-Thunderbird.
+Email Routing cannot sit beside another MX (two sections back). Once the MX is
+switched, new mail no longer reaches the old server. Make the switch in one go,
+and right after it, send from outside to check that mail arrives and that SPF is
+right. When the old server is cancelled, drag only the folders worth keeping
+across to the new side in Thunderbird.
 
 == Retention and safety are a few lines of rules
 
@@ -6764,7 +6798,7 @@ dig +short -x <the server's IP>                # the reverse record (PTR) answer
 *Actions the AI states before performing*
 
 * Opening ports 465 and 993, and the receiver's port
-* Changing a DNS record, above all switching the MX. No tool that rewrites DNS on its own is used
+* Changing a DNS record, above all switching the MX and turning on Email Routing. Afterwards, the human queries it from outside and checks it
 * Sending mail to an outside address
 * Deleting a mailbox
 
@@ -6780,11 +6814,11 @@ dig +short -x <the server's IP>                # the reverse record (PTR) answer
 The inbox, on your own side.
 
 * *Postfix, Dovecot, OpenDKIM, certbot* — all Debian packages, updated through apt. The settings are text files
-* *Borrow receiving from Cloudflare* — the MX is Email Routing; the Worker hands mail over HTTPS to the receiver, and LMTP puts it into Dovecot. On a line that lets port 25 in, receive directly
+* *Borrow receiving from Cloudflare* — the MX is Email Routing; the Worker hands mail over HTTPS to the receiver, and LMTP puts it into Dovecot. Email Routing takes the MX for itself and rewrites SPF, so query and check after turning it on. On a line that lets port 25 in, receive directly
 * *DNS (MX, SPF, DKIM, DMARC)* — the real body of mail is here. SPF goes on one line; the reverse record is set by the line provider on request
 * *Send yourself when the conditions hold* — fixed IP, PTR, SPF/DKIM/DMARC, a line that lets port 25 out. Borrow the sending alone when a recipient cannot be reached
 * *Thunderbird* — a free IMAP client, identical across OSes. Set it up by hand
-* *Leave the current server* — past mail is handled there. Thunderbird shows both; switch the MX once receiving is confirmed
+* *Leave the current server* — past mail is handled there. Thunderbird shows both. Switch the MX in one go and check right after
 
 The next chapter stands up meetings and calendars (Jitsi, Radicale), bringing
 Teams and calendar sharing to our own side.

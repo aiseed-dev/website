@@ -18440,6 +18440,8 @@ SIer が要件定義や調整を仕事に出来たのは、似た案件が多い
 
 ただし、FDE は高い。Fortune によると、給与は 18 万 8,000 ドルを超え、Anthropic では一部の職が 40 万ドルに届く。この額を出せる組織は、ごく一部である。
 
+その一部に、米国政府の一部が入るかもしれない。米陸軍は 2025 年 7 月 31 日、FDE の形を作った Palantir と、10 年で最大 100 億ドルの契約を結んだ。ただし、100 億ドルは上限で、使うと約束した額ではない。元: https://www.army.mil/article/287506/[米陸軍(2025 年 7 月 31 日)]。*私たちの考え: 米国政府の一部では、FDE をするかもしれない。*
+
 また、FDE は、客のチームの中と、業者の製品を作るチームの間を行き来する。元: 上の The Pragmatic Engineer の記事。*私たちの考え: FDE にすると、組織の中の情報を、業者の側に持って行かれる。* だから、中の人が、自分で AI とやる。
 
 == 自分で、AI とやる
@@ -18491,6 +18493,7 @@ SIer が要件定義や調整を仕事に出来たのは、似た案件が多い
 * DOJ OIG「The Federal Bureau of Investigation's Pre-Acquisition Planning for and Controls Over the Sentinel Case Management System」 https://oig.justice.gov/archives/reports/FBI/a0614/exec.htm
 * 民法(e-Gov 法令検索) https://laws.e-gov.go.jp/law/129AC0000000089
 * The Pragmatic Engineer「What are Forward Deployed Engineers, and why are they so in demand?」(2025 年 8 月 12 日) https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers
+* 米陸軍「U.S. Army Awards Enterprise Service Agreement to Enhance Military Readiness and Drive Operational Efficiency」(2025 年 7 月 31 日) https://www.army.mil/article/287506/
 * Fortune「One of the fastest-growing jobs in Silicon Valley sends engineers straight to customers' offices to get AI up and running」(2026 年 9 月 3 日) https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/
 endif::[]
 ifdef::lang-en[]
@@ -18595,6 +18598,8 @@ If you still contract it out, the contractor's engineers end up working inside t
 
 But FDEs are expensive. According to Fortune, the pay exceeds $188,000, and some roles at Anthropic reach $400,000. Only a small share of organizations can pay that.
 
+Parts of the US government may be in that share. On July 31, 2025, the US Army signed an agreement with Palantir, the company that created the FDE form, worth up to $10 billion over ten years. The $10 billion is a ceiling, not an amount committed to be spent. Source: https://www.army.mil/article/287506/[US Army, July 31, 2025]. *Our view: parts of the US government may well use FDEs.*
+
 Also, an FDE alternates between being embedded with customer teams and the vendor's core product teams. Source: The Pragmatic Engineer article above. *Our view: with FDEs, the organization's inside information is carried off to the vendor's side.* So people inside do it themselves, with AI.
 
 == Do it yourself, with AI
@@ -18646,5 +18651,6 @@ Outside pages were opened and checked on December 7, 2026. Note the following.
 * DOJ OIG, "The Federal Bureau of Investigation's Pre-Acquisition Planning for and Controls Over the Sentinel Case Management System" https://oig.justice.gov/archives/reports/FBI/a0614/exec.htm
 * Civil Code of Japan (e-Gov, Japanese) https://laws.e-gov.go.jp/law/129AC0000000089
 * The Pragmatic Engineer, "What are Forward Deployed Engineers, and why are they so in demand?" (August 12, 2025) https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers
+* US Army, "U.S. Army Awards Enterprise Service Agreement to Enhance Military Readiness and Drive Operational Efficiency" (July 31, 2025) https://www.army.mil/article/287506/
 * Fortune, "One of the fastest-growing jobs in Silicon Valley sends engineers straight to customers' offices to get AI up and running" (September 3, 2026) https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/
 endif::[]

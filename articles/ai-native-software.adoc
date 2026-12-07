@@ -16927,6 +16927,8 @@ ifdef::lang-ja[]
 コーダーに利益が届きにくい、責任の所在が曖昧、といったところだ。3-04 でも、
 価格差を生む構造として扱った。
 
+この構造が成り立ったのは、似た案件が多く、型があったからだ。型があると、仕事を処理ごとに分けて、前にした事のある下請けに振れる。型の無い、本当の新規の開発では、処理ごとに分けられず、多重下請けは崩れる(3-04)。
+
 しかし、転換期にこの構造を見ると、性質が反転する。多重下請けは、コーダー需要を
 契約という形で外部化している。元請け企業の中に正社員として抱え込んでいるのでは
 なく、契約で繋がっている関係だ。
@@ -17217,6 +17219,8 @@ Sketch the typical Japanese SIer structure.
 The reason this hierarchy is disliked is easy to state. Margins pile up at each
 layer, profit does not reach the working coder, and accountability gets blurred.
 3-04 reads it as the structure that inflates price.
+
+This structure worked because similar projects were common and there was a pattern. With a pattern, the work can be split by process and handed to subcontractors who have done it before. In a truly new project with no pattern, the work cannot be split by process, and multi-tier subcontracting breaks down (3-04).
 
 But at a transition, the structure's property reverses. Multi-tier subcontracting
 externalizes coder demand into contracts. Workers are not held inside the prime

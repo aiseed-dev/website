@@ -18323,3 +18323,270 @@ The seed figures are as of November 27. Outside pages were opened and checked on
 * Anthropic, "Cyber Verification Program" https://support.claude.com/en/articles/14604842-cyber-verification-program
 * Patchstack, "State of WordPress Security In 2026" (updated February 25, 2026) https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/
 endif::[]
+
+// ===== article: 058-code-fast-deciding-slow =====
+---
+slug: code-fast-deciding-slow
+title.ja: コードは速くなった。調べて決める事は、速くならない
+title.en: Code Got Faster. Finding Out and Deciding Did Not
+subtitle.ja: 似た案件がある開発は、前の型をどう直すかを検討すればよい。本当の新規の開発は、作る側がすべてを分からないと、設計が出来ない。組織の中を調べて、人と人とで決める事は、委託では出来ず、自分で AI とやるしかない
+subtitle.en: When a similar project exists, you only need to work out how to change the earlier pattern. A truly new system cannot be designed until the builders understand everything. Finding out inside an organization and deciding between people cannot be contracted out; you do it yourself, with AI
+date: 2026.12.07
+description.ja: AI で速くなったのは、コードを書く所である。組織の中を調べて、人と人とで決める所は、速くならない。攻撃への対応で、それがはっきりした。似た案件の無い新しいシステムは、何十億円、何百億円とかかり、止まった例は、どれも調べて決める所で止まっている。住基ネット、東証、スルガ銀行、特許庁、旭川医大、英国 NHS、HealthCare.gov、FBI の記録から書く。
+description.en: What AI has made faster is writing code. Finding out inside an organization and deciding between people has not become faster. Responding to attacks made this clear. New systems with no similar predecessor cost billions of yen or more, and the ones that stopped all stopped at finding out and deciding. We draw on the records of Japan's resident registry network, the Tokyo Stock Exchange, Suruga Bank, the Japan Patent Office, Asahikawa Medical University, the NHS in England, HealthCare.gov, and the FBI.
+label: Blog
+category.ja: 構造分析ノート
+category.en: Structural Analysis Notes
+---
+ifdef::lang-ja[]
+= コードは速くなった。調べて決める事は、速くならない
+
+連載「link:/ai-native-software/[AI ネイティブなソフトウェア開発]」では、AI がコードを書き、設計もする、と書いてきた。その構造分析で、見通せなかった事がある。組織の中を調べて、人と人とで決める事は、AI で速くならない。攻撃への対応で、それがはっきりした。これは、開発と運用のすべてに関係する。
+
+外の頁は、2026 年 12 月 7 日に開いて確かめた。
+
+== 結論
+
+* *AI で速くなったのは、コードを書く所である。* 組織の中を調べて、人と人とで決める所は、速くならない。コードが安くなったので、仕事の大半は、こちらになる。
+* *似た案件がある開発は、前の型をどう直すかを検討すればよい。* 通常の業務システムの多くは、これである。
+* *本当の新規の開発は、作る側がすべてを分からないと、設計が出来ない。* 何十億円、何百億円とかかり、途中で止まる事も多い。
+* *調べて決める事は、委託では出来ない。* 外の人は、組織の業務と中の人を知らない。判決も、そう述べている。自分で、AI とやるしかない。
+
+== 攻撃への対応で分かった事
+
+攻撃を受けると、分かっていない事が多い。
+
+* そのサーバーを、誰が何に使っているか。
+* 誰が、いつ設定したか。
+* 止めて良いか。止めると、何が止まるか。
+* どこまで入られたか。何が持ち出されたか。
+
+その多くは、書かれていない。中の人に聞いて、初めて分かる。分かった後も、止める時刻、知らせる相手、戻す順番を、人と人とで決める。部署ごとに、事情が違う。
+
+AI は、ログを読み、原因を調べ、直し方を書ける。書かれていない事を聞いて回る事と、人と人とで決める事は、人がする。
+
+== 開発と運用も、同じである
+
+開発も運用も、2 つに分かれる。
+
+* *コードを書く所。* AI で、大きく速くなった。
+* *組織の中を調べて、決める所。* いま何が動いていて、誰が使っているか。変えると、何が止まるか。どの順番で変えるか。ここは、速くなっていない。
+
+今までは、コードを書く手間が大きかった。調べて決める事は、その中で、最低限やっていた。*私たちの考え: コードが安くなり、調べて決める事が、仕事の大半になった。*
+
+== 似た案件があれば、前の型を直せばよい
+
+SIer が要件定義や調整を仕事に出来たのは、似た案件が多いからである。銀行の勘定系、自治体の業務、会計、人事は、どの組織でも、型がだいたい同じである。前の型を持ち込み、どう直すかを検討すればよい。組織の側も、型に合わせる。
+
+型があると、仕事を処理ごとに分けられる。この処理なら、前にした事のある、あの下請けにさせる。だから、多重下請けが成り立った。ここまでは、私たちの考えである。
+
+この違いは、判決にも書かれている。スルガ銀行と日本 IBM の裁判で、東京高裁は、2013 年 9 月 26 日の判決で、次の事を述べた。
+
+* この開発は、すでに日本の銀行で動いているパッケージを入れて、一部を直す物ではなかった。
+* 日本の銀行の勘定系とは違う作りのパッケージを使い、新しい勘定系を作り出そうとする物だった。
+* だから、試行錯誤と軌道修正が起きる事は、当然に考えられていた。
+
+元: https://softic.or.jp/seminar/150930/H25.9.26%20hc.pdf[東京高裁 平成 25 年 9 月 26 日判決(SOFTIC)]
+
+== 本当の新規は、すべてを分からないと設計が出来ない
+
+似た案件が無いと、作る側は、業務と組織のすべてを分からないと、設計が出来ない。調べる事も、決める事も、一から始まる。コードの量も多い。
+
+似た案件の無い、新しいシステムの費用を挙げる。
+
+|===
+| システム | 何を作ったか | 費用 | 結果
+| 住基ネット | 全国の住民票をつなぐ | 初期投資 約 390 億円(1999〜2003 年度)、運用 年に約 130〜180 億円 | 2002 年に動き始めた
+| 東証 arrowhead | 注文を 5 ミリ秒で処理する売買システム | 直接の開発費 130 億円、稼働後 5 年を含めて 300 億円(報道) | 2010 年に動き始めた
+| スルガ銀行の勘定系 | 新しい作りの勘定系 | 東京高裁は、日本 IBM に約 41 億 7,210 万円の支払いを命じた | 開発の途中で中止
+| 英国 NHS の診療記録 | 国の診療記録の仕組み | 診療記録のシステムに 27 億ポンドを使った | 北部・中部・東部では、7 年で 97 の病院のうち 4 つにしか入らなかった
+| 米国 HealthCare.gov | 連邦の医療保険の窓口 | 開発の契約 60 件の当初の見積りで、合計 17 億ドル | 2013 年の開始で、うまく動かなかった
+| 米国 FBI Virtual Case File | 事件を管理するシステム | 1 億 7,000 万ドルを割り当てた | 2005 年に打ち切った
+|===
+
+元: https://www.soumu.go.jp/main_content/000041755.pdf[総務省「住基ネット未接続団体(国立市)に係るデメリット」]、https://it.impress.co.jp/articles/-/7597[IT Leaders(2010 年 2 月 10 日)]、https://www.nao.org.uk/reports/the-national-programme-for-it-in-the-nhs-an-update-on-the-delivery-of-detailed-care-records-systems/[英国会計検査院(2011 年 5 月 18 日)]、https://oig.hhs.gov/oei/reports/oei-03-14-00231.asp[米保健福祉省 監察総監室(2014 年)]、https://oig.justice.gov/archives/reports/FBI/a0614/exec.htm[米司法省 監察総監室]
+
+== 止まった所は、調べて決める所である
+
+* *特許庁の基幹系。* 2004 年に全面刷新を始めたが、要求定義の段階から進まなかった。2012 年 1 月に、外部の技術検証委員会が「開発終了時期が見通せない」と報告し、中止になった。実質 55 億円を投じていた。元: https://it.impress.co.jp/articles/-/20223[IT Leaders(2020 年 8 月 11 日)]
+* *旭川医大の病院のシステム。* 開発を始めた後、現場の医師から追加の要望が 1,000 近く出た。625 項目を受け入れて仕様を凍結した後も、171 項目が出た。札幌高裁は 2017 年 8 月 31 日、責任はすべて大学にあるとして、大学に約 14 億 1,500 万円の支払いを命じた。元: https://atmarkit.itmedia.co.jp/ait/articles/1710/23/news018.html[@IT(2017 年 10 月 23 日)]、https://diamond.jp/articles/-/144498[ダイヤモンド・オンライン(2017 年 10 月 4 日)]
+* *FBI の Virtual Case File。* 米司法省の監察総監は、原因の一つ目に、設計の要件がよく定まらず、ゆっくりとしか固まらなかった事を挙げた。元: https://oig.justice.gov/node/672[米司法省 監察総監の議会での証言]
+* *HealthCare.gov。* 米保健福祉省の監察総監室は、最も重かったのは、はっきりした指揮が無かった事だとした。決定が遅れ、作業の中身がはっきりしなかった。元: https://oig.hhs.gov/reports/all/2016/healthcaregov-case-study-of-cms-management-of-the-federal-marketplace[米保健福祉省 監察総監室(2016 年)]
+* *英国 NHS。* 英国の会計検査院長は、大きな変革の規模と複雑さを、根本から低く見ていた、と述べた。元: 上の英国会計検査院の頁
+
+どれも、コードが書けずに止まったのではない。業務と組織を調べて、決める所で止まっている。ここは、私たちの考えである。
+
+== 外からは、調べられない
+
+スルガ銀行の判決は、外の業者について、こう述べている。業者は、システムを作る技術には詳しくても、発注した側の業務に詳しいとは限らない。発注した側の担当者から得られる情報と協力にも、限りがある。だから、発注した側も、自分の業務を分析し、自分でリスクを分析する事が求められる。元: 上の東京高裁の判決
+
+旭川医大の判決は、責任をすべて、発注した側に置いた。私たちの読みでは、中の要望をまとめる事は、中の仕事である、という事である。
+
+*調べて決める事は、委託では出来ない。* 外の人は、組織の業務と中の人を知らない。誰に何を聞けば良いかが分からず、人と人とで決める場にも入れない。
+
+== 自分で、AI とやる
+
+ここは、私たちの考えである。
+
+* *AI に回せる量は、書かれている情報の量で決まる。* 機械の一覧、担当、設定、つながりがファイルで残っていれば、調べる事の多くは、AI が出来る。link:/ai-native-software/structure-knowledge/[2-15] に書いた、社内情報を整える事である。
+* *本当の新規でも、手が届く。* コードが安くなったので、作って、見せて、直す事が安くなった。要件を、文書で先に決め切らなくてよい。試作を見ながら、中の人と決めていける。
+* *人と人とで決める事は、残る。* 情報を整えても、残る。中の人がする。
+* *だから、組織の中に、調べて決める人を置く。* link:/ai-native-software/builder/[1-04] のビルダーで、link:/ai-native-software/hiring-builders/[3-06] に書いた、各社がビルダーを雇う理由である。
+
+== 確かめた日と、変わる所
+
+外の頁は、2026 年 12 月 7 日に開いて確かめた。次の所に、気を付けてほしい。
+
+* *東証 arrowhead と特許庁の金額は、報道の数字である。* 東証と特許庁の公表値ではない。
+* *旭川医大は、最高裁に上告した。* その後の結果は、この記事では確かめていない。
+* *スルガ銀行の判決も、高裁の判決である。* その後は、この記事では確かめていない。
+* *HealthCare.gov の 17 億ドルは、契約の当初の見積りである。* 実際に使った総額ではない。
+
+== 関連
+
+* link:/blog/mythos-inspection-seed/[Mythos で、検査が出来る] ── 入られても、データが抜けない形に作る
+* link:/ai-native-software/builder/[1-04 ビルダーという役割]
+* link:/ai-native-software/structure-knowledge/[2-15 社内情報を整える] ── 整備こそ本体、AI は最後の一手
+* link:/ai-native-software/sier-uneconomic/[3-04 SIer委託モデルの構造的不経済]
+* link:/ai-native-software/hiring-builders/[3-06 各社がビルダーを雇用する時代]
+
+== 参考
+
+* 東京高裁 平成 25 年 9 月 26 日判決(スルガ銀行対日本 IBM、SOFTIC) https://softic.or.jp/seminar/150930/H25.9.26%20hc.pdf
+* 総務省「住基ネット未接続団体(国立市)に係るデメリット」 https://www.soumu.go.jp/main_content/000041755.pdf
+* IT Leaders「東証、新株式売買システム arrowhead を稼働」(2010 年 2 月 10 日) https://it.impress.co.jp/articles/-/7597
+* IT Leaders「決して簡単ではない行政システム改革、特許庁での経験から行政デジタル化を案じる」(2020 年 8 月 11 日) https://it.impress.co.jp/articles/-/20223
+* @IT「追加要件を実装しなければ、このシステムは使いません――『旭川医大の惨劇』解説その1」(2017 年 10 月 23 日) https://atmarkit.itmedia.co.jp/ait/articles/1710/23/news018.html
+* ダイヤモンド・オンライン(細川義洋、2017 年 10 月 4 日) https://diamond.jp/articles/-/144498
+* National Audit Office「The National Programme for IT in the NHS: an update on the delivery of detailed care records systems」(2011 年 5 月 18 日) https://www.nao.org.uk/reports/the-national-programme-for-it-in-the-nhs-an-update-on-the-delivery-of-detailed-care-records-systems/
+* HHS OIG「An Overview of 60 Contracts That Contributed to the Development and Operation of the Federal Marketplace」(2014 年) https://oig.hhs.gov/oei/reports/oei-03-14-00231.asp
+* HHS OIG「HealthCare.gov: Case Study of CMS Management of the Federal Marketplace」(2016 年) https://oig.hhs.gov/reports/all/2016/healthcaregov-case-study-of-cms-management-of-the-federal-marketplace
+* DOJ OIG「The Federal Bureau of Investigation's Trilogy Information Technology Modernization Project」(監察総監の証言) https://oig.justice.gov/node/672
+* DOJ OIG「The Federal Bureau of Investigation's Pre-Acquisition Planning for and Controls Over the Sentinel Case Management System」 https://oig.justice.gov/archives/reports/FBI/a0614/exec.htm
+endif::[]
+ifdef::lang-en[]
+= Code Got Faster. Finding Out and Deciding Did Not
+
+The series "link:/en/ai-native-software/[AI-Native Software Development]" has argued that AI writes code and also designs. There was something that structural analysis did not foresee. Finding out inside an organization and deciding between people has not become faster with AI. Responding to attacks made this clear. It bears on all development and operations.
+
+Outside pages were opened and checked on December 7, 2026.
+
+== Conclusion
+
+* *What AI has made faster is writing code.* Finding out inside an organization and deciding between people has not become faster. Because code has become cheap, most of the work is now the second kind.
+* *When a similar project exists, you only need to work out how to change the earlier pattern.* Most ordinary business systems are like this.
+* *A truly new system cannot be designed until the builders understand everything.* It costs billions of yen or more, and often stops partway.
+* *Finding out and deciding cannot be contracted out.* Outsiders do not know the organization's work or its people. Court rulings say so too. You do it yourself, with AI.
+
+== What responding to attacks showed
+
+When an attack comes, much is unknown.
+
+* Who uses that server, and for what.
+* Who set it up, and when.
+* Whether it can be stopped, and what stops with it.
+* How far the attacker got, and what was taken.
+
+Most of this is not written down. You learn it only by asking people inside. Even after you know, people decide among themselves when to stop, whom to tell, and in what order to restore. Each department's situation is different.
+
+AI can read logs, investigate causes, and write fixes. Going around asking about what is not written down, and deciding between people, are done by people.
+
+== Development and operations are the same
+
+Both development and operations split in two.
+
+* *Writing code.* AI has made this much faster.
+* *Finding out inside the organization, and deciding.* What is running now, and who uses it. What stops if it changes. In what order to change things. This has not become faster.
+
+Until now, writing code took great effort. Finding out and deciding were done, at a minimum, within that effort. *Our view: code has become cheap, and finding out and deciding have become most of the work.*
+
+== With a similar project, change the earlier pattern
+
+SIers could make requirements definition and coordination their business because similar projects are common. Bank core systems, local-government work, accounting, and HR follow roughly the same pattern in every organization. You bring in the earlier pattern and work out how to change it. The organization also adapts to the pattern.
+
+With a pattern, the work can be split by process. This process goes to that subcontractor, which has done it before. That is why multi-layer subcontracting worked. All of this is our view.
+
+The difference also appears in a court ruling. In the case between Suruga Bank and IBM Japan, the Tokyo High Court said the following in its ruling of September 26, 2013.
+
+* This project was not one of installing a package already running at Japanese banks and changing part of it.
+* It used a package built differently from Japanese banks' core systems, and set out to create a new core system.
+* So trial and error, and changes of course, were naturally to be expected.
+
+Source: https://softic.or.jp/seminar/150930/H25.9.26%20hc.pdf[Tokyo High Court ruling of September 26, 2013 (SOFTIC, Japanese)]
+
+== A truly new system cannot be designed without understanding everything
+
+Without a similar project, the builders cannot design until they understand all of the work and the organization. Finding out and deciding both start from zero. There is also more code.
+
+Here are the costs of new systems with no similar predecessor.
+
+|===
+| System | What was built | Cost | Outcome
+| Juki Net (Japan) | Links resident registers nationwide | Initial investment about ¥39 billion (FY1999–2003); operation about ¥13–18 billion a year | Went live in 2002
+| Tokyo Stock Exchange arrowhead | A trading system that processes orders in 5 milliseconds | Direct development ¥13 billion; ¥30 billion including five years of operation (press report) | Went live in 2010
+| Suruga Bank core system | A core system of a new design | The Tokyo High Court ordered IBM Japan to pay about ¥4.17 billion | Stopped partway through development
+| NHS care records (England) | National care records systems | £2.7 billion spent on care records systems | In the North, Midlands and East, only 4 of 97 systems delivered to acute trusts in seven years
+| HealthCare.gov (US) | The federal health insurance marketplace | 60 development contracts with original estimated values totaling $1.7 billion | The 2013 launch did not work well
+| FBI Virtual Case File (US) | A case management system | $170 million allocated | Abandoned in 2005
+|===
+
+Sources: https://www.soumu.go.jp/main_content/000041755.pdf[Ministry of Internal Affairs and Communications (Japanese)], https://it.impress.co.jp/articles/-/7597[IT Leaders, February 10, 2010 (Japanese)], https://www.nao.org.uk/reports/the-national-programme-for-it-in-the-nhs-an-update-on-the-delivery-of-detailed-care-records-systems/[National Audit Office, May 18, 2011], https://oig.hhs.gov/oei/reports/oei-03-14-00231.asp[HHS OIG, 2014], https://oig.justice.gov/archives/reports/FBI/a0614/exec.htm[DOJ OIG]
+
+== Where they stopped was finding out and deciding
+
+* *Japan Patent Office core systems.* A full renewal began in 2004 but did not move forward from the requirements stage. In January 2012 an outside technical review committee reported that the end of development could not be foreseen, and the project was cancelled. About ¥5.5 billion had effectively been invested. Source: https://it.impress.co.jp/articles/-/20223[IT Leaders, August 11, 2020 (Japanese)]
+* *Asahikawa Medical University hospital system.* After development started, doctors raised close to 1,000 additional requests. After 625 items were accepted and the specification was frozen, 171 more came. On August 31, 2017, the Sapporo High Court found the university fully responsible and ordered it to pay about ¥1.415 billion. Sources: https://atmarkit.itmedia.co.jp/ait/articles/1710/23/news018.html[@IT, October 23, 2017 (Japanese)], https://diamond.jp/articles/-/144498[Diamond Online, October 4, 2017 (Japanese)]
+* *FBI Virtual Case File.* The DOJ Inspector General listed first among the causes "poorly defined and slowly evolving design requirements". Source: https://oig.justice.gov/node/672[DOJ Inspector General's testimony to Congress]
+* *HealthCare.gov.* The HHS OIG found that the most critical problem was the absence of clear leadership. Decisions were delayed, and project tasks were unclear. Source: https://oig.hhs.gov/reports/all/2016/healthcaregov-case-study-of-cms-management-of-the-federal-marketplace[HHS OIG, 2016]
+* *NHS.* The head of the UK National Audit Office said the department had fundamentally underestimated the scale and complexity of a major change programme. Source: the NAO page above
+
+None of these stopped because code could not be written. They stopped at finding out about the work and the organization, and deciding. This part is our view.
+
+== It cannot be found out from outside
+
+The Suruga Bank ruling says this about the outside vendor. A vendor may know the technology of building systems well, but does not necessarily know the customer's work well. The information and cooperation it can get from the customer's staff are also limited. So the customer, too, is expected to analyze its own work and analyze the risks itself. Source: the Tokyo High Court ruling above
+
+The Asahikawa ruling placed all responsibility on the customer. In our reading, this means that pulling together requests from inside is the inside's job.
+
+*Finding out and deciding cannot be contracted out.* Outsiders do not know the organization's work or its people. They do not know whom to ask about what, and they cannot take part where people decide among themselves.
+
+== Do it yourself, with AI
+
+This is our view.
+
+* *How much can go to AI depends on how much is written down.* If the list of machines, who is in charge, settings, and connections are kept as files, AI can do much of the finding out. This is putting company information in order, as in link:/en/ai-native-software/structure-knowledge/[2-15].
+* *Even truly new systems come within reach.* Because code is cheap, building, showing, and fixing have become cheap. Requirements need not be fixed in documents first. You can decide with the people inside while looking at a prototype.
+* *Deciding between people remains.* It remains even when information is in order. People inside do it.
+* *So place people inside the organization who find out and decide.* This is the builder of link:/en/ai-native-software/builder/[1-04], and the reason, in link:/en/ai-native-software/hiring-builders/[3-06], that each company hires builders.
+
+== What was checked, and what will change
+
+Outside pages were opened and checked on December 7, 2026. Note the following.
+
+* *The amounts for TSE arrowhead and the Patent Office are press figures.* They are not figures published by the TSE or the Patent Office.
+* *Asahikawa Medical University appealed to the Supreme Court.* This article has not checked the outcome.
+* *The Suruga Bank ruling is also a High Court ruling.* This article has not checked what followed.
+* *HealthCare.gov's $1.7 billion is the contracts' original estimated value.* It is not the total actually spent.
+
+== Related
+
+* link:/en/blog/mythos-inspection-seed/[Mythos Makes Inspection Possible] — build so data does not leak even when someone gets in
+* link:/en/ai-native-software/builder/[1-04 The Builder Role]
+* link:/en/ai-native-software/structure-knowledge/[2-15 Make Your Knowledge Legible] — preparation is the main body, AI the last move
+* link:/en/ai-native-software/sier-uneconomic/[3-04 The Structural Uneconomy of the SIer Model]
+* link:/en/ai-native-software/hiring-builders/[3-06 Companies Hire Builders]
+
+== References
+
+* Tokyo High Court ruling of September 26, 2013 (Suruga Bank v. IBM Japan, SOFTIC, Japanese) https://softic.or.jp/seminar/150930/H25.9.26%20hc.pdf
+* Ministry of Internal Affairs and Communications, on Juki Net costs (Japanese) https://www.soumu.go.jp/main_content/000041755.pdf
+* IT Leaders, on TSE arrowhead (February 10, 2010, Japanese) https://it.impress.co.jp/articles/-/7597
+* IT Leaders, on the Patent Office system renewal (August 11, 2020, Japanese) https://it.impress.co.jp/articles/-/20223
+* @IT, on the Asahikawa Medical University case (October 23, 2017, Japanese) https://atmarkit.itmedia.co.jp/ait/articles/1710/23/news018.html
+* Diamond Online (Yoshihiro Hosokawa, October 4, 2017, Japanese) https://diamond.jp/articles/-/144498
+* National Audit Office, "The National Programme for IT in the NHS: an update on the delivery of detailed care records systems" (May 18, 2011) https://www.nao.org.uk/reports/the-national-programme-for-it-in-the-nhs-an-update-on-the-delivery-of-detailed-care-records-systems/
+* HHS OIG, "An Overview of 60 Contracts That Contributed to the Development and Operation of the Federal Marketplace" (2014) https://oig.hhs.gov/oei/reports/oei-03-14-00231.asp
+* HHS OIG, "HealthCare.gov: Case Study of CMS Management of the Federal Marketplace" (2016) https://oig.hhs.gov/reports/all/2016/healthcaregov-case-study-of-cms-management-of-the-federal-marketplace
+* DOJ OIG, "The Federal Bureau of Investigation's Trilogy Information Technology Modernization Project" (Inspector General's testimony) https://oig.justice.gov/node/672
+* DOJ OIG, "The Federal Bureau of Investigation's Pre-Acquisition Planning for and Controls Over the Sentinel Case Management System" https://oig.justice.gov/archives/reports/FBI/a0614/exec.htm
+endif::[]

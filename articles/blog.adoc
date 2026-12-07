@@ -18730,7 +18730,7 @@ FDE が調べて、システムを作ると、2 つの物が業者の側に残�
 * *データは、初めから組織の物である。*
 * *作り直した物は、組織の物になる。* 社員が仕事で作ったプログラムの著作者は、組織である(第 15 条第 2 項)。直すのも、誰に頼むのも、組織が決める。
 
-*私たちの考え: 急ぐ物は FDE でやり、そのあいだに中の人を置き、自分で作り直す。*
+*私たちの考え: 急ぐ物は FDE でやり、そのあいだに中の人を育て、自分で作り直す。* 人を育てるしかない。
 
 == 長期的には、FDE も無くなっていく
 
@@ -18815,7 +18815,7 @@ Code has become cheap. People inside can rebuild it themselves, with AI.
 * *The data has belonged to the organization from the start.*
 * *What is rebuilt belongs to the organization.* The author of a program made by employees in the course of their duties is the organization (Article 15(2)). The organization decides who fixes it and whom to ask.
 
-*Our view: do what is urgent with FDEs, place people inside in the meantime, and rebuild it yourself.*
+*Our view: do what is urgent with FDEs, grow people inside in the meantime, and rebuild it yourself.* There is no way but to grow people.
 
 == In the long run, FDEs fade too
 

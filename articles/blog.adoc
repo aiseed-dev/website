@@ -18348,7 +18348,7 @@ ifdef::lang-ja[]
 == 結論
 
 * *AI で速くなったのは、コードを書く所である。* 組織の中を調べて、人と人とで決める所は、速くならない。コードが安くなったので、仕事の大半は、こちらになる。
-* *似た案件がある開発は、前の型をどう直すかを検討すればよい。* 通常の業務システムの多くは、これである。型があるから、多重下請けが成り立った。
+* *似た案件がある開発は、前の型をどう直すかを検討すればよい。* 通常の業務システムの多くは、これである。型があるから、多重下請けが成り立ち、見積もりが出来た。
 * *本当の新規の開発は、作る側がすべてを分からないと、設計が出来ない。* 何十億円、何百億円とかかり、途中で止まる事も多い。多重下請けは崩れ、委託では見積もりが出来ない。
 * *調べて決める事は、委託では出来ない。* 外の人は、組織の業務と中の人を知らない。判決も、そう述べている。自分で、AI とやるしかない。
 
@@ -18378,7 +18378,9 @@ AI は、ログを読み、原因を調べ、直し方を書ける。書かれ�
 
 SIer が要件定義や調整を仕事に出来たのは、似た案件が多いからである。銀行の勘定系、自治体の業務、会計、人事は、どの組織でも、型がだいたい同じである。前の型を持ち込み、どう直すかを検討すればよい。組織の側も、型に合わせる。
 
-型があると、仕事を処理ごとに分けられる。この処理なら、前にした事のある、あの下請けにさせる。だから、多重下請けが成り立った。ここまでは、私たちの考えである。
+型があると、仕事を処理ごとに分けられる。この処理なら、前にした事のある、あの下請けにさせる。だから、多重下請けが成り立った。
+
+見積もりも、型があるから出来る。*他と同じように作る、という前提があって、初めて見積もりが出来る。* 委託で作る物は、他と同じ物になる。ここまでは、私たちの考えである。
 
 この違いは、判決にも書かれている。スルガ銀行と日本 IBM の裁判で、東京高裁は、2013 年 9 月 26 日の判決で、次の事を述べた。
 
@@ -18478,7 +18480,7 @@ Outside pages were opened and checked on December 7, 2026.
 == Conclusion
 
 * *What AI has made faster is writing code.* Finding out inside an organization and deciding between people has not become faster. Because code has become cheap, most of the work is now the second kind.
-* *When a similar project exists, you only need to work out how to change the earlier pattern.* Most ordinary business systems are like this. The pattern is what made multi-layer subcontracting work.
+* *When a similar project exists, you only need to work out how to change the earlier pattern.* Most ordinary business systems are like this. The pattern is what made multi-layer subcontracting and estimates possible.
 * *A truly new system cannot be designed until the builders understand everything.* It costs billions of yen or more, and often stops partway. Multi-layer subcontracting breaks down, and a contract cannot be estimated.
 * *Finding out and deciding cannot be contracted out.* Outsiders do not know the organization's work or its people. Court rulings say so too. You do it yourself, with AI.
 
@@ -18508,7 +18510,9 @@ Until now, writing code took great effort. Finding out and deciding were done, a
 
 SIers could make requirements definition and coordination their business because similar projects are common. Bank core systems, local-government work, accounting, and HR follow roughly the same pattern in every organization. You bring in the earlier pattern and work out how to change it. The organization also adapts to the pattern.
 
-With a pattern, the work can be split by process. This process goes to that subcontractor, which has done it before. That is why multi-layer subcontracting worked. All of this is our view.
+With a pattern, the work can be split by process. This process goes to that subcontractor, which has done it before. That is why multi-layer subcontracting worked.
+
+Estimating, too, is possible because there is a pattern. *Only on the premise of building it the same way as others can it be estimated.* What is built by contract becomes the same as what others have. All of this is our view.
 
 The difference also appears in a court ruling. In the case between Suruga Bank and IBM Japan, the Tokyo High Court said the following in its ruling of September 26, 2013.
 

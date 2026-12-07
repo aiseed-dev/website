@@ -18915,7 +18915,7 @@ seed は、小さく、作る人も使う人も、私たちの近くにいる。
 | 3-06 各社がビルダーを雇用する時代 | 雇うだけでなく、育てるしかない事
 |===
 
-ほかの章も、この線で読み直す。まだ、分からない所が多い。*だから、使ってみる事が、一番大切である。* 使って分かった所から、直していく。
+ほかの章も、この線で読み直す。まだ、分からない所が多い。*だから、使ってみて、現実を知る事が、一番大切である。* 使って分かった所から、直していく。
 
 == 関連
 
@@ -18978,7 +18978,7 @@ The series was built from the change in how fast code is written. It counted the
 | 3-06 Companies Hire Builders | Not only hiring: there is no way but to grow people
 |===
 
-We will reread the other chapters along this line too. There is still much we do not know. *So the most important thing is to try using it.* We will fix things as using it shows us.
+We will reread the other chapters along this line too. There is still much we do not know. *So the most important thing is to use it and learn what is real.* We will fix things as using it shows us.
 
 == Related
 

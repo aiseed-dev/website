@@ -1429,6 +1429,8 @@ ifdef::lang-ja[]
 
 この四つは一方通行ではない。ループである。一周にかかる時間は、規模によって数分から数時間だ。一日に何十周も回す。コードを書く時間は、この中で最小になる。書くのは AI だからだ。
 
+ただし、速く回るのは、作る所である。組織で作る時は、計画の前に、組織の中を調べて、人と人とで決める仕事がある。いま何が動いていて、誰が使っているか。変えると、何が止まるか。どの順番で変えるか。*この仕事は、AI で速くならない。* AI が読めるのは、書かれている物である。書かれていない事は、人が聞いて回り、現場を見て、初めて分かる。コードが安くなったので、この仕事が、ビルダーの仕事の大半になる(link:/blog/code-fast-deciding-slow/[ブログ 058])。
+
 作ることと守ることは、同じ速さでは進まない。AI と作れば、深い知識が無くても、動く物は数日で立つ。だが、それだけでは守れない。畑のアプリ link:https://github.com/aiseed-dev/seed[seed] を一週間で作ったときも、作る側の手引きと並べて、家の PC とサーバーを守る手引きを 10 章書いた。中身は、鍵、防火壁、網、控えが今どうなっているかを確かめる手順だ。ビルダーが深く学ぶのは、この確かめる側である。
 
 一つ目の「計画する」で書くものが、link:/ai-native-software/maintenance-shift/[1-02] で言う *AI に渡す最初の仕様* だ。後の三つは、その仕様を回す手順であり、一周するたびに仕様に戻って直す。保守の単位が仕様に移る(1-02)とは、このことだ。だから、ループの質は一つ目で決まる。
@@ -1590,6 +1592,8 @@ A builder's work is made of four steps.
 * Integrate and run — fold the part into the whole, keep it consistent, and run it. Running means putting it into the business and getting results. What a company builds has to raise revenue or cut cost, or there was no point building it. What comes out of running it is the material for the next plan. Then return to "plan" and revise the spec.
 
 These four are not a one-way line. They are a loop. One turn takes minutes to hours, depending on scope. A builder runs the loop tens of times a day. Time spent writing code is the smallest part of it, because AI does the writing.
+
+What runs fast, though, is the building. When building in an organization, before planning there is the work of finding out inside the organization and deciding between people. What is running now, and who uses it. What stops if it changes. In what order to change things. *This work does not get faster with AI.* What AI can read is what is written down. What is not written down becomes known only when people go around asking and look at the site. Because code has become cheap, this work becomes most of the builder's work (link:/en/blog/code-fast-deciding-slow/[blog 058]).
 
 Building and protecting do not move at the same speed. Building with AI, something that runs stands up in a few days, even without deep knowledge. That alone does not protect it. When the farming app link:https://github.com/aiseed-dev/seed[seed] was built in a week, a guide for protecting the home PC and the server — 10 chapters — was written alongside the guides for building. What it holds are the steps for checking the current state of the keys, the firewall, the network, and the backups. What a builder learns deeply is this checking side.
 
@@ -11818,6 +11822,8 @@ ocrmypdf --language jpn input.pdf output.pdf   # 検索可能な PDF + テキス
 属人知が書かれた瞬間、それは引き継げる資産になる。AI を載せるかどうかと無関係
 に、ここで会社は強くなる。
 
+ただし、聞いて回るのは人である。AI が読めるのは、書かれている物だけだ。誰に何を聞けば良いかを知り、聞いた事を現場で確かめる事は、AI で速くならない。*AI に回せる調べ物の量は、書かれている情報の量で決まる。* 書かれていない分は、人が調べるしかない(1-04)。だから、聞いて書き出す人を、中に育てる(3-06)。
+
 == 整った情報の上に、AI を載せる
 
 整った情報が揃って、はじめて次章だ。書かれた・構造化された文書を、2-03 の
@@ -11975,6 +11981,8 @@ the ground, have AI draft, and have the ground confirm.
 The moment tacit knowledge is written down, it becomes a transferable asset.
 Independent of whether you ever put AI on it, the company gets stronger right
 here.
+
+But the asking is done by people. What AI can read is only what is written down. Knowing whom to ask about what, and checking on site what you were told, does not get faster with AI. *How much of the finding out can go to AI depends on how much is written down.* What is not written down can only be found out by people (1-04). So grow, inside, the people who ask and write it down (3-06).
 
 == Mount the AI on prepared information
 
@@ -15062,8 +15070,8 @@ title.ja: SIer委託モデルの構造的不経済
 title.en: The Structural Uneconomy of the SIer Model
 subtitle.ja: 外注しても残る上流の判断と、委託が生む無責任化・空洞化 ── 同じ手間で、自分で作れる
 subtitle.en: The upstream judgment outsourcing cannot remove, and the de-responsibilization and hollowing-out it brings — for the same effort, you can build it yourself
-description.ja: 外注しても、上流の判断 ── 事務処理そのものの改善とシステムの理解 ── は顧客に残る。それは直線ではなくループで、AI を使えば社内で高速に回せる。SIer にループは回せない。一周ごとに予算の承認と契約が要り、普通は年単位になるからだ。そして委託の最も深い問題は、責任と技術の空洞化だ ── 任せた瞬間、誰も結果の全体を引き受けなくなる。その最も高価な実例が GitHub Copilot であり、失敗の責任は CEO にある。同じ手間で、自分で作れる。SIer 委託モデルの消滅は必然だ。
-description.en: Even when you outsource, the upstream judgment — improving the business operations themselves, and understanding the systems — stays with the customer. That work is not a straight line but a loop, and with AI you can run it fast in-house. The SIer cannot run the loop: every turn needs budget approval and a contract, so it usually runs to a year. And the deepest problem with commissioning is the erosion of responsibility and capability: the moment you hand it off, no one owns the result whole. The most expensive example is GitHub Copilot, and the responsibility for that failure rests with the CEO. For the same effort, you can build it yourself. The disappearance of the SIer commission model is inevitable.
+description.ja: 外注しても、上流の判断 ── 事務処理そのものの改善とシステムの理解 ── は顧客に残る。それは直線ではなくループで、AI を使えば、作る所は社内で高速に回せる。組織の中を調べて決める所は、速くならない。委託が成り立ったのは似た案件があったからで、本当の新規は見積もれない。SIer にループは回せない。一周ごとに予算の承認と契約が要り、普通は年単位になるからだ。そして委託の最も深い問題は、責任と技術の空洞化だ ── 任せた瞬間、誰も結果の全体を引き受けなくなる。その最も高価な実例が GitHub Copilot であり、失敗の責任は CEO にある。同じ手間で、自分で作れる。SIer 委託モデルの消滅は必然だ。
+description.en: Even when you outsource, the upstream judgment — improving the business operations themselves, and understanding the systems — stays with the customer. That work is not a straight line but a loop, and with AI the building part runs fast in-house; finding out inside the organization and deciding does not get faster. Commissioning worked because similar projects existed; a truly new system cannot be estimated. The SIer cannot run the loop: every turn needs budget approval and a contract, so it usually runs to a year. And the deepest problem with commissioning is the erosion of responsibility and capability: the moment you hand it off, no one owns the result whole. The most expensive example is GitHub Copilot, and the responsibility for that failure rests with the CEO. For the same effort, you can build it yourself. The disappearance of the SIer commission model is inevitable.
 date: 2026.07.21
 label: Shift 4
 title_html.ja: 外注の<span class="accent">手間</span>で、<br>自分で<span class="accent">作れて</span>しまう。
@@ -15119,7 +15127,9 @@ SIer には、これができない。一周ごとに予算の承認と契約が
 そのためだ。予算と契約のゲートが、ループを禁じる。
 
 だが、AI を使えば、このループを高速に回せる。実装はすぐ返る。時間がかかるのは、
-テストのほうだ。テストは、全部を自動化できない。動くかは自動で測れても、
+組織の中を調べて決める事と、テストのほうだ。いま何が動いていて、誰が使っているか、
+変えると何が止まるかは、中の人に聞いて、初めて分かる。*調べて決める事は、AI で
+速くならない*(1-04)。テストも、全部を自動化できない。動くかは自動で測れても、
 「本当に欲しかったものか」「業務に合うか」は、人が確かめるしかない。この検証
 こそ、外に出せない顧客の判断だ。
 
@@ -15158,7 +15168,7 @@ flowchart TB
 
   subgraph AI["AI ネイティブの工程"]
     direction TB
-    A1["顧客 + AI で要件と設計<br/>(数日〜数週間)"]
+    A1["中の人が調べて決め、<br/>AI と要件と設計を書く<br/>(調べる所は速くならない)"]
     A2["AI が実装<br/>(すぐ)"]
     A3["AI と人でテストで検証<br/>(全部は自動化できない)"]
     A4["評価・統合<br/>(継続)"]
@@ -15174,6 +15184,20 @@ flowchart TB
 
 ____
 外注の工程に払う手間で、自分で作れてしまう。
+____
+
+== 委託が成り立ったのは、似た案件があったからだ
+
+それでも SIer が要件定義と調整を仕事にできたのは、似た案件が多いからだ。銀行の勘定系、自治体の業務、会計、人事は、どの組織でも型がだいたい同じである。前の型を持ち込み、どう直すかを検討すればよい。型があると、仕事を処理ごとに分けられる。この処理なら、前にした事のある、あの下請けにさせる。だから、多重下請けが成り立った(3-07)。
+
+見積もりも、型があるから出来る。*他と同じように作る、という前提があって、初めて見積もりが出来る。*
+
+本当の新規は違う。似た案件が無いと、作る側は、業務と組織のすべてを分からないと、設計が出来ない。すべてが分かるのは作り始めた後なので、先に見積もれない。スルガ銀行と日本 IBM の裁判で、東京高裁は、新しい勘定系を作ろうとした開発では、試行錯誤と軌道修正が当然に考えられていた、と述べた。提案の段階で、その後に起きる事を漏れなく予測する事は「もとより困難」だ、ともした(link:https://softic.or.jp/seminar/150930/H25.9.26%20hc.pdf[東京高裁 平成 25 年 9 月 26 日判決])。
+
+だから、完成を約束する請負には出来ず、働いた分に払う準委任にしかならない(link:https://laws.e-gov.go.jp/law/129AC0000000089[民法 第 632 条・第 656 条])。業者に AI を使えと言っても、変わらない。見積もれない理由は、コードではなく、調べて決める所にあるからだ。新しいシステムの費用と、止まった例は、link:/blog/code-fast-deciding-slow/[ブログ 058] にまとめた。
+
+____
+似た案件は、OSS と AI で自分で作れる。本当の新規は、見積もれないので委託できない。委託できる物は、ほとんど無くなる。
 ____
 
 == 委託は、責任を消し、技術を空洞化させる
@@ -15241,7 +15265,8 @@ SIer 委託も、規模が違うだけで、同じ構造を持つ。顧客は「
 
 本章は、基幹(SIer)側の前提を分解した。外注しても、上流の判断 ── 事務処理その
 ものの改善と、システムの理解 ── は顧客に残る。その判断は直線では進まず、ループ
-でしか進まない。ループを回せるのは、AI を手元に持つ内製だけだ。そして委託は、
+でしか進まない。ループを回せるのは、AI を手元に持つ内製だけだ。委託が成り立ったのは、
+似た案件があったからで、本当の新規は見積もれず、委託できない。そして委託は、
 責任を消し、技術を空洞化させる。外注の工程に払う手間で、自分で作れてしまう。
 
 だが、消滅が必然でも、顧客がすぐに動けるとは限らない。既存の委託関係が、
@@ -15255,6 +15280,7 @@ SIer 委託も、規模が違うだけで、同じ構造を持つ。顧客は「
 * link:/ai-native-software/builder/[1-04: ビルダーという役割]
 * link:/ai-native-software/customer-codev/[1-05: 顧客が AI と協働して開発する時代]
 * link:/ai-native-software/lockin/[3-05: ロックイン問題]
+* link:/blog/code-fast-deciding-slow/[ブログ 058: コードは速くなった。調べて決める事は、速くならない]
 * link:/insights/enterprise-tax/[構造分析08: 企業ITの税を引く]
 * link:/insights/ai-and-individual/[構造分析12: AIと個人事業]
 * ブログ link:/blog/verification-shock/[Fable 5 が戻ってきたら、すぐやるべきこと] ── 検証が無料になった日、「検証されない前提」で作られた委託の納品物が露呈する(本章の応用・緊急版)
@@ -15316,7 +15342,10 @@ it usually runs to a year. That is also why almost no one develops business
 systems agile: the gates of budget and contract forbid the loop.
 
 But with AI you can run this loop fast. Implementation comes back at once.
-What takes time is the testing. Testing cannot be fully automated. Whether it
+What takes time is finding out inside the organization and deciding, and the
+testing. What is running now, who uses it, and what stops if it changes become
+known only by asking people inside. *Finding out and deciding do not get faster
+with AI* (1-04). Testing, too, cannot be fully automated. Whether it
 runs can be measured automatically, but whether it is what you actually
 wanted, and whether it fits the operations, only a human can confirm. That
 check is the customer's own judgment, the part you cannot send outside.
@@ -15362,7 +15391,7 @@ flowchart TB
 
   subgraph AI["AI-native process steps"]
     direction TB
-    A1["Customer + AI on requirements<br/>and design<br/>(days to weeks)"]
+    A1["People inside find out and decide,<br/>and write requirements and design with AI<br/>(finding out does not get faster)"]
     A2["AI implements<br/>(at once)"]
     A3["AI + humans verify with tests<br/>(not all automatable)"]
     A4["Evaluate and integrate<br/>(continuous)"]
@@ -15379,6 +15408,20 @@ flowchart TB
 ____
 With the effort you spend on the outsourcing process, you can build it
 yourself.
+____
+
+== Commissioning Worked Because Similar Projects Existed
+
+SIers could still make requirements and coordination their business because similar projects are common. Bank core systems, local-government work, accounting, and HR follow roughly the same pattern in every organization. You bring in the earlier pattern and work out how to change it. With a pattern, the work can be split by process. This process goes to that subcontractor, which has done it before. That is why multi-tier subcontracting worked (3-07).
+
+Estimating, too, is possible because there is a pattern. *Only on the premise of building it the same way as others can it be estimated.*
+
+A truly new system is different. Without a similar project, the builders cannot design until they understand all of the work and the organization. Everything becomes known only after building starts, so it cannot be estimated in advance. In the case between Suruga Bank and IBM Japan, the Tokyo High Court said that in a project setting out to create a new core banking system, trial and error and changes of course were naturally to be expected. It also said that foreseeing, at the proposal stage, everything that will happen later is difficult from the outset (link:https://softic.or.jp/seminar/150930/H25.9.26%20hc.pdf[Tokyo High Court ruling of September 26, 2013, Japanese]).
+
+So it cannot be a contract for work (ukeoi), which promises completion; it can only be a quasi-mandate (jun-inin), which pays for the work done (link:https://laws.e-gov.go.jp/law/129AC0000000089[Civil Code of Japan, Articles 632 and 656, Japanese]). Telling the vendor to use AI does not change this. The reason it cannot be estimated lies not in the code but in finding out and deciding. The costs of new systems, and the projects that stopped, are collected in link:/en/blog/code-fast-deciding-slow/[blog 058].
+
+____
+Similar projects you can build yourself with OSS and AI. Truly new ones cannot be estimated, so they cannot be contracted out. Almost nothing is left to commission.
 ____
 
 == Commissioning Erases Responsibility and Hollows Out Capability
@@ -15464,7 +15507,9 @@ This chapter decomposed the premise on the core (SIer) side. Even when you
 outsource, the upstream judgment — improving the business operations
 themselves, and understanding the systems — stays with the customer. That
 judgment does not advance in a straight line; it advances only as a loop. And
-only in-house building, with AI in your own hands, can run that loop. On top
+only in-house building, with AI in your own hands, can run that loop.
+Commissioning worked because similar projects existed; a truly new system
+cannot be estimated, so it cannot be commissioned. On top
 of that, commissioning erases responsibility and hollows out capability. With
 the effort you spend on the outsourcing process, you can build it yourself.
 
@@ -15480,6 +15525,7 @@ chapter takes up that lock-in (3-05).
 * link:/en/ai-native-software/builder/[1-04: The Builder Role]
 * link:/en/ai-native-software/customer-codev/[1-05: Customers Co-Develop with AI]
 * link:/en/ai-native-software/lockin/[3-05: The Lock-In Problem]
+* link:/en/blog/code-fast-deciding-slow/[Blog 058: Code Got Faster. Finding Out and Deciding Did Not]
 * link:/en/insights/enterprise-tax/[Structural analysis 08: Subtracting the enterprise-IT tax]
 * link:/en/insights/ai-and-individual/[Structural analysis 12: AI and the sole proprietor]
 * Blog link:/en/blog/verification-shock/[When Fable 5 Returns, Do This First] — the day verification becomes free, the commissioned deliverables built on "never being verified" are exposed (the applied, urgent version of this chapter)
@@ -15592,6 +15638,16 @@ ____
 Palantir FDE は、SIer 委託の最終形だ。
 三層のロックインを最大化した結果、顧客が払い続ける構造ができあがる。
 ____
+
+== FDE は、短期的には急増する。でも、作り直せばいい
+
+FDE の求人は、急増している。Fortune は、Lightcast のデータとして、FDE の求人が 2026 年 1〜8 月に、前の年の同じ時期より 1,000% を超えて増えたと伝えた。Microsoft、Meta、Google、OpenAI、Anthropic も、FDE を募集している(link:https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/[Fortune、2026 年 9 月 3 日])。
+
+設計もコードも AI がするようになり(1-03)、IT 企業が高い利益を上げられる所は、FDE しか残らない。中に人がいない組織が急ぐ物は、FDE でやるしかない。
+
+ただ、FDE が作ると、分かった事と著作権が、業者の側に残る。業者の社員が仕事で作ったプログラムの著作者は、別の定めが無い限り、業者である(link:https://laws.e-gov.go.jp/law/345AC0000000048[著作権法 第 15 条第 2 項])。運用に入っても、やめられない。
+
+それでも、コードは安くなった。*中の人が AI と、作り直せばいい。* プログラムの著作権は、プログラム言語、規約、解法には及ばない(著作権法 第 10 条第 3 項)。前の業者のコードを写さず、自分の側で決めた仕様から、AI に書かせる。急ぐ物は FDE でやり、そのあいだに中の人を育て、作り直す。長期的には、コードの価値が無くなるので、FDE も無くなっていく。安定するまでには、数年かかる(link:/blog/fde-and-rebuilding/[ブログ 059])。
 
 == AI ネイティブ開発は、標準的なコードを生成する
 
@@ -15711,6 +15767,7 @@ Entra ID の脆弱性 CVE-2025-55241 (CVSS 10.0) は、後方互換のために�
 
 * 三層 ── 独自フレームワーク、独自抽象層と Ontology、人的依存
 * Palantir の FDE ── 三層すべてを最大化した、SIer 委託の最終形
+* FDE の急増 ── 短期的には、中に人がいない組織が急ぐ物の手になる。でも、作り直せばいい
 * AI ネイティブ開発 ── 標準ライブラリと標準形式に寄るので、三層が育たない
 * 引き継ぎ ── 別の AI、別のビルダー、顧客自身のどれでも続きが書ける
 * 順序 ── 新規プロジェクトと拡張案件から動く。コア業務システムは最後
@@ -15733,6 +15790,7 @@ Entra ID の脆弱性 CVE-2025-55241 (CVSS 10.0) は、後方互換のために�
 * link:/ai-native-software/builder/[1-04: ビルダーという役割]
 * link:/ai-native-software/hiring-builders/[3-06: 各社がビルダーを雇用する時代]
 * link:/ai-native-software/japan-transition/[3-07: 日本の SIer 業界の転換と雇用流動性]
+* link:/blog/fde-and-rebuilding/[ブログ 059: FDE は急増する。でも、自分で作り直せばいい]
 * link:/insights/enterprise-tax/[構造分析08: 企業ITの税を引く]
 * link:/insights/ai-and-individual/[構造分析12: AIと個人事業]
 * link:/blog/self-hosting-microsoft-365/[Microsoft 365（Standard + Copilot）同等の環境を自前で作れるか試す]
@@ -15839,6 +15897,16 @@ Palantir's FDE is the end-state form of SIer commissioning.
 Maximizing the three layers of lock-in produces a structure in which the customer
 keeps paying.
 ____
+
+== FDE work surges in the short run. But you can rebuild it
+
+FDE job postings are surging. Fortune, citing Lightcast data, reported that FDE job postings rose more than 1,000% in January–August 2026 over the same period the year before. Microsoft, Meta, Google, OpenAI, and Anthropic all have FDE openings (link:https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/[Fortune, September 3, 2026]).
+
+Now that AI does both the design and the code (1-03), the only place left where IT companies can earn high profits is FDE work. An organization with no one inside that needs something done fast has only FDEs to turn to.
+
+But when FDEs build it, what was learned and the copyright stay with the vendor. The author of a program made by the vendor's employees in the course of their duties is the vendor, unless otherwise stipulated (link:https://laws.e-gov.go.jp/law/345AC0000000048[Copyright Act of Japan, Article 15(2), Japanese]). Even in operation, you cannot stop.
+
+Still, code has become cheap. *People inside can rebuild it with AI.* Copyright in a program does not extend to the programming language, rules, or algorithms (Copyright Act, Article 10(3)). Do not copy the earlier vendor's code; have AI write from a specification decided on your side. Do what is urgent with FDEs, grow people inside in the meantime, and rebuild. In the long run, code loses its value, so FDE work fades too. It will take several years to settle (link:/en/blog/fde-and-rebuilding/[blog 059]).
 
 == AI-native development produces standard code
 
@@ -15973,6 +16041,7 @@ Lock-in is the state in which migration cost is high enough that nothing moves.
 * Three layers — proprietary frameworks, proprietary abstractions and Ontology,
   human dependency
 * Palantir's FDE — the end-state form of SIer commissioning, maximizing all three
+* The FDE surge — in the short run, the option for organizations with no one inside that need something fast; but you can rebuild
 * AI-native development — biased toward standard libraries and standard formats,
   so none of the three layers grows
 * Handover — another AI, another builder, or the customer themselves can continue
@@ -15998,6 +16067,7 @@ get positioned, how they are paid, and how they function.
 * link:/en/ai-native-software/builder/[1-04: The Builder Role]
 * link:/en/ai-native-software/hiring-builders/[3-06: Companies Hire Builders]
 * link:/en/ai-native-software/japan-transition/[3-07: Japan's SIer Industry Transition and Labor Mobility]
+* link:/en/blog/fde-and-rebuilding/[Blog 059: FDEs Are Surging. But You Can Rebuild It Yourself]
 * link:/en/insights/enterprise-tax/[Structural analysis 08: Subtracting the enterprise-IT tax]
 * link:/en/insights/ai-and-individual/[Structural analysis 12: AI and the sole proprietor]
 * link:/en/blog/self-hosting-microsoft-365/[Can You Build a Microsoft 365 (Standard + Copilot) Equivalent Yourself?]
@@ -16342,6 +16412,18 @@ ____
 構造が見えやすい。SIer 業界から流出する人材と、業界外からビルダーに流入する人材が
 同時に動く。労働再配置は、単純な「縮小 → 失業」ではなく、多方向の流動として進む。
 
+== 雇うだけでなく、育てるしかない
+
+上級ビルダーを雇えても、それだけでは足りない。組織の中を調べて分かる人は、外から買えない。その組織の中で働いて、初めて分かるようになる。いま何が動いていて、誰が使っているか。変えると、何が止まるか。この多くは書かれておらず、AI も、調べる事のすべては出来ない(1-04)。雇った人でも、中で育つまでには時間がかかる。
+
+今は、育てやすくなった。
+
+* *AI に聞きながら覚えられる。* 分からない技術を、その場で AI に聞いて進められる。
+* *作り直す事が、そのまま育てる事になる。* 今のシステムを調べて、AI と作り直すと、組織の中と、システムの両方が分かるようになる。小さい物から始められる。
+* *育つまでの時間は、FDE で買える。* 急ぐ物は FDE に任せ、そのあいだに育てる(3-05)。ただ、FDE に任せきりにすると、分かる事が業者の側にたまり、中の人は育たない。
+
+この見落としは、畑の記録アプリ seed を作って分かった(link:/blog/series-oversight/[ブログ 060])。
+
 == まとめ
 
 上級ビルダーは経営陣だ。経営判断を下す側に立つ。
@@ -16356,6 +16438,7 @@ ____
   距離がゼロになることだ
 * 供給源 ── 元 SIer コーダーだけではない。AI + Python + Flet が、VB / VBA 世代と
   工作派を新しい供給源として開く
+* 育てる ── 組織の中を調べて分かる人は、外から買えない。雇うだけでなく、中で育てるしかない
 
 ビルダーを社内に持つ合理性は、ここまでで明らかだ。だが、業界全体としての転換は
 すぐには起きない。日本市場には固有の事情がある。多重下請け構造、長期雇用慣行、
@@ -16748,6 +16831,18 @@ clearer. Human capital flowing out of the SIer industry and human capital flowin
 in from outside the industry as builders move in parallel. Labor reallocation is
 not a simple shrinkage-to-unemployment story but a multi-directional flow.
 
+== Not only hiring: there is no way but to grow people
+
+Even if you can hire a senior builder, that alone is not enough. People who can find out what goes on inside the organization cannot be bought from outside. They come to understand only by working inside that organization. What is running now, and who uses it. What stops if it changes. Much of this is not written down, and AI cannot do all of the finding out (1-04). Even someone you hire takes time to grow inside.
+
+Growing people has become easier.
+
+* *They can learn by asking AI.* Technology they do not know, they can ask AI about on the spot and keep going.
+* *Rebuilding is itself growing.* Investigating the current system and rebuilding it with AI teaches both the inside of the organization and the system. You can start small.
+* *Time to grow can be bought with FDEs.* Leave what is urgent to FDEs, and grow people in the meantime (3-05). But if you leave everything to FDEs, what is learned piles up on the vendor's side, and no one inside grows.
+
+We learned that we had missed this by building our field-notes app, seed (link:/en/blog/series-oversight/[blog 060]).
+
 == Summary
 
 The senior builder is management. They stand on the side that makes business
@@ -16765,6 +16860,8 @@ decisions.
   substance is that the distance between judgment and implementation goes to zero
 * Supply — not only former SIer coders. AI + Python + Flet open the VB / VBA
   generation and the maker population as new sources
+* Growing — people who can find out inside the organization cannot be bought from
+  outside. Not only hiring: there is no way but to grow them inside
 
 By here, the case for keeping a builder in-house is clear. But the industry-wide
 shift will not happen all at once. Japan has its own dynamics: multi-tier

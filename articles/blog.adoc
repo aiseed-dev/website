@@ -18847,3 +18847,144 @@ Outside pages were opened and checked on December 7, 2026. Note the following.
 * Fortune, "One of the fastest-growing jobs in Silicon Valley sends engineers straight to customers' offices to get AI up and running" (September 3, 2026) https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/
 * Copyright Act of Japan (e-Gov, Japanese) https://laws.e-gov.go.jp/law/345AC0000000048
 endif::[]
+
+// ===== article: 060-series-oversight =====
+---
+slug: series-oversight
+title.ja: seed を作って分かった、連載の見落とし ── 調べて決める人は、育てるしかない
+title.en: What Building seed Showed Our Series Missed — People Who Find Out and Decide Must Be Grown
+subtitle.ja: seed は一週間で作れた。作った後の、守る、確かめる、決める事は、速くならなかった。連載「AI ネイティブなソフトウェア開発」は、人に残る仕事を「判断」として数え、AI とのループで速く回せる、と書いた。組織の中を調べて、人と人とで決める事は、速くならない。その量と、そこから出てくる事を、見落としていた
+subtitle.en: seed was built in a week. Protecting, checking, and deciding after it was built did not get faster. The series "AI-Native Software Development" counted the work left to people as "judgment" and said it could be run fast in a loop with AI. Finding out inside an organization and deciding between people does not get faster. We missed how much of it there is, and what follows from that
+date: 2026.12.07
+description.ja: 畑の記録アプリ seed を作り、動かし、守って分かった、連載「AI ネイティブなソフトウェア開発」の見落としと、直す所の一覧。見落としたのは、組織の中を調べて、人と人とで決める仕事の量である。AI は、調べる事のすべては出来ない。似た案件と本当の新規の違い、残る委託の形が FDE である事も見落としていた。結論は、人を育てるしかない、である。
+description.en: What building, running, and protecting our field-notes app seed showed the series "AI-Native Software Development" had missed, and a list of what we will fix. We missed how much work there is in finding out inside an organization and deciding between people. AI cannot do all of the finding out. We also missed the difference between similar projects and truly new ones, and that the form of contracting that remains is FDE work. The conclusion: there is no way but to grow people.
+label: Blog
+category.ja: 構造分析ノート
+category.en: Structural Analysis Notes
+---
+ifdef::lang-ja[]
+= seed を作って分かった、連載の見落とし
+
+畑の記録アプリ seed を作り、動かし、守って、連載「link:/ai-native-software/[AI ネイティブなソフトウェア開発]」に見落としがあった事が分かった。link:/blog/code-fast-deciding-slow/[ブログ 058] と link:/blog/fde-and-rebuilding/[ブログ 059] に書いた事は、連載の組み立ての中に、入っていなかった。この記事に、seed で分かった事と、見落とした事と、連載で直す所を書く。
+
+== seed で分かった事
+
+* *作るのは、一週間だった。* seed は、11 月 2 日から 8 日までのハッカソンの一週間で作った。元: link:/blog/one-week-cannot-see/[ブログ 051]
+* *守る事は、並べて書く必要があった。* 作る側の手引きと並べて、家の PC とサーバーを守る手引きを 10 章書いた。元: link:/ai-native-software/builder/[1-04]
+* *確かめる事は、続いている。* 検査で 69 件が見つかり、11 月 27 日の時点で 41 件を直して確かめた。検査したのも、直したのも、ほとんど AI である。人は、決める所を受け持った。元: link:/blog/mythos-inspection-seed/[ブログ 057]
+* *書けない事は、委託できない。* 自然農法の畑は、一枚ずつ違い、表に書けない。言葉にできないので、委託できない。元: link:/blog/one-week-cannot-see/[ブログ 051]
+
+seed は、小さく、作る人も使う人も、私たちの近くにいる。それでも、作った後の、守る、確かめる、決める事は、速くならなかった。*組織では、調べる相手が多く、書かれていない事が多い。この差は、もっと大きくなる。* ここは、私たちの考えである。
+
+== 結論
+
+* *見落としたのは、組織の中を調べて、人と人とで決める仕事の量である。* 連載は、人に残る仕事を「判断」として数え、AI とのループで速く回せる、と書いた。調べて決める事は、速くならない。
+* *AI は、調べる事のすべては出来ない。* 書かれていない事は、人が聞いて回り、現場を見て、初めて分かる。
+* *似た案件と本当の新規の違いと、残る委託の形が FDE である事も、見落としていた。*
+* *人を育てるしかない。* 連載を、この線で見直す。
+
+== 連載に書いた事
+
+* link:/ai-native-software/builder/[1-04] は、ビルダーの仕事を「計画する・AI と作る・確かめる・統合する」のループとし、一周は規模によって数分から数時間、一日に何十周も回す、と書いた。
+* link:/ai-native-software/sier-uneconomic/[3-04] は、上流から実装までのループを、AI を使えば高速に回せる、時間がかかるのはテストのほうだ、と書いた。
+* link:/ai-native-software/lockin/[3-05] は、Palantir の FDE を、ロックインの極致として書いた。
+* link:/ai-native-software/hiring-builders/[3-06] は、各社がビルダーを雇う、と書いた。
+
+== 見落とした事
+
+. *調べて決める事の量。* 組織での開発と運用は、コードを書く所と、組織の中を調べて決める所に分かれる。前は、コードを書く手間が大きく、調べて決める事は、その中で最低限やっていた。コードが安くなり、調べて決める事が、仕事の大半になった。攻撃への対応で、それがはっきりした。(058)
+. *AI は、調べる事のすべては出来ない。* AI が読めるのは、書かれている物である。書かれていない事を調べる人は、要り続ける。
+. *似た案件と、本当の新規の違い。* 似た案件があれば、前の型をどう直すかを検討すればよい。型があるから、多重下請けが成り立ち、見積もりが出来た。本当の新規は、作る側がすべてを分からないと設計が出来ず、見積もれない。委託では請負に出来ず、準委任にしかならない。(058)
+. *残る委託の形は、FDE である。* 業者の技術者が組織の中に入って働く形で、短期的には急増する。中に人がいない組織が急ぐ物は、FDE でやるしかない。ただ、FDE が作ると、分かった事と著作権が業者の側に残り、運用もやめられない。コードは安くなったので、自分で作り直せばいい。(059)
+. *だから、人を育てるしかない。* 調べて分かる人は、外から買えない。その組織の中で働いて、初めて分かるようになる。
+
+== なぜ見落としたか
+
+ここは、私たちの考えである。
+
+連載は、コードを書く速さの変化から組み立てた。人に残る仕事を、判断という小さな物として数え、それにかかる時間を数えなかった。seed を作り終えた後に、それが見えた。
+
+== 連載で直す所
+
+|===
+| 章 | 直す事
+| 1-04 ビルダーという役割 | 計画の前に、組織の中を調べて、人と人とで決める仕事がある事。ここは速くならない事
+| 2-15 社内情報を整える | AI に回せる量は、書かれている情報の量で決まる事。残りは、人が調べる事
+| 3-04 SIer委託モデルの構造的不経済 | 似た案件と本当の新規の違い。見積もりと請負が成り立つ条件。時間がかかるのは、テストだけではない事
+| 3-05 ロックイン問題 | FDE は短期的に急増する事。急ぐ時の手である事。作り直せばいい事
+| 3-06 各社がビルダーを雇用する時代 | 雇うだけでなく、育てるしかない事
+|===
+
+ほかの章も、この線で読み直す。
+
+== 関連
+
+* link:/blog/one-week-cannot-see/[一週間では見えないもの] ── seed を作った、Claude のハッカソン
+* link:/blog/mythos-inspection-seed/[Mythos で、検査が出来る] ── seed の検査
+* link:/blog/code-fast-deciding-slow/[コードは速くなった。調べて決める事は、速くならない]
+* link:/blog/fde-and-rebuilding/[FDE は急増する。でも、自分で作り直せばいい]
+* link:/ai-native-software/[連載「AI ネイティブなソフトウェア開発」]
+endif::[]
+ifdef::lang-en[]
+= What Building seed Showed Our Series Missed
+
+Building, running, and protecting our field-notes app seed showed that the series "link:/en/ai-native-software/[AI-Native Software Development]" had missed something. What we wrote in link:/en/blog/code-fast-deciding-slow/[blog 058] and link:/en/blog/fde-and-rebuilding/[blog 059] was not part of how the series was built. This article sets out what seed showed, what we missed, and what we will fix in the series.
+
+== What seed showed
+
+* *Building took one week.* seed was built in the one week of a hackathon, November 2 to 8. Source: link:/en/blog/one-week-cannot-see/[blog 051]
+* *Protecting had to be written alongside.* Alongside the guides for building, we wrote a 10-chapter guide for protecting the home PC and the server. Source: link:/en/ai-native-software/builder/[1-04]
+* *Checking goes on.* Inspections found 69 issues, and as of November 27, 41 had been fixed and confirmed. Almost all of the inspecting and fixing was done by AI. People handled the decisions. Source: link:/en/blog/mythos-inspection-seed/[blog 057]
+* *What cannot be written down cannot be contracted out.* Each natural-farming field is different and cannot be put in a table. Because it cannot be put into words, it cannot be contracted out. Source: link:/en/blog/one-week-cannot-see/[blog 051]
+
+seed is small, and the people who build it and use it are close to us. Even so, protecting, checking, and deciding after it was built did not get faster. *In an organization, there are many people to find out from, and much is not written down. The gap grows larger.* This part is our view.
+
+== Conclusion
+
+* *What we missed is how much work there is in finding out inside an organization and deciding between people.* The series counted the work left to people as "judgment" and said it could be run fast in a loop with AI. Finding out and deciding does not get faster.
+* *AI cannot do all of the finding out.* What is not written down becomes known only when people go around asking and look at the site.
+* *We also missed the difference between similar projects and truly new ones, and that the form of contracting that remains is FDE work.*
+* *There is no way but to grow people.* We will review the series along this line.
+
+== What the series said
+
+* link:/en/ai-native-software/builder/[1-04] described the builder's work as a loop of planning, building with AI, checking, and integrating, saying that one turn takes minutes to hours depending on scale and that the loop runs dozens of times a day.
+* link:/en/ai-native-software/sier-uneconomic/[3-04] said that with AI the loop from upstream to implementation runs fast, and that what takes time is testing.
+* link:/en/ai-native-software/lockin/[3-05] described Palantir's FDEs as the extreme form of lock-in.
+* link:/en/ai-native-software/hiring-builders/[3-06] said each company hires builders.
+
+== What we missed
+
+. *How much finding out and deciding there is.* Development and operations in an organization split into writing code and finding out inside the organization and deciding. Before, writing code took great effort, and finding out and deciding were done, at a minimum, within it. Code has become cheap, and finding out and deciding have become most of the work. Responding to attacks made this clear. (058)
+. *AI cannot do all of the finding out.* What AI can read is what is written down. People who find out what is not written down will still be needed.
+. *The difference between similar projects and truly new ones.* With a similar project, you work out how to change the earlier pattern. The pattern is what made multi-layer subcontracting and estimates possible. A truly new system cannot be designed until the builders understand everything, and cannot be estimated. By contract it cannot be a contract for work (ukeoi); it can only be a quasi-mandate (jun-inin). (058)
+. *The form of contracting that remains is FDE work.* The vendor's engineers work inside the organization, and in the short run this surges. An organization with no one inside that needs something done fast has only FDEs to turn to. But when FDEs build it, what was learned and the copyright stay with the vendor, and you cannot stop even in operation. Code has become cheap, so you can rebuild it yourself. (059)
+. *So there is no way but to grow people.* People who can find out cannot be bought from outside. They come to understand only by working inside that organization.
+
+== Why we missed it
+
+This is our view.
+
+The series was built from the change in how fast code is written. It counted the work left to people as something small called judgment, and did not count the time it takes. That became visible after seed was built.
+
+== What we will fix in the series
+
+|===
+| Chapter | What to fix
+| 1-04 The Builder Role | Before planning, there is work in finding out inside the organization and deciding between people, and it does not get faster
+| 2-15 Make Your Knowledge Legible | How much can go to AI depends on how much is written down; the rest is found out by people
+| 3-04 The Structural Uneconomy of the SIer Model | The difference between similar and truly new projects; the conditions under which estimates and contracts for work hold; testing is not the only thing that takes time
+| 3-05 The Lock-In Problem | FDE work surges in the short run; it is the option when things are urgent; you can rebuild it
+| 3-06 Companies Hire Builders | Not only hiring: there is no way but to grow people
+|===
+
+We will reread the other chapters along this line too.
+
+== Related
+
+* link:/en/blog/one-week-cannot-see/[What One Week Cannot See] — the Claude hackathon where seed was built
+* link:/en/blog/mythos-inspection-seed/[Mythos Makes Inspection Possible] — inspecting seed
+* link:/en/blog/code-fast-deciding-slow/[Code Got Faster. Finding Out and Deciding Did Not]
+* link:/en/blog/fde-and-rebuilding/[FDEs Are Surging. But You Can Rebuild It Yourself]
+* link:/en/ai-native-software/[The series "AI-Native Software Development"]
+endif::[]

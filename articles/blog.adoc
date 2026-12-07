@@ -18350,7 +18350,7 @@ ifdef::lang-ja[]
 * *AI で速くなったのは、コードを書く所である。* 組織の中を調べて、人と人とで決める所は、速くならない。コードが安くなったので、仕事の大半は、こちらになる。
 * *似た案件がある開発は、前の型をどう直すかを検討すればよい。* 通常の業務システムの多くは、これである。型があるから、多重下請けが成り立ち、見積もりが出来た。
 * *本当の新規の開発は、作る側がすべてを分からないと、設計が出来ない。* 何十億円、何百億円とかかり、途中で止まる事も多い。多重下請けは崩れ、委託では見積もりが出来ない。
-* *調べて決める事は、委託では出来ない。* 外の人は、組織の業務と中の人を知らない。判決も、そう述べている。自分で、AI とやるしかない。
+* *調べて決める事は、委託では出来ない。* 外の人は、組織の業務と中の人を知らない。判決も、そう述べている。業者に AI を使えと言っても、請負には出来ず、準委任にしかならない。自分で、AI とやるしかない。
 
 == 攻撃への対応で分かった事
 
@@ -18430,6 +18430,10 @@ SIer が要件定義や調整を仕事に出来たのは、似た案件が多い
 
 *調べて決める事は、委託では出来ない。* 外の人は、組織の業務と中の人を知らない。誰に何を聞けば良いかが分からず、人と人とで決める場にも入れない。
 
+委託の業者に、AI を使って作れ、と言っても、出来ない。AI で安くなるのはコードを書く所で、見積もれない理由は、調べて決める所にあるからである。だから、完成を約束して、その結果に代金を払う請負には出来ない。働いた分に代金を払う準委任にしか出来ない。元: https://laws.e-gov.go.jp/law/129AC0000000089[民法 第 632 条(請負)、第 656 条(準委任)]
+
+準委任では、業者は完成を約束しない。完成しない危険は、発注した側が持つ。何を作るかを決めるのも、発注した側である。*私たちの考え: それなら、中の人が、自分で AI とやる方が良い。*
+
 == 自分で、AI とやる
 
 ここは、私たちの考えである。
@@ -18469,6 +18473,7 @@ SIer が要件定義や調整を仕事に出来たのは、似た案件が多い
 * HHS OIG「HealthCare.gov: Case Study of CMS Management of the Federal Marketplace」(2016 年) https://oig.hhs.gov/reports/all/2016/healthcaregov-case-study-of-cms-management-of-the-federal-marketplace
 * DOJ OIG「The Federal Bureau of Investigation's Trilogy Information Technology Modernization Project」(監察総監の証言) https://oig.justice.gov/node/672
 * DOJ OIG「The Federal Bureau of Investigation's Pre-Acquisition Planning for and Controls Over the Sentinel Case Management System」 https://oig.justice.gov/archives/reports/FBI/a0614/exec.htm
+* 民法(e-Gov 法令検索) https://laws.e-gov.go.jp/law/129AC0000000089
 endif::[]
 ifdef::lang-en[]
 = Code Got Faster. Finding Out and Deciding Did Not
@@ -18482,7 +18487,7 @@ Outside pages were opened and checked on December 7, 2026.
 * *What AI has made faster is writing code.* Finding out inside an organization and deciding between people has not become faster. Because code has become cheap, most of the work is now the second kind.
 * *When a similar project exists, you only need to work out how to change the earlier pattern.* Most ordinary business systems are like this. The pattern is what made multi-layer subcontracting and estimates possible.
 * *A truly new system cannot be designed until the builders understand everything.* It costs billions of yen or more, and often stops partway. Multi-layer subcontracting breaks down, and a contract cannot be estimated.
-* *Finding out and deciding cannot be contracted out.* Outsiders do not know the organization's work or its people. Court rulings say so too. You do it yourself, with AI.
+* *Finding out and deciding cannot be contracted out.* Outsiders do not know the organization's work or its people. Court rulings say so too. Telling a contractor to use AI does not make a fixed-result contract possible; only a quasi-mandate is. You do it yourself, with AI.
 
 == What responding to attacks showed
 
@@ -18562,6 +18567,10 @@ The Asahikawa ruling placed all responsibility on the customer. In our reading, 
 
 *Finding out and deciding cannot be contracted out.* Outsiders do not know the organization's work or its people. They do not know whom to ask about what, and they cannot take part where people decide among themselves.
 
+Telling a contractor to build it with AI does not work. AI makes writing code cheaper, but the reason it cannot be estimated lies in finding out and deciding. So it cannot be a contract for work (ukeoi), in which the contractor promises completion and is paid for the result. It can only be a quasi-mandate (jun-inin), in which the contractor is paid for the work done. Source: https://laws.e-gov.go.jp/law/129AC0000000089[Civil Code of Japan, Article 632 (contract for work) and Article 656 (quasi-mandate), Japanese]
+
+Under a quasi-mandate, the contractor does not promise completion. The customer bears the risk that it is never finished. Deciding what to build is also the customer's job. *Our view: in that case, it is better for people inside to do it themselves, with AI.*
+
 == Do it yourself, with AI
 
 This is our view.
@@ -18601,4 +18610,5 @@ Outside pages were opened and checked on December 7, 2026. Note the following.
 * HHS OIG, "HealthCare.gov: Case Study of CMS Management of the Federal Marketplace" (2016) https://oig.hhs.gov/reports/all/2016/healthcaregov-case-study-of-cms-management-of-the-federal-marketplace
 * DOJ OIG, "The Federal Bureau of Investigation's Trilogy Information Technology Modernization Project" (Inspector General's testimony) https://oig.justice.gov/node/672
 * DOJ OIG, "The Federal Bureau of Investigation's Pre-Acquisition Planning for and Controls Over the Sentinel Case Management System" https://oig.justice.gov/archives/reports/FBI/a0614/exec.htm
+* Civil Code of Japan (e-Gov, Japanese) https://laws.e-gov.go.jp/law/129AC0000000089
 endif::[]

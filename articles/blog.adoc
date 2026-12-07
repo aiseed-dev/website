@@ -18434,6 +18434,10 @@ SIer が要件定義や調整を仕事に出来たのは、似た案件が多い
 
 準委任では、業者は完成を約束しない。完成しない危険は、発注した側が持つ。何を作るかを決めるのも、発注した側である。*私たちの考え: それなら、中の人が、自分で AI とやる方が良い。*
 
+それでも委託するなら、業者の技術者が、組織の中に入って働く形になる。FDE(Forward Deployed Engineer)と呼ばれる形である。客の組織の中で働く技術者で、Palantir が 2010 年代の初めに作った。OpenAI や Anthropic などの AI の会社も、この技術者を募集している。元: https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers[The Pragmatic Engineer(2025 年 8 月 12 日)]、https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/[Fortune(2026 年 9 月 3 日)]
+
+*私たちの考え: 委託であれば、FDE になる。* 外で作って納める委託は、成り立たない。
+
 == 自分で、AI とやる
 
 ここは、私たちの考えである。
@@ -18482,6 +18486,8 @@ SIer が要件定義や調整を仕事に出来たのは、似た案件が多い
 * DOJ OIG「The Federal Bureau of Investigation's Trilogy Information Technology Modernization Project」(監察総監の証言) https://oig.justice.gov/node/672
 * DOJ OIG「The Federal Bureau of Investigation's Pre-Acquisition Planning for and Controls Over the Sentinel Case Management System」 https://oig.justice.gov/archives/reports/FBI/a0614/exec.htm
 * 民法(e-Gov 法令検索) https://laws.e-gov.go.jp/law/129AC0000000089
+* The Pragmatic Engineer「What are Forward Deployed Engineers, and why are they so in demand?」(2025 年 8 月 12 日) https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers
+* Fortune「One of the fastest-growing jobs in Silicon Valley sends engineers straight to customers' offices to get AI up and running」(2026 年 9 月 3 日) https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/
 endif::[]
 ifdef::lang-en[]
 = Code Got Faster. Finding Out and Deciding Did Not
@@ -18579,6 +18585,10 @@ Telling a contractor to build it with AI does not work. AI makes writing code ch
 
 Under a quasi-mandate, the contractor does not promise completion. The customer bears the risk that it is never finished. Deciding what to build is also the customer's job. *Our view: in that case, it is better for people inside to do it themselves, with AI.*
 
+If you still contract it out, the contractor's engineers end up working inside the organization. This is the form called the FDE (Forward Deployed Engineer): an engineer who works inside the customer's organization, a role Palantir created in the early 2010s. AI companies such as OpenAI and Anthropic are also hiring for this role. Sources: https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers[The Pragmatic Engineer, August 12, 2025], https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/[Fortune, September 3, 2026]
+
+*Our view: if it is contracted out, it becomes FDE work.* Contracting in which the work is built outside and delivered does not hold.
+
 == Do it yourself, with AI
 
 This is our view.
@@ -18627,4 +18637,6 @@ Outside pages were opened and checked on December 7, 2026. Note the following.
 * DOJ OIG, "The Federal Bureau of Investigation's Trilogy Information Technology Modernization Project" (Inspector General's testimony) https://oig.justice.gov/node/672
 * DOJ OIG, "The Federal Bureau of Investigation's Pre-Acquisition Planning for and Controls Over the Sentinel Case Management System" https://oig.justice.gov/archives/reports/FBI/a0614/exec.htm
 * Civil Code of Japan (e-Gov, Japanese) https://laws.e-gov.go.jp/law/129AC0000000089
+* The Pragmatic Engineer, "What are Forward Deployed Engineers, and why are they so in demand?" (August 12, 2025) https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers
+* Fortune, "One of the fastest-growing jobs in Silicon Valley sends engineers straight to customers' offices to get AI up and running" (September 3, 2026) https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/
 endif::[]

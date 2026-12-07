@@ -18438,6 +18438,10 @@ SIer が要件定義や調整を仕事に出来たのは、似た案件が多い
 
 *私たちの考え: 委託であれば、FDE になる。* 外で作って納める委託は、成り立たない。
 
+ただし、FDE は高い。Fortune によると、給与は 18 万 8,000 ドルを超え、Anthropic では一部の職が 40 万ドルに届く。この額を出せる組織は、ごく一部である。
+
+また、FDE は、客のチームの中と、業者の製品を作るチームの間を行き来する。元: 上の The Pragmatic Engineer の記事。*私たちの考え: FDE にすると、組織の中の情報を、業者の側に持って行かれる。* だから、中の人が、自分で AI とやる。
+
 == 自分で、AI とやる
 
 ここは、私たちの考えである。
@@ -18588,6 +18592,10 @@ Under a quasi-mandate, the contractor does not promise completion. The customer 
 If you still contract it out, the contractor's engineers end up working inside the organization. This is the form called the FDE (Forward Deployed Engineer): an engineer who works inside the customer's organization, a role Palantir created in the early 2010s. AI companies such as OpenAI and Anthropic are also hiring for this role. Sources: https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers[The Pragmatic Engineer, August 12, 2025], https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/[Fortune, September 3, 2026]
 
 *Our view: if it is contracted out, it becomes FDE work.* Contracting in which the work is built outside and delivered does not hold.
+
+But FDEs are expensive. According to Fortune, the pay exceeds $188,000, and some roles at Anthropic reach $400,000. Only a small share of organizations can pay that.
+
+Also, an FDE alternates between being embedded with customer teams and the vendor's core product teams. Source: The Pragmatic Engineer article above. *Our view: with FDEs, the organization's inside information is carried off to the vendor's side.* So people inside do it themselves, with AI.
 
 == Do it yourself, with AI
 

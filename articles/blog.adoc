@@ -18350,7 +18350,7 @@ ifdef::lang-ja[]
 * *AI で速くなったのは、コードを書く所である。* 組織の中を調べて、人と人とで決める所は、速くならない。コードが安くなったので、仕事の大半は、こちらになる。
 * *似た案件がある開発は、前の型をどう直すかを検討すればよい。* 通常の業務システムの多くは、これである。型があるから、多重下請けが成り立ち、見積もりが出来た。
 * *本当の新規の開発は、作る側がすべてを分からないと、設計が出来ない。* 何十億円、何百億円とかかり、途中で止まる事も多い。多重下請けは崩れ、委託では見積もりが出来ない。
-* *調べて決める事は、委託では出来ない。* 外の人は、組織の業務と中の人を知らない。判決も、そう述べている。業者に AI を使えと言っても、請負には出来ず、準委任にしかならない。自分で、AI とやるしかない。
+* *調べて決める事は、委託では出来ない。* 外の人は、組織の業務と中の人を知らない。判決も、そう述べている。業者に AI を使えと言っても、請負には出来ず、準委任にしかならない。委託できる物は、ほとんど無くなる。自分で、AI とやるしかない。
 
 == 攻撃への対応で分かった事
 
@@ -18438,6 +18438,13 @@ SIer が要件定義や調整を仕事に出来たのは、似た案件が多い
 
 ここは、私たちの考えである。
 
+*委託できる物は、ほとんど無くなる。*
+
+* 似た案件は、型が知られている。コードも安くなった。OSS と AI で、自分で作れる。link:/ai-native-software/customer-codev/[1-05] に書いた、汎用は OSS で、という事である。
+* 本当の新規は、見積もれないので、委託できない。
+
+そのうえで、次の事が言える。
+
 * *AI に回せる量は、書かれている情報の量で決まる。* 機械の一覧、担当、設定、つながりがファイルで残っていれば、調べる事の多くは、AI が出来る。link:/ai-native-software/structure-knowledge/[2-15] に書いた、社内情報を整える事である。
 * *本当の新規でも、手が届く。* コードが安くなったので、作って、見せて、直す事が安くなった。要件を、文書で先に決め切らなくてよい。試作を見ながら、中の人と決めていける。
 * *人と人とで決める事は、残る。* 情報を整えても、残る。中の人がする。
@@ -18487,7 +18494,7 @@ Outside pages were opened and checked on December 7, 2026.
 * *What AI has made faster is writing code.* Finding out inside an organization and deciding between people has not become faster. Because code has become cheap, most of the work is now the second kind.
 * *When a similar project exists, you only need to work out how to change the earlier pattern.* Most ordinary business systems are like this. The pattern is what made multi-layer subcontracting and estimates possible.
 * *A truly new system cannot be designed until the builders understand everything.* It costs billions of yen or more, and often stops partway. Multi-layer subcontracting breaks down, and a contract cannot be estimated.
-* *Finding out and deciding cannot be contracted out.* Outsiders do not know the organization's work or its people. Court rulings say so too. Telling a contractor to use AI does not make a fixed-result contract possible; only a quasi-mandate is. You do it yourself, with AI.
+* *Finding out and deciding cannot be contracted out.* Outsiders do not know the organization's work or its people. Court rulings say so too. Telling a contractor to use AI does not make a fixed-result contract possible; only a quasi-mandate is. Almost nothing will be left to contract out. You do it yourself, with AI.
 
 == What responding to attacks showed
 
@@ -18574,6 +18581,13 @@ Under a quasi-mandate, the contractor does not promise completion. The customer 
 == Do it yourself, with AI
 
 This is our view.
+
+*Almost nothing will be left to contract out.*
+
+* For similar projects, the pattern is known, and code has become cheap. You can build them yourself with OSS and AI. This is the "the generic on OSS" of link:/en/ai-native-software/customer-codev/[1-05].
+* Truly new systems cannot be estimated, so they cannot be contracted out.
+
+On that basis, the following holds.
 
 * *How much can go to AI depends on how much is written down.* If the list of machines, who is in charge, settings, and connections are kept as files, AI can do much of the finding out. This is putting company information in order, as in link:/en/ai-native-software/structure-knowledge/[2-15].
 * *Even truly new systems come within reach.* Because code is cheap, building, showing, and fixing have become cheap. Requirements need not be fixed in documents first. You can decide with the people inside while looking at a prototype.

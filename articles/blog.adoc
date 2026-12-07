@@ -18902,7 +18902,7 @@ seed は、小さく、作る人も使う人も、私たちの近くにいる。
 
 ここは、私たちの考えである。
 
-連載は、コードを書く速さの変化から組み立てた。人に残る仕事を、判断という小さな物として数え、それにかかる時間を数えなかった。seed を作り終えた後に、それが見えた。
+連載は、コードを書く速さの変化から組み立てた。人に残る仕事を、判断という小さな物として数え、それにかかる時間を数えなかった。seed を作り終えた後に、それが見えた。*実際に作ってみないと、分からない。*
 
 == 連載で直す所
 
@@ -18965,7 +18965,7 @@ seed is small, and the people who build it and use it are close to us. Even so, 
 
 This is our view.
 
-The series was built from the change in how fast code is written. It counted the work left to people as something small called judgment, and did not count the time it takes. That became visible after seed was built.
+The series was built from the change in how fast code is written. It counted the work left to people as something small called judgment, and did not count the time it takes. That became visible after seed was built. *You cannot know until you actually build it.*
 
 == What we will fix in the series
 

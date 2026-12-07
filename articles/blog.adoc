@@ -18662,3 +18662,188 @@ Outside pages were opened and checked on December 7, 2026. Note the following.
 * US Army, "U.S. Army Awards Enterprise Service Agreement to Enhance Military Readiness and Drive Operational Efficiency" (July 31, 2025) https://www.army.mil/article/287506/
 * Fortune, "One of the fastest-growing jobs in Silicon Valley sends engineers straight to customers' offices to get AI up and running" (September 3, 2026) https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/
 endif::[]
+
+// ===== article: 059-fde-and-rebuilding =====
+---
+slug: fde-and-rebuilding
+title.ja: FDE は急増する。でも、自分で作り直せばいい
+title.en: FDEs Are Surging. But You Can Rebuild It Yourself
+subtitle.ja: IT 企業が高い利益を上げられる所は、FDE しか残らない。FDE が作ると、分かった事と著作権が業者の側に残り、運用もやめられない。でも、コードは安くなった。中の人が AI と作り直せばいいだけである。長期的には、FDE も無くなっていく
+subtitle.en: The only place left where IT companies can earn high profits is FDE work. When FDEs build it, what was learned and the copyright stay with the vendor, and you cannot stop even in operation. But code has become cheap. People inside only need to rebuild it with AI. In the long run, FDEs will fade too
+date: 2026.12.07
+description.ja: FDE(Forward Deployed Engineer)は、客の組織の中に入って働く技術者である。FDE の求人は、2026 年 1〜8 月に前の年より 1,000% を超えて増えた。中に人がいない組織が急ぐ物は、FDE でやるしかない。ただ、FDE が作ると、分かった事と著作権が業者の側に残る。著作権法の条文から、なぜ運用もやめられないのか、なぜ作り直せば済むのかを書く。
+description.en: An FDE (Forward Deployed Engineer) is an engineer who works inside the customer's organization. FDE job postings rose more than 1,000% in January–August 2026 over the year before. An organization with no one inside that needs something done fast has only FDEs to turn to. But when FDEs build it, what was learned and the copyright stay with the vendor. From the text of Japan's Copyright Act, we explain why you cannot stop even in operation, and why rebuilding is enough.
+label: Blog
+category.ja: 構造分析ノート
+category.en: Structural Analysis Notes
+---
+ifdef::lang-ja[]
+= FDE は急増する。でも、自分で作り直せばいい
+
+link:/blog/code-fast-deciding-slow/[ブログ 058] に、組織の中を調べて決める事は、委託では出来ない、と書いた。それでも委託するなら、業者の技術者が組織の中に入る、FDE という形になる。この記事は、その続きである。
+
+外の頁は、2026 年 12 月 7 日に開いて確かめた。
+
+== 結論
+
+* *IT 企業が高い利益を上げられる所は、FDE しか残らない。* 短期的には、FDE は急増する。中に人がいない組織が急ぐ物は、FDE でやるしかない。
+* *FDE が作ると、分かった事と著作権が、業者の側に残る。* 運用に入っても、やめられない。高い費用が続く。ここが、もめる所である。
+* *でも、自分で作り直せばいいだけである。* コードは安くなった。作り直したコードに、前の業者の著作権は及ばない。
+* *長期的には、コードの価値が無くなるので、FDE も無くなっていく。* 安定するまでには、数年かかる。残るのは、中の人が調べる事である。
+
+== FDE とは
+
+FDE(Forward Deployed Engineer)は、客の組織の中に入って働く技術者である。客のチームの中と、自分の会社の製品を作るチームの間を行き来する。Palantir が 2010 年代の初めに作った役割である。元: https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers[The Pragmatic Engineer(2025 年 8 月 12 日)]
+
+Palantir の FDE が、自社の基盤と人で客を固定する仕組みは、連載の link:/ai-native-software/lockin/[3-05 ロックイン問題] に書いた。
+
+== 短期的には、FDE は急増する
+
+Fortune は、Lightcast のデータとして、次の事を伝えている。元: https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/[Fortune(2026 年 9 月 3 日)]
+
+* FDE の求人は、2026 年 1〜8 月に、前の年の同じ時期より 1,000% を超えて増えた。
+* 2023 年と比べると、4,600% を超えて増えた。
+* 技術職の求人全体は、前の年より 13% の増加だった。
+* Microsoft、Meta、Google、OpenAI、Anthropic が、FDE を募集している。
+* 給与は 18 万 8,000 ドルを超え、Anthropic では一部の職が 40 万ドルに届く。
+
+ここからは、私たちの考えである。設計も、コードを書くのも、AI がするようになった(link:/ai-native-software/coder-end/[1-03])。IT 企業が高い利益を上げられる所は、FDE しか残らない。業者にとって、良い儲けになる。
+
+中に人がいない組織が、急ぐ物をやるなら、今は FDE しか手が無い。中の人を育てるには、時間がかかる。AI は、調べる事のすべては出来ない。書かれていない事は、人が聞いて回り、現場を見て、初めて分かる。
+
+== FDE が作ると、業者の側に残る
+
+FDE が調べて、システムを作ると、2 つの物が業者の側に残る。
+
+* *分かった事。* 調べた FDE と、業者の側に残る。
+* *著作権。* 著作物を作った者が著作者で、著作者が著作権を持つ(著作権法 第 2 条第 1 項第 2 号、第 17 条第 1 項)。会社の発意で、社員が仕事で作ったプログラムの著作者は、別の定めが無い限り、その会社である(第 15 条第 2 項)。だから、業者の社員が作ったプログラムの著作権は、契約で移さない限り、業者にある。元: https://laws.e-gov.go.jp/law/345AC0000000048[著作権法(e-Gov 法令検索)]
+
+契約で「著作権を移す」と書いても、もめる。作り変える権利(第 27 条)と、作り変えた物を使う権利(第 28 条)を、移す物としてはっきり書いていないと、この 2 つは、移した側に残ったと推定される(第 61 条第 2 項)。
+
+*運用に入っても、やめられない。* 直す、変える、障害に応じる。そのたびに、分かった事と、作り変える権利が要る。どちらも業者の側にある。だから、運用も業者に頼み、高い費用を払い続ける。*ここが、もめる所である。* ここは、私たちの考えである。
+
+== 自分で作り直せばいいだけ
+
+コードは安くなった。中の人が、AI と、自分で作り直せばいい。
+
+* *前の業者の著作権は、及ばない。* プログラムの著作権は、プログラム言語、規約、解法には及ばない(第 10 条第 3 項)。守られるのは、書かれたコードそのものである。前の業者のコードを写さず、自分の側で決めた仕様から、AI に書かせる。
+* *データは、初めから組織の物である。*
+* *作り直した物は、組織の物になる。* 社員が仕事で作ったプログラムの著作者は、組織である(第 15 条第 2 項)。直すのも、誰に頼むのも、組織が決める。
+
+*私たちの考え: 急ぐ物は FDE でやり、そのあいだに中の人を置き、自分で作り直す。*
+
+== 長期的には、FDE も無くなっていく
+
+ここは、私たちの考えである。
+
+FDE で業者が儲かるのは、コードを業者が持っているからである。コードの価値が無くなれば、この縛りは効かない。客は、作り直せばいい。だから、FDE も無くなっていく。
+
+安定するまでには、数年かかる。そのあいだは、FDE と、自分で作り直す事が並ぶ。
+
+*残るのは、中の人が調べる事である。* AI は、調べる事のすべては出来ないので、この仕事は無くならない。ただし、それは FDE の仕事ではなく、中の人の仕事である。
+
+== 確かめた日と、変わる所
+
+外の頁は、2026 年 12 月 7 日に開いて確かめた。次の所に、気を付けてほしい。
+
+* *FDE の求人の数は、Fortune が伝えた Lightcast のデータである。* 求人の数で、働いている人の数ではない。
+* *著作権の扱いは、契約で変わる。* 条文は、e-Gov 法令検索で確かめた。個々の契約は、契約書と、法律の専門家に確かめてほしい。
+
+== 関連
+
+* link:/blog/code-fast-deciding-slow/[コードは速くなった。調べて決める事は、速くならない] ── この記事の前の話
+* link:/ai-native-software/coder-end/[1-03 ソフトウェアエンジニアの仕事を AI がするようになる]
+* link:/ai-native-software/lockin/[3-05 ロックイン問題] ── Palantir の FDE を典型例として
+* link:/ai-native-software/hiring-builders/[3-06 各社がビルダーを雇用する時代]
+
+== 参考
+
+* The Pragmatic Engineer「What are Forward Deployed Engineers, and why are they so in demand?」(2025 年 8 月 12 日) https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers
+* Fortune「One of the fastest-growing jobs in Silicon Valley sends engineers straight to customers' offices to get AI up and running」(2026 年 9 月 3 日) https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/
+* 著作権法(e-Gov 法令検索) https://laws.e-gov.go.jp/law/345AC0000000048
+endif::[]
+ifdef::lang-en[]
+= FDEs Are Surging. But You Can Rebuild It Yourself
+
+link:/en/blog/code-fast-deciding-slow/[Blog 058] said that finding out and deciding inside an organization cannot be contracted out. If you contract it out anyway, it takes the form called FDE, where the vendor's engineers work inside the organization. This article continues from there.
+
+Outside pages were opened and checked on December 7, 2026.
+
+== Conclusion
+
+* *The only place left where IT companies can earn high profits is FDE work.* In the short run, FDEs surge. An organization with no one inside that needs something done fast has only FDEs to turn to.
+* *When FDEs build it, what was learned and the copyright stay with the vendor.* Even once it is in operation, you cannot stop. High costs continue. This is where disputes arise.
+* *But you only need to rebuild it yourself.* Code has become cheap. The earlier vendor's copyright does not reach rebuilt code.
+* *In the long run, code loses its value, so FDEs fade too.* It will take several years to settle. What remains is people inside finding things out.
+
+== What an FDE is
+
+An FDE (Forward Deployed Engineer) is an engineer who works inside the customer's organization, alternating between being embedded with customer teams and their own company's product teams. Palantir created the role in the early 2010s. Source: https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers[The Pragmatic Engineer, August 12, 2025]
+
+How Palantir's FDEs anchor customers with its own platform and people is covered in link:/en/ai-native-software/lockin/[3-05 The Lock-In Problem] of the series.
+
+== In the short run, FDEs surge
+
+Fortune reports the following, from Lightcast data. Source: https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/[Fortune, September 3, 2026]
+
+* FDE job postings rose more than 1,000% in January–August 2026 over the same period the year before.
+* Compared with 2023, they rose more than 4,600%.
+* Tech job postings overall rose 13% year over year.
+* Microsoft, Meta, Google, OpenAI, and Anthropic all have FDE openings.
+* Pay exceeds $188,000, and some roles at Anthropic reach $400,000.
+
+From here on is our view. AI now does both the design and the coding (link:/en/ai-native-software/coder-end/[1-03]). The only place left where IT companies can earn high profits is FDE work. It is good money for the vendor.
+
+If an organization with no one inside needs something done fast, FDEs are the only option for now. Growing people inside takes time. AI cannot do all of the finding out. What is not written down becomes known only when people go around asking and look at the site.
+
+== When FDEs build it, it stays with the vendor
+
+When FDEs investigate and build a system, two things stay with the vendor.
+
+* *What was learned.* It stays with the FDEs who investigated, and with the vendor.
+* *The copyright.* The one who creates a work is its author, and the author holds the copyright (Copyright Act, Article 2(1)(ii), Article 17(1)). The author of a program made by employees in the course of their duties on the company's initiative is the company, unless otherwise stipulated (Article 15(2)). So copyright in programs made by the vendor's employees belongs to the vendor unless a contract transfers it. Source: https://laws.e-gov.go.jp/law/345AC0000000048[Copyright Act of Japan (e-Gov, Japanese)]
+
+Even writing "the copyright is transferred" in the contract leads to disputes. Unless the right to adapt the work (Article 27) and the right to use the adapted work (Article 28) are specifically listed as transferred, those two are presumed to remain with the transferor (Article 61(2)).
+
+*Even once it is in operation, you cannot stop.* Fixing, changing, responding to failures: each time, you need what was learned and the right to adapt. Both are on the vendor's side. So operation also goes to the vendor, and you keep paying high costs. *This is where disputes arise.* This part is our view.
+
+== You only need to rebuild it yourself
+
+Code has become cheap. People inside can rebuild it themselves, with AI.
+
+* *The earlier vendor's copyright does not reach it.* Copyright in a program does not extend to the programming language, rules, or algorithms used (Article 10(3)). What is protected is the written code itself. Do not copy the earlier vendor's code; have AI write from a specification decided on your side.
+* *The data has belonged to the organization from the start.*
+* *What is rebuilt belongs to the organization.* The author of a program made by employees in the course of their duties is the organization (Article 15(2)). The organization decides who fixes it and whom to ask.
+
+*Our view: do what is urgent with FDEs, place people inside in the meantime, and rebuild it yourself.*
+
+== In the long run, FDEs fade too
+
+This is our view.
+
+Vendors profit from FDEs because the vendor holds the code. Once code loses its value, that hold no longer works. The customer can just rebuild. So FDEs fade too.
+
+It will take several years to settle. In the meantime, FDEs and rebuilding yourself will run side by side.
+
+*What remains is people inside finding things out.* AI cannot do all of the finding out, so this work does not go away. But it is the work of people inside, not of FDEs.
+
+== What was checked, and what will change
+
+Outside pages were opened and checked on December 7, 2026. Note the following.
+
+* *The FDE figures are Lightcast data as reported by Fortune.* They count job postings, not people employed.
+* *How copyright is handled depends on the contract.* The articles were checked on e-Gov. For any particular contract, check the contract itself with a legal professional.
+
+== Related
+
+* link:/en/blog/code-fast-deciding-slow/[Code Got Faster. Finding Out and Deciding Did Not] — the story before this one
+* link:/en/ai-native-software/coder-end/[1-03 AI Now Does the Software Engineer's Work]
+* link:/en/ai-native-software/lockin/[3-05 The Lock-In Problem] — with Palantir's FDE as the archetype
+* link:/en/ai-native-software/hiring-builders/[3-06 Companies Hire Builders]
+
+== References
+
+* The Pragmatic Engineer, "What are Forward Deployed Engineers, and why are they so in demand?" (August 12, 2025) https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers
+* Fortune, "One of the fastest-growing jobs in Silicon Valley sends engineers straight to customers' offices to get AI up and running" (September 3, 2026) https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/
+* Copyright Act of Japan (e-Gov, Japanese) https://laws.e-gov.go.jp/law/345AC0000000048
+endif::[]

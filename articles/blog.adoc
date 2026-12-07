@@ -18442,6 +18442,7 @@ SIer が要件定義や調整を仕事に出来たのは、似た案件が多い
 
 * 似た案件は、型が知られている。コードも安くなった。OSS と AI で、自分で作れる。link:/ai-native-software/customer-codev/[1-05] に書いた、汎用は OSS で、という事である。
 * 本当の新規は、見積もれないので、委託できない。
+* 設計も、コードを書くのも、AI がする。link:/ai-native-software/coder-end/[1-03] に書いた事である。調べて決める事は、中の人がする。委託の業者の仕事は、残らない。
 
 そのうえで、次の事が言える。
 
@@ -18586,6 +18587,7 @@ This is our view.
 
 * For similar projects, the pattern is known, and code has become cheap. You can build them yourself with OSS and AI. This is the "the generic on OSS" of link:/en/ai-native-software/customer-codev/[1-05].
 * Truly new systems cannot be estimated, so they cannot be contracted out.
+* AI does both the design and the coding, as written in link:/en/ai-native-software/coder-end/[1-03]. Finding out and deciding are done by people inside. No work is left for the contractor.
 
 On that basis, the following holds.
 

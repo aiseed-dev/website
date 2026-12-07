@@ -18348,8 +18348,8 @@ ifdef::lang-ja[]
 == 結論
 
 * *AI で速くなったのは、コードを書く所である。* 組織の中を調べて、人と人とで決める所は、速くならない。コードが安くなったので、仕事の大半は、こちらになる。
-* *似た案件がある開発は、前の型をどう直すかを検討すればよい。* 通常の業務システムの多くは、これである。
-* *本当の新規の開発は、作る側がすべてを分からないと、設計が出来ない。* 何十億円、何百億円とかかり、途中で止まる事も多い。
+* *似た案件がある開発は、前の型をどう直すかを検討すればよい。* 通常の業務システムの多くは、これである。型があるから、多重下請けが成り立った。
+* *本当の新規の開発は、作る側がすべてを分からないと、設計が出来ない。* 何十億円、何百億円とかかり、途中で止まる事も多い。多重下請けは崩れる。
 * *調べて決める事は、委託では出来ない。* 外の人は、組織の業務と中の人を知らない。判決も、そう述べている。自分で、AI とやるしかない。
 
 == 攻撃への対応で分かった事
@@ -18391,6 +18391,8 @@ SIer が要件定義や調整を仕事に出来たのは、似た案件が多い
 == 本当の新規は、すべてを分からないと設計が出来ない
 
 似た案件が無いと、作る側は、業務と組織のすべてを分からないと、設計が出来ない。調べる事も、決める事も、一から始まる。コードの量も多い。
+
+型が無いと、仕事を処理ごとに分けられない。前にした事のある下請けもいない。下の層は全体を知らないまま作り、上の層は下の層の作る物を確かめられない。*私たちの考え: 完全に新しいシステムでは、多重下請けは当然崩れる。*
 
 似た案件の無い、新しいシステムの費用を挙げる。
 
@@ -18474,8 +18476,8 @@ Outside pages were opened and checked on December 7, 2026.
 == Conclusion
 
 * *What AI has made faster is writing code.* Finding out inside an organization and deciding between people has not become faster. Because code has become cheap, most of the work is now the second kind.
-* *When a similar project exists, you only need to work out how to change the earlier pattern.* Most ordinary business systems are like this.
-* *A truly new system cannot be designed until the builders understand everything.* It costs billions of yen or more, and often stops partway.
+* *When a similar project exists, you only need to work out how to change the earlier pattern.* Most ordinary business systems are like this. The pattern is what made multi-layer subcontracting work.
+* *A truly new system cannot be designed until the builders understand everything.* It costs billions of yen or more, and often stops partway. Multi-layer subcontracting breaks down.
 * *Finding out and deciding cannot be contracted out.* Outsiders do not know the organization's work or its people. Court rulings say so too. You do it yourself, with AI.
 
 == What responding to attacks showed
@@ -18517,6 +18519,8 @@ Source: https://softic.or.jp/seminar/150930/H25.9.26%20hc.pdf[Tokyo High Court r
 == A truly new system cannot be designed without understanding everything
 
 Without a similar project, the builders cannot design until they understand all of the work and the organization. Finding out and deciding both start from zero. There is also more code.
+
+Without a pattern, the work cannot be split by process. There is no subcontractor that has done it before. The lower layers build without knowing the whole, and the upper layers cannot check what the lower layers build. *Our view: for a completely new system, multi-layer subcontracting naturally breaks down.*
 
 Here are the costs of new systems with no similar predecessor.
 

@@ -18440,6 +18440,8 @@ SIer が要件定義や調整を仕事に出来たのは、似た案件が多い
 
 ただし、FDE は、すごく高く付く。Fortune によると、FDE の給与は 18 万 8,000 ドルを超え、Anthropic では一部の職が 40 万ドルに届く。私たちの考え: 客が払うのは、この給与に、業者の取り分を足した額である。しかも FDE は、一つの組織に張り付き、その組織のすべてを分かるまで働く。この額を出せる組織は、ごく一部である。
 
+*運用に入っても、やめられない。* 組織のすべてを分かっているのは FDE の側で、中には分かる人がいないからである。払い続ける事になる。ここは、私たちの考えである。link:/ai-native-software/lockin/[3-05] に書いたロックインと同じ形である。
+
 その一部に、米国政府の一部が入るかもしれない。米陸軍は 2025 年 7 月 31 日、FDE の形を作った Palantir と、10 年で最大 100 億ドルの契約を結んだ。ただし、100 億ドルは上限で、使うと約束した額ではない。元: https://www.army.mil/article/287506/[米陸軍(2025 年 7 月 31 日)]。*私たちの考え: 米国政府の一部では、FDE をするかもしれない。*
 
 また、FDE は、客のチームの中と、業者の製品を作るチームの間を行き来する。元: 上の The Pragmatic Engineer の記事。*私たちの考え: FDE にすると、組織の中の情報を、業者の側に持って行かれる。*
@@ -18599,6 +18601,8 @@ If you still contract it out, the contractor's engineers end up working inside t
 *Our view: if it is contracted out, it becomes FDE work.* Contracting in which the work is built outside and delivered does not hold.
 
 But FDEs end up very expensive. According to Fortune, FDE pay exceeds $188,000, and some roles at Anthropic reach $400,000. Our view: what the customer pays is this pay plus the vendor's share. And an FDE stays with one organization and works until they understand all of it. Only a small share of organizations can pay that.
+
+*Even once it is in operation, you cannot stop.* The one who understands the whole organization is on the FDE's side, and there is no one inside who does. You keep paying. This part is our view. It is the same shape as the lock-in in link:/en/ai-native-software/lockin/[3-05].
 
 Parts of the US government may be in that share. On July 31, 2025, the US Army signed an agreement with Palantir, the company that created the FDE form, worth up to $10 billion over ten years. The $10 billion is a ceiling, not an amount committed to be spent. Source: https://www.army.mil/article/287506/[US Army, July 31, 2025]. *Our view: parts of the US government may well use FDEs.*
 

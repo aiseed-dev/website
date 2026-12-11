@@ -18874,6 +18874,8 @@ ifdef::lang-ja[]
 * *確かめる事は、続いている。* 検査で 69 件が見つかり、11 月 27 日の時点で 41 件を直して確かめた。検査したのも、直したのも、ほとんど AI である。人は、決める所を受け持った。元: link:/blog/mythos-inspection-seed/[ブログ 057]
 * *書けない事は、委託できない。* 自然農法の畑は、一枚ずつ違い、表に書けない。言葉にできないので、委託できない。元: link:/blog/one-week-cannot-see/[ブログ 051]
 
+seed を運用しようとして見えた、運用する側の 6 つの課題は、Qiita に書いた。元: https://qiita.com/yniji/items/3bce6f66aad50635aa89[Qiita「Claude Code で作ったアプリを、運用しようとして分かった事 ──「天才たちの国」の外側の 6 つの課題」(2026 年 12 月 7 日)]
+
 seed は、小さく、作る人も使う人も、私たちの近くにいる。それでも、作った後の、守る、確かめる、決める事は、速くならなかった。*組織では、調べる相手が多く、書かれていない事が多い。この差は、もっと大きくなる。* ここは、私たちの考えである。
 
 == 結論
@@ -18921,6 +18923,7 @@ seed は、小さく、作る人も使う人も、私たちの近くにいる。
 
 * link:/blog/one-week-cannot-see/[一週間では見えないもの] ── seed を作った、Claude のハッカソン
 * link:/blog/mythos-inspection-seed/[Mythos で、検査が出来る] ── seed の検査
+* https://qiita.com/yniji/items/3bce6f66aad50635aa89[Qiita「Claude Code で作ったアプリを、運用しようとして分かった事 ──「天才たちの国」の外側の 6 つの課題」] ── seed を運用する側の 6 つの課題
 * link:/blog/code-fast-deciding-slow/[コードは速くなった。調べて決める事は、速くならない]
 * link:/blog/fde-and-rebuilding/[FDE は急増する。でも、自分で作り直せばいい]
 * link:/ai-native-software/[連載「AI ネイティブなソフトウェア開発」]
@@ -18936,6 +18939,8 @@ Building, running, and protecting our field-notes app seed showed that the serie
 * *Protecting had to be written alongside.* Alongside the guides for building, we wrote a 10-chapter guide for protecting the home PC and the server. Source: link:/en/ai-native-software/builder/[1-04]
 * *Checking goes on.* Inspections found 69 issues, and as of November 27, 41 had been fixed and confirmed. Almost all of the inspecting and fixing was done by AI. People handled the decisions. Source: link:/en/blog/mythos-inspection-seed/[blog 057]
 * *What cannot be written down cannot be contracted out.* Each natural-farming field is different and cannot be put in a table. Because it cannot be put into words, it cannot be contracted out. Source: link:/en/blog/one-week-cannot-see/[blog 051]
+
+The six problems on the operating side that came into view when we set out to run seed are written up on Qiita. Source: https://qiita.com/yniji/items/3bce6f66aad50635aa89[Qiita, "Claude Code で作ったアプリを、運用しようとして分かった事 ──「天才たちの国」の外側の 6 つの課題" (December 7, 2026, Japanese)]
 
 seed is small, and the people who build it and use it are close to us. Even so, protecting, checking, and deciding after it was built did not get faster. *In an organization, there are many people to find out from, and much is not written down. The gap grows larger.* This part is our view.
 
@@ -18984,6 +18989,7 @@ We will reread the other chapters along this line too. There is still much we do
 
 * link:/en/blog/one-week-cannot-see/[What One Week Cannot See] — the Claude hackathon where seed was built
 * link:/en/blog/mythos-inspection-seed/[Mythos Makes Inspection Possible] — inspecting seed
+* https://qiita.com/yniji/items/3bce6f66aad50635aa89[Qiita, "Claude Code で作ったアプリを、運用しようとして分かった事 ──「天才たちの国」の外側の 6 つの課題" (Japanese)] — six problems on the side that operates seed
 * link:/en/blog/code-fast-deciding-slow/[Code Got Faster. Finding Out and Deciding Did Not]
 * link:/en/blog/fde-and-rebuilding/[FDEs Are Surging. But You Can Rebuild It Yourself]
 * link:/en/ai-native-software/[The series "AI-Native Software Development"]

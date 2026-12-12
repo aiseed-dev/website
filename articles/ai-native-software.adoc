@@ -636,135 +636,145 @@ endif::[]
 slug: maintenance-shift
 number: 02
 part: 1
-title.ja: 保守フェーズの構造変化こそ本質
-title.en: Maintenance-Phase Shift Is the Real Story
-subtitle.ja: コーディングコスト低下は氷山の一角 ── AI が文脈を理解するから、コードでの保守そのものが要らなくなる
-subtitle.en: Cheaper coding is the tip of the iceberg — because AI understands context, maintaining at the code level stops being necessary
-description.ja: AI がコードを書くようになったことの最も見落とされやすい帰結は、コーディングの高速化ではない。保守フェーズそのものの構造変化だ。保守はソフトウェアの費用の 4〜8 割、平均 6 割を食う(Glass, IEEE Software, 2001)。AI が文脈を理解するから、コードでの保守そのものが要らなくなり、保守の単位はコードから設計・仕様・文脈に移る。最大の単一コストだったレガシーコードの読解は消える。マニュアルを読んで自分の現実に合わせられる人なら、開発も保守もできる。
-description.en: The most overlooked consequence of AI writing code is not faster coding. It is the structural shift of the maintenance phase itself. Maintenance eats 40 to 80 percent of software cost, 60 percent on average (Glass, IEEE Software, 2001). Because AI understands context, maintaining at the code level stops being necessary, and the unit of maintenance moves from code to design, spec, and context. The single largest cost, reading legacy code, evaporates. Anyone who can read a manual and fit it to their own reality can do development and maintenance.
+title.ja: 保守の単位は、コードから、書かれた仕様に移る
+title.en: The Unit of Maintenance Moves from Code to the Written Spec
+subtitle.ja: AI はコードを速く読む。けれども、なぜそう作ったかは、書かれていなければ、中の人に聞くしかない。書いてあれば、AI が作り直し、機械で確かめられる。古いコードは、並行稼働で突き合わせる
+subtitle.en: AI reads code fast. But why it was built that way, if it is not written down, can only be learned by asking the people inside. If it is written down, AI can rebuild it and machines can check it. Old code is compared by running old and new side by side
+description.ja: 保守は、ソフトウェアの費用の 4〜8 割、平均 6 割を占める(Glass, IEEE Software, 2001)。その大半は、既存のコードを読み解く事だった。コードを読む事は、AI に移る。書かれていない意図と経緯は、中の人に聞くしかなく、速くならない。古いコードは、新しい仕組みと並べて動かし、出力を突き合わせれば、何をしているかを機械で確かめられる。人に聞くのは、食い違った所だけになる。確かめた事を書かれた仕様として持てば、AI が作り直し、機械が確かめる。保守の単位は、コードから、書かれた仕様に移る。
+description.en: Maintenance takes 40 to 80 percent of software cost, 60 percent on average (Glass, IEEE Software, 2001). Most of it went to reading existing code. Reading code moves to AI. Intent and history that are not written down can only be learned by asking the people inside, and that does not get faster. Old code can be run side by side with a new system and their outputs compared, so what it does can be checked by machine. People are asked only about where the outputs differ. Hold what was checked as a written spec, and AI rebuilds and machines check. The unit of maintenance moves from code to the written spec.
 date: 2026.06.08
 label: Introduction 2
-title_html.ja: 保守の単位は、<br><span class="accent">コードから文脈</span>へ。
-title_html.en: The unit of maintenance moves<br>from <span class="accent">code to context</span>.
+title_html.ja: 保守の単位は、<br><span class="accent">コードから書かれた仕様</span>へ。
+title_html.en: The unit of maintenance moves<br>from <span class="accent">code to the written spec</span>.
 ---
 ifdef::lang-ja[]
-= 保守フェーズの構造変化こそ本質
+= 保守の単位は、コードから、書かれた仕様に移る
 
-*コーディングが速くなった話は、氷山の一角だ。水面下で起きているのは、保守フェーズそのものの構造変化である*。
+*AI がコードを書くようになって、最も大きく変わるのは、保守である*。
 
-1-01 で、AI が、答えを機械で確かめられる所で最上層に届いた事を据えた。
-コードを書く事も、その内にある。ここから最初に派生する
-帰結は、よく語られる「コーディングが速くなる」ではない。保守の構造が
-組み替わることだ。この章は、その組み替えを見る。
+link:/ai-native-software/coder-top/[1-01] で、AI が最上層に届いたのは、答えを
+機械で確かめられる所だと書いた。そして、書かれていない事は、機械で確かめられない。
+この二つが、保守の形を変える。
 
-ソフトウェアの一生で、コーディングは最初の数ヶ月にすぎない。残りの長い年月は
-保守だ。そして保守は、ソフトウェアの費用の *4〜8 割、平均して 6 割* を食う
+ソフトウェアの一生で、作る期間は最初の数か月にすぎない。残りの長い年月は保守で
+ある。保守は、ソフトウェアの費用の *4〜8 割、平均して 6 割* を占める
 (Robert L. Glass, "Frequently Forgotten Fundamental Facts about Software
-Engineering", IEEE Software 18(3), 2001)。四半世紀前に整理され、それより前から
-測られてきた事実である。
+Engineering", IEEE Software 18(3), 2001)。
 
-== いまの保守は、すべてがコードの周りで回っている
+== いまの保守は、コードの周りで回っている
 
-AI の話題でよく取り上げられるのは、コードが速く書けることだ。これは事実
-だが、氷山の一角でしかない。ソフトウェア開発の支配的コストは、書くことでは
-なく、書いた後にある。1980 年代から繰り返し測られてきたことだ。水面下に
-隠れている本体は、これだ。
+AI の話では、コードが速く書ける事が取り上げられる。けれども、費用の大半は、
+書いた後にある。保守の中身は、次のとおりである。
 
-* 既存コードの読解 ── 保守の中で最も支配的な活動
-* 既存の挙動を壊さずに直す
-* テストの追従 ── 後回しになる
-* ドキュメントの追従 ── 通常は乖離したまま
-* 仕様の暗黙化 ── 関係者がいなくなったら復元できない
-* 技術的負債の蓄積 ── 毎年ゆっくり、確実に
+* 既存のコードを読み解く ── 保守の中で最も大きい仕事
+* 既存の動きを壊さずに直す
+* 試験を合わせる ── 後回しになる
+* 文書を合わせる ── 普通は、ずれたままになる
+* 仕様が書かれないまま残る ── 関わった人がいなくなると、戻せない
+* 技術的負債が積み上がる ── 毎年、少しずつ
 
-旧来、保守の単位はコードだった。バグが出る。コードを読む。コードを直す。
-テストを書く。ドキュメントを直す。すべてがコードの周りで回る。中でも
-最大の単一コストは、*既存コードの読解*だ。
+これまで、保守の単位はコードだった。不具合が出る。コードを読む。コードを直す。
+試験を書く。文書を直す。すべてがコードの周りで回る。中でも最大の費用は、
+*既存のコードを読み解く事*である。
 
-ここには数字がある。Glass は、保守の中で支配的な活動は「既存の製品を理解する
-こと」であり、保守時間の約 3 割を占めると書いている(前掲)。実測もある。
-開発者 78 人の作業時間 3,148 時間を記録した調査では、作業時間の *約 6 割* が
-コードの理解に使われていた。しかも、経験の浅い開発者ほどその比率は高い
+数字がある。Glass は、保守の中で最も大きい仕事は「既存の製品を理解すること」で、
+保守の時間の約 3 割を占めると書いている(前掲)。実測もある。開発者 78 人の
+作業時間 3,148 時間を記録した調査では、作業時間の *約 6 割* が、コードを理解する
+事に使われていた。経験の浅い開発者ほど、その割合は高い
 (Xin Xia et al., "Measuring Program Comprehension: A Large-Scale Field Study
 with Professionals", IEEE Transactions on Software Engineering, 2018)。
 
-退職した前任者の意図ごと読み解く作業は、時間をかけても完全には復元できない。
-レガシーを触れないことが、システム全体の延命を強いてきた。書き換えコストの
-大半が、読解コストだったからだ。
+なぜ、すべてがコードの周りで回るのか。設計書が、現実に追いつかなかったからで
+ある。顧客は、細かい要望を言葉で伝えきれない。動く物を見て、初めて「ここは
+こうしたい」と気づく。作る側も、変更のたびに設計書を直すのは手間なので、
+設計書ではなくコードを直す。こうして設計書は古いまま残り、現実に合っている
+資料はコードだけになる。
 
-そもそも、なぜすべてがコードの周りで回るのか。設計書が、現実に追いつけな
-かったからだ。顧客は、細かい要望を言葉で SIer に伝えきれない。動くものを
-見て、初めて「ここはこうしたい」と気づく。SIer の側も、変更のたびに設計書を
-直すのは手間なので、設計書ではなくコードを直す。こうして設計書は更新され
-ないまま取り残され、現実に追いついている資料はコードだけになる。「コードを
-読むのが一次資料」という常識は、ここから生まれた。
-
-そして、この常識が「vibe coding」を生む。コードが一次資料なら、コードさえ
-書ければいい、という発想になる。動けばいい、出力さえ出れば正解だ、と。
-だが、これでは意味がない。設計も仕様も文脈も持たないコードは、たとえ動いても、
-何のために何をしているのかが分からない。書いた本人にも、次に読む者にも
-分からない。積み上がるのは、読めず、直せず、信頼できないコードの山だけだ。
-コードが書けること自体には、ほとんど価値がない。
+仕様の無いまま書いたコードは、動いても、何のために何をしているのかが分からない。
+書いた本人にも、次に読む人にも分からない。AI にコードを速く書かせても、仕様が
+無ければ、同じ事になる。
 
 ____
-「コーディングが速くなった」は、AI 化の入口の話だ。
-出口の話は、保守フェーズの構造そのものが変わることだ。
+保守の費用の大半は、書いた後に、コードを読み解く所にあった。
 ____
 
-== AI が文脈を理解するから、コードでの保守は要らなくなる
+== コードを読む事は AI に移る。書かれていない理由は、中の人に聞くしかない
 
-ここで 1-01 の一点が効いてくる。設計の核心は文脈の理解であり、AI はそこに
-達した。AI は、システム全体の文脈を読み解ける。構造も、意図も、経緯もだ。
+コードを読む事は、AI に移る。AI は、コードを速く読み、何をしているかを
+文書に書き起こせる。人が読む手引きと、AI が次に作る時に読む設計書である。
+人が手間を嫌って直さなかった設計書を、AI がコードから書き起こし、保つ。
 
-そして、理解した文脈を、AI は二つの形に書き起こせる。一つは、人間用の
-マニュアルだ。どう使い、どう運用するかを書く。もう一つは、機械用の設計書だ。
-構造と仕様を書く。AI 自身がコードを生成する拠り所になる。かつて、人間が
-面倒がって更新せず死なせた設計書を、AI が文脈から自動で書き、保つ。人間は
-マニュアルを読む。機械である AI は設計書を読んで、コードを生成し、再生成する。
+けれども、コードに書いてあるのは、何をしているかである。なぜそうしたのかは、
+書いていない事が多い。この処理は、誰がどんな時に使うのか。止めてよいのか。
+誰が決めたのか。これは、組織の中の人に聞かないと分からない。人に聞いて、
+人どうしで決める仕事は、AI で速くならない(link:/blog/code-fast-deciding-slow/[ブログ 058])。
 
-その設計書は、どこに住むのか。保守の単位が文脈に移るなら、文脈の置き場が、
-そのまま保守の基盤になる。答えは自立編で据える ── 原稿と同じく文字で持ち、
-課題ごとのフォルダーに置く(link:/ai-native-software/ai-pc/[2-02: 機械を役割で分ける]・
+== 古いコードの読み解きは、並行稼働で小さくなる
+
+古いコードを、一行ずつ読み解く必要は無い。*新しい仕組みを古い仕組みと並べて
+動かし、同じ入力で、出力を突き合わせる*。古い仕組みの出力が、そのまま答え
+合わせの元になる。古いコードが何をしているかは、機械で確かめられる。これは、
+1-01 で見た、答えを機械で確かめられる所である。
+
+新しい仕組みを作る費用は、AI で下がった。だから、二つを並べて動かす事も、
+前より軽くなった。人に聞くのは、出力が食い違った所だけになる。
+
+大事な処理を書き換える時に、古いコードと新しいコードを両方動かして、結果を比べる
+やり方は、前からある。GitHub は、リポジトリの権限の処理を書き換える時にこの形を
+使い、そのための道具を公開した。元: https://github.blog/engineering/engineering-principles/scientist/[GitHub「Scientist: Measure Twice, Cut Once」(2016 年 2 月 3 日)]、
+https://github.com/github/scientist[github/scientist]
+
+並べて動かす時は、次の事を決める。
+
+* *外に出る動きは、新しい側で止める。* メールの送信、支払い、発注は、古い側
+  だけが行う。上の道具も、データを変える処理には使わない、と書いている。
+* *まれな場合は、時間がたたないと出てこない。* 年度末、閏年、決算などである。
+  過去の入力を流し直して比べるか、一巡りする期間は並べて動かす。
+* *古い仕組みの誤りも、出力に出る。* 食い違いが出たら、どちらに合わせるかを、
+  人が決める。
+
+確かめた事は、書かれた仕様として残す。次の保守からは、その仕様が答え合わせの
+元になる。
+
+____
+古いコードの「なぜ」を、全部読み解かなくてよい。
+並べて動かし、食い違った所だけ、人に聞く。
+____
+
+== 保守の単位は、書かれた仕様になる
+
+ここから、保守の単位が変わる。書かれた仕様があれば、AI がコードを作り直し、
+仕様から作った試験で、機械が確かめる。人がコードを直すのではない。仕様を直し、
+AI に作り直させる。
+
+その仕様は、どこに置くか。原稿と同じく文字で持ち、課題ごとのフォルダーに置く
+(link:/ai-native-software/ai-pc/[2-02: 機械を役割で分ける]・
 link:/ai-native-software/documents/[2-07: 文書を取り戻す])。git は必須ではない。
 履歴が欲しくなったら足す(link:/ai-native-software/code/[2-06: コードを手元に])。
-文字なら、人も AI も同じものを読む。設計書が死ぬのは、文字でない形で、
-AI の読めない場所に置かれたときだ。
+文字なら、人も AI も同じ物を読む。仕様が古くなるのは、文字でない形で、AI が
+読めない所に置かれた時である。
 
 ここから、大きな帰結が一つ出る。*マニュアルを理解でき、それを現実に合わせ
 られる人なら、開発も保守もできる*。コードを書く必要はない。マニュアルを読んで、
-自分の現実にあわせればよい。コーディングの経験は、前提ではなくなる。
-
-ただし、*確かめることは、人が深く学ぶ*。テストを読み、何を、どの入力で、何を
-期待して確かめているかを言えること。鍵を作り直し、予備の機械に立て直し、記録から
-不審を見つけること。これは自分の手で実際に動かせなければならない。コードを書く
-技能は浅くてよいが、確かめる技能は浅くてはいけない。この点は、1-05 で「顧客自身が作る」
-として展開する。
-
-チェックの側も同じだ。設計書のレビューも、コードのセキュリティ監査も、
-AI が手伝える。攻撃の構造を組み立てられる力(1-01)は、裏返せば、弱点を
-見つけて塞ぐ力でもある。だが、AI の報告には、大げさな所も、無い物も混じる。
-攻撃に使われた AI も、見つけた物を大げさに言い、使えない資格情報を手に入れたと
-報告していた(Anthropic の報告、2025 年 11 月)。
-最後に確かめるのは人だ。レビューやセキュリティチェックを外注する理由は、もうない。
-確かめる技能は、自分の側に置く。委託その
-ものが成り立たなくなる構造は、転換編で扱う。
+自分の現実に合わせればよい。コーディングの経験は、前提ではなくなる。この点は、
+1-05 で「顧客自身が作る」として展開する。
 
 ```mermaid
 flowchart LR
-  subgraph Old["旧来の保守 ── コードが主戦場"]
+  subgraph Old["これまでの保守 ── コードが単位"]
     direction TB
-    OD["設計・仕様<br/>(放置・暗黙化)"]
-    OC["コード<br/>(人間が一行ずつ相手にする)"]
-    OT["テスト・ドキュメント<br/>(必ず遅れる)"]
-    OD -.->|追いつけず切れる| OC ==>|直したぶんだけ遅れる| OT
+    OD["設計・仕様<br/>(古いまま・書かれない)"]
+    OC["コード<br/>(人が一行ずつ読み解く)"]
+    OT["試験・文書<br/>(必ず遅れる)"]
+    OD -.->|追いつかず切れる| OC ==>|直した分だけ遅れる| OT
   end
 
-  subgraph New["AIネイティブな保守 ── 文脈が主戦場"]
+  subgraph New["これからの保守 ── 書かれた仕様が単位"]
     direction TB
-    ND["設計・仕様・文脈<br/>(やりたいことを AI に伝える<br/>── SIer に頼むのと同じ)"]
-    NC["コード<br/>(AIが文脈から生成)"]
-    NT["テスト・ドキュメント<br/>(AIが設計から同期)"]
-    ND ==>|生成の拠り所になる| NC ==>|同じ設計から作り直す| NT
+    NS["書かれた仕様<br/>(人が計画して書く・<br/>分からない所は中の人に聞く)"]
+    NC["コード<br/>(AI が仕様から作る)"]
+    NT["試験<br/>(仕様から作り、機械が確かめる)"]
+    NS ==>|作る元になる| NC ==>|同じ仕様で確かめる| NT
   end
 
   classDef good fill:#e8f5e9,stroke:#7a9a6d,color:#3a4d34
@@ -773,42 +783,57 @@ flowchart LR
   class Old bad
 ```
 
-____
-旧来の保守は、コードを相手にする作業だった。
-いまは、保守も開発も、AI と対話する作業に変わる。やりたいことを伝えれば、
-コードもテストもドキュメントも、AI が作り直す。
-____
+== 確かめるのは、人だけではない
 
-== 設計・仕様・文脈は、AI に渡す最初の仕様になる
+AI が作る量が増えると、確かめる物も増える。人が全部を確かめる事は出来ない
+(link:/blog/people-cannot-check-everything/[ブログ 061])。確かめる仕事は、こう分ける。
 
-保守の単位が設計・仕様・文脈に移るなら、書くべきものも決まる。何を使い、何を
+* *決まりは、人が作る。* 何を、どの入力で、何を期待して確かめるかである。
+* *決まりで確かめられる所は、コードにした試験で確かめる。*
+* *AI が作った物は、作った AI とは別の AI に確かめさせる。* AI の報告には、
+  大げさな所も、無い物も混じる。攻撃に使われた AI も、見つけた物を大げさに言い、
+  使えない資格情報を手に入れたと報告していた。元: https://www.anthropic.com/news/disrupting-AI-espionage[Anthropic(2025 年 11 月 13 日)]
+* *人は、抜き取って読み、上がってきた物を決める。*
+
+確かめる仕事を、外に出す理由は無い。何がどこで誰に使われているかは、組織の
+中の人にしか分からないからである(ブログ 058)。確かめる仕組みは、自分の側に
+置く。委託そのものが引き合わなくなる構造は、転換編で扱う。
+
+== 書かれた仕様は、AI に渡す最初の仕様になる
+
+保守の単位が書かれた仕様に移るなら、書くべき物も決まる。何を使い、何を
 使わないか。どこに置き、どこまでを自分で持つか。どこから先は借りるか。その
 決定を、文字で持つ。これが、*AI に渡す最初の仕様*になる。
 
-渡すのはコードではない。コードの書き方は AI が知っている。AI が知らないのは、
-この会社が何を選び、何を選ばなかったかだ。それだけが、人の側に残る。
+渡すのはコードではない。コードの書き方は、AI が知っている。AI が知らないのは、
+この会社が何を選び、何を選ばなかったかである。それを計画して書くのが、人の
+仕事である。
 
-この連載の自立編は、その形で書いてある。各章は手順の実演ではなく、決定の
-一覧だ。章をそのまま AI に渡せば、作り始められる。保守のときも同じ章に戻る。
-決定が変わったら、章ではなく決定を直し、AI に作り直させる。
+この連載の自立編は、その形で書いてある。各章は、手順の実演ではなく、決定の
+一覧である。章をそのまま AI に渡せば、作り始められる。保守の時も、同じ章に戻る。
+決定が変わったら、コードではなく決定を直し、AI に作り直させる。
 
 ____
-人が持つのは決定で、コードは生成物だ。
-だから保守は、コードを直す作業ではなく、決定を直す作業になる。
+人が持つのは決定で、コードは AI が作る物である。
+だから保守は、コードを直す仕事ではなく、決定を直す仕事になる。
 ____
 
 == まとめ
 
-コードでの保守が要らなくなり、現場で保守ができる。保守の単位は、コードから
-設計・仕様・文脈に移った。最大の単一コストだったレガシーコードの読解は、
-消える。
+* 保守は、ソフトウェアの費用の 4〜8 割を占め、その大半は、コードを読み解く事だった。
+* コードを読む事は、AI に移る。書かれていない理由は、中の人に聞くしかない。
+* 古いコードは、新しい仕組みと並べて動かし、出力を突き合わせて確かめる。人に
+  聞くのは、食い違った所だけになる。
+* 確かめた事を書かれた仕様として持てば、AI が作り直し、機械が確かめる。保守の
+  単位は、コードから、書かれた仕様に移る。
+* 確かめる決まりは人が作り、確かめるのは試験と別の AI である。
 
-この変化は、二つの問いを突きつける。個人としては、コードを書くこと自体を
-仕事の中心に置く役割、つまりコーダーはどうなるのか。組織としては、開発を
-請け負ってきた SIer は、まだ要るのか。
+この変化は、二つの問いを突きつける。個人としては、コードを書く事と構造を
+決める事を仕事にしてきた人、コーダーと SE の仕事はどうなるのか。組織としては、
+開発を請け負ってきた SIer に、まだ頼むのか。
 
-次の章では前者を扱う。コーダーという役割そのものの話だ。後者、SIer が
-不要になる構造は、転換編で扱う。
+次の章では前者を扱う。コーダーと SE の仕事が、AI に移る話である。後者、SIer への
+委託が引き合わなくなる構造は、転換編で扱う。
 
 '''
 
@@ -818,146 +843,134 @@ ____
 * link:/ai-native-software/coder-end/[1-03: ソフトウェアエンジニアの仕事を AI がするようになる]
 * link:/ai-native-software/builder/[1-04: ビルダーという役割]
 * link:/ai-native-software/python/[2-04: 処理を書く ── Python と Flet で、自分の道具を持つ]
+* link:/blog/code-fast-deciding-slow/[ブログ 058: コードは速くなった。調べて決める事は、速くならない]
 * link:/insights/enterprise-tax/[構造分析08: 企業ITの税を引く]
 endif::[]
 ifdef::lang-en[]
-= Maintenance-Phase Shift Is the Real Story
+= The Unit of Maintenance Moves from Code to the Written Spec
 
-*The story that coding got faster is the tip of the iceberg. What is happening below the waterline is a structural change in the maintenance phase itself*.
+*Of everything that changes now that AI writes code, maintenance changes the most*.
 
-1-01 established that AI has reached the top where answers can be checked by
-machine, and that writing code is inside that ground. The first consequence to derive
-from that is not the often-told "coding gets faster." It is that the
-structure of maintenance rearranges. This chapter looks at that
-rearrangement.
+link:/en/ai-native-software/coder-top/[1-01] said that AI has reached the top where answers can be
+checked by machine. And what is not written down cannot be checked by machine. These two points change
+the shape of maintenance.
 
-In the life of software, coding is only the first few months. The long
-remainder is maintenance. And maintenance eats *40 to 80 percent of software
-cost, 60 percent on average* (Robert L. Glass, "Frequently Forgotten
-Fundamental Facts about Software Engineering," IEEE Software 18(3), 2001). It
-was written up a quarter of a century ago, and measured before that.
+In the life of software, building takes only the first few months. The long years after are
+maintenance. Maintenance takes *40 to 80 percent of software cost, 60 percent on average* (Robert L.
+Glass, "Frequently Forgotten Fundamental Facts about Software Engineering," IEEE Software 18(3), 2001).
 
-== Maintenance today turns entirely around code
+== Maintenance today turns around code
 
-What gets talked about with AI is that code gets written faster. That is
-true, but it is only the tip of the iceberg. The dominant cost of software
-development is not in writing but in what comes after writing. It has been
-measured, again and again, since the 1980s. The body hidden below the surface
-is this.
+Talk about AI focuses on writing code faster. But most of the cost comes after the writing. Maintenance
+consists of the following.
 
-* Reading existing code — the dominant activity within maintenance
+* Reading and understanding existing code — the largest task in maintenance
 * Fixing without breaking existing behavior
-* Keeping tests in sync — gets deferred
-* Keeping docs in sync — usually left to drift
-* Spec going implicit — unrecoverable once the people are gone
-* Technical-debt accumulation — slowly and surely, every year
+* Keeping tests in step — it gets put off
+* Keeping documents in step — they usually stay out of date
+* Specs that are never written down — once the people involved leave, they cannot be recovered
+* Technical debt piling up — a little more every year
 
-Traditionally, the unit of maintenance was code. A bug appears. You read
-the code. You fix the code. You write the test. You fix the docs.
-Everything turns around code. The single largest cost among these is
-*reading existing code*.
+Until now, the unit of maintenance was code. A bug appears. Read the code. Fix the code. Write a test.
+Fix the documents. Everything turns around code. The largest cost of all is *reading and understanding
+existing code*.
 
-There are numbers here. Glass writes that the dominant activity within
-maintenance is "understanding the existing product," taking roughly 30 percent
-of maintenance time (cited above). There is a measurement, too. A field study
-that logged 3,148 working hours from 78 professional developers found that
-*about 60 percent* of that time went to comprehending code — and the less
-experienced the developer, the higher the share (Xin Xia et al., "Measuring
-Program Comprehension: A Large-Scale Field Study with Professionals," IEEE
-Transactions on Software Engineering, 2018).
+There are numbers. Glass writes that the largest task in maintenance is "understanding the existing
+product," taking about 30 percent of maintenance time (ibid.). There are measurements too. A study that
+recorded 3,148 hours of work by 78 developers found that *about 60 percent* of their time went to
+understanding code, and the less experienced the developer, the higher the share (Xin Xia et al.,
+"Measuring Program Comprehension: A Large-Scale Field Study with Professionals," IEEE Transactions on
+Software Engineering, 2018).
 
-Decoding a predecessor's intent along with their code is work that no amount of
-time fully recovers. Being unable to touch the legacy is what forced whole
-systems to be kept alive well past their time, because most of the cost of
-rewriting was the cost of reading.
+Why does everything turn around code? Because design documents could not keep up with reality.
+Customers cannot put every detailed wish into words. Only when they see something working do they
+realize, "I want this part to work like this." The builders, for their part, find it a chore to update
+the design documents at every change, so they fix the code instead. The design documents fall behind,
+and the only material that matches reality is the code.
 
-Why does everything turn around code in the first place? Because the
-design document could not keep up with reality. The customer cannot put
-every fine-grained request into words for the SIer. They only realize
-"this should be like that" once they see something running. And the SIer,
-for whom updating the design document on every change is a chore, fixes
-the code rather than the document. So the design document is left
-un-updated, and the only artifact that keeps up with reality is the code.
-The common sense that reading the code is the primary source was born
-right here.
-
-And this common sense breeds vibe coding. If code is the primary source,
-the mindset becomes: as long as you can write code, you are done. If it
-runs, if it produces output, it counts. But that is meaningless. Code with
-no design, no spec, and no context behind it leaves no one able to say
-what it does or why, even when it runs. Not the author, not the next
-reader. What piles up is a heap of code no one can read, fix, or trust.
-Being able to write code is, in itself, worth almost nothing.
+Code written without a spec may run, but no one can tell what it is doing or why. Not the person who
+wrote it, and not the next person to read it. Having AI write code faster changes nothing if there is no
+spec.
 
 ____
-"Coding got faster" is the story at the entrance to AI.
-The story at the exit is that the structure of the maintenance phase
-itself changes.
+Most of the cost of maintenance lay after the writing, in reading and understanding the code.
 ____
 
-== Because AI understands context, maintaining at the code level stops being necessary
+== Reading code moves to AI. Reasons that are not written down can only be learned from the people inside
 
-Here is where 1-01's point bites. The core of design is understanding
-context, and AI has reached it. AI can read the context of a whole system:
-its structure, its intent, and its history.
+Reading code moves to AI. AI reads code fast and can write down what it does: a guide for people to
+read, and a design document for AI to read the next time it builds. The design documents people did not
+bother to update, AI writes up from the code and keeps current.
 
-And the context it understands, AI can render into two forms. One is a
-manual for humans, covering how to use and operate the system. The other
-is a design document for machines, covering the structure and the spec.
-That document is what AI itself reads to generate code. The design
-document that humans, finding it tedious, stopped updating and let die is
-now written and kept by AI, from the context. Humans read the manual. The
-machine, the AI, reads the design document and generates and regenerates
-the code.
+But code records what is done. Why it was done that way is often not written anywhere. Who uses this
+step, and when? May it be stopped? Who decided it? Only the people inside the organization know. Asking
+people, and deciding between people, does not get faster with AI
+(link:/en/blog/code-fast-deciding-slow/[blog 058]).
 
-Where does that design document live? If the unit of maintenance moves to
-context, then where the context is kept becomes the foundation of maintenance
-itself. The Independence part settles it: hold it as text, like a manuscript,
-in one folder per task (link:/en/ai-native-software/ai-pc/[2-02: Give the AI
-a PC] and link:/en/ai-native-software/documents/[2-07: Take Documents
-Back]). Git is not required; add it when you want the history
-(link:/en/ai-native-software/code/[2-06: Bring Code In-House]). As text,
-humans and AI read the same thing. A design document dies when it is kept
-in a form that is not text, in a place the AI cannot read.
+== Running old and new side by side makes understanding old code a small job
 
-From here follows one large consequence. *Anyone who can understand the
-manual and fit it to their own reality can do both development and
-maintenance.* There is no need to write code. You read the manual and fit
-it to your own reality. A coding background stops being a prerequisite.
+There is no need to read old code line by line. *Run the new system side by side with the old one, give
+them the same input, and compare their outputs*. The old system's output becomes the answer to check
+against. What the old code does can be checked by machine. This is the ground from 1-01, where answers
+can be checked by machine.
 
-But *checking is something a person learns deeply.* Reading a test and being
-able to say what it checks, with which inputs, expecting what. Regenerating
-keys, rebuilding on the spare machine, spotting the suspicious in the logs.
-These you must be able to do with your own hands. The skill of writing code
-may stay shallow; the skill of checking may not. 1-05 develops this point as "the customer builds it
+AI has lowered the cost of building the new system, so running two side by side is lighter than before.
+People are asked only about the places where the outputs differ.
+
+Running old and new code together and comparing results when rewriting an important step is an
+established method. GitHub used it when rewriting the code that handles repository permissions, and
+published a tool for it. Sources: https://github.blog/engineering/engineering-principles/scientist/[GitHub, "Scientist: Measure Twice, Cut Once" (February 3, 2016)],
+https://github.com/github/scientist[github/scientist]
+
+When running side by side, decide the following.
+
+* *Stop actions that reach outside on the new side.* Sending mail, paying, ordering: only the old side
+  does them. The tool above also says it is not for code that changes data.
+* *Rare cases appear only with time.* Year-end, leap years, closing the books. Replay past inputs and
+  compare, or run side by side for one full cycle.
+* *The old system's errors show up in its output too.* When outputs differ, a person decides which one
+  to follow.
+
+Keep what was checked as a written spec. From the next round of maintenance, that spec is what the
+answers are checked against.
+
+____
+You do not have to work out every "why" in old code.
+Run old and new side by side, and ask people only where they differ.
+____
+
+== The unit of maintenance becomes the written spec
+
+From here, the unit of maintenance changes. With a written spec, AI rebuilds the code, and machines
+check it with tests made from the spec. People do not fix code. They fix the spec and have AI rebuild.
+
+Where does the spec live? Like any manuscript, hold it as text and put it in a folder for each piece of
+work (link:/en/ai-native-software/ai-pc/[2-02: Split the Machines by Role] and
+link:/en/ai-native-software/documents/[2-07: Take Documents Back]). git is not required. Add it when you
+want history (link:/en/ai-native-software/code/[2-06: Bring Code In-House]). As text, people and AI read
+the same thing. A spec goes stale when it is kept in a form that is not text, in a place AI cannot read.
+
+One large consequence follows. *Anyone who can understand a manual and fit it to their own reality can do
+development and maintenance*. There is no need to write code. Read the manual and fit it to your own
+reality. Coding experience is no longer a prerequisite. 1-05 develops this as "customers build for
 themselves."
-
-The checking side is the same. AI can help with reviewing the design
-document and auditing the code for security. The ability to assemble the
-structure of an attack (1-01) is, flipped over, the ability to find and close
-the weaknesses. But an AI's report can overstate, and can contain things that
-are not there. The AI used in an attack, too, overstated its findings and reported
-credentials that did not work (Anthropic's report, November 2025). A person does the final check. There is no longer a reason to
-outsource review or security checks. Keep the skill of checking on your own
-side. The structure by which commissioning itself stops holding is taken
-up in the Shift part.
 
 ```mermaid
 flowchart LR
-  subgraph Old["Old maintenance — code is the battleground"]
+  subgraph Old["Maintenance until now — code is the unit"]
     direction TB
-    OD["Design & spec<br/>(abandoned, gone implicit)"]
-    OC["Code<br/>(human takes it line by line)"]
-    OT["Tests & docs<br/>(always lag)"]
-    OD -.->|cannot keep up, link breaks| OC ==>|lags by every fix made| OT
+    OD["Design and spec<br/>(out of date, unwritten)"]
+    OC["Code<br/>(people read it line by line)"]
+    OT["Tests and documents<br/>(always behind)"]
+    OD -.->|cannot keep up, link breaks| OC ==>|fall behind with every fix| OT
   end
 
-  subgraph New["AI-native maintenance — context is the battleground"]
+  subgraph New["Maintenance from now — the written spec is the unit"]
     direction TB
-    ND["Design, spec, context<br/>(tell AI what you want<br/>— same as commissioning an SIer)"]
-    NC["Code<br/>(AI generates from context)"]
-    NT["Tests & docs<br/>(AI syncs from the design)"]
-    ND ==>|is what generation reads| NC ==>|rebuilt from the same design| NT
+    NS["Written spec<br/>(people plan and write it;<br/>ask the people inside what is unknown)"]
+    NC["Code<br/>(AI builds it from the spec)"]
+    NT["Tests<br/>(made from the spec, checked by machine)"]
+    NS ==>|the source to build from| NC ==>|checked against the same spec| NT
   end
 
   classDef good fill:#e8f5e9,stroke:#7a9a6d,color:#3a4d34
@@ -966,47 +979,59 @@ flowchart LR
   class Old bad
 ```
 
+== Checking is not done by people alone
+
+As AI makes more, there is more to check. People cannot check everything
+(link:/en/blog/people-cannot-check-everything/[blog 061]). Divide the checking work like this.
+
+* *People make the rules.* What to check, with what input, expecting what.
+* *Where rules can check, check with tests written as code.*
+* *Have an AI other than the one that made the work check what AI made.* AI reports contain exaggerations
+  and things that are not there. The AI used in an attack also overstated what it found and reported
+  obtaining credentials that did not work. Source: https://www.anthropic.com/news/disrupting-AI-espionage[Anthropic (November 13, 2025)]
+* *People read samples and decide what is raised to them.*
+
+There is no reason to send checking outside. What is used where, and by whom, is known only to the
+people inside the organization (blog 058). Keep the checking system on your own side. The structure in
+which outsourcing itself stops paying is taken up in the Shift part.
+
+== The written spec becomes the first spec you hand to an AI
+
+If the unit of maintenance moves to the written spec, what must be written is settled too. What to use
+and what not to use. Where it lives, and how much you hold yourself. Where borrowing begins. Hold those
+decisions as text. This becomes *the first spec you hand to an AI*.
+
+What you hand over is not code. AI already knows how to write code. What AI does not know is what this
+company chose and what it did not. Planning that and writing it down is people's work.
+
+The Independence part of this series is written in that form. Each chapter is not a walkthrough of
+steps but a list of decisions. Hand a chapter to an AI as it is, and building can begin. In maintenance,
+too, you come back to the same chapter. When a decision changes, fix the decision rather than the code,
+and have AI rebuild.
+
 ____
-Old maintenance was work done against code.
-Now, both maintenance and development become a dialogue with AI. Tell it
-what you want, and AI rebuilds the code, the tests, and the docs.
-____
-
-== Design, spec, and context become the first spec you hand to an AI
-
-If the unit of maintenance moves to design, spec, and context, then what you
-have to write is settled too. What you use, and what you do not. Where it goes,
-and how much of it you hold yourself. Where borrowing begins. Hold those
-decisions as text. That is the *first spec you hand to an AI*.
-
-What you hand over is not code. The AI already knows how to write code. What it
-does not know is what this company chose, and what it chose against. That part,
-and only that part, stays on the human side.
-
-The Independence part of this series is written in that shape. Each chapter is a
-list of decisions, not a demonstration of steps. Hand a chapter to an AI as it
-is and the work can start. Maintenance returns to the same chapter: when a
-decision changes, you change the decision rather than the code, and have the AI
-rebuild.
-
-____
-The human holds the decisions; the code is the output.
-So maintenance becomes the work of changing decisions, not of changing code.
+People hold the decisions; code is what AI makes.
+So maintenance is no longer fixing code. It is fixing decisions.
 ____
 
 == Summary
 
-Maintaining at the code level stops being necessary, and maintenance can
-be done on-site, by the field itself. The unit of maintenance has moved
-from code to design, spec, and context. The single largest cost, reading
-legacy code, evaporates.
+* Maintenance takes 40 to 80 percent of software cost, and most of it went to reading and understanding
+  code.
+* Reading code moves to AI. Reasons that are not written down can only be learned from the people
+  inside.
+* Old code is checked by running a new system side by side and comparing outputs. People are asked only
+  about where they differ.
+* Hold what was checked as a written spec, and AI rebuilds and machines check. The unit of maintenance
+  moves from code to the written spec.
+* People make the rules for checking; tests and another AI do the checking.
 
-This change presses two questions. For the individual: what happens to the
-role whose center is writing code itself, the coder? For the organization:
-is the SIer, which took on development, still needed?
+This shift raises two questions. For the individual: what becomes of the work of those whose job was to
+write code and to decide structure, the coder and the SE? For the organization: do we still hire the SIer
+that has taken on development?
 
-The next chapter takes up the former, the coder role itself. The latter,
-the SIer becoming unnecessary, is taken up in the Shift part.
+The next chapter takes up the former: the work of coders and SEs moving to AI. The latter, the structure
+in which outsourcing to the SIer stops paying, is taken up in the Shift part.
 
 '''
 
@@ -1016,6 +1041,7 @@ the SIer becoming unnecessary, is taken up in the Shift part.
 * link:/en/ai-native-software/coder-end/[1-03: AI Now Does the Software Engineer's Work]
 * link:/en/ai-native-software/builder/[1-04: The Builder Role]
 * link:/en/ai-native-software/python/[2-04: Write the Logic — Own Your Tools with Python and Flet]
+* link:/en/blog/code-fast-deciding-slow/[Blog 058: Code Got Faster. Finding Out and Deciding Did Not]
 * link:/en/insights/enterprise-tax/[Structural analysis 08: Subtracting the enterprise-IT tax]
 endif::[]
 // ===== article: 03-coder-end =====
@@ -1039,7 +1065,7 @@ ifdef::lang-ja[]
 
 *コードを書くコーダーという役割は、当然、立たなくなる。だがこの章の主題はその先だ。設計までするソフトウェアエンジニアの仕事も、AI がするようになる*。
 
-1-02 で、保守も開発も AI と対話する作業に変わることを見た。この章は、その
+1-02 で、保守の単位が、コードから書かれた仕様に移る事を見た。この章は、その
 裏面を扱う。役割の側の話だ。言っているのは「プログラマー全員が消える」では
 ない。「コーダーとソフトウェアエンジニアという役割定義が消える」だ。この
 区別が、この章の半分である。
@@ -1196,7 +1222,7 @@ ____
 == 関連記事
 
 * link:/ai-native-software/coder-top/[1-01: AI は、最難の数学や物理の問題を解く]
-* link:/ai-native-software/maintenance-shift/[1-02: 保守フェーズの構造変化こそ本質]
+* link:/ai-native-software/maintenance-shift/[1-02: 保守の単位は、コードから、書かれた仕様に移る]
 * link:/ai-native-software/builder/[1-04: ビルダーという役割]
 * link:/insights/enterprise-tax/[構造分析08: 企業ITの税を引く]
 * link:/insights/ai-and-individual/[構造分析12: AIと個人事業]
@@ -1206,8 +1232,8 @@ ifdef::lang-en[]
 
 *The coder, as a role, obviously stops holding. But the subject of this chapter is what lies beyond. AI now does the work of the software engineer who designs, too*.
 
-1-02 showed that both maintenance and development become work done in
-dialogue with AI. This chapter takes up the other face of that, the role
+1-02 showed that the unit of maintenance moves from code to the written
+spec. This chapter takes up the other face of that, the role
 itself. The claim is not "all programmers disappear." It is that the role
 definitions called coder and software engineer disappear. That
 distinction is half of the argument.
@@ -1381,7 +1407,7 @@ The next chapter defines that role: the builder.
 == Related articles
 
 * link:/en/ai-native-software/coder-top/[1-01: AI Solves the Hardest Problems in Mathematics and Physics]
-* link:/en/ai-native-software/maintenance-shift/[1-02: Maintenance-Phase Shift Is the Real Story]
+* link:/en/ai-native-software/maintenance-shift/[1-02: The Unit of Maintenance Moves from Code to the Written Spec]
 * link:/en/ai-native-software/builder/[1-04: The Builder Role]
 * link:/en/insights/enterprise-tax/[Structural analysis 08: Subtracting the enterprise-IT tax]
 * link:/en/insights/ai-and-individual/[Structural analysis 12: AI and the sole proprietor]
@@ -1561,7 +1587,7 @@ ____
 == 関連記事
 
 * link:/ai-native-software/coder-top/[1-01: AI は、最難の数学や物理の問題を解く]
-* link:/ai-native-software/maintenance-shift/[1-02: 保守フェーズの構造変化こそ本質]
+* link:/ai-native-software/maintenance-shift/[1-02: 保守の単位は、コードから、書かれた仕様に移る]
 * link:/ai-native-software/coder-end/[1-03: ソフトウェアエンジニアの仕事を AI がするようになる]
 * link:/insights/enterprise-tax/[構造分析08: 企業ITの税を引く]
 * link:/insights/ai-and-individual/[構造分析12: AIと個人事業]
@@ -1725,7 +1751,7 @@ The next chapter takes up the era in which customers themselves pair with AI and
 == Related articles
 
 * link:/en/ai-native-software/coder-top/[1-01: AI Solves the Hardest Problems in Mathematics and Physics]
-* link:/en/ai-native-software/maintenance-shift/[1-02: Maintenance-Phase Shift Is the Real Story]
+* link:/en/ai-native-software/maintenance-shift/[1-02: The Unit of Maintenance Moves from Code to the Written Spec]
 * link:/en/ai-native-software/coder-end/[1-03: AI Now Does the Software Engineer's Work]
 * link:/en/insights/enterprise-tax/[Structural analysis 08: Subtracting the enterprise-IT tax]
 * link:/en/insights/ai-and-individual/[Structural analysis 12: AI and the sole proprietor]
@@ -1849,7 +1875,7 @@ ____
 * *固有だけ AI と書く* ── コードを書くのは、土台を据えた後半になる
 * *AI にできないことは、SIer にもできない* ── 同じ AI を使っているからだ
 
-ここで導入編は終わる。AI が、答えを機械で確かめられる所で最上層に届き(1-01)、保守の単位が文脈に移り(1-02)、設計とコードの役割がビルダーに移り(1-03・1-04)、作る側に顧客自身が立つ(1-05)。残るのは、では実際に何をどう立てるのか、という問いだけだ。
+ここで導入編は終わる。AI が、答えを機械で確かめられる所で最上層に届き(1-01)、保守の単位が書かれた仕様に移り(1-02)、設計とコードの役割がビルダーに移り(1-03・1-04)、作る側に顧客自身が立つ(1-05)。残るのは、では実際に何をどう立てるのか、という問いだけだ。
 
 次章から自立編に入る。link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 全体像と対応表]で、これから立てるものの全体像と対応表を置く。そこから一章ずつ、機械・土台・認証・コード・文書・メール・会議・Web・API・図・電子工作・AI を自分の側に立てていく。
 
@@ -1969,7 +1995,7 @@ The customer builds the generic on OSS and the specific with AI.
 * *Only the specific gets written with AI* — writing code comes in the later half, once the foundation is laid
 * *What AI cannot do, the SIer cannot do either* — because they are using the same AI
 
-That ends the Introduction part. AI reached the top where answers can be checked by machine (1-01); the unit of maintenance moved to context (1-02); the roles of design and code moved to the builder (1-03, 1-04); and the customer now stands on the building side (1-05). What remains is only the question of what to actually stand up, and how.
+That ends the Introduction part. AI reached the top where answers can be checked by machine (1-01); the unit of maintenance moved to the written spec (1-02); the roles of design and code moved to the builder (1-03, 1-04); and the customer now stands on the building side (1-05). What remains is only the question of what to actually stand up, and how.
 
 The next chapter opens the Independence part. link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Whole Map] lays out the whole map and the replacement table, and from there, one chapter at a time, the machine, the data foundation, identity, code, documents, mail, meetings, web, APIs, diagrams, electronics, and AI all move to your own side.
 
@@ -18024,7 +18050,7 @@ ifdef::lang-ja[]
 これまでの各章の主張を、変化の順に並べ直す。
 
 * *AI が、答えを機械で確かめられる所で最上層に届く*(1-01)── 数学の最難問、月 3 千円
-* *保守の主戦場が設計に移る*(1-02)
+* *保守の単位が、書かれた仕様に移る*(1-02)
 * *コーダーという役割が消える*(1-03)
 * *ビルダーという新しい役割が出現する*(1-04)
 * *顧客自身がビルダーをやる*(1-05)── 9 割は内製、1 割だけ外注
@@ -18114,7 +18140,7 @@ ____
 定義をした人間にしかできない。
 
 AI が速くなったぶん、雑な要件定義の代償も速く、大量に積み上がる。動くが平凡なコード
-が膨大に生まれ、保守は崩壊する。1-02 で見た vibe coding と同じ失敗の形が、より速く、
+が膨大に生まれ、保守は崩壊する。1-02 で見た、仕様の無いまま書いたコードと同じ失敗の形が、より速く、
 より大量に出る。コーディングが安くなった世界では、要件定義がソフトウェアの差別化と
 寿命を決める。
 
@@ -18645,7 +18671,7 @@ they cascade.
 
 * *AI reaches the top where answers can be checked by machine* (1-01) — the hardest
   math problems, $20 a month
-* *The main battleground of maintenance moves to design* (1-02)
+* *The unit of maintenance moves to the written spec* (1-02)
 * *The role called "coder" goes away* (1-03)
 * *A new role, the builder, emerges* (1-04)
 * *Customers themselves become builders* (1-05) — nine-tenths in-house, only
@@ -18752,7 +18778,7 @@ human who wrote the requirements.
 
 The faster AI gets, the faster and the larger the cost of sloppy requirements
 piles up. A vast amount of code that runs but is ordinary gets produced, and
-maintenance collapses. It is the same failure shape as the vibe coding of 1-02,
+maintenance collapses. It is the same failure shape as the code written without a spec in 1-02,
 now faster and at greater volume. In a world where coding is cheap, requirements
 determine a software system's differentiation and its lifespan.
 

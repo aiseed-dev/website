@@ -21,7 +21,7 @@ The series subtitle: 「SIer に頼まない ── 自分で立てて、自分�
 
 | # | slug | title |
 |---|---|---|
-| 1-01 | `coder-top` | AI は、世界で最も難しいコーディング問題を解く |
+| 1-01 | `coder-top` | AI は、最難の数学や物理の問題を解く |
 | 1-02 | `maintenance-shift` | 保守フェーズの構造変化こそ本質 |
 | 1-03 | `coder-end` | ソフトウェアエンジニアの仕事を AI がするようになる |
 | 1-04 | `builder` | ビルダーという役割 |
@@ -59,7 +59,7 @@ Refer to chapters as `{part}-{number}` in prose. The article IDs inside the file
 
 **導入編**
 
-1. **1-01** AI has entered the top competitive-programming tier and can design (attack, design, verification are faces of one power), so it became the strongest SIer — callable for **$20 a month**. The base plan is enough for light use and running; the building period runs on Max (from $100 — breakdown in 2-02). The API is about ten times dearer for the same volume, computed in the text from list prices; do not use it.
+1. **1-01** (rewritten 2026-12-12) AI has solved the hardest problems in mathematics (IMO, Erdős, Jacobian, the Riemann hypothesis as ~17M lines of Lean, forced Navier–Stokes; abc still open) and pushed physics calculation. It reached the top **where answers can be checked by machine**; a proof is code, so writing code is the same ability (ICPC 2025, AtCoder 2026). The 17M lines were checked by several independent checkers, not people (blog 061). What is not written down cannot be checked, so investigating inside an organization does not get faster (blog 058). Reachable from $20 a month; the API costs 1.7–3.5× Max ($100) for the same volume, computed in the text from 2026-12-12 list prices — do not use it. Do not write "the strongest SIer", the Codeforces table, the attack/design/verification paragraph, or "people keep deciding/checking/responsibility".
 2. **1-02** The real shift is in maintenance (40–80 %, average 60 %, of software cost — Glass 2001; ~58 % of developer time goes to comprehension — Xia et al. 2018). The unit of maintenance moves from code to design, spec, and context — held as text in git — and *that* is the first spec you hand to an AI.
 3. **1-03** The coder's and the SE's work both move to AI, because writing code and deciding structure are one power, not two tiers. The role of designing-and-coding-yourself moves to the builder. Tools arrive fast once cheap (one million Casio Minis in ten months); the swap itself runs long.
 4. **1-04** The builder: plan (draft what to build and write it as the spec) → build with AI → check → integrate. Never reduce step 1 to "decide" — the builder makes the plan, not just the call on it. The SE solves narrowly closed problems; the builder handles open ones. Humans hold judgment because they have a **stake** and can **carry responsibility**. Its foundation is the liberal arts — three abilities sit in the medieval seven arts, four outside them in the modern liberal arts. Anthropic reported that 80 %+ of the code it merged in May 2026 was Claude-written (VentureBeat) — only that figure was verified; do not add the "90 %" or "single digits" claims.

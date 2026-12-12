@@ -9,191 +9,245 @@
 slug: coder-top
 number: 01
 part: 1
-title.ja: AI は、世界で最も難しいコーディング問題を解く
-title.en: AI Solves the World's Hardest Coding Problems
-subtitle.ja: Codeforces 2700 帯から設計まで ── AI は月 3 千円で呼べる「最強の SIer」になった
-subtitle.en: From the Codeforces 2700 tier to design — AI became the strongest SIer, callable for $20 a month
-description.ja: AI のコード作成能力は、競技プログラミングの公開レーティング(Codeforces 2700 帯)で人間の最上層に並んだ。さらに、標的への攻撃工程の大半を自律的に遂行した事例が公表されている ── これは設計能力の証拠である。攻撃・設計・検証は、一つの力の三つの顔だ。いま、AI は要件を読み、構造を決め、実装し、動かす「最強の SIer」になった。しかも月 3 千円で誰でも呼べる。この一点から、連載の議論がすべて導かれる。
-description.en: AI's code-writing ability has matched human top-class on public competitive-programming ratings (the Codeforces 2700 tier). A case has also been published in which it carried out most steps of an attack on a target autonomously — evidence of design ability. Attack, design, and verification are three faces of one power. Today AI has become the strongest SIer, handling requirements, design, and build, and callable by anyone for $20 a month. The whole series argues outward from that.
+title.ja: AI は、最難の数学や物理の問題を解く
+title.en: AI Solves the Hardest Problems in Mathematics and Physics
+subtitle.ja: リーマン予想の証明は、1,700 万行のコードとして機械で確かめられた。AI が最上層に届いたのは、答えを機械で確かめられる所である。コードを書く事は、その内にある
+subtitle.en: A proof of the Riemann hypothesis was checked by machine as 17 million lines of code. AI has reached the top where answers can be checked by machine, and writing code is inside that ground
+description.ja: 2025 年から 2026 年にかけて、AI は国際数学オリンピックで金メダルの水準に届き、エルデシュの問題やヤコビアン予想を解き、リーマン予想の証明を約 1,700 万行の Lean のコードで出した。届いたのは、答えを機械で確かめられる所である。確かめたのは人ではなく、独立した何本もの検査器だった。書かれていない事は機械で確かめられないので、組織の中を調べる事は速くならない。この力に、月 3 千円から接続できる。この一点から、連載の議論を始める。
+description.en: From 2025 to 2026, AI reached gold-medal standard at the International Mathematical Olympiad, solved Erdős problems and the Jacobian conjecture, and produced a proof of the Riemann hypothesis as about 17 million lines of Lean code. What it reached is the ground where answers can be checked by machine. The checking was done not by people but by several independent checkers. What is not written down cannot be checked by machine, so investigating inside an organization does not get faster. This ability can be reached from $20 a month. The series starts from this point.
 date: 2026.06.01
 label: Introduction 1
-title_html.ja: <span class="accent">最難のコーディング問題</span>を、<br>AI が解く。
-title_html.en: AI solves<br>the <span class="accent">hardest coding problems</span>.
+title_html.ja: <span class="accent">最難の数学や物理の問題</span>を、<br>AI が解く。
+title_html.en: AI solves<br>the <span class="accent">hardest problems in mathematics and physics</span>.
 ---
 ifdef::lang-ja[]
-= AI は、世界で最も難しいコーディング問題を解く
+= AI は、最難の数学や物理の問題を解く
 
-*AI は、世界で最も難しいコーディング問題を解く側に立った*。
+*AI は、数学の最難問を解く側に立った*。2026 年 11 月、リーマン予想の証明が、
+約 1,700 万行のコードとして機械で確かめられた。
 
-AI の母国語は、Python と Markdown 形式のテキストである。この連載が扱うのは、
-その一歩先だ。母国語の話ではなく、能力の水準の話である。AI が書くコードの水準は、ある線を越えた。線を越えた先では、
-ソフトウェア開発の構造そのものが組み替わる。この章は、その線がどこにあるかを
-示す。
+この連載は、ソフトウェア開発の構造が組み替わる事を扱う。その出発点として、
+AI がどこまで届いたかを、確かめられた事実で置く。届いたのは、答えを機械で
+確かめられる所である。コードを書く事も、その内にある。
 
-== コードを書く力は、競技プログラミングのレーティングで数として比べられる
+事実と日付は、2026 年 12 月 12 日に元の頁を開いて確かめた。
 
-コードを書く能力を数で比べられる仕組みは、世界に一つしかない。競技
-プログラミングの公開レーティングだ。Codeforces、AtCoder、ICPC ── どれも、
-出題された問題を制限時間内に解けるか、何問解けるか、解が正しいかを長期間
-積み上げて、参加者ごとに数値を付ける。
-
-Codeforces のレーティングは、おおむねこう分布する。
+== AI は、数学の最難問を解いた
 
 |===
-| 帯 | 称号 | 参加者の位置
-| 1200 未満 | Newbie | 入門者
-| 1600–1899 | Expert | 上位 10% 前後
-| 2100–2399 | Master・International Master | 上位数%
-| 2400–2599 | Grandmaster | 上位 1% 程度
-| 2600–2999 | International Grandmaster | 上位のごく一部
-| 3000 以上 | Legendary Grandmaster | 世界で数十人
+| 問題 | いつ | どう確かめられたか | まだの所
+
+| 国際数学オリンピック(Google DeepMind の AI)
+| 2025 年 7 月
+| 大会の採点者が、人の参加者と同じ基準で採点し、金メダルの水準と認めた
+| ─
+
+| エルデシュの問題(数学者エルデシュが残した、未解決の問題の集まり)
+| 2026 年 1〜6 月
+| 先に解いた文献の無い問題を、AI が解いた例が十数問ある。多くは Lean で確かめられた
+| 記録をまとめた Tao 自身が、成果を選んで載せた偏りがあると断っている
+
+| エルデシュの単位距離予想を否定(OpenAI の AI)
+| 2026 年 5 月
+| 名前を出した数学者たちが確かめた
+| 形式化と学術誌への掲載は、まだ
+
+| ヤコビアン予想を 3 次元以上で否定(Alpöge と Claude)
+| 2026 年 7 月
+| 別の証明検査器 Isabelle で確かめた
+| 2 次元は、まだ未解決
+
+| リーマン予想(Alpöge と Claude)
+| 2026 年 11 月
+| 約 1,700 万行の Lean。Lean と Mathlib の側が、独立した検査器を何本も使い、主張と証明が正しいと声明を出した
+| 人が読める証明、査読、クレイ研究所の認定は、まだ。少数の異論がある
+
+| ナビエ–ストークス方程式の解の爆発(OpenAI の AI)
+| 2026 年 9 月
+| クレイ研究所の問題文が認める選択肢のうち、外力を許す C と D を証明したと発表した。発表の前に第三者が Lean に書いていた主張に対して、Lean の証明が通る
+| 論文の査読と、クレイ研究所の判定は、まだ。Lean と論文の議論が一か所で違うと指摘された。誰が先かの争いもある。外力の無い問題は、未解決
+
 |===
 
-この数字には段差がある。1500 と 1800 の差は、勉強した量で埋まる。2400 と
-2700 の差は、勉強だけでは埋まらない。そこから先には、速さ、アルゴリズムの
-設計、最難問題への嗅覚が要る。世界の最上層はだいたい 2700 から 3900 の
-あいだに分布し、上位 50 人ほどしかいない。
+元:
+https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/[Google DeepMind](2025 年 7 月 21 日)、
+https://github.com/teorth/erdosproblems/wiki/AI-contributions-to-Erd%C5%91s-problems[Tao のまとめ(エルデシュの問題と AI)]、
+https://openai.com/index/model-disproves-discrete-geometry-conjecture/[OpenAI(単位距離予想)]、
+https://isa-afp.org/entries/Jacobian_Counterexample.html[Isabelle の証明集(ヤコビアン予想)]、
+https://leanprover-community.github.io/blog/posts/riemann-hypothesis/[Lean と Mathlib の声明](2026 年 11 月 21 日)、
+https://www.claymath.org/news/millennium-prize-problems-update/[クレイ研究所](2026 年 12 月 4 日)、
+https://arxiv.org/abs/2611.37492[証明の公理を調べた論文]
+
+表の成果の多くは、AI が一人で出した物ではない。数学者と AI が組んで出した物で
+ある。リーマン予想でも、発表し、説明するのは数学者の Alpöge である。
+
+ナビエ–ストークス方程式で、多くの数学者が本題と見るのは、外力の無い問題である。
+こちらは 2026 年 11 月に、Buckmaster と Alpöge が AI を使って解いたと発表した。
+ただし、証明に使った数値の証明書が公開されておらず、まだ誰も確かめていない。
+元:
+https://openai.com/index/navier-stokes-solution/[OpenAI](2026 年 9 月 8 日)、
+https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf[クレイ研究所の問題文]、
+https://arxiv.org/abs/2610.08144[Lean と論文の違いを示した論文]、
+https://raw.githubusercontent.com/tristanbuckmaster/navier-stokes/main/README.md[Buckmaster の公開物]
+
+ABC 予想は、まだ証明されたと認められていない。望月新一の証明(2012 年)は、
+一つの段(系 3.12)をめぐって、2018 年から争いが続いている。2025 年から、二つの組が
+その段を Lean に書き始めた。争いは、一つの主張まで絞られた。けれども、その主張の
+形式的な証明は、まだ誰も書いていない。Lean は、書かれた物しか確かめられない。
+2026 年 12 月 7 日には、Alpöge が AI を使って、数体の上の ABC 予想を証明したと
+発表した。公開された Lean のファイルは主張だけで、証明はまだ無い。証明が
+コードとして出れば、望月の証明の争いとは別に、機械で確かめられる。
+元:
+https://ncatlab.org/nlab/files/LANAProject-Report-July2026.pdf[LANA の中間報告](2026 年 7 月)、
+https://www.kurims.kyoto-u.ac.jp/~motizuki/Formalization%20of%20IUT%20(2026-04).pdf[望月の形式化の報告](2026 年 4 月)、
+https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/alpoge-statements.pdf[Rubinstein による公開物の確かめ](2026 年 12 月 7 日)
+
+== 物理でも、計算の最前線を進めた
+
+* *グルーオンの散乱振幅*(2026 年 2 月)。人が 6 本までの場合を計算し、AI が
+  一般の式を予想して、証明した。人が別の方法で確かめた。論文の著者は人で、
+  AI は手伝った立場である。元: https://openai.com/index/new-result-theoretical-physics/[OpenAI]
+* *9 ループの散乱振幅*(2026 年 9 月)。それまでの記録は 8 ループだった。
+  AI が計算し、物理学者の Lance Dixon が別に確かめた。ただし、新しい考えでは
+  なく、知られた方法に多くの計算を掛けた物である。元: https://anthropic.com/research/yes-claude-can-do-nine-loops[Anthropic]
+* *ブラックホールの二つの問題*(2026 年 11 月)。AI が解き、物理学者が確かめたと
+  発表された。確かめた人の名前は、出ていない。元: https://www.anthropic.com/research/claude-black-hole-physics[Anthropic]
+
+AI が出した物理の予言が、実験で確かめられた例は、私たちが探した範囲では、
+まだ無い。
+
+== AI が最上層に届いたのは、答えを機械で確かめられる所である
+
+数学と物理の成果を並べると、届いた所と、届いていない所が分かれる。
+
+* *届いた所。* 答えを機械で確かめられる所である。証明は Lean や Isabelle の
+  検査器で、計算は別の方法での計算で、確かめられる。
+* *まだの所。* 人が理解する事、物理としての意味を考える事、実験で確かめる事が
+  要る所である。そこでは、確かめが終わっていない。遅いのは、人の側である。
+
+リーマン予想の証明は、機械では確かめられた。それでも、人が読める形にする
+仕事は、これからである。数学者たちは、人の手で証明を書き直す共同の作業を
+始めた。元: https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/[Tao のブログ](2026 年 11 月 24 日)
 
 ____
-数字でコードを書く能力を比べられる場所は、世界にここしかない。そして
-ここでは、勉強で届く帯と届かない帯が、はっきり分かれる。
+AI は、答えを機械で確かめられる所で、最上層に届いた。
+人が理解して、意味を考える所は、まだ人が遅い所である。
 ____
 
-== AI は 2700 帯に入った
+== 証明もコードである。だから、コードを書く力は同じ力である
 
-2024 年末から 2025 年にかけて、状況が変わった。OpenAI が公表した o3 系
-モデルの Codeforces 推定レーティングは約 2727 だった(o3 リリース時点での
-公式発表)。Google DeepMind の AlphaCode 2 は、その前の段階で Codeforces
-上位 15% 水準を示した。後続の研究系モデルは、さらに上を更新している。
-Anthropic も、Claude 系モデルでコーディング能力が上がり続けていることを
-示している。
+Lean の証明は、プログラムとして書かれ、検査器がそれを読んで、正しいかを
+確かめる。証明を書く力と、コードを書く力は、同じ力である。
 
-数値の出どころや測り方には、議論の余地がある。だが *2700 帯に AI が
-到達したという事実そのもの* は、複数の独立した発表が同じ方向に重なって
-いる。これは「役に立つ補助になった」ではない。最も難しい問題を解く側に
-いる、ということだ。
+プログラムの側でも、同じ事が起きている。
 
-この達成が起きた理由は、競技プログラミングがルールの明確な領域だった
-からだ。文法も標準ライブラリも型システムも、形式的に定義されている。
-コンパイルが通るか、出力が想定値と一致するかも、機械的に判定できる。
-AI が人間の水準を超えるのは、こういうルールが明確で答え合わせができる
-領域だ。この連載が「コーダーが消える」と論じるのは、この性質を持つ領域に
-限った話である。同じ速度の完全置換は、他の AI 応用領域 ── デスクワーク、
-自動運転、ロボットなど ── には広げられない(この境界線は 3-09 で扱う)。
+* *ICPC 世界大会 2025*。大学生のチームが競うプログラミングの世界大会で、
+  Google DeepMind の AI が 12 問中 10 問を解いた。どの大学のチームも解けなかった
+  問題も、解いた。大会側が、解答を正しいと認めた。元: https://deepmind.google/blog/gemini-achieves-gold-medal-level-at-the-international-collegiate-programming-contest-world-finals/[Google DeepMind](2025 年 9 月)
+* *AtCoder 世界大会 2026*。OpenAI の AI が、出場したすべての人を上回った。
+  ただし、OpenAI が後援した公開試合である。元: https://the-decoder.com/openais-ai-beats-every-human-at-atcoder-a-top-competitive-programming-contest/[The Decoder]
 
-ここで重要なのは順位ではない。閾値を越えたという構造の変化だ。
+どちらも、試験の答えで正しいかが決まる。業務のプログラムを書く事は、この力の
+範囲の内にある。
 
-* 2400 までは、上位の専門家が特訓を積めば届く帯だった
-* 2700 は、世界で数十人しかいない帯だ
-* AI はその帯に、人間が一人ずつ達するのとは別の経路で入ってきた
+== 1,700 万行を確かめたのは、人ではなく、独立した何本もの検査器である
 
-人間がこの帯に到達するには、若いうちから数千時間の演習を積む必要がある。
-そのうえで、才能のフィルタを通る必要がある。AI は、この経路を通らずに
-同じ帯へ入った。かつては「学習データに同じ問題が入っていた」という反論が
-あった。だが Codeforces はライブ大会で新規問題を出し続けており、AI モデルが
-そこでも 2700 帯の解を返すことが繰り返し確認されている。人間が一人ずつ
-十数年かけて届く帯に、AI は一気に、複数の経路で入ってきた。
+リーマン予想の証明を、人が 1 行ずつ読んで確かめたのではない。Lean と Mathlib
+の側は、次の事を挙げて、正しいと声明を出した。
 
-== 設計もできると分かったから、AI は最強の SIer になった
+* 何十人もが、同じ証明を手元で組み立て直した。
+* 証明された主張が、別に書いた主張と同じであるかを、別の道具で突き合わせた。
+* Lean の中心の検査器と、別に作られた検査器の何本もが、証明を受け入れた。
+* その検査器のうち二本は、検査器自身が正しい事も、形式的に証明されている。
 
-2700 帯の到達は、コードを速く正しく書く力 ── コーディング ── の証明だ。
-設計は、コーディングとは別の能力である。設計の核心は、文脈の理解にある。
-対象のシステムや状況を読み解き、何が要るかを掴み、それに合う構造を
-組み立てる。これが設計だ。速く正しく書けることと、文脈を理解して構造を
-決めることは、別の力である。だから、設計能力には別の証拠が要る。
+作った AI に確かめさせたのではない。作った物とは別の、何本もの検査器で
+確かめた。
 
-その証拠は、思わぬところから出た。攻撃者が
-Claude を悪用し、AI が標的への攻撃工程の大半を自律的に遂行した事例が
-公表されている(2025 年、Anthropic が自動サイバー諜報キャンペーンとして
-報告した)。攻撃を自分で進めるには、相手のシステムを偵察し、弱点を読み、
-攻め筋を組み立てる必要がある。つまり、相手の文脈を深く理解する力が要る。
-それは、システムを設計する力と同じものだ。
+ソフトウェアも、同じ所に来ている。AI が書くコードの量は、人が全部を読める
+量を超える。*人が確認する仕事を増やしたら、社会は耐えられない*
+(link:/blog/people-cannot-check-everything/[ブログ 061])。確かめる決まりは
+人が作り、決まりをコードにした試験と、作った AI とは別の AI に確かめさせる。
+AI が書き換えられない記録を残す。
 
-同じ力は、検証する力でもある。攻撃とは、穴を見つけて突くことだ。検証とは、
-穴を見つけて塞ぐことだ。どちらも、構造を作り手以上に深く理解する一つの力の
-表れである。攻撃・設計・検証は、別々の能力ではない。一つの力の三つの顔だ。
-だから、攻撃できる AI は、設計も検証もできる。
+== 書かれていない事は、機械で確かめられない
 
-同じ力は、数学にも届いた。2026 年 11 月 20 日、Anthropic の数学者 Levent Alpöge が、
-Claude と一緒にリーマン予想の証明を見つけた、と発表した
-(link:/blog/riemann-proof-and-cloud-one/[ブログ 056])。証明は、Lean という、証明を
-コードとして書いて機械で確かめる言語で、約 1,700 万行ある。翌日、Lean の開発元と
-Mathlib の側が、主張と証明は正しい、と共同で声明を出した
-(https://leanprover-community.github.io/blog/posts/riemann-hypothesis/[Lean FRO と Mathlib Initiative の共同声明])。
-人が読める説明と、学術誌での査読は、まだこれからである。
+機械で確かめられるのは、確かめる主張が、きちんと書かれているからである。
+リーマン予想では、確かめた主張は Mathlib に書かれている物だった。
+ナビエ–ストークス方程式では、OpenAI の発表の前から、Google DeepMind の側が
+クレイ研究所の問題文を Lean に書いていた。証明は、その書かれた主張に対して
+確かめられた。元: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/NavierStokes.lean[Google DeepMind の Lean の問題集]
+ABC 予想の争いが終わらないのは、どう書けば同じ物と言えるかが、争いそのものだから
+である。
 
-AI は、二つの別々の能力で最上層に達した。コードを書く力(2700 帯)と、
-文脈を理解して構造を決める力、つまり設計と検証(自律的な攻撃)だ。
-*コーディングも設計も、AI が上級エンジニアを超えはじめた*。二つが揃えば、
-結論は一つになる。いま、AI は最強の SIer になった。
-要件を読み、構造を決め、実装し、動かす。SIer の仕事の全体を、一人でこなす。
-しかも、世界に数十人の希少資源ではない。月 3 千円で誰でも呼べる。
+ソフトウェアでは、ここが違う。組織が何を必要としているかは、書かれていない事が
+多い。答え合わせの仕組みも無い。何がどこで誰に使われているか、止めてよいか、
+誰が決めたかは、組織の中の人に聞かないと分からない。この調べと、人どうしの
+調整は、AI で速くならない(link:/blog/code-fast-deciding-slow/[ブログ 058])。
+
+だから、この連載では、書かれていない事を書いていく。社内の情報を整え
+(link:/ai-native-software/structure-knowledge/[2-15])、AI に渡す仕様を書く
+(link:/ai-native-software/builder/[1-04])。書いた分だけ、機械で確かめられる
+所が広がる。
 
 == 世界の最上層に、月 3 千円で届く
 
-ここからが、この連載の議論の出発点になる。
+リーマン予想に使った AI は、公開されていない。一方で、エルデシュの問題を
+解いた AI の中には、誰でも契約できる物がある(Tao のまとめ)。
 
-世界の最上層のコーディング能力にアクセスする方法は、これまで限られて
-いた。Google や Meta や Anthropic に採用されるか、競技プログラマーとして
-何年もかけて上り詰めるか、年収数千万円から億単位で雇うかだ。閾値を超えた
-能力は、希少資源だった。Palantir の FDE(Forward Deployed Engineer)
-モデルは、この旧来の経路を最も高い帯まで押し上げた極端版である。顧客企業に
-最上層のエンジニアを張り付け、年単位・億円単位で運用する仕組みだ(構造は
-3-05 で詳述する)。
+AI の使い方には、用途による段がある(2026 年 12 月 12 日、Anthropic の公開価格で
+確かめた)。
 
-AI モデルへのアクセスには、用途による段がある。
-
-* *基本プラン* ── Claude Pro / ChatGPT Plus / Google AI Pro など。月額
-  20 ドル前後、日本円で 3 千円ほど。運用に入った道具を見守る、ときどき
-  直す、といった軽い使い方なら、ここで足りる。まずこれで始めてよい。
+* *基本のプラン* ── Claude Pro は月 20 ドル(年払いなら月 17 ドル)、日本円で
+  3 千円ほど。運用に入った道具を見守る、ときどき直す、といった軽い使い方なら、
+  ここで足りる。まずこれで始めてよい。ほかの会社にも、同じ価格の帯がある。
 * *作る時期* ── 一日じゅう AI にコードを書かせる日が続くあいだは、上の帯
-  (Claude Max など、月 100 ドルから)を使う。作り終えて運用に入ったら、
-  基本プランに戻す。時期ごとの内訳は link:/ai-native-software/ai-pc/[2-02] に置いた。
-* *最上位のモデル* ── 各社の最上位のモデルには、定額の枠に入らないか、枠の一部しか使えないものがある(Anthropic の Fable は、Pro では使った分の払いだけ、Max と Ultra では週の上限の半分まで。2026-11-23 に確認)。この連載の仕事は、上の二つの帯で足りる。
-* *API 従量課金* ── 使った分だけ払う形もあるが、*ここは使わない*。同じ量を
-  API で通すと、定額のおよそ *10 倍* になる。
+  (Claude Max、月 100 ドル)を使う。作り終えて運用に入ったら、基本のプランに
+  戻す。時期ごとの内訳は link:/ai-native-software/ai-pc/[2-02] に置いた。
+* *最上位のモデル* ── 最上位のモデルは、Pro では使った分の払い、Max では週の
+  上限の半分までである。この連載の仕事は、上の二つの帯で足りる。
+* *API の従量課金* ── 使った分だけ払う形もあるが、*ここは使わない*。
 
-差は、二つの理由から出る。
+数えてみる。Claude の API の公開価格は、100 万トークンあたり、Sonnet 5.5 が
+入力 2 ドル・出力 10 ドル・キャッシュからの読み出し 0.1 ドル、Opus 5.5 が
+入力 4 ドル・出力 20 ドル・キャッシュからの読み出し 0.2 ドルである。
 
-*一つは、量が積み上がること*。AI に道具を使わせながら書かせると、一回の
-呼び出しごとに、それまでの会話と読んだファイルを丸ごと送り直す。入力が、
-呼び出した回数だけ積み上がる。
+AI に道具を使わせながら書かせると、一回の呼び出しごとに、それまでの会話と
+読んだファイルを丸ごと送り直す。一回の呼び出しが、文脈 8 万トークン・出力
+2 千トークンで、文脈の 9 割がキャッシュから読まれるとする。一回あたり、
+Sonnet 5.5 で約 0.043 ドル、Opus 5.5 で約 0.086 ドルになる。AI に書かせ続ける
+日を一日 200 回、月 20 日とすると、月に約 170 ドルと約 350 ドルである。
 
-*もう一つは、単価が違うこと*。定額は、同じ量を従量で買うより安く値付け
-されている。公開の従量価格をそのまま積むと、定額の月額をはるかに超える ──
-つまり定額の側に、まとめ買いの割引が入っている。利用上限は、その代わりに
-置かれた枠だ。
+作る時期に使う Max は、月 100 ドルである。同じ量を API で通すと、その 1.7 倍から
+3.5 倍になる。軽い使い方の Pro(月 20 ドル)と比べれば、Sonnet 5.5 でも 8 倍を
+超える。定額の枠に、この量がどこまで収まるかは、数では示されていない。料金の頁は、
+使うモデル、会話の長さ、ファイルの大きさで、上限に届く速さが変わる、とだけ書く。
 
-数えてみる。Sonnet 5 の公開価格は、入力が 100 万トークンあたり 2 ドル、出力が
-10 ドル、キャッシュからの読み出しはその 1 割(2026 年 9 月時点)。一回の呼び出しが
-文脈 8 万トークン・出力 2 千トークンで、文脈の 9 割がキャッシュから読まれるとすると、
-一回あたり約 0.05 ドル。AI に書かせ続ける日を一日 200 回、月 20 日で、約 200 ドルに
-なる。月 20 ドルの定額に対して、ちょうど 10 倍だ。同じ量を Opus 5 で通せば、
-500 ドルを超える。
+元: https://claude.com/pricing[Claude の料金]、
+https://platform.claude.com/docs/en/about-claude/pricing[API の料金]
 
-つまり、世界の最上層のコーディング能力に、月 3 千円で接続できる。
+つまり、数学の最難問を解く AI と同じ系統の力に、月 3 千円から接続できる。
 クレジットカード一枚とブラウザ一つあれば、その日のうちに始められる。
 
 ```mermaid
 flowchart LR
-  Top["世界トップ層の<br/>コーディング能力<br/>(Codeforces 2700+)"]
+  Top["最上層の力<br/>(数学の最難問・<br/>プログラミングの世界大会)"]
 
-  subgraph Legacy["かつての経路"]
+  subgraph Legacy["これまでの経路"]
     direction TB
-    H1["国際的な大手企業に採用される"]
-    H2["数千万円の人件費を出す"]
-    H3["数十人を取り合う採用市場"]
+    H1["大手の会社に採用される"]
+    H2["何年も競技で上り詰める"]
+    H3["力のある人を雇う"]
   end
 
-  subgraph Native["AI ネイティブな経路"]
+  subgraph Native["いまの経路"]
     direction TB
-    N1["Claude Pro(20 ドル/月)を契約"]
-    N2["即日アクセス可能"]
-    N3["人数の制約なし"]
+    N1["月 20 ドルの定額を契約する"]
+    N2["その日から使える"]
+    N3["人数の制約が無い"]
   end
 
   Top ==>|限られた人にしか届かない| Legacy
-  Top -.->|誰にでも届く| Native
+  Top -.->|定額で誰にでも届く| Native
 
   classDef good fill:#e8f5e9,stroke:#7a9a6d,color:#3a4d34
   classDef bad fill:#fef3e7,stroke:#c89559,color:#5a3f1a
@@ -201,96 +255,67 @@ flowchart LR
   class Legacy bad
 ```
 
-これは、価格が下がったという話ではない。価格構造そのものの軸が変わった。
-かつては、希少な能力に大きい固定費が掛かっていた。いまは、同等の能力が
-限界費用ゼロに近い。同じ表計算を二つの価格で比べているのではない。
-まったく違う供給曲線の話である。
-
 ____
-かつてコーディングの最上層は、数十人の希少資源だった。
-いまは、月 3 千円のサブスクだ。
+これまで、最上層の力は、限られた人の物だった。
+いまは、月 3 千円の定額で使える。
 ____
 
 == ここで、IT 革命が成就する
 
-最上層のコーディング能力が、月 3 千円で誰にでも届く。この事実が意味するのは、
-AI が速くなった、便利になった、ということではない。「IT 革命」と呼ばれて
-きたものが、ここで初めて成就するということだ。
-
-「IT 革命」と呼ばれてきたものを、構造で見直す。
+これまでの大きな変化を、何が機械に移ったかで並べる。
 
 * 産業革命 ── 物の生産が、人の手から機械に移った
-* 第一次計算革命 ── 計算が、人の手(算盤・計算手)から計算機に移った
+* 計算機 ── 計算が、人の手(算盤や計算の係)から計算機に移った
 * IT 革命 ── 業務の処理が、紙とペンからソフトウェアに移った
 
-最初の二つでは、革命の中核である機械化と自動化が、革命の対象に完全に
-及んでいた。三つ目は違う。ソフトウェアそのものは、依然として人の手で
-書かれていた。革命の道具であるソフトウェアを、人手で作り続ける。これは、
-革命の中核が、革命の道具の生産には及んでいない状態だ。だから「IT 革命」と
-呼ばれた変化は、革命の中途半端な形態にすぎなかった。
+最初の二つでは、変化は対象の全体に及んだ。三つ目は違う。業務の処理は
+ソフトウェアに移ったが、そのソフトウェアは、人が書いていた。
 
-産業革命に喩えれば、織機はできたが、その織機の部品はまだ鍛冶屋が手で
-叩いて作っている。そういう状態に近い。革命の輪は、道具の生産まで届いて
-初めて閉じる。
+AI がコードを書き、機械で確かめるようになって、ソフトウェアを作る事も機械に
+移る。ここで初めて、IT 革命は終わりまで届く。
 
-AI がコードも設計も担ういま、ようやくその輪が閉じる。ソフトウェアを作る
-作業そのものを、機械が引き受ける。革命の道具を、革命のプロセスで作るように
-なる。これが、本当の意味での IT 革命の成就だ。
-
-この視点を持つと、この連載で扱う変化 ── コーダーの役割消滅、SIer の
-構造的不経済、雇用と業界構造の転換 ── は、個別の現象ではなくなる。遅れて
-いた革命が一気に追いついて完成する過程として読める。
-
-この成就は、AI 革命の側から振り返ると、もう一つの読み方を持つ。「IT 革命」と
-呼ばれた数十年は、AI 革命の前段だった。活版印刷という情報革命に、紙の普及と
-写本の蓄積という前段があったのと同じだ。印刷機が爆発させたのは、前段の
-数世紀が写し貯めた文字だった。同じように、AI が爆発させているのは、IT の
-数十年が蓄えた資産である。とりわけ OSS ── 開いたコードと知識の共有財 ── だ。
-前段の最大の遺産は、閉じた製品群ではなく、この開いた蓄積のほうだった。
-この一点が、道具の選び方(1-05)と、自立編全体の置き方(2-01)を決める。
+AI がここまでコードを書けるのは、IT の数十年が、開いたコードと知識を蓄えた
+からである。とりわけ OSS である。数学でも同じで、リーマン予想の証明が確かめた
+主張は、数学者たちが開いて積み上げた Mathlib の中にある。この開いた蓄積が、
+道具の選び方(1-05)と、自立編の置き方(2-01)を決める。
 
 == まとめ
 
-この連載の後続の章は、すべてこの一点から演繹的に導かれる。
+* AI は、数学の最難問を解いた。リーマン予想の証明は、約 1,700 万行のコードとして
+  機械で確かめられた。人が読める証明は、まだである。
+* AI が最上層に届いたのは、答えを機械で確かめられる所である。証明も
+  プログラムも、そこに入る。
+* 確かめたのは、人ではなく、独立した何本もの検査器である。
+* 書かれていない事は、機械で確かめられない。組織の中を調べる事と、人どうしの
+  調整は、速くならない。
+* この力に、月 3 千円から接続できる。
 
-* 1-02 ── コーディングそのものが安くなったとき、保守の単位はどこに移るか
-* 1-03 ── 「コードを書く」を仕事の中心に置く役割(コーダー)はどうなるか
-* 1-04 ── 代わりに何が役割として残るか(ビルダー)
-* 1-05 ── 顧客自身が AI と組むようになると、外注の構造はどうなるか
-* 2-01〜2-17 ── 顧客が自分で握るなら、認証・文書・メール・基幹まで、
-  会社の IT 基盤全体を、どう自分の側に立てるか(自立編)
+この連載の後の章は、この一点から順に導かれる。
+
+* 1-02 ── コードを書く事が安くなったとき、保守の単位はどこに移るか
+* 1-03 ── コーダーと SE の仕事は、どこに移るか
+* 1-04 ── 発注する側に生まれる役割(ビルダー)は、何をするか
+* 1-05 ── 顧客自身が AI と組むと、外注の構造はどうなるか
+* 2-01〜2-17 ── 顧客が自分で持つなら、認証・文書・メール・基幹まで、会社の IT
+  基盤の全体を、どう自分の側に立てるか(自立編)
 * 3-01〜3-03 ── 事務と基幹の二つの世界、ベンダーの語りの検算、デジタル主権
-* 3-04 ── SIer の委託モデルは、閾値の上にいる AI と競争できるか
-* 3-05 ── 既存の委託関係は、どこでロックインとして機能するか
-* 3-06〜3-09 ── ビルダーの雇用、SIer 業界の転換、転換が下から起きること、転換が近い将来に
-  起き、もう戻らないこと
+* 3-04〜3-05 ── SIer の委託は、なぜ引き合わなくなるか。どこでロックインになるか
+* 3-06〜3-09 ── ビルダーの雇用、日本の SIer 業界の転換、転換が下から起きる事、
+  もう戻らない事
 
-これらの問いは、それぞれ独立した観察ではない。最強の SIer が月 3 千円で
-手に入るという一点から、すべてが派生する。この章は、その一点を据えるために
-ある。
-
-そして話は、「コードを書く」だけにとどまらない。顧客が自分で握れるなら、
-認証も文書もメールも基幹も、自分の側に立つ。この連載は、ソフトウェア開発から
-始めて、全社のデジタル主権(自立編)までを、地続きに扱う。
-
-ここから先の議論には、もう一つ前提を置く。この連載は、ソフトウェア開発の
-中の構造変化を扱う。「AI に全部任せれば人間は要らない」とか、逆に「AI には
-創造性が無いから影響は限定的」とか、そうした極端な議論は扱わない。閾値を
-超えた AI が市場に入って何年か経過したら、ソフトウェア開発の発注・委託・
-雇用・価格はどう組み替わるか。この実務的な問いに、章を追って答える。
+この連載は、「AI で人が要らなくなる」とは書かない。変わるのは、ソフトウェアに
+関わる人の仕事の中身である(link:/blog/people-cannot-check-everything/[ブログ 061])。
+コードを書く事は AI に移り、組織の中を調べ、何を作るかを計画し、確かめる
+決まりを作る事が、人の仕事の中心になる。その土台は、ソフトウェア工学よりも
+リベラルアーツに近い。1-04 で正面から扱う。
 
 ____
 一行に圧縮すれば、この連載はこうだ。
-*最強の SIer が月 3 千円なら、外注を中心に組まれたソフトウェア開発の構造は、もう保てない*。
+*作る力が月 3 千円で手に入るなら、外注を中心に組まれたソフトウェア開発の構造は、もう保てない*。
 ____
 
-もう一つ、伏線を置く。AI がコーディングも設計も担うなら、人間側に残るのは、
-ハード・人・運用・責任を含む、システムを作り動かす広い仕事だ。その基盤は、
-ソフトウェア工学ではなくリベラルアーツに近い。この連載全体を貫く線であり、
-1-04 で正面から扱う。
-
-次の章では、コーディング能力が安くなったことの、最も見落とされやすい
-帰結を扱う。保守フェーズの構造変化だ。
+次の章では、コードを書く事が安くなった事の、最も見落とされやすい帰結を扱う。
+保守フェーズの構造変化だ。
 
 '''
 
@@ -298,212 +323,235 @@ ____
 
 * link:/ai-native-software/builder/[1-04: ビルダーという役割]
 * link:/ai-native-software/five-years/[3-09: もう戻らない構造転換]
-* link:/ai-native-software/python/[2-04: 処理を書く ── Python と Flet で、自分の道具を持つ]
+* link:/blog/riemann-proof-and-cloud-one/[ブログ 056: AI がリーマン予想を証明し、米空軍のクラウドに侵入された]
+* link:/blog/people-cannot-check-everything/[ブログ 061: AI で人が要らなくなる、はソフトウェアの側から見た話]
 * link:/insights/enterprise-tax/[構造分析08: 企業ITの税を引く]
 * link:/insights/ai-and-individual/[構造分析12: AIと個人事業]
 endif::[]
 ifdef::lang-en[]
-= AI Solves the World's Hardest Coding Problems
+= AI Solves the Hardest Problems in Mathematics and Physics
 
-*AI now sits on the side of the table that solves the world's hardest coding problems*.
+*AI now stands on the side that solves the hardest problems in mathematics*. In November 2026, a proof of
+the Riemann hypothesis was checked by machine as about 17 million lines of code.
 
-AI's native tongue is Python and Markdown-shaped text. This series goes one
-step further. The question is not language but capability level. The code AI writes has crossed a
-line. Past that line, the structure of software development itself
-rearranges. This chapter establishes where the line sits.
+This series is about how the structure of software development is being rearranged. As its starting
+point, we set down how far AI has reached, using facts that have been checked. What it has reached is
+the ground where answers can be checked by machine. Writing code is inside that ground.
 
-== Coding ability can be compared as a number, on competitive-programming ratings
+We checked the facts and dates on the source pages on December 12, 2026.
 
-There is exactly one mechanism in the world that assigns objective numbers
-to coding ability. It is the public rating of competitive programming.
-Codeforces, AtCoder, and ICPC all accumulate, over years, whether you can
-solve set problems in time, how many you solve, and how correct your
-solutions are. Each participant ends up with a number.
-
-Codeforces rating bands distribute roughly like this.
+== AI has solved the hardest problems in mathematics
 
 |===
-| Band | Title | Participant position
-| Below 1200 | Newbie | Beginner
-| 1600–1899 | Expert | Top ~10%
-| 2100–2399 | Master, International Master | Top few percent
-| 2400–2599 | Grandmaster | ~Top 1%
-| 2600–2999 | International Grandmaster | A small slice of the top
-| 3000 and above | Legendary Grandmaster | A few dozen worldwide
+| Problem | When | How it was checked | What is not done yet
+
+| International Mathematical Olympiad (Google DeepMind's AI)
+| July 2025
+| The competition's graders marked it by the same criteria as human contestants and confirmed gold-medal standard
+| —
+
+| Erdős problems (a collection of open problems left by the mathematician Erdős)
+| January–June 2026
+| AI has solved a dozen or more problems for which no earlier solution was found in the literature. Many were checked in Lean
+| Tao, who keeps the record, notes himself that it is biased by which results were chosen
+
+| Erdős unit-distance conjecture disproved (OpenAI's AI)
+| May 2026
+| Checked by named mathematicians
+| No formalization and no journal publication yet
+
+| Jacobian conjecture disproved in dimension 3 and above (Alpöge with Claude)
+| July 2026
+| Checked with a different proof checker, Isabelle
+| Dimension 2 is still open
+
+| Riemann hypothesis (Alpöge with Claude)
+| November 2026
+| About 17 million lines of Lean. The Lean and Mathlib side used several independent checkers and stated that the statement and the proof are correct
+| No human-readable proof, no peer review, no Clay Institute recognition yet. A minority disputes it
+
+| Blow-up of Navier–Stokes solutions (OpenAI's AI)
+| September 2026
+| Announced as a proof of alternatives C and D of the Clay problem statement, the ones that allow an external force. The Lean proof checks against a statement a third party had written in Lean before the announcement
+| No peer review of the paper and no Clay ruling yet. A preprint points out one place where the Lean argument and the paper differ. Priority is disputed. The problem without a force is still open
 |===
 
-The numbers have steps in them. The gap between 1500 and 1800 closes with
-study. The gap between 2400 and 2700 does not close with study alone. Past
-that point you need speed, algorithmic design, and a nose for the hardest
-problems. The world's top sits between roughly 2700 and 3900, and contains
-around fifty people.
+Sources:
+https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/[Google DeepMind] (July 21, 2025),
+https://github.com/teorth/erdosproblems/wiki/AI-contributions-to-Erd%C5%91s-problems[Tao's record of AI and the Erdős problems],
+https://openai.com/index/model-disproves-discrete-geometry-conjecture/[OpenAI (unit distances)],
+https://isa-afp.org/entries/Jacobian_Counterexample.html[Isabelle's Archive of Formal Proofs (Jacobian conjecture)],
+https://leanprover-community.github.io/blog/posts/riemann-hypothesis/[the Lean and Mathlib statement] (November 21, 2026),
+https://www.claymath.org/news/millennium-prize-problems-update/[the Clay Institute] (December 4, 2026),
+https://arxiv.org/abs/2611.37492[a paper that examined the proof's axioms]
+
+Most of the results in the table were not produced by AI alone. They were produced by mathematicians
+working with AI. For the Riemann hypothesis too, it is the mathematician Alpöge who announces and
+explains it.
+
+For Navier–Stokes, the problem most mathematicians regard as the real one is the one without an external
+force. In November 2026, Buckmaster and Alpöge announced that they had solved it using AI. But the
+numerical certificate used in the proof has not been released, and no one has checked it yet.
+Sources:
+https://openai.com/index/navier-stokes-solution/[OpenAI] (September 8, 2026),
+https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf[the Clay problem statement],
+https://arxiv.org/abs/2610.08144[a paper showing where the Lean and the paper differ],
+https://raw.githubusercontent.com/tristanbuckmaster/navier-stokes/main/README.md[Buckmaster's release]
+
+The abc conjecture is still not accepted as proved. Mochizuki's proof (2012) has been disputed since 2018
+over a single step (Corollary 3.12). From 2025, two groups began writing that step in Lean. The dispute
+has been narrowed to one statement. But no one has yet written a formal proof of that statement. Lean can
+only check what has been written. On December 7, 2026, Alpöge announced that he had proved the abc
+conjecture over number fields using AI. The Lean files released contain only the statements; there is no
+proof yet. If the proof comes out as code, it can be checked by machine, apart from the dispute over
+Mochizuki's proof.
+Sources:
+https://ncatlab.org/nlab/files/LANAProject-Report-July2026.pdf[LANA's interim report] (July 2026),
+https://www.kurims.kyoto-u.ac.jp/~motizuki/Formalization%20of%20IUT%20(2026-04).pdf[Mochizuki's report on formalization] (April 2026),
+https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/alpoge-statements.pdf[Rubinstein's check of the release] (December 7, 2026)
+
+== In physics too, AI has pushed the frontier of calculation
+
+* *Gluon scattering amplitudes* (February 2026). People computed the cases up to six particles; AI
+  conjectured the general formula and proved it. People checked it by another method. The paper's authors
+  are people; the AI helped. Source: https://openai.com/index/new-result-theoretical-physics/[OpenAI]
+* *A nine-loop scattering amplitude* (September 2026). The previous record was eight loops. AI computed
+  it, and the physicist Lance Dixon checked it separately. It was not a new idea, though: known methods
+  with much more computation. Source: https://anthropic.com/research/yes-claude-can-do-nine-loops[Anthropic]
+* *Two black-hole problems* (November 2026). Announced as solved by AI and checked by a physicist. The
+  checker is not named. Source: https://www.anthropic.com/research/claude-black-hole-physics[Anthropic]
+
+As far as we could find, no physics prediction made by AI has yet been confirmed by experiment.
+
+== AI has reached the top where answers can be checked by machine
+
+Set the mathematics and physics results side by side, and what AI has reached separates from what it has
+not.
+
+* *What it has reached.* The places where answers can be checked by machine. Proofs are checked by
+  checkers such as Lean and Isabelle; calculations are checked by calculating another way.
+* *What it has not.* The places that need people to understand, to think about physical meaning, or to
+  test by experiment. There, the checking is not finished. The slow side is the human side.
+
+The proof of the Riemann hypothesis has been checked by machine. Even so, the work of putting it in a
+form people can read is still ahead. Mathematicians have started a joint effort to rewrite the proof by
+hand. Source: https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/[Tao's blog] (November 24, 2026)
 
 ____
-This is the one place in the world where coding ability is compared by
-number. And here, the bands you can reach by study and the bands you
-cannot are clearly separated.
+AI has reached the top where answers can be checked by machine.
+Where people must understand and think about meaning, people are still the slow step.
 ____
 
-== AI has entered the 2700 tier
+== A proof is code too, so writing code is the same ability
 
-Through late 2024 and into 2025, the situation changed. OpenAI's publicly
-reported estimated Codeforces rating for the o3-series models came in at
-around 2727, announced at the o3 launch. Google DeepMind's AlphaCode 2,
-a step before that, demonstrated top-15% Codeforces performance. Later
-research models have pushed further. Anthropic has reported continuous
-improvement in coding ability for the Claude family.
+A Lean proof is written as a program, and a checker reads it and confirms whether it is correct. The
+ability to write proofs and the ability to write code are the same ability.
 
-There is room to argue about where the numbers come from and how they are
-measured. But *the fact that AI has entered the 2700 tier* is confirmed by
-several independent announcements that move in the same direction. This is
-not "AI became a useful assistant." It means AI sits on the side that
-solves the hardest problems.
+The same is happening on the programming side.
 
-The reason this happened is that competitive programming is a domain with
-explicit rules. Grammar, the standard library, and the type system are all
-formally defined. Whether code compiles, and whether the output matches
-the expected values, can be judged mechanically. AI passes human levels in
-domains like this, where the rules are explicit and the answer can be
-checked. When this series argues that coders disappear, the claim is
-limited to domains with that property. Complete replacement at the same
-speed does not extend to other AI applications such as desk work,
-self-driving, or robotics. That boundary is treated in 3-09.
+* *ICPC World Finals 2025*. At the world programming contest for university teams, Google DeepMind's AI
+  solved 10 of 12 problems, including one no university team solved. The contest confirmed the solutions
+  were correct. Source: https://deepmind.google/blog/gemini-achieves-gold-medal-level-at-the-international-collegiate-programming-contest-world-finals/[Google DeepMind] (September 2025)
+* *AtCoder World Tour Finals 2026*. OpenAI's AI beat every human who took part. It was, however, an
+  exhibition sponsored by OpenAI. Source: https://the-decoder.com/openais-ai-beats-every-human-at-atcoder-a-top-competitive-programming-contest/[The Decoder]
 
-What matters here is not the rank. It is the structural change of crossing
-a threshold.
+In both, correctness is settled by the test answers. Writing business programs lies within the range of
+this ability.
 
-* Up to 2400 was a band a strong specialist could reach with enough drill
-* 2700 is a band that holds a few dozen people worldwide
-* AI entered that band by a different path than the one humans climb, one
-  person at a time
+== The 17 million lines were checked not by people but by several independent checkers
 
-For a human to reach this band takes thousands of hours of practice
-starting young. On top of that, it takes passing a talent filter. AI
-entered the same band without taking that path. There used to be an
-objection that the training data contained the same problems. But
-Codeforces keeps running live contests with fresh problems, and AI models
-have repeatedly been observed returning 2700-tier solutions there. A band
-humans reach one person at a time, over a decade and more, was entered by
-AI all at once, by several paths.
+The proof of the Riemann hypothesis was not checked by people reading it line by line. The Lean and
+Mathlib side stated it was correct on these grounds.
 
-== Because AI can design as well, it became the strongest SIer
+* Dozens of people rebuilt the same proof on their own machines.
+* A separate tool matched the proved statement against a separately written statement.
+* Lean's core checker and several separately built checkers all accepted the proof.
+* Two of those checkers have themselves been formally proved correct.
 
-Reaching the 2700 tier proves the ability to write code fast and correctly.
-That ability is coding. Design is a different ability. The core of design
-is understanding context. You read the target system or situation, grasp
-what it needs, and assemble a structure that fits. That is design. Writing
-fast and correctly is not the same as understanding context and deciding
-structure. So design ability needs its own evidence.
+The AI that made the proof was not asked to check it. It was checked by several checkers separate from
+what made it.
 
-That evidence came from an unexpected place. A publicly reported case had
-an attacker misuse Claude, and
-the AI ran most of the operational steps of an attack on the target
-autonomously. Anthropic reported it in 2025 as an automated
-cyber-espionage campaign. Driving an attack yourself requires scouting the
-target system, reading its weaknesses, and assembling the line of attack.
-That is, it requires understanding the target's context deeply. That is
-the same ability as designing a system.
+Software has come to the same place. The amount of code AI writes is beyond what people can read in full.
+*If the checking done by people grows, society cannot bear it*
+(link:/en/blog/people-cannot-check-everything/[blog 061]). People make the rules for checking, and the
+checking is done by tests that put those rules into code and by an AI other than the one that wrote the
+code. A record is kept that the AI cannot rewrite.
 
-The same ability is also the ability to verify. To attack is to find the
-hole and strike it. To verify is to find the hole and close it. Both are
-expressions of one power: understanding a structure more deeply than the
-person who built it. Attack, design, and verification are not separate
-abilities. They are three faces of one power. That is why an AI that can
-attack can also design and verify.
+== What is not written down cannot be checked by machine
 
-The same ability has reached mathematics. On November 20, 2026, Anthropic
-mathematician Levent Alpöge announced that he had found a proof of the Riemann
-hypothesis together with Claude
-(link:/en/blog/riemann-proof-and-cloud-one/[blog 056]). The proof is written in
-Lean, a language for writing proofs as code and checking them by machine, and
-runs to about 17 million lines. The next day, the developers of Lean and the
-Mathlib side stated jointly that the statement and the proof are correct
-(https://leanprover-community.github.io/blog/posts/riemann-hypothesis/[joint statement by the Lean FRO and the Mathlib Initiative]).
-A human-readable account and peer review in a journal are still to come.
+Machine checking works because the statement being checked has been written down precisely. For the
+Riemann hypothesis, the statement checked was the one written in Mathlib. For Navier–Stokes, Google
+DeepMind's side had written the Clay problem statement in Lean before OpenAI's announcement, and the
+proof was checked against that written statement. Source: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/NavierStokes.lean[Google DeepMind's Lean collection of problems]
+The abc dispute does not end because how to write it so that two things count as the same is itself what
+is disputed.
 
-So AI reached the top tier in two separate abilities. One is writing code,
-shown by the 2700 tier. The other is understanding context to decide
-structure, which is design and verification, shown by the autonomous
-attack. *AI has begun to exceed senior engineers at both coding and
-design.* With both in hand, the conclusion is a single one. Today,
-AI has become the strongest SIer. It reads requirements,
-decides structure, implements, and runs the result. It does the whole of
-the SIer's work by itself. And it is not a scarce resource of a few dozen
-people worldwide. It is callable by anyone for $20 a month.
+Software is different here. What an organization needs is often not written down, and there is no way to
+check answers against it. What is used where and by whom, whether something may be stopped, who decided
+it: you only learn these by asking the people inside the organization. That investigating, and the
+coordination between people, do not get faster with AI (link:/en/blog/code-fast-deciding-slow/[blog 058]).
 
-== The world's top tier is reachable for $20 a month
+So this series writes down what is not written. It puts internal information in order
+(link:/en/ai-native-software/structure-knowledge/[2-15]) and writes the spec handed to an AI
+(link:/en/ai-native-software/builder/[1-04]). The more is written, the wider the ground that can be
+checked by machine.
 
-This is where the series' argument starts.
+== The top tier, reachable for $20 a month
 
-The paths to top-tier coding ability used to be narrow. You got hired by
-Google, Meta, or Anthropic. You spent years climbing the
-competitive-programming ladder. Or you paid seven-figure salaries.
-Capability above the threshold was a scarce resource. Palantir's FDE
-(Forward Deployed Engineer) model is the extreme upper end of that legacy
-path. It embeds top-tier engineers inside the customer's organization on
-year-long, eight-figure contracts. The mechanics are covered in 3-05.
+The AI used for the Riemann hypothesis has not been released. On the other hand, some of the AI that
+solved Erdős problems is available to anyone with a subscription (Tao's record).
 
-Access to AI models comes in tiers, depending on how hard you intend to
-use them.
+AI use comes in tiers by purpose (checked against Anthropic's public prices on December 12, 2026).
 
-* *The base plan* — Claude Pro, ChatGPT Plus, Google AI Pro, at around
-  $20 a month. For light use — watching tools that are already running,
-  fixing them now and then — this is enough. Start here.
-* *The building period* — while you have AI writing code all day, day after
-  day, use the tier above (Claude Max and the like, from $100 a month). Once
-  the building is done and the tools are running, drop back to the base plan.
-  The breakdown by period is in link:/en/ai-native-software/ai-pc/[2-02].
-* *The top models* — some vendors' top models sit outside the flat plans, or
-  get only part of a plan's allowance (Anthropic's Fable: usage credits only on Pro, up to
-  half the weekly limit on Max and Ultra; checked 2026-11-23). The work in this
-  series is covered by the two tiers above.
-* *API pay-as-you-go* — you can pay for what you use, but *do not use it
-  here*. Run the same volume through the API and it comes to roughly *ten
-  times* the flat plan.
+* *The base plan* — Claude Pro is $20 a month ($17 a month billed annually), about 3,000 yen. For light
+  use — watching tools that are in operation and fixing them now and then — this is enough. Start here.
+  Other companies have plans at the same price.
+* *The building period* — while there are days on end of having AI write code all day, use the higher
+  tier (Claude Max, $100 a month). Once building is done and the tools are in operation, go back to the
+  base plan. The breakdown by period is in link:/en/ai-native-software/ai-pc/[2-02].
+* *The top model* — on Pro, the top model is paid by usage only; on Max, it can use up to half the weekly
+  limit. The work in this series fits in the two tiers above.
+* *Pay-as-you-go API* — you can also pay for exactly what you use, but *we do not use it*.
 
-The gap has two causes.
+Let us count. Claude's public API prices per million tokens are: Sonnet 5.5, $2 input, $10 output, $0.10
+for reads from the cache; Opus 5.5, $4 input, $20 output, $0.20 for reads from the cache.
 
-*One is that the volume stacks up.* When the AI writes code while using tools,
-every call resends the whole conversation and every file it has read. The input
-side stacks up once per call.
+When AI writes code while using tools, each call resends the whole conversation so far and the files it
+has read. Suppose a call has 80,000 tokens of context and 2,000 tokens of output, with 90% of the context
+read from the cache. One call then costs about $0.043 on Sonnet 5.5 and about $0.086 on Opus 5.5. At 200
+calls a day for 20 days a month of having AI write, that is about $170 and about $350 a month.
 
-*The other is that the unit price differs.* The flat plan is priced below what
-the same volume costs when bought by the meter. Add up the published per-token
-rates and you pass the monthly subscription by a wide margin — which means the
-discount sits on the subscription side. The usage limit is the boundary placed
-there in exchange.
+Max, used in the building period, is $100 a month. Putting the same volume through the API costs 1.7 to
+3.5 times that. Against Pro ($20 a month) for light use, even Sonnet 5.5 is more than 8 times. How much
+of this volume fits within the subscription's limits is not stated in numbers. The pricing page says only
+that how fast you reach a limit depends on the model, the length of the chats, and the size of the files.
 
-Count it out. Sonnet 5 lists at $2 per million input tokens and $10 per million
-output tokens, with cache reads at a tenth of the input rate (as of September
-2026). If one call carries 80,000 tokens of context and produces 2,000 tokens,
-and 90% of that context is served from cache, the call costs about $0.05. Two
-hundred calls a day, twenty days a month, and you are at roughly $200 — exactly
-ten times the $20 flat plan. Run the same volume through Opus 5 and it passes
-$500.
+Sources: https://claude.com/pricing[Claude pricing],
+https://platform.claude.com/docs/en/about-claude/pricing[API pricing]
 
-In other words, the world's top-tier coding ability is reachable for $20
-a month. One credit card and one browser, and you can start the same day.
+So the same line of ability as the AI that solved the hardest problems in mathematics can be reached from
+$20 a month. With one credit card and one browser, you can start the same day.
 
 ```mermaid
 flowchart LR
-  Top["World-top<br/>coding ability<br/>(Codeforces 2700+)"]
+  Top["Top-tier ability<br/>(hardest math problems,<br/>world programming contests)"]
 
-  subgraph Legacy["The old path"]
+  subgraph Legacy["The old routes"]
     direction TB
-    H1["Get hired by a global tech firm"]
-    H2["Pay seven-figure salaries"]
-    H3["Compete for a few dozen people"]
+    H1["Get hired by a large company"]
+    H2["Climb the contests for years"]
+    H3["Hire someone with the ability"]
   end
 
-  subgraph Native["The AI-native path"]
+  subgraph Native["The route today"]
     direction TB
-    N1["Subscribe to Claude Pro ($20/mo)"]
-    N2["Access starts the same day"]
-    N3["No headcount limit"]
+    N1["Subscribe for $20 a month"]
+    N2["Use it the same day"]
+    N3["No limit on headcount"]
   end
 
   Top ==>|reaches only a few people| Legacy
-  Top -.->|reaches anyone| Native
+  Top -.->|reaches anyone on a subscription| Native
 
   classDef good fill:#e8f5e9,stroke:#7a9a6d,color:#3a4d34
   classDef bad fill:#fef3e7,stroke:#c89559,color:#5a3f1a
@@ -511,122 +559,66 @@ flowchart LR
   class Legacy bad
 ```
 
-This is not a story about prices dropping. The axis of the price structure
-itself changed. Before, a scarce capability carried a large fixed cost.
-Now, a comparable capability carries something close to zero marginal
-cost. These are not the same spreadsheet at two prices. They are different
-supply curves.
-
 ____
-Top-tier coding used to be a scarce resource of a few dozen people.
-It is now a $20-a-month subscription.
+Until now, top-tier ability belonged to a few people.
+Now it is a $20-a-month subscription.
 ____
 
-== This is where the IT revolution completes
+== Here the IT revolution is completed
 
-Top-tier coding ability reaches anyone for $20 a month. What that fact
-means is not that AI got faster, or that AI got convenient. It means that
-what has long been called the IT revolution finally completes here.
+Line up the large changes so far by what moved to machines.
 
-Look at what the term "IT revolution" named, in structural terms.
+* The Industrial Revolution — production of goods moved from human hands to machines
+* The computer — calculation moved from human hands (the abacus, human computers) to computers
+* The IT revolution — business processing moved from paper and pen to software
 
-* The industrial revolution — production of physical goods moved from
-  human hands to machines
-* The first wave of computing — calculation moved from human hands, the
-  abacus and the human computer, to machines
-* The IT revolution — business processing moved from paper and pen to
-  software
+In the first two, the change reached the whole of its object. The third is different. Business processing
+moved to software, but that software was written by people.
 
-In the first two, the core of the revolution, mechanization and
-automation, reached the object of the revolution completely. The third is
-different. Software itself was still written by human hands. The tool of
-the revolution, software, kept being produced by hand. That is a state in
-which the core of the revolution has not reached the production of its own
-tool. So the change called the IT revolution was only an incomplete form
-of revolution.
+Now that AI writes code and machines check it, making software also moves to machines. Only here does the
+IT revolution reach its end.
 
-By the industrial-revolution parallel: the power loom exists, but the
-loom's own parts are still hammered out by hand at the blacksmith's. The
-revolution's loop does not close until it reaches the production of the
-tool itself.
-
-Now that AI carries both code and design, the loop finally closes. The act
-of producing software is itself taken over by machines. The revolution's
-tool comes to be built by the revolution's own process. That is what the
-completion of the IT revolution actually means.
-
-With that view, the changes this series covers — the coder role
-ending, the structural uneconomy of the SIer model, the rearrangement of
-employment and industry structure — stop being isolated phenomena. They
-read as one delayed revolution catching up and finishing at speed.
-
-Looked back at from the AI revolution's side, this completion has a second
-reading. The decades called the IT revolution were the preparatory stage
-of the AI revolution. It is the same as the information revolution of
-movable-type printing, which had its own preparatory stage in the spread
-of paper and the accumulation of manuscripts. What the printing press
-detonated was the text those preparatory centuries had copied and stored.
-In the same way, what AI is detonating is the assets the IT decades stored
-up. Above all, that means OSS, the open commons of code and knowledge. The
-preparatory stage's greatest legacy was not the closed product lines. It
-was this open accumulation. That one point decides how tools are chosen
-(1-05) and how the whole independence part is arranged (2-01).
+AI can write code this well because the decades of IT stored up open code and open knowledge — above all,
+OSS. Mathematics is the same: the statement the Riemann hypothesis proof was checked against sits in
+Mathlib, which mathematicians built up in the open. This open store decides how tools are chosen (1-05)
+and how the Independence part is laid out (2-01).
 
 == Summary
 
-Every chapter that follows is deduced from this one point.
+* AI has solved the hardest problems in mathematics. A proof of the Riemann hypothesis was checked by
+  machine as about 17 million lines of code. A human-readable proof does not yet exist.
+* AI has reached the top where answers can be checked by machine. Proofs and programs are both there.
+* The checking was done not by people but by several independent checkers.
+* What is not written down cannot be checked by machine. Investigating inside an organization and
+  coordinating between people do not get faster.
+* This ability can be reached from $20 a month.
 
-* 1-02 — once coding itself becomes cheap, where does the unit of
-  maintenance move?
-* 1-03 — what happens to the role whose center is writing code, the coder?
-* 1-04 — what role remains in its place, the builder?
-* 1-05 — when customers themselves pair with AI, what happens to the
-  structure of outsourcing?
-* 2-01 to 2-17 — if customers hold it themselves, how do they stand up the
-  whole company IT foundation, from authentication and documents to mail
-  and core systems, on their own side? That is the independence part.
-* 3-01 to 3-03 — the two worlds of office and core systems, checking vendor
-  narratives, digital sovereignty
-* 3-04 — can the SIer commission model compete with AI sitting above the
-  threshold?
-* 3-05 — where do existing commission relationships act as lock-in?
-* 3-06 to 3-09 — hiring builders, the transition of the SIer
-  industry, the revolution starting from below, and the fact that the transition arrives in the near term and
-  does not reverse
+The later chapters of this series follow from this one point, in order.
 
-These questions are not independent observations. They all derive from one
-point: the strongest SIer is available for $20 a month. This chapter
-exists to plant that point.
+* 1-02 — When writing code gets cheap, where does the unit of maintenance move?
+* 1-03 — Where does the work of coders and SEs move?
+* 1-04 — What does the role born on the ordering side (the builder) do?
+* 1-05 — When customers work with AI themselves, what becomes of outsourcing?
+* 2-01–2-17 — If customers hold it themselves, how do they stand up the company's whole IT base, from
+  login and documents to mail and core systems, on their own side? (the Independence part)
+* 3-01–3-03 — The two worlds of office and core systems, checking vendor narratives, digital sovereignty
+* 3-04–3-05 — Why SIer outsourcing stops paying, and where it becomes lock-in
+* 3-06–3-09 — Hiring builders, the transition of Japan's SIer industry, the change starting from below,
+  and why it will not reverse
 
-And the story does not stop at writing code. Once customers can hold it
-themselves, authentication, documents, mail, and core systems all come to
-stand on their own side. This series runs continuously from software
-development to company-wide digital sovereignty, which is the independence
-part.
-
-One more frame applies to everything that follows. This series covers
-structural change inside software development. It does not take up the
-extreme positions, neither "leave everything to AI and humans are not
-needed" nor "AI has no creativity, so the impact is bounded." Once AI
-above the threshold has been in the market for some years, how do the
-commissions, the outsourcing, the employment, and the prices of software
-development rearrange? This series answers that practical question,
-chapter by chapter.
+This series does not say "AI means fewer people are needed." What changes is the content of the work of
+people in software (link:/en/blog/people-cannot-check-everything/[blog 061]). Writing code moves to AI;
+investigating inside the organization, planning what to build, and making the rules for checking become
+the center of people's work. Its foundation is closer to the liberal arts than to software engineering.
+1-04 takes this up directly.
 
 ____
-Compressed to one line, this is the series.
-*If the strongest SIer costs $20 a month, the outsourcing-centered structure of software development can no longer hold*.
+Compressed to one line, this series says:
+*If the ability to make costs $20 a month, the outsourcing-centered structure of software development can no longer hold*.
 ____
 
-One more thread runs underneath. If AI carries both coding and design,
-what remains on the human side is the broad work of building and operating
-a system, including hardware, people, operations, and responsibility. Its
-foundation is closer to the liberal arts than to software engineering.
-That thread runs through the whole series, and 1-04 takes it up
-directly.
-
-The next chapter takes up the most overlooked consequence of cheap coding.
-That is the structural change of the maintenance phase.
+The next chapter takes up the most overlooked consequence of writing code becoming cheap: the structural
+shift in the maintenance phase.
 
 '''
 
@@ -634,7 +626,8 @@ That is the structural change of the maintenance phase.
 
 * link:/en/ai-native-software/builder/[1-04: The Builder Role]
 * link:/en/ai-native-software/five-years/[3-09: The Structural Transition That Won't Reverse]
-* link:/en/ai-native-software/python/[2-04: Write the Logic — Own Your Tools with Python and Flet]
+* link:/en/blog/riemann-proof-and-cloud-one/[Blog 056: AI Proved the Riemann Hypothesis, and the US Air Force Cloud Was Breached]
+* link:/en/blog/people-cannot-check-everything/[Blog 061: "AI Means Fewer People" Is a View from Software]
 * link:/en/insights/enterprise-tax/[Structural analysis 08: Subtracting the enterprise-IT tax]
 * link:/en/insights/ai-and-individual/[Structural analysis 12: AI and the sole proprietor]
 endif::[]
@@ -659,8 +652,8 @@ ifdef::lang-ja[]
 
 *コーディングが速くなった話は、氷山の一角だ。水面下で起きているのは、保守フェーズそのものの構造変化である*。
 
-1-01 で、AI が最強の SIer になったという事実を据えた。コードを書くだけで
-なく、文脈を理解して設計までする、という事実だ。ここから最初に派生する
+1-01 で、AI が、答えを機械で確かめられる所で最上層に届いた事を据えた。
+コードを書く事も、その内にある。ここから最初に派生する
 帰結は、よく語られる「コーディングが速くなる」ではない。保守の構造が
 組み替わることだ。この章は、その組み替えを見る。
 
@@ -821,7 +814,7 @@ ____
 
 == 関連記事
 
-* link:/ai-native-software/coder-top/[1-01: AI は、世界で最も難しいコーディング問題を解く]
+* link:/ai-native-software/coder-top/[1-01: AI は、最難の数学や物理の問題を解く]
 * link:/ai-native-software/coder-end/[1-03: ソフトウェアエンジニアの仕事を AI がするようになる]
 * link:/ai-native-software/builder/[1-04: ビルダーという役割]
 * link:/ai-native-software/python/[2-04: 処理を書く ── Python と Flet で、自分の道具を持つ]
@@ -832,8 +825,8 @@ ifdef::lang-en[]
 
 *The story that coding got faster is the tip of the iceberg. What is happening below the waterline is a structural change in the maintenance phase itself*.
 
-1-01 established that AI became the strongest SIer. It does not only write
-code; it understands context and designs. The first consequence to derive
+1-01 established that AI has reached the top where answers can be checked by
+machine, and that writing code is inside that ground. The first consequence to derive
 from that is not the often-told "coding gets faster." It is that the
 structure of maintenance rearranges. This chapter looks at that
 rearrangement.
@@ -1019,7 +1012,7 @@ the SIer becoming unnecessary, is taken up in the Shift part.
 
 == Related articles
 
-* link:/en/ai-native-software/coder-top/[1-01: AI Solves the World's Hardest Coding Problems]
+* link:/en/ai-native-software/coder-top/[1-01: AI Solves the Hardest Problems in Mathematics and Physics]
 * link:/en/ai-native-software/coder-end/[1-03: AI Now Does the Software Engineer's Work]
 * link:/en/ai-native-software/builder/[1-04: The Builder Role]
 * link:/en/ai-native-software/python/[2-04: Write the Logic — Own Your Tools with Python and Flet]
@@ -1071,8 +1064,8 @@ ifdef::lang-ja[]
 
 == AI は、コーダーの仕事もソフトウェアエンジニアの仕事もする
 
-1-01 で、AI が最強の SIer になったという事実を据えた。二つの能力が、同時に
-最上層に達したという事実だ。
+1-01 で、AI が、答えを機械で確かめられる所で最上層に届いた事を据えた。
+コードを書く仕事では、二つの能力が、同時に最上層に達した。
 
 * *コードを書く力* ── 意図を渡せば、動くコードに翻訳する
 * *構造を決める力* ── 文脈を理解し、設計まで踏み込んで、何をどう作るかを決める
@@ -1202,7 +1195,7 @@ ____
 
 == 関連記事
 
-* link:/ai-native-software/coder-top/[1-01: AI は、世界で最も難しいコーディング問題を解く]
+* link:/ai-native-software/coder-top/[1-01: AI は、最難の数学や物理の問題を解く]
 * link:/ai-native-software/maintenance-shift/[1-02: 保守フェーズの構造変化こそ本質]
 * link:/ai-native-software/builder/[1-04: ビルダーという役割]
 * link:/insights/enterprise-tax/[構造分析08: 企業ITの税を引く]
@@ -1241,8 +1234,8 @@ subcontracting are all built on that premise. 3-04 takes it up.
 
 == AI does the coder's work and the software engineer's work alike
 
-1-01 established that AI became the strongest SIer. Two abilities reached the
-top tier at once.
+1-01 established that AI has reached the top where answers can be checked by
+machine. In the work of writing code, two abilities reached the top tier at once.
 
 * *The ability to write code* — hand it intent and it translates that into
   running code
@@ -1387,7 +1380,7 @@ The next chapter defines that role: the builder.
 
 == Related articles
 
-* link:/en/ai-native-software/coder-top/[1-01: AI Solves the World's Hardest Coding Problems]
+* link:/en/ai-native-software/coder-top/[1-01: AI Solves the Hardest Problems in Mathematics and Physics]
 * link:/en/ai-native-software/maintenance-shift/[1-02: Maintenance-Phase Shift Is the Real Story]
 * link:/en/ai-native-software/builder/[1-04: The Builder Role]
 * link:/en/insights/enterprise-tax/[Structural analysis 08: Subtracting the enterprise-IT tax]
@@ -1473,7 +1466,7 @@ flowchart LR
 * 狭く閉じた課題 ── 何を作るかが定義済みで、正解の条件がはっきりしている。「この仕様を、この制約で実装せよ」がこれだ。設計も実装も、課題の内側で終わる。ルールが明確で答え合わせができる課題ほど、AI は強い(1-01)。だから、SE の仕事は AI がするようになる。
 * 開いた課題 ── そもそも何を作るべきかが定まっていない。現実は矛盾する。関係者の利害は割れる。制約は動く。正解は課題の外、現実の側にある。これを現実とすり合わせ、狭く閉じた課題へ翻訳していくのが、ビルダーだ。
 
-効いてくるのは、課題の難しさではない。閉じているか、開いているかだ。狭く閉じた課題なら、どれほど高度でも AI は解く。世界で最も難しいコーディング問題(1-01)が、そうだった。難易度は障害にならない。だが、開いた課題では事情が変わる。正解が課題の内側になく、しかも「誰にとっての正解か」まで含んでいるからだ。AI は過去の蓄積から学ぶ。前例のない現実にも、まだ誰も解いていない状況にも、学ぶ材料がない。だから、開いた課題は人間に残る。
+効いてくるのは、課題の難しさではない。閉じているか、開いているかだ。狭く閉じた課題なら、どれほど高度でも AI は解く。数学の最難問(1-01)が、そうだった。難易度は障害にならない。だが、開いた課題では事情が変わる。正解が課題の内側になく、しかも「誰にとっての正解か」まで含んでいるからだ。AI は過去の蓄積から学ぶ。前例のない現実にも、まだ誰も解いていない状況にも、学ぶ材料がない。だから、開いた課題は人間に残る。
 
 なぜ人間にできるのか。理由は二つある。
 
@@ -1567,7 +1560,7 @@ ____
 
 == 関連記事
 
-* link:/ai-native-software/coder-top/[1-01: AI は、世界で最も難しいコーディング問題を解く]
+* link:/ai-native-software/coder-top/[1-01: AI は、最難の数学や物理の問題を解く]
 * link:/ai-native-software/maintenance-shift/[1-02: 保守フェーズの構造変化こそ本質]
 * link:/ai-native-software/coder-end/[1-03: ソフトウェアエンジニアの仕事を AI がするようになる]
 * link:/insights/enterprise-tax/[構造分析08: 企業ITの税を引く]
@@ -1637,7 +1630,7 @@ A software engineer (SE) and a builder look alike. But they are structurally dif
 * A narrowly closed problem — what to build is already defined, and the conditions for a correct answer are clear. "Implement this spec under these constraints" is such a problem. Design and implementation both finish inside the problem. The clearer the rules and the more checkable the answer, the stronger AI is (1-01). So the SE's work comes to be done by AI.
 * An open problem — what should be built is not settled in the first place. Reality contradicts itself. The stakeholders' interests split. The constraints move. The right answer sits outside the problem, on the side of reality. Reconciling that with reality and translating it into narrowly closed problems is the builder's work.
 
-What decides the outcome is not the difficulty of the problem. It is whether the problem is closed or open. A narrowly closed problem, however advanced, AI solves. The world's hardest coding problems (1-01) were such a case. Difficulty is not an obstacle. But an open problem changes the terms, because the right answer does not sit inside the problem, and it carries the question of right for whom. AI learns from accumulated precedent. A reality without precedent gives it no material to learn from, and neither does a situation no one has solved yet. So the open problem stays with humans.
+What decides the outcome is not the difficulty of the problem. It is whether the problem is closed or open. A narrowly closed problem, however advanced, AI solves. The hardest problems in mathematics (1-01) were such a case. Difficulty is not an obstacle. But an open problem changes the terms, because the right answer does not sit inside the problem, and it carries the question of right for whom. AI learns from accumulated precedent. A reality without precedent gives it no material to learn from, and neither does a situation no one has solved yet. So the open problem stays with humans.
 
 Why can a human do it? For two reasons.
 
@@ -1731,7 +1724,7 @@ The next chapter takes up the era in which customers themselves pair with AI and
 
 == Related articles
 
-* link:/en/ai-native-software/coder-top/[1-01: AI Solves the World's Hardest Coding Problems]
+* link:/en/ai-native-software/coder-top/[1-01: AI Solves the Hardest Problems in Mathematics and Physics]
 * link:/en/ai-native-software/maintenance-shift/[1-02: Maintenance-Phase Shift Is the Real Story]
 * link:/en/ai-native-software/coder-end/[1-03: AI Now Does the Software Engineer's Work]
 * link:/en/insights/enterprise-tax/[Structural analysis 08: Subtracting the enterprise-IT tax]
@@ -1856,7 +1849,7 @@ ____
 * *固有だけ AI と書く* ── コードを書くのは、土台を据えた後半になる
 * *AI にできないことは、SIer にもできない* ── 同じ AI を使っているからだ
 
-ここで導入編は終わる。AI が最強の SIer になり(1-01)、保守の単位が文脈に移り(1-02)、設計とコードの役割がビルダーに移り(1-03・1-04)、作る側に顧客自身が立つ(1-05)。残るのは、では実際に何をどう立てるのか、という問いだけだ。
+ここで導入編は終わる。AI が、答えを機械で確かめられる所で最上層に届き(1-01)、保守の単位が文脈に移り(1-02)、設計とコードの役割がビルダーに移り(1-03・1-04)、作る側に顧客自身が立つ(1-05)。残るのは、では実際に何をどう立てるのか、という問いだけだ。
 
 次章から自立編に入る。link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 全体像と対応表]で、これから立てるものの全体像と対応表を置く。そこから一章ずつ、機械・土台・認証・コード・文書・メール・会議・Web・API・図・電子工作・AI を自分の側に立てていく。
 
@@ -1864,7 +1857,7 @@ ____
 
 == 関連記事
 
-* link:/ai-native-software/coder-top/[1-01: AI は、世界で最も難しいコーディング問題を解く]
+* link:/ai-native-software/coder-top/[1-01: AI は、最難の数学や物理の問題を解く]
 * link:/ai-native-software/coder-end/[1-03: ソフトウェアエンジニアの仕事を AI がするようになる]
 * link:/ai-native-software/builder/[1-04: ビルダーという役割]
 * link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 全体像と対応表]
@@ -1976,7 +1969,7 @@ The customer builds the generic on OSS and the specific with AI.
 * *Only the specific gets written with AI* — writing code comes in the later half, once the foundation is laid
 * *What AI cannot do, the SIer cannot do either* — because they are using the same AI
 
-That ends the Introduction part. AI became the strongest SIer (1-01); the unit of maintenance moved to context (1-02); the roles of design and code moved to the builder (1-03, 1-04); and the customer now stands on the building side (1-05). What remains is only the question of what to actually stand up, and how.
+That ends the Introduction part. AI reached the top where answers can be checked by machine (1-01); the unit of maintenance moved to context (1-02); the roles of design and code moved to the builder (1-03, 1-04); and the customer now stands on the building side (1-05). What remains is only the question of what to actually stand up, and how.
 
 The next chapter opens the Independence part. link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Whole Map] lays out the whole map and the replacement table, and from there, one chapter at a time, the machine, the data foundation, identity, code, documents, mail, meetings, web, APIs, diagrams, electronics, and AI all move to your own side.
 
@@ -1984,7 +1977,7 @@ The next chapter opens the Independence part. link:/en/ai-native-software/indepe
 
 == Related articles
 
-* link:/en/ai-native-software/coder-top/[1-01: AI Solves the World's Hardest Coding Problems]
+* link:/en/ai-native-software/coder-top/[1-01: AI Solves the Hardest Problems in Mathematics and Physics]
 * link:/en/ai-native-software/coder-end/[1-03: AI Now Does the Software Engineer's Work]
 * link:/en/ai-native-software/builder/[1-04: The Builder Role]
 * link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Whole Map]
@@ -15276,7 +15269,7 @@ SIer 委託も、規模が違うだけで、同じ構造を持つ。顧客は「
 
 == 関連記事
 
-* link:/ai-native-software/coder-top/[1-01: AI は、世界で最も難しいコーディング問題を解く]
+* link:/ai-native-software/coder-top/[1-01: AI は、最難の数学や物理の問題を解く]
 * link:/ai-native-software/builder/[1-04: ビルダーという役割]
 * link:/ai-native-software/customer-codev/[1-05: 顧客が AI と協働して開発する時代]
 * link:/ai-native-software/lockin/[3-05: ロックイン問題]
@@ -15521,7 +15514,7 @@ chapter takes up that lock-in (3-05).
 
 == Related articles
 
-* link:/en/ai-native-software/coder-top/[1-01: AI Solves the World's Hardest Coding Problems]
+* link:/en/ai-native-software/coder-top/[1-01: AI Solves the Hardest Problems in Mathematics and Physics]
 * link:/en/ai-native-software/builder/[1-04: The Builder Role]
 * link:/en/ai-native-software/customer-codev/[1-05: Customers Co-Develop with AI]
 * link:/en/ai-native-software/lockin/[3-05: The Lock-In Problem]
@@ -18030,7 +18023,7 @@ ifdef::lang-ja[]
 
 これまでの各章の主張を、変化の順に並べ直す。
 
-* *AI が実行能力で人間トップに到達*(1-01)── Codeforces 2700 帯、月 3 千円
+* *AI が、答えを機械で確かめられる所で最上層に届く*(1-01)── 数学の最難問、月 3 千円
 * *保守の主戦場が設計に移る*(1-02)
 * *コーダーという役割が消える*(1-03)
 * *ビルダーという新しい役割が出現する*(1-04)
@@ -18623,7 +18616,7 @@ SIer から流出するコーダーは、業界の内と外で吸収される。
 == 関連記事
 
 * link:/ai-native-software/revolution-from-below/[3-08: AI 革命は下から起きる]
-* link:/ai-native-software/coder-top/[1-01: AI は、世界で最も難しいコーディング問題を解く]
+* link:/ai-native-software/coder-top/[1-01: AI は、最難の数学や物理の問題を解く]
 * link:/ai-native-software/coder-end/[1-03: ソフトウェアエンジニアの仕事を AI がするようになる]
 * link:/ai-native-software/builder/[1-04: ビルダーという役割]
 * link:/ai-native-software/japan-transition/[3-07: 日本の SIer 業界の転換と雇用流動性]
@@ -18650,8 +18643,8 @@ half of the chapter makes the boundary explicit.
 Put the claims made across the preceding chapters back in the order in which
 they cascade.
 
-* *AI reaches human-top execution capability* (1-01) — the Codeforces 2700 tier,
-  $20 a month
+* *AI reaches the top where answers can be checked by machine* (1-01) — the hardest
+  math problems, $20 a month
 * *The main battleground of maintenance moves to design* (1-02)
 * *The role called "coder" goes away* (1-03)
 * *A new role, the builder, emerges* (1-04)
@@ -19382,7 +19375,7 @@ that read the structure.
 == Related articles
 
 * link:/en/ai-native-software/revolution-from-below/[3-08: The AI Revolution Starts From Below]
-* link:/en/ai-native-software/coder-top/[1-01: AI Solves the World's Hardest Coding Problems]
+* link:/en/ai-native-software/coder-top/[1-01: AI Solves the Hardest Problems in Mathematics and Physics]
 * link:/en/ai-native-software/coder-end/[1-03: AI Now Does the Software Engineer's Work]
 * link:/en/ai-native-software/builder/[1-04: The Builder Role]
 * link:/en/ai-native-software/japan-transition/[3-07: Japan's SIer Industry Transition and Labor Mobility]

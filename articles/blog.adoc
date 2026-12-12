@@ -8448,7 +8448,7 @@ ____
 
 本記事は、aiseed.dev の link:/ai-native-software/[AI ネイティブなソフトウェア開発]を三対の語に圧縮したものです。各章で扱われている論証:
 
-* link:/ai-native-software/coder-top/[1-01: AI は、世界で最も難しいコーディング問題を解く] ── Codeforces 2700 帯、月3千円で世界最上層
+* link:/ai-native-software/coder-top/[1-01: AI は、最難の数学や物理の問題を解く] ── 数学の最難問、答えを機械で確かめられる所、月3千円
 * link:/ai-native-software/maintenance-shift/[1-02: 保守フェーズの構造変化こそ本質] ── 保守の単位がコードから設計に移る
 * link:/ai-native-software/coder-end/[1-03: ソフトウェアエンジニアの仕事を AI がするようになる] ── そろばん → 電卓と同じ構造
 * link:/ai-native-software/builder/[1-04: ビルダーという役割] ── 決める・委譲する・評価する・統合する
@@ -8607,7 +8607,7 @@ Both are roads out of the lord's manor.
 
 This article compresses aiseed.dev's link:/en/ai-native-software/[AI-Native Software Development] into three pairs of words. The arguments across the chapters:
 
-* link:/en/ai-native-software/coder-top/[1-01: AI Solves the World's Hardest Coding Problems] — Codeforces 2700 tier; the top layer for $20/month
+* link:/en/ai-native-software/coder-top/[1-01: AI Solves the Hardest Problems in Mathematics and Physics] — the hardest math problems; where answers are machine-checkable; $20/month
 * link:/en/ai-native-software/maintenance-shift/[1-02: Maintenance-Phase Shift Is the Real Story] — the unit of maintenance moves from code to design
 * link:/en/ai-native-software/coder-end/[1-03: AI Now Does the Software Engineer's Work] — same structure as abacus → calculator
 * link:/en/ai-native-software/builder/[1-04: The Builder Role] — decide, delegate, evaluate, integrate
@@ -17410,7 +17410,7 @@ ifdef::lang-ja[]
 * *リーマン予想の証明が、機械で確かめられた。* 証明は、Anthropic の数学者 Levent Alpöge が、Claude と一緒に見つけた。約 1,700 万行の Lean のコードで、Lean と Mathlib の側が、主張と証明は正しいと声明を出した。人が読める説明と、学術誌での査読は、まだこれからである。
 * *米空軍のクラウドの基盤 Cloud One に、侵入されていた。* 基盤を新しくする作業の中で見つかった。誰が侵入したか、何が取られたかは、まだ分かっていない。
 * *誰でも手に入る AI の攻撃の道具が、既に広く使われている。* FBI によると、ARTEX という道具で、狙ってから特権を取るまで 3 時間掛からなかった侵入がある。空軍の件で使われたかは、分かっていない。
-* *私たちの考え: AI 革命は、ここまで進んだ。* 数学の証明も、攻撃も、コードを書いて読む同じ力から出ている。決める、確かめる、責任を持つ、は人間に残る。
+* *私たちの考え: AI 革命は、ここまで進んだ。* 数学の証明も、攻撃も、コードを書いて読む同じ力から出ている。1,700 万行の証明を確かめたのは、人ではなく検査器だった。AI が作る量が増えるほど、人だけで確かめる事は出来なくなる。確かめる仕組みを、作り直す時である。
 
 == リーマン予想の証明
 
@@ -17511,7 +17511,7 @@ Microsoft も 11 月 25 日に、ARTEX の分析を出した。ARTEX は、新�
 
 * *リーマン予想の証明は、コードとして書かれ、機械で確かめられた。* 正しいかは、AI を信じて決めたのではない。検査の道具で確かめた。
 * *攻撃も、AI のエージェントが手順を進める。* ARTEX は新しい手口を持たない。今ある穴と今ある道具を、速く、多く、組み合わせる。
-* どちらも、コードを書いて、読む力である。この力は、攻撃と、設計と、検査の三つに出る(link:/ai-native-software/coder-top/[1-01])。この月は、その力が、数学の最難問にも、国の防衛の仕組みにも届いた事を示した。
+* どちらも、コードを書いて、読む力である。この月は、その力が、数学の最難問にも、国の防衛の仕組みにも届いた事を示した。AI が最上層に届いたのは、答えを機械で確かめられる所である(link:/ai-native-software/coder-top/[1-01])。
 
 === 大きな仕組みほど、後から調べ切れない
 
@@ -17527,21 +17527,21 @@ Microsoft も 11 月 25 日に、ARTEX の分析を出した。ARTEX は、新�
 * *守る側が持っていない物は、守る側に入られても取られない。* 侵入を無くす事は出来なくても、取られる物を無くす事は、作りで出来る。
 * 入口は、従業員一人のアカウントだった。一人のアカウントから本番のサービスまで届く作りは、変える(link:/ai-native-software/ai-pc/[2-02])。
 
-=== 決める、確かめる、責任を持つ、は人間に残る
+=== 人が全部を確かめる事は、もう出来ない
 
-* 証明の向きを決めたのは Alpöge で、発表し、説明する責任を負うのも Alpöge である。
-* 証明の正しさは機械が確かめたが、人が理解して説明する仕事は、これからである。
+* 1,700 万行の証明は、人が読める量ではない。正しさを確かめたのは、Lean と Mathlib の側が使った、独立した何本もの検査器である。
+* 人が理解して説明する仕事は、これからである。証明の向きを決めたのは Alpöge で、発表して説明するのも Alpöge である。
 * 攻撃の道具を作った人は、許された試験のための物だと言っていた。使い方を決めたのは、使った人である。
-* AI は、強い道具になった。何に使うか、正しいか、誰が責任を持つかは、道具の側では決まらない(link:/ai-native-software/five-years/[3-09])。
+* AI が作る量は、これからも増える。人が確認する仕事を増やしたら、社会は耐えられない。確かめる決まりは人が作り、確かめるのは決まりをコードにした検査と、作った AI とは別の AI にする(link:/blog/people-cannot-check-everything/[ブログ 061])。
 
 === ソフトウェアの開発と運用は、根本から考え直す
 
 証明に使った Claude は、まだ公開されていない。いつ公開されるかは、分からない。それでも、*数学の最難問を解く力を持つ道具が、近いうちに手に入る、と考えて備える。* そうすると、ソフトウェアの開発と運用は、根本から考え直す事になる。
 
-* *作る。* 人が何を作るかを決め、AI がコードを書き、正しいかを機械で確かめる。数学の証明では、それが出来た。ソフトウェアでも、人が全部の行を読む事を前提にしない。
+* *作る。* 人が何を作るかを計画し、AI がコードを書き、正しいかを機械で確かめる。数学の証明では、それが出来た。ソフトウェアでも、人が全部の行を読む事を前提にしない。
 * *守る。* 狙われてから特権を取られるまで、3 時間掛からない例がある。月に一度の更新や、年に一度の検査では、間に合わない。守る側も AI を使い、続けて調べて、直す。
 * *仕組みの大きさ。* 多くの会社の物を重ねた大きな仕組みは、後から調べ切れない。中を自分で読めて、すぐ直せる、小さな仕組みにする(link:/ai-native-software/independence/[2-01])。
-* *人。* 何を作るかを決め、確かめた結果を見て、責任を持つ。この仕事は、道具が強くなるほど重くなる。
+* *人。* 何を作るかを計画し、確かめる決まりを作る。確かめるのは、その決まりをコードにした検査と、別の AI である。人が全部の確認を引き受ける形にはしない。
 
 == 確かめた日と、変わる所
 
@@ -17550,6 +17550,7 @@ Microsoft も 11 月 25 日に、ARTEX の分析を出した。ARTEX は、新�
 * *証明の評価。* 人が読める説明と査読が出れば、評価が変わる事がある。
 * *空軍の侵入の範囲と、誰がしたか。* 調べが進めば、分かる事が増える。
 * *ほかの侵入。* 情報機関、FinCEN、FBI の件は、報道で確かめた(FinCEN の期限は、FinCEN の命令で確かめた)。New York Times、AP、CNN の元の記事は、開けなかった。
+* *考えの所の見直し。* 2026 年 12 月 12 日に、「決める、確かめる、責任を持つ、は人間に残る」と書いていた所を、ブログ 061 に合わせて直した。
 
 === 開けなかった頁
 
@@ -17563,7 +17564,8 @@ Microsoft も 11 月 25 日に、ARTEX の分析を出した。ARTEX は、新�
 * link:/blog/mythos-inspection-seed/[Mythos で、検査が出来る] ── この記事の続き。seed の検査と、抜けない形
 * link:/blog/cyber-war-mythos-and-humans/[サイバー戦争は、もう始まっています] ── Mythos と人間で守る
 * link:/blog/vba-cannot-be-fixed/[VBA は直せない] ── 直せる物と、止めるしかない物
-* link:/ai-native-software/coder-top/[1-01 AI は、世界で最も難しいコーディング問題を解く]
+* link:/blog/people-cannot-check-everything/[AI で人が要らなくなる、はソフトウェアの側から見た話] ── 人が確認する仕事を増やしたら、社会は耐えられない
+* link:/ai-native-software/coder-top/[1-01 AI は、最難の数学や物理の問題を解く]
 * link:/ai-native-software/independence/[2-01 Microsoft と Google から自立する]
 * link:/ai-native-software/five-years/[3-09 もう戻らない構造転換]
 
@@ -17595,7 +17597,7 @@ We checked the facts and dates on the source pages on November 28, 2026. Pages w
 * *A proof of the Riemann hypothesis has been checked by machine.* Anthropic mathematician Levent Alpöge found the proof together with Claude. It is about 17 million lines of Lean code, and the Lean and Mathlib side has stated that the statement and the proof are correct. A human-readable account and peer review in a journal are still to come.
 * *The US Air Force's cloud platform Cloud One had been breached.* The breach was found during work to upgrade the platform. Who broke in, and what was taken, is not yet known.
 * *An AI attack tool that anyone can get is already in wide use.* According to the FBI, some intrusions with a tool called ARTEX went from targeting to privileged access in under three hours. Whether it was used against the Air Force is not known.
-* *Our view: the AI revolution has come this far.* The proof and the attacks both come from the same ability to write and read code. Deciding, checking, and carrying responsibility stay with people.
+* *Our view: the AI revolution has come this far.* The proof and the attacks both come from the same ability to write and read code. The 17-million-line proof was checked not by people but by checkers. The more AI makes, the less people alone can check it. It is time to rebuild how things are checked.
 
 == The proof of the Riemann hypothesis
 
@@ -17696,7 +17698,7 @@ From here on, this is our view.
 
 * *The proof of the Riemann hypothesis was written as code and checked by machine.* Its correctness was not decided by trusting the AI. It was checked with checking tools.
 * *In the attacks, too, AI agents run the steps.* ARTEX has no new techniques. It combines existing holes and existing tools, quickly and at scale.
-* Both are the ability to write and read code. That ability shows up as attack, design, and verification (link:/en/ai-native-software/coder-top/[1-01]). This month showed that it now reaches both the hardest problem in mathematics and a nation's defense systems.
+* Both are the ability to write and read code. This month showed that it now reaches both the hardest problem in mathematics and a nation's defense systems. AI has reached the top where answers can be checked by machine (link:/en/ai-native-software/coder-top/[1-01]).
 
 === The larger the system, the less it can be inspected afterwards
 
@@ -17712,21 +17714,21 @@ In November 2026, 1Password, which keeps people's passwords, was breached too. A
 * *What the defender does not hold cannot be taken even when the defender is breached.* You cannot rule out intrusion, but you can design a system so that there is nothing to take.
 * The way in was a single employee's account. A design in which one person's account reaches production services must change (link:/en/ai-native-software/ai-pc/[2-02]).
 
-=== Deciding, checking, and carrying responsibility stay with people
+=== People can no longer check everything themselves
 
-* It was Alpöge who set the direction of the proof, and it is Alpöge who carries the responsibility to announce and explain it.
-* A machine checked the proof's correctness, but the work of people understanding and explaining it is still ahead.
+* A 17-million-line proof is not something people can read. Its correctness was checked by the several independent checkers that the Lean and Mathlib side used.
+* The work of people understanding and explaining it is still ahead. It was Alpöge who set the direction of the proof, and it is Alpöge who announces and explains it.
 * The developer of the attack tool said it was for authorized testing. How it was used was decided by those who used it.
-* AI has become a powerful tool. What to use it for, whether it is right, and who carries responsibility are not decided on the tool's side (link:/en/ai-native-software/five-years/[3-09]).
+* AI will keep making more. If the checking done by people grows with it, society cannot bear it. People make the rules for checking; the checking itself is done by tests that put the rules into code, and by an AI other than the one that made the work (link:/en/blog/people-cannot-check-everything/[blog 061]).
 
 === Software development and operations must be rethought from the ground up
 
 The Claude used for the proof has not been released. When it will be is not known. Even so, *we prepare on the assumption that a tool able to solve the hardest problems in mathematics will soon be available.* Then software development and operations must be rethought from the ground up.
 
-* *Building.* People decide what to build, AI writes the code, and a machine checks whether it is correct. This has been done for a mathematical proof. In software too, we stop assuming that a person reads every line.
+* *Building.* People plan what to build, AI writes the code, and a machine checks whether it is correct. This has been done for a mathematical proof. In software too, we stop assuming that a person reads every line.
 * *Defending.* There are cases where privileged access was taken less than three hours after targeting. A monthly update or a yearly inspection is too slow. Defenders also use AI, and keep inspecting and fixing.
 * *The size of systems.* A large system stacked from many companies' products cannot be inspected afterwards. Make systems small enough that you can read the inside yourself and fix it at once (link:/en/ai-native-software/independence/[2-01]).
-* *People.* They decide what to build, look at the checked results, and carry the responsibility. The stronger the tool, the heavier this work becomes.
+* *People.* They plan what to build and make the rules for checking. The checking is done by tests that put those rules into code, and by another AI. We do not design things so that people take on all the checking.
 
 == What was checked, and what will change
 
@@ -17735,6 +17737,7 @@ We checked the facts on the source pages on November 28, 2026. The following may
 * *The assessment of the proof.* It may change once a human-readable account and peer review appear.
 * *The scope of the Air Force breach, and who did it.* More will be known as the investigation goes on.
 * *The other breaches.* We checked the intelligence-agency, FinCEN, and FBI cases through press reports (FinCEN's deadline through FinCEN's own order). We could not open the original New York Times, AP, and CNN articles.
+* *A revision of our view.* On December 12, 2026, we revised the part that said "deciding, checking, and carrying responsibility stay with people", in line with blog 061.
 
 === Pages we did not read
 
@@ -17748,7 +17751,8 @@ We checked the facts on the source pages on November 28, 2026. The following may
 * link:/en/blog/mythos-inspection-seed/[Mythos Makes Inspection Possible] — the continuation: inspecting seed, and building so data does not leak
 * link:/en/blog/cyber-war-mythos-and-humans/[The Cyber War Has Already Begun] — defending with Mythos and people
 * link:/en/blog/vba-cannot-be-fixed/[VBA Cannot Be Fixed] — what can be fixed, and what can only be stopped
-* link:/en/ai-native-software/coder-top/[1-01 AI Solves the World's Hardest Coding Problems]
+* link:/en/blog/people-cannot-check-everything/["AI Means Fewer People" Is a View from Software] — society cannot bear more checking by people
+* link:/en/ai-native-software/coder-top/[1-01 AI Solves the Hardest Problems in Mathematics and Physics]
 * link:/en/ai-native-software/independence/[2-01 Becoming Independent from Microsoft and Google]
 * link:/en/ai-native-software/five-years/[3-09 The Structural Transition That Won't Reverse]
 

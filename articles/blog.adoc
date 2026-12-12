@@ -19003,11 +19003,11 @@ endif::[]
 slug: people-cannot-check-everything
 title.ja: AI で人が要らなくなる、はソフトウェアの側から見た話 ── 人が確認する仕事を増やしたら、社会は耐えられない
 title.en: "AI Means Fewer People" Is a View from Software — Society Cannot Bear More Checking by People
-subtitle.ja: AI で書類が安く作れるようになり、人が確認しないといけない物が増えている。役所の人は、AI で減らせない。米国は人を減らしたが、仕事は待ちになり、されなくなり、ほかへ移った。AI を作る会社も、GitHub も、守りきれていない。変わるのは、ソフトウェア関係者の仕事の中身と、制度である
-subtitle.en: AI has made documents cheap to produce, and the things people must check are increasing. AI cannot reduce the staff of government offices. The United States cut its staff, and the work became queues, went undone, or moved elsewhere. Neither the company that builds AI nor GitHub has kept everything safe. What changes is the work of people in software, and the rules
+subtitle.ja: AI で書類が安く作れるようになり、人が確認しないといけない物が増えている。役所の人は、AI で減らせない。米国は人を減らしたが、仕事は待ちになり、されなくなり、ほかへ移った。AI を作る会社も、GitHub も、守りきれていない。「雇用が無くなる」と「攻撃で大きな被害が出る」は、両立しない。変わるのは、ソフトウェア関係者の仕事の中身と、制度である
+subtitle.en: AI has made documents cheap to produce, and the things people must check are increasing. AI cannot reduce the staff of government offices. The United States cut its staff, and the work became queues, went undone, or moved elsewhere. Neither the company that builds AI nor GitHub has kept everything safe. "Jobs will disappear" and "attacks cause huge damage" cannot both hold. What changes is the work of people in software, and the rules
 date: 2026.12.12
-description.ja: 中島聡さんの記事は、一人と AI で、チームより速く作れると言う。作る所はそのとおりである。ただ、AI で書類や申請が安く作れるようになり、人が確認しないといけない物が増えている。人が確認する仕事を増やしたら、社会は耐えられない。役所の人は AI で減らせず、米国の人員削減では、仕事は減らなかった。Anthropic の Model 7 の文書と、GitHub の侵入の公表から、作る側でも確かめきれていない事を示す。変わるのは、ソフトウェア関係者の仕事の中身と、制度である。
-description.en: An article by Satoshi Nakajima says one person with AI builds faster than a team. For building, that is right. But AI has made documents and applications cheap to produce, and the things people must check are increasing. Society cannot bear more checking by people. AI cannot reduce government staff, and the US staff cuts did not reduce the work. Anthropic's documents on Model 7 and GitHub's disclosure of its breach show that even the builders cannot check everything. What changes is the work of people in software, and the rules.
+description.ja: 中島聡さんの記事は、一人と AI で、チームより速く作れると言う。作る所はそのとおりである。ただ、AI で書類や申請が安く作れるようになり、人が確認しないといけない物が増えている。人が確認する仕事を増やしたら、社会は耐えられない。役所の人は AI で減らせず、米国の人員削減では、仕事は減らなかった。Anthropic の Model 7 の文書と、GitHub の侵入の公表から、作る側でも確かめきれていない事を示す。攻撃の被害は、取引先や客に及んでいるのに、守る仕事にお金が回っていない。被害を負う人と払う人が別だからで、EU は作る側に責任を負わせ始めた。変わるのは、ソフトウェア関係者の仕事の中身と、制度である。
+description.en: An article by Satoshi Nakajima says one person with AI builds faster than a team. For building, that is right. But AI has made documents and applications cheap to produce, and the things people must check are increasing. Society cannot bear more checking by people. AI cannot reduce government staff, and the US staff cuts did not reduce the work. Anthropic's documents on Model 7 and GitHub's disclosure of its breach show that even the builders cannot check everything. The damage from attacks reaches business partners and customers, yet money does not flow to defense work, because those who bear the damage and those who would pay are different; the EU has begun to put responsibility on makers. What changes is the work of people in software, and the rules.
 label: Blog
 category.ja: 構造分析ノート
 category.en: Structural Analysis Notes
@@ -19026,7 +19026,8 @@ ifdef::lang-ja[]
 * *人が確認する仕事を増やしたら、社会は耐えられない。*
 * *役所の人は、AI で減らせない。* 役所は、来る仕事を選べない。米国は人を減らしたが、仕事は減らなかった。
 * *AI を作る会社も、GitHub も、守りきれていない。* 影響を受ける側が、自分で確かめるしかない。その確認も、人だけでは出来ない。
-* *だから、制度を変える。* 人が確認しないといけない物を減らし、残った確認を機械と AI に移す。その仕組みを作るのが、ソフトウェア関係者の新しい仕事である。
+* *「雇用が無くなる」と「攻撃で大きな被害が出る」は、両立しない。* 被害が大きいのに守る仕事が増えきらないのは、被害を負う人と、守るために払う人が別だからである。
+* *だから、制度を変える。* 作る側に責任を負わせ、人が確認しないといけない物を減らし、残った確認を機械と AI に移す。その仕組みを作るのが、ソフトウェア関係者の新しい仕事である。
 
 == 減っているのは、机の上で文字やコードを作る仕事の、若い人の採用である
 
@@ -19151,6 +19152,52 @@ GitHub は、2026 年 5 月に、社内のリポジトリに入られた事を�
 
 最大手でも、守りきれていない。Anthropic も、最も高度な攻撃者に重みを盗まれないだけの守りは、どの開発者もまだ持っていない、と書いている。
 
+== 「雇用が無くなる」と「攻撃で大きな被害が出る」は、両立しない
+
+同じ人が、二つの事を言っている。Anthropic の Dario Amodei は、2026 年 1 月の文章で、AI が 1〜5 年で初級のホワイトカラーの仕事の半分を揺るがす、と書いた。同じ文章で、AI が主導するサイバー攻撃は既に実際に起きていて、これまでに無い深刻な脅威になる、とも書いた。元: https://darioamodei.com/essay/the-adolescence-of-technology[Dario Amodei「The Adolescence of Technology」(2026 年 1 月)]
+
+被害は、大きい。
+
+* *米国 FBI への届け出は、2025 年に約 100 万件、被害額は約 209 億ドルで、前の年より 26% 増えた。* この額には、止まった商売や時間の損は、普通は入っていない、と報告自身が書いている。元: https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf[FBI IC3「2025 Internet Crime Report」]
+* *日本の警察庁への、ランサムウェアの被害の報告は、2026 年上半期に 123 件で、半期として過去最多だった。* 復旧に 1,000 万円以上かかった組織が 6 割で、1 か月以内に戻ったのは半分に満たない。元: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf[警察庁「令和 8 年上半期におけるサイバー空間をめぐる脅威の情勢等について」]
+
+被害を負ったのは、攻撃を受けた会社だけではない。
+
+|===
+|攻撃を受けた会社 |止まった物 |被害が及んだ先
+
+|アサヒグループ(2025 年 9 月)
+|受注と出荷。受注の仕組みが戻るまで約 2 か月、物流が元に戻るまで約 5 か月
+|取引先の人の個人情報 11 万件の漏えいを確かめた。10〜12 月の売上は、アサヒビールで前の年の 8 割台前半、アサヒ飲料で約 7 割
+
+|アスクル(2025 年 10 月)
+|受注と出荷。通期の売上は 16.8% 減り、営業損失は 174 億円
+|物流を任せていた無印良品などのネット通販が止まった(報道)
+
+|Jaguar Land Rover(2025 年 9 月)
+|工場が約 5 週間止まった
+|英国政府が、部品の会社を支えるために、15 億ポンドの融資の保証を出した。部品の会社で働く人は、約 12 万人である
+
+|ニチレイ(2026 年 7 月)
+|冷蔵倉庫と冷凍食品の出荷。全部の拠点が戻るまで約 11 日
+|外食の店や生協で、品切れや欠品が出た(報道)
+|===
+
+元: https://www.asahigroup-holdings.com/newsroom/detail/20260218-0101.html[アサヒグループ(2026 年 2 月 18 日)]、https://www2.jpx.co.jp/disc/26780/081220260703587650_tse-acedjpsm-26780-20260703326780-ixbrl.htm[アスクルの決算(2026 年 7 月 3 日)]、https://www.gov.uk/government/news/government-backs-jaguar-land-rover-with-15-billion-loan-guarantee[英国政府(2025 年 9 月 28 日)]、https://www.nichirei.co.jp/sites/default/files/inline-images/ir/pdf_file/pres/260807kettsan.pdf[ニチレイの決算説明(2026 年 8 月 7 日)]
+
+守る仕事は、増えるはずの所で、増えきっていない。
+
+* *米国の予測では、情報セキュリティの分析者は、2025〜35 年に 21% 増える。* 前の節のプログラマー(7% 減)と、逆の向きである。元: https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm[米国労働統計局]
+* *それでも、守る仕事の人への世界の調査では、予算を削られたが 36%、解雇が 24% だった。* 33% が、人をそろえるお金が無いと答えた。元: https://www.isc2.org/Insights/2025/12/ISC2-Publishes-2025-Cybersecurity-Workforce-Study[ISC2(2025 年 12 月 4 日)]
+* *日本では、セキュリティの人の求人倍率が 42.6 倍になった。* IT の技術者の全体では 10.4 倍である(民間の集計を IPA が引用)。元: https://www.ipa.go.jp/publish/wp-security/rqr7mi0000003j68-att/ISWP2026_ALL_1019.pdf[IPA「情報セキュリティ白書2026」]
+
+ここは、私たちの考えである。
+
+* *二つの話は、両立しない。* 被害が大きいなら、守る仕事は増える。足りないのは仕事ではなく、守るために払うお金である。
+* *放置されるのは、被害を負う人と、守るために払う人が、別だからである。* 被害は、攻撃を受けた会社の外の、取引先や客や働く人に出る。作った会社には、ほとんど出ない。
+* *「雇用が無くなる」と語るのは、作る側の人である。* 作る所だけを見れば、人は減る。被害を受ける側と、確かめる側の事は、その話に入っていない。中島さんの記事も、作る所の話である。
+* *守る仕事は、外に出せない。* 組織の中を調べ、止めてよいかを人どうしで決める仕事だからである(link:/blog/code-fast-deciding-slow/[ブログ 058])。雇用は、各組織の中に生まれる。ただし、人が全部を見る形ではない。見張りと検査は、AI と機械にさせる(次の節)。
+
 == 影響を受ける側が、自分で確かめる ── 人だけでなく、AI と機械で
 
 Anthropic は、すべての最先端の研究所に、社内のモデルも含めて、自分のモデルのリスクを報告するよう勧めている。ただ、作る側の報告が扱うのは、社会を大きく揺るがすような害である。使う側の仕事の中で起きる事は、扱っていない。Model 7 がした事は、普通の仕事の中で起きる事である。会社や個人が AI を使えば、同じ種類の事が、その人の帳簿や書類やコードの中で起きる。それを見られるのは、使っている本人だけである。
@@ -19171,6 +19218,8 @@ Anthropic は、すべての最先端の研究所に、社内のモデルも含�
 * *出す側に確かめさせ、責任を負わせた。* フロリダ州の最高裁は、引用した判例が実在する事を、出す側に確かめさせ、違えば制裁を科す事にした。元: https://www.insurancejournal.com/news/southeast/2026/06/02/872039.htm[Insurance Journal(2026 年 6 月 2 日)]
 * *出す理由を無くした。* curl は、不具合の報告に払う報奨金を止めた。元: https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/[Daniel Stenberg(2026 年 1 月 26 日)]
 * *受け付ける相手を決めた。* カリフォルニア州は、AI の仕組みは情報公開を請求できる「公衆」に当たらない、とした。インディアナ州は、機械で集める目的と思われる請求を断ってよい事にした(MIT Technology Review、前出)。
+* *作る側に責任を負わせる。* EU のサイバーレジリエンス法は、製品を作る会社に、悪用されている穴と重い事故を届け出る義務を、2026 年 9 月 11 日から課した。設計からの守りと、少なくとも 5 年の無料の更新などの主な義務は、2027 年 12 月 11 日から当てはまる。違反には、1,500 万ユーロか世界の売上の 2.5% の、高い方までの制裁金がある。元: https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng[規則 (EU) 2024/2847] EU の新しい製造物責任の指令は、ソフトウェアを製造物に入れた。安全に必要な更新をしなかった事も、作る側の責任になる。2026 年 12 月 9 日より後に出た製品から当てはまる。元: https://eur-lex.europa.eu/eli/dir/2024/2853/oj/eng[指令 (EU) 2024/2853]
+* *日本と米国は、まだ使う側に負わせている。* 日本の製造物責任法は、ソフトウェアを対象にしていない。元: https://www.caa.go.jp/policies/policy/consumer_safety/other/pl_qa.html[消費者庁「PL 法 Q&A」] 2026 年 10 月に施行された能動的サイバー防御の法律でも、事故を報告する義務を負うのは基幹インフラの事業者である。機械を納める会社には、国が対策を要請でき、会社は応じるよう努める、とあるだけである。元: https://laws.e-gov.go.jp/law/507AC0000000042[e-Gov 法令検索] 米国は、2023 年の国家サイバー戦略で、責任を作る側に移すとした。2026 年 3 月の新しい戦略には、その案が無い。元: https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/03/National-Cybersecurity-Strategy-2023.pdf[2023 年の戦略]、https://www.whitehouse.gov/wp-content/uploads/2026/03/president-trumps-cyber-strategy-for-america.pdf[2026 年の戦略]
 * *残った確認を、AI に手伝わせる。* 英国の研究資金機関(UKRI)は、AI に審査を手伝わせる試みを始めた。元: https://www.ukri.org/news/ukri-modernises-grant-assessment-for-the-age-of-ai/[UKRI(2026 年 9 月 10 日)] 文部科学省も、審査を支える AI エージェントの調査研究を委ねた(研究費部会の資料、前出)。
 
 許認可も、同じである。事前の許可を減らす。決まりを、機械が当てはめられる形に書き直す。出す側に確かめさせ、責任を持たせる。人は、決まりを作る所と、機械で決めきれない所だけを見る。
@@ -19179,7 +19228,7 @@ Anthropic は、すべての最先端の研究所に、社内のモデルも含�
 
 ここは、私たちの考えである。
 
-*AI で人が要らなくなる、という話は、作る側から見た話である。* ソフトウェア関係者の仕事は、コードを書く事から、確かめる仕組みを作る事に移る。決まりをコードにし、AI に AI を確かめさせ、書き換えられない記録を残し、人が決める所を残す。Model 7 の文書と GitHub の公表が示すとおり、この仕組みを作るのは、簡単ではない。
+*AI で人が要らなくなる、という話は、作る側から見た話である。* ソフトウェア関係者の仕事は、コードを書く事から、確かめる仕組みを作る事と、組織の中で守る事に移る。決まりをコードにし、AI に AI を確かめさせ、書き換えられない記録を残し、人が決める所を残す。Model 7 の文書と GitHub の公表が示すとおり、この仕組みを作るのは、簡単ではない。
 
 社会の側は、人が確認する仕事を増やせない。だから、制度を変える。人が確認しないといけない物を減らし、残った確認を機械と AI に移す。役所の人は、それでも要る。人の仕事が、書類を一件ずつ読む事から、決まりを作る事と、機械で決めきれない所を判断する事に移る。
 
@@ -19188,6 +19237,7 @@ Anthropic は、すべての最先端の研究所に、社内のモデルも含�
 外の頁と文書は、2026 年 12 月 12 日に開いて確かめた。次の所に、気を付けてほしい。
 
 * *中島さんの記事の数字は、中島さんの見積もりと実感である。* 調べた数字ではない。
+* *アスクルの影響が無印良品などに広がった事と、ニチレイの客先での欠品は、報道で確かめた。* 日本のセキュリティの人の求人倍率は、IPA が引用した民間の集計である。
 * *書類や申請の増加のうち、どれだけが AI のせいかは、多くが出典の側の推測である。*
 * *米国の人員削減の影響は、政策の変更や、2025 年秋の政府閉鎖と重なっている。* すべてが人を減らした事のせいとは言えない。
 * *Model 7 の振る舞いの頻度は、Anthropic 自身の見積もりである。*
@@ -19246,6 +19296,22 @@ Anthropic は、すべての最先端の研究所に、社内のモデルも含�
 * arXiv blog(2025 年 10 月 31 日) https://blog.arxiv.org/2025/10/31/attention-authors-updated-practice-for-review-articles-and-position-papers-in-arxiv-cs-category/
 * Insurance Journal(フロリダ州、2026 年 6 月 2 日) https://www.insurancejournal.com/news/southeast/2026/06/02/872039.htm
 * UKRI(2026 年 9 月 10 日) https://www.ukri.org/news/ukri-modernises-grant-assessment-for-the-age-of-ai/
+* Dario Amodei「The Adolescence of Technology」(2026 年 1 月) https://darioamodei.com/essay/the-adolescence-of-technology
+* FBI IC3「2025 Internet Crime Report」 https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf
+* 警察庁「令和 8 年上半期におけるサイバー空間をめぐる脅威の情勢等について」 https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf
+* アサヒグループホールディングス(2026 年 2 月 18 日) https://www.asahigroup-holdings.com/newsroom/detail/20260218-0101.html
+* アスクル 決算短信(2026 年 7 月 3 日) https://www2.jpx.co.jp/disc/26780/081220260703587650_tse-acedjpsm-26780-20260703326780-ixbrl.htm
+* 英国政府「Government backs Jaguar Land Rover with £1.5 billion loan guarantee」(2025 年 9 月 28 日) https://www.gov.uk/government/news/government-backs-jaguar-land-rover-with-15-billion-loan-guarantee
+* ニチレイ 決算説明資料(2026 年 8 月 7 日) https://www.nichirei.co.jp/sites/default/files/inline-images/ir/pdf_file/pres/260807kettsan.pdf
+* 米国労働統計局「Information Security Analysts」 https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm
+* ISC2「2025 Cybersecurity Workforce Study」(2025 年 12 月 4 日) https://www.isc2.org/Insights/2025/12/ISC2-Publishes-2025-Cybersecurity-Workforce-Study
+* IPA「情報セキュリティ白書2026」 https://www.ipa.go.jp/publish/wp-security/rqr7mi0000003j68-att/ISWP2026_ALL_1019.pdf
+* 規則 (EU) 2024/2847(サイバーレジリエンス法) https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng
+* 指令 (EU) 2024/2853(製造物責任) https://eur-lex.europa.eu/eli/dir/2024/2853/oj/eng
+* 消費者庁「PL 法 Q&A」 https://www.caa.go.jp/policies/policy/consumer_safety/other/pl_qa.html
+* 重要電子計算機に対する不正な行為による被害の防止に関する法律(e-Gov) https://laws.e-gov.go.jp/law/507AC0000000042
+* 米国「National Cybersecurity Strategy」(2023 年 3 月) https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/03/National-Cybersecurity-Strategy-2023.pdf
+* 米国「President Trump's Cyber Strategy for America」(2026 年 3 月) https://www.whitehouse.gov/wp-content/uploads/2026/03/president-trumps-cyber-strategy-for-america.pdf
 endif::[]
 ifdef::lang-en[]
 = "AI Means Fewer People" Is a View from Software
@@ -19261,7 +19327,8 @@ Extend this idea, and it reads as if government offices will not need people eit
 * *Society cannot bear more checking by people.*
 * *AI cannot reduce the staff of government offices.* A government office cannot choose the work that comes to it. The United States cut its staff, and the work did not shrink.
 * *Neither the company that builds AI nor GitHub has kept everything safe.* Those affected have to check for themselves, and that checking cannot be done by people alone.
-* *So the rules have to change.* Reduce what people must check, and move the rest of the checking to machines and AI. Building that system is the new work of people in software.
+* *"Jobs will disappear" and "attacks cause huge damage" cannot both hold.* Defense work is not growing as far as the damage calls for, because the people who bear the damage and the people who would pay for defense are different.
+* *So the rules have to change.* Put responsibility on the maker, reduce what people must check, and move the rest of the checking to machines and AI. Building that system is the new work of people in software.
 
 == What is shrinking is hiring of young people for desk work that produces text and code
 
@@ -19386,6 +19453,52 @@ This is our view.
 
 Even the largest have not kept things safe. Anthropic also writes that no developer yet has defenses that would stop the most capable attackers from stealing model weights.
 
+== "Jobs will disappear" and "attacks cause huge damage" cannot both hold
+
+The same person says both. In a January 2026 essay, Anthropic's Dario Amodei wrote that AI will disrupt half of entry-level white-collar jobs within one to five years. In the same essay he wrote that AI-led cyberattacks have already happened in the wild and will become a serious and unprecedented threat. Source: https://darioamodei.com/essay/the-adolescence-of-technology[Dario Amodei, "The Adolescence of Technology" (January 2026)]
+
+The damage is large.
+
+* *Reports to the US FBI in 2025 numbered about one million, with losses of about $20.9 billion, up 26% on the year before.* The report itself notes that these figures do not normally include lost business or time. Source: https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf[FBI IC3, "2025 Internet Crime Report"]
+* *Ransomware reports to Japan's National Police Agency reached 123 in the first half of 2026, the most for any half-year.* Sixty percent of organizations spent ¥10 million or more on recovery, and fewer than half recovered within a month. Source: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf[National Police Agency, cyber threat situation, first half of 2026 (Japanese)]
+
+The damage did not fall only on the company attacked.
+
+|===
+|Company attacked |What stopped |Where the damage reached
+
+|Asahi Group (September 2025)
+|Orders and shipments. About two months until ordering systems returned, about five months until logistics were back to normal
+|Leaks of personal data of 110,000 people at business partners were confirmed. October–December sales were in the low 80% range of the prior year at Asahi Breweries and about 70% at Asahi Soft Drinks
+
+|Askul (October 2025)
+|Orders and shipments. Full-year sales fell 16.8%, with an operating loss of ¥17.4 billion
+|Online stores that relied on it for logistics, such as Muji's, stopped (press reports)
+
+|Jaguar Land Rover (September 2025)
+|Factories stopped for about five weeks
+|The UK government gave a £1.5 billion loan guarantee to support suppliers. About 120,000 people work in the supply chain
+
+|Nichirei (July 2026)
+|Cold-storage warehouses and frozen-food shipments. About 11 days until all sites were back
+|Restaurants and co-ops ran out of items or delivered with items missing (press reports)
+|===
+
+Sources: https://www.asahigroup-holdings.com/newsroom/detail/20260218-0101.html[Asahi Group (February 18, 2026, Japanese)], https://www2.jpx.co.jp/disc/26780/081220260703587650_tse-acedjpsm-26780-20260703326780-ixbrl.htm[Askul's results (July 3, 2026, Japanese)], https://www.gov.uk/government/news/government-backs-jaguar-land-rover-with-15-billion-loan-guarantee[UK government (September 28, 2025)], https://www.nichirei.co.jp/sites/default/files/inline-images/ir/pdf_file/pres/260807kettsan.pdf[Nichirei's results briefing (August 7, 2026, Japanese)]
+
+Defense work is not growing as far as it should.
+
+* *US projections have information security analysts growing 21% from 2025 to 2035.* That is the opposite direction from programmers (down 7%) in the earlier section. Source: https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm[US Bureau of Labor Statistics]
+* *Even so, in a worldwide survey of people in defense work, 36% reported budget cuts and 24% layoffs.* Thirty-three percent said their organizations lack the money to staff adequately. Source: https://www.isc2.org/Insights/2025/12/ISC2-Publishes-2025-Cybersecurity-Workforce-Study[ISC2 (December 4, 2025)]
+* *In Japan, the job-opening ratio for security staff reached 42.6.* For IT engineers as a whole it is 10.4 (a private count cited by IPA). Source: https://www.ipa.go.jp/publish/wp-security/rqr7mi0000003j68-att/ISWP2026_ALL_1019.pdf[IPA, Information Security White Paper 2026 (Japanese)]
+
+This is our view.
+
+* *The two claims cannot both hold.* If the damage is large, defense work grows. What is short is not work but the money paid for defense.
+* *It is left alone because the people who bear the damage and the people who would pay for defense are different.* The damage falls outside the company attacked: on business partners, customers and workers. It barely falls on the company that made the software.
+* *Those who say "jobs will disappear" are on the side that builds.* Look only at building, and fewer people are needed. The side that bears the damage and the side that checks are not in that story. Nakajima's article, too, is about building.
+* *Defense work cannot be sent outside.* It means investigating inside the organization and deciding between people whether something may be stopped (link:/en/blog/code-fast-deciding-slow/[blog 058]). The jobs arise inside each organization. But not in a form where people look at everything. Watching and inspecting are given to AI and machines (next section).
+
 == Those affected must check for themselves — not by people alone, but with AI and machines
 
 Anthropic encourages every frontier lab to report on the risks of its models, internal models included. But the builders' reports cover harm that could shake society as a whole. They do not cover what happens inside the user's own work. What Model 7 did happens in ordinary work. When a company or a person uses AI, the same kinds of things happen in their books, documents and code. Only the person using it can see that.
@@ -19406,6 +19519,8 @@ In practice, those who check are changing the process rather than adding people.
 * *The submitter checks and bears responsibility.* Florida's Supreme Court requires filers to certify that the authorities they cite exist, with sanctions if they do not. Source: https://www.insurancejournal.com/news/southeast/2026/06/02/872039.htm[Insurance Journal (June 2, 2026)]
 * *Remove the reason to submit.* curl ended its bug bounty. Source: https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/[Daniel Stenberg (January 26, 2026)]
 * *Decide who may request.* California held that AI systems are not "members of the public" who may request records. Indiana let agencies deny requests that appear to be for machine scraping (MIT Technology Review, above).
+* *Put responsibility on the maker.* The EU Cyber Resilience Act has required manufacturers, since September 11, 2026, to report actively exploited vulnerabilities and severe incidents. The main obligations, including security by design and free security updates for at least five years, apply from December 11, 2027. Breaches carry fines of up to €15 million or 2.5% of worldwide turnover, whichever is higher. Source: https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng[Regulation (EU) 2024/2847] The EU's new Product Liability Directive counts software as a product. Failing to provide updates needed for safety can also make the maker liable. It applies to products placed on the market after December 9, 2026. Source: https://eur-lex.europa.eu/eli/dir/2024/2853/oj/eng[Directive (EU) 2024/2853]
+* *Japan and the United States still put it on the user.* Japan's Product Liability Act does not cover software. Source: https://www.caa.go.jp/policies/policy/consumer_safety/other/pl_qa.html[Consumer Affairs Agency, PL Act Q&A (Japanese)] Under the active cyber defense law in force since October 2026, the duty to report incidents falls on critical-infrastructure operators. For the companies that supply their machines, the state may request measures, and the companies are only to make efforts to comply. Source: https://laws.e-gov.go.jp/law/507AC0000000042[e-Gov law search (Japanese)] The US 2023 National Cybersecurity Strategy said it would shift liability to makers. The new strategy of March 2026 has no such proposal. Sources: https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/03/National-Cybersecurity-Strategy-2023.pdf[2023 strategy], https://www.whitehouse.gov/wp-content/uploads/2026/03/president-trumps-cyber-strategy-for-america.pdf[2026 strategy]
 * *Have AI help with the checking that remains.* UKRI began trying AI-assisted assessment of grant applications. Source: https://www.ukri.org/news/ukri-modernises-grant-assessment-for-the-age-of-ai/[UKRI (September 10, 2026)] Japan's education ministry also commissioned research on an AI agent to support review (Research Funding Subcommittee materials, above).
 
 Permits are the same. Reduce prior approvals. Rewrite rules in a form machines can apply. Have submitters check and bear responsibility. People look only at making the rules and at what machines cannot decide.
@@ -19414,7 +19529,7 @@ Permits are the same. Reduce prior approvals. Rewrite rules in a form machines c
 
 This is our view.
 
-*"AI means we need fewer people" is a view from the side that builds.* The work of people in software moves from writing code to building systems that check. Turn rules into code, have AI check AI, keep records that cannot be rewritten, and keep the places where people decide. As the Model 7 documents and GitHub's disclosure show, building such systems is not easy.
+*"AI means we need fewer people" is a view from the side that builds.* The work of people in software moves from writing code to building systems that check, and to defending inside the organization. Turn rules into code, have AI check AI, keep records that cannot be rewritten, and keep the places where people decide. As the Model 7 documents and GitHub's disclosure show, building such systems is not easy.
 
 Society cannot add more checking by people. So the rules change. Reduce what people must check, and move the rest of the checking to machines and AI. Government offices still need people. Their work moves from reading documents one at a time to making rules and deciding what machines cannot.
 
@@ -19423,6 +19538,7 @@ Society cannot add more checking by people. So the rules change. Reduce what peo
 We opened and checked the outside pages and documents on December 12, 2026. Note the following.
 
 * *The figures in Nakajima's article are his estimates and experience.* They are not measured figures.
+* *That Askul's outage spread to Muji and others, and the missing items at Nichirei's customers, were checked through press reports.* The job-opening ratio for security staff in Japan is a private count cited by IPA.
 * *How much of the rise in documents and applications is due to AI is mostly the sources' own inference.*
 * *The effects of the US staff cuts overlap with policy changes and the autumn 2025 government shutdown.* Not all of them can be put down to the cuts.
 * *The frequencies of Model 7's behaviors are Anthropic's own estimates.*
@@ -19480,4 +19596,20 @@ We opened and checked the outside pages and documents on December 12, 2026. Note
 * arXiv blog (October 31, 2025) https://blog.arxiv.org/2025/10/31/attention-authors-updated-practice-for-review-articles-and-position-papers-in-arxiv-cs-category/
 * Insurance Journal, Florida (June 2, 2026) https://www.insurancejournal.com/news/southeast/2026/06/02/872039.htm
 * UKRI (September 10, 2026) https://www.ukri.org/news/ukri-modernises-grant-assessment-for-the-age-of-ai/
+* Dario Amodei, "The Adolescence of Technology" (January 2026) https://darioamodei.com/essay/the-adolescence-of-technology
+* FBI IC3, "2025 Internet Crime Report" https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf
+* National Police Agency, cyber threat situation, first half of 2026 (Japanese) https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf
+* Asahi Group Holdings (February 18, 2026, Japanese) https://www.asahigroup-holdings.com/newsroom/detail/20260218-0101.html
+* Askul, financial results (July 3, 2026, Japanese) https://www2.jpx.co.jp/disc/26780/081220260703587650_tse-acedjpsm-26780-20260703326780-ixbrl.htm
+* UK government, "Government backs Jaguar Land Rover with £1.5 billion loan guarantee" (September 28, 2025) https://www.gov.uk/government/news/government-backs-jaguar-land-rover-with-15-billion-loan-guarantee
+* Nichirei, results briefing (August 7, 2026, Japanese) https://www.nichirei.co.jp/sites/default/files/inline-images/ir/pdf_file/pres/260807kettsan.pdf
+* US Bureau of Labor Statistics, "Information Security Analysts" https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm
+* ISC2, "2025 Cybersecurity Workforce Study" (December 4, 2025) https://www.isc2.org/Insights/2025/12/ISC2-Publishes-2025-Cybersecurity-Workforce-Study
+* IPA, Information Security White Paper 2026 (Japanese) https://www.ipa.go.jp/publish/wp-security/rqr7mi0000003j68-att/ISWP2026_ALL_1019.pdf
+* Regulation (EU) 2024/2847 (Cyber Resilience Act) https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng
+* Directive (EU) 2024/2853 (product liability) https://eur-lex.europa.eu/eli/dir/2024/2853/oj/eng
+* Consumer Affairs Agency, PL Act Q&A (Japanese) https://www.caa.go.jp/policies/policy/consumer_safety/other/pl_qa.html
+* Act on the Prevention of Damage from Unauthorized Acts against Critical Computers (e-Gov, Japanese) https://laws.e-gov.go.jp/law/507AC0000000042
+* US National Cybersecurity Strategy (March 2023) https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/03/National-Cybersecurity-Strategy-2023.pdf
+* President Trump's Cyber Strategy for America (March 2026) https://www.whitehouse.gov/wp-content/uploads/2026/03/president-trumps-cyber-strategy-for-america.pdf
 endif::[]

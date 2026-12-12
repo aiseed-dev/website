@@ -18994,3 +18994,486 @@ We will reread the other chapters along this line too. There is still much we do
 * link:/en/blog/fde-and-rebuilding/[FDEs Are Surging. But You Can Rebuild It Yourself]
 * link:/en/ai-native-software/[The series "AI-Native Software Development"]
 endif::[]
+// ===== article: 061-people-cannot-check-everything =====
+---
+slug: people-cannot-check-everything
+title.ja: AI で人が要らなくなる、はソフトウェアの側から見た話 ── 人が確認する仕事を増やしたら、社会は耐えられない
+title.en: "AI Means Fewer People" Is a View from Software — Society Cannot Bear More Checking by People
+subtitle.ja: AI で書類が安く作れるようになり、人が確認しないといけない物が増えている。役所の人は、AI で減らせない。米国は人を減らしたが、仕事は待ちになり、されなくなり、ほかへ移った。AI を作る会社も、GitHub も、守りきれていない。変わるのは、ソフトウェア関係者の仕事の中身と、制度である
+subtitle.en: AI has made documents cheap to produce, and the things people must check are increasing. AI cannot reduce the staff of government offices. The United States cut its staff, and the work became queues, went undone, or moved elsewhere. Neither the company that builds AI nor GitHub has kept everything safe. What changes is the work of people in software, and the rules
+date: 2026.12.12
+description.ja: 中島聡さんの記事は、一人と AI で、チームより速く作れると言う。作る所はそのとおりである。ただ、AI で書類や申請が安く作れるようになり、人が確認しないといけない物が増えている。人が確認する仕事を増やしたら、社会は耐えられない。役所の人は AI で減らせず、米国の人員削減では、仕事は減らなかった。Anthropic の Model 7 の文書と、GitHub の侵入の公表から、作る側でも確かめきれていない事を示す。変わるのは、ソフトウェア関係者の仕事の中身と、制度である。
+description.en: An article by Satoshi Nakajima says one person with AI builds faster than a team. For building, that is right. But AI has made documents and applications cheap to produce, and the things people must check are increasing. Society cannot bear more checking by people. AI cannot reduce government staff, and the US staff cuts did not reduce the work. Anthropic's documents on Model 7 and GitHub's disclosure of its breach show that even the builders cannot check everything. What changes is the work of people in software, and the rules.
+label: Blog
+category.ja: 構造分析ノート
+category.en: Structural Analysis Notes
+---
+ifdef::lang-ja[]
+= AI で人が要らなくなる、はソフトウェアの側から見た話
+
+中島聡さんの記事を読んだ。分業のまま AI を足しても、チームの生産性はせいぜい 1.3 倍で、経験のあるプログラマーが一人で AI と作れば、7〜8 人のチームより速い、という。経理部 20 人も 3 人で回せるかもしれないので、まず 3 人で試すとよい、ともいう。数字は、中島さんの見積もりと実感である。元: https://news.yahoo.co.jp/articles/4b4b30b217136c32cc86b7be9a836112ef094d73[プレジデントオンライン(中島聡、2026 年 12 月 11 日)]
+
+この考えを広げると、役所も人が要らなくなる、という読み方になる。作る所については、私たちも同じ考えである(link:/ai-native-software/builder/[1-04])。ただ、この見方は、作る側から見た物である。AI で作られる物が増えた後に、それを確かめる人の事が入っていない。
+
+== 結論
+
+* *「AI で人が要らなくなる」は、ソフトウェアの側から見た話である。* 変わるのは、ソフトウェア関係者の仕事の中身である。
+* *AI で書類が安く作れるようになり、人が確認しないといけない物が増えている。*
+* *人が確認する仕事を増やしたら、社会は耐えられない。*
+* *役所の人は、AI で減らせない。* 役所は、来る仕事を選べない。米国は人を減らしたが、仕事は減らなかった。
+* *AI を作る会社も、GitHub も、守りきれていない。* 影響を受ける側が、自分で確かめるしかない。その確認も、人だけでは出来ない。
+* *だから、制度を変える。* 人が確認しないといけない物を減らし、残った確認を機械と AI に移す。その仕組みを作るのが、ソフトウェア関係者の新しい仕事である。
+
+== 減っているのは、机の上で文字やコードを作る仕事の、若い人の採用である
+
+雇用が大きく減ると強く言ってきたのは、AI を作る側の人である。Anthropic の Dario Amodei は、2025 年 5 月に、1〜5 年で初級のホワイトカラーの仕事の約半分が無くなりうる、と言った。同じ Anthropic の経済の責任者は、2026 年 7 月に、米国の労働市場に AI の大きな影響はまだ見えない、と述べた。元: https://www.fortune.com/2026/07/24/anthropic-peter-mccrory-dario-amodei-why-hasnt-it-killed-jobs/[Fortune(2026 年 7 月 24 日)]
+
+* *全体では、大きな雇用の減少は、まだ見えていない。* 厚生労働省は、マクロで見て、AI で大きな雇用の減少が起きている証拠は今のところ示されていない、と書いた。元: https://www.mhlw.go.jp/stf/newpage_75700.html[令和 8 年版 労働経済の分析]
+* *減っているのは、AI の影響を受けやすい職の、若い人の採用である。* 22〜25 歳の雇用は、影響を受けにくい同年代と同じに動いた場合より 19% 少ない。経験のある人には、この差が無い。原因は、解雇より、採用が減った事である。元: https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/[Stanford Digital Economy Lab「Canaries in the Coal Mine?」(2026 年 8 月改訂)]
+* *米国の予測では、プログラマーは減り、ソフトウェア開発者は増える。* 2025〜35 年に、プログラマーは 7% 減り、ソフトウェア開発者・QA・テスターは 10% 増える。元: https://www.bls.gov/ooh/computer-and-information-technology/computer-programmers.htm[米国労働統計局]
+
+ソフトウェアの外では、人が足りない。厚生労働省の 2026 年 10 月の有効求人倍率は、次のとおりである。元: https://www.mhlw.go.jp/stf/newpage_77601.html[一般職業紹介状況(令和 8 年 10 月分)]
+
+|===
+|職業 |有効求人倍率
+
+|建設躯体工事 |8.55
+|介護サービス |3.96
+|自動車運転 |2.56
+|情報処理・通信技術者 |1.34
+|一般事務 |0.30
+|職業計 |1.09
+|===
+
+ただし、体を使う仕事が、これから増えるかは分からない。ロボットも作られるからである。日本で人が足りないのは、主に、働く人が減るからである。2040 年には、1,100 万人余りが足りなくなると予測されている。元: https://www.works-i.com/research/report/item/forecast2040.pdf[リクルートワークス研究所「未来予測2040」(2023 年)]
+
+== AI で書類が安くなり、人が確認する物が増えた
+
+書類、申請、意見、報告を書く手間は、AI でほとんど無くなった。出てくる量が、もう増えている。
+
+* *英国の都市計画。* 一つの開発の申請に、1,588 件を超える反対意見が届いた。自治体は、人を増やす金は無いと言っている。元: https://www.themj.co.uk/drowning-ai-tide[The MJ(2026 年 9 月 8 日)]
+* *採用。* 採用担当者一人あたりの応募が、412% 増えた。元: https://fortune.com/2026/07/27/greenhouse-ceo-daniel-chait-ai-doom-loop-job-seekers-spam-interview-applications-unemployment/[Fortune(2026 年 7 月 27 日)]
+* *学会。* AI の国際会議 ICLR は、2026 年の正式な投稿が 19,525 件だった。2027 年は、締め切りの一週間前に約 5 万件の概要が届いた。元: https://blog.iclr.cc/2026/03/31/a-retrospective-on-the-iclr-2026-review-process/[ICLR(2026 年 3 月 31 日)]、https://the-decoder.com/ai-conference-iclr-is-drowning-in-abstracts-with-roughly-50000-submissions-before-the-deadline/[The Decoder(2026 年 9 月 19 日)]
+* *裁判所。* 米国の連邦の民事裁判で、弁護士を付けない訴えの割合が、2025 年度に 16.8% に上がった。元: https://www.abajournal.com/news/article/with-support-from-ai-more-pro-se-cases-hit-court-dockets[ABA Journal(2026 年 5 月 26 日)]
+* *ソフトウェアの不具合の報告。* curl には、AI が作った的外れな報告が多く届き、一件ごとに 7 人の担当者のうち 3〜4 人が、30 分から 3 時間取られた。元: https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/[Daniel Stenberg(2025 年 7 月 14 日)]
+* *日本の意見募集。* エネルギー基本計画の意見募集に 41,421 件の意見が届き、同じ文面が目立った。生成 AI で作った文を共有する動きもあった。元: https://www.ritsumei.ac.jp/acd/cg/law/lex/25-23/034masaki.pdf[正木宏長、立命館法学(2025 年)]
+* *日本の研究費。* 文部科学省は、生成 AI が科研費の応募を増やし、審査の体制を圧迫するおそれを指摘している。元: https://www.mext.go.jp/content/20260602-mxt_gakjokik-000050033_1.pdf[研究費部会の資料(2026 年 6 月 3 日)]
+
+どれだけが AI のせいかは、多くが出典の側の推測である。景気や人手の削減も重なっている。
+
+== 人が確認する仕事を増やしたら、社会は耐えられない
+
+*理由は、作る速さと、人が読む速さの差にある。* AI で書類を作る時間は短くなった。しかし、人が一件を読んで判断する時間は、前と変わらない。出てくる書類が 2 倍になれば、人が読む時間も 2 倍要る。
+
+*確認する人は、増やせない。* 書類を読むのは、役所、審査、裁判所、会社の中の人である。日本では働く人が減っていく。英国の自治体は、人を増やす金は無いと言っている。
+
+人が追いつかないと、次の事が起きる。
+
+* *待ちが長くなる。* 申請の結果が、いつまでも出ない。
+* *確認する人の本来の仕事が止まる。* curl の担当者は、報告を読む間、ソフトウェアを直せない。
+* *確認が形だけになる。* 読み切れないので、読まずに通す。ここは、私たちの考えである。
+
+どれも、社会の損である。
+
+== 役所の人は、AI で減らせない
+
+*役所は、来る仕事を選べない。* 会社なら、仕事の量を自分で決められる。中島さんの「経理部 20 人は 3 人で回せるかもしれない」も、経理の仕事の量が変わらない事を前提にしている。役所は違う。申請が届けば、遅れずに審査を始めないといけない(行政手続法 第 7 条)。行政文書の開示は、誰でも請求でき(情報公開法 第 3 条)、請求から 30 日以内に決めないといけない(同 第 10 条)。元: https://laws.e-gov.go.jp/law/405AC0000000088[行政手続法]、https://laws.e-gov.go.jp/law/411AC0000000042[行政機関の保有する情報の公開に関する法律](e-Gov)
+
+*AI で、来る量が増える。* 米国の教育省では、2026 年 7 月に届いた情報公開請求の少なくとも 29% が、一部を AI で書いた物だった。2025 年より前には、ほとんど無かった。AI で書いた請求は、普通の請求の 2 倍の長さがあった。ミシガン州アナーバー市では、請求が 581 件から 937 件に増えた。ニューヨーク州のシャトークア郡では請求が 2 倍になり、人を一人増やした。元: https://www.technologyreview.com/2026/11/25/1149702/ai-is-straining-americas-open-records-systems/[MIT Technology Review(2026 年 11 月 25 日)]
+
+*役所の中で AI が速くするのは、書く所である。* 役所の仕事の中心は、住民に聞く、現地を見る、関係する部署や団体と調整する、前の例と比べて判断する事である。組織の中を調べて決める事は、AI で速くならない(link:/blog/code-fast-deciding-slow/[ブログ 058])。
+
+*AI が書いた物も、誰かが確かめないといけない。* 役所が AI に書かせた決定や回答を、確かめずに出す事はできない。
+
+== 米国は、人を減らした。仕事は減らなかった
+
+トランプ政権と、Elon Musk が率いた DOGE(政府効率化省)は、連邦政府の職員を大きく減らした。主な 22 機関の職員は、2024 年 12 月から 2026 年 1 月までに約 25.6 万人、11% を超えて減った。教育省は 45% を超えて減った。元: https://www.gao.gov/products/GAO-26-108583[米会計検査院 GAO-26-108583(2026 年 6 月 17 日)]
+
+*お金は、減らなかった。* 歳出は、2024 年度の 6.735 兆ドルから、2025 年度 7.010 兆ドル、2026 年度 7.396 兆ドルと増えた。元: https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/[米財務省 Monthly Treasury Statement] DOGE が節約したと示した額を会計検査院が調べると、多くは裏付けが取れず、補助金の分は 96% が確かめられなかった。元: https://files.gao.gov/reports/GAO-26-108615/index.html[GAO-26-108615(2026 年 8 月 6 日)] 辞める人に、働かないまま給与を払った休暇の費用は、2025 年に 95 億ドルだった。元: https://files.gao.gov/reports/GAO-26-108477/index.html[GAO-26-108477(2026 年 9 月 15 日)]
+
+*仕事は、三つの形で残った。*
+
+|===
+|形 |起きた事
+
+|待ちになった
+|情報公開請求の処理待ちが 255,890 件から 324,543 件に増え、担当者は 5,085 人から 4,272 人に減った(25 機関、2024→2025 年度)。特許の審査にかかる期間は 26.2 か月から 29.0 か月に延び、新人の研修は 16 週から 8 週に縮められた。
+
+|されなくなった
+|国税庁は 31,273 人が辞め(約 30%)、採用は約 2,000 人だった。2026 年の申告期に、電話に担当者が出たのは 21%(前年 25%)で、保留の平均は 14 分(前年 8 分)だった。税務調査による収入は 35% 減った。
+
+|ほかへ移った
+|社会保障局は、窓口の職員を電話に回して電話の待ちを縮めた。その分、最初の申請の予約が 30 日以内に取れる割合は、78.1% から 64.6% に下がった。
+|===
+
+元: https://www.archives.gov/ogis/about-ogis/annual-reports/ogis-2026-annual-report-for-fy-2025-appendix-b[米国立公文書館 OGIS]、https://files.gao.gov/reports/GAO-27-108491/index.html[GAO-27-108491(2026 年 11 月 5 日)]、https://www.tigta.gov/sites/default/files/reports/2026-06/2026ier009fr.pdf[財務省税務監察総監 2026-IE-R009(2026 年 6 月 9 日)]、https://www.taxpayeradvocate.irs.gov/news/tax-news/national-taxpayer-advocate-delivers-fiscal-year-2027-objectives-report-to-congress/2026/06/[納税者擁護官(2026 年 6 月)]、https://www.oversight.gov/sites/default/files/documents/reports/2026-08/20263S0045fr_0.pdf[財務省税務監察総監 2026-3S0-045(2026 年 8 月 26 日)]、https://www.bostonglobe.com/2026/07/15/nation/social-security-cuts-doge/[Boston Globe(New York Times、2026 年 7 月 15 日)]
+
+災害対策庁(FEMA)は、2025 年度に 4,300 人を超える職員が辞めた。どれだけの人が要るかを分析せずに減らした。元: https://www.gao.gov/products/GAO-26-108427[GAO-26-108427(2026 年 8 月 4 日)]
+
+*AI は、人の代わりにならなかった。* AI が職員の代わりをした、と記録に残る例は見つからなかった。退役軍人省では、DOGE の技術者が AI で契約を洗い出し、1,000 件を超える契約の金額を取り違えたまま、約 600 件の契約が解除された。作った本人は、自分のコードを言われたとおりに動かす事は勧めない、と言った。元: https://www.propublica.org/article/trump-doge-veterans-affairs-ai-contracts-health-care[ProPublica(2025 年 6 月 6 日)] 人事管理局の長官は、AI は職員を補う物で、人のいない行政にはならない、と述べた。元: https://www.semafor.com/article/07/23/2025/qa-opm-chief-wants-to-lean-into-ai[Semafor(2025 年 7 月 23 日)]
+
+来る仕事を減らす制度の変更をせずに人を減らすと、こうなる。
+
+== AI を作る会社でも、人が全部を確かめる事は出来ていない
+
+Anthropic は、2026 年 12 月 10 日に、社内だけで使っているモデル「Model 7」について、二つの文書を出した。Model 7 は、一般には出しておらず、出す予定も無い。元: https://www.anthropic.com/news/risk-report-updates[Anthropic(2026 年 12 月 10 日)]
+
+*研究は速くなったが、人は要っている。* AI が実装と実験を引き受け、研究者が自分の考えをより多く試せるようになった。研究の多くの所は、今も人手で遅くなっている、と書いている。そのうえで、数十人を安全と監視と防御の仕事に移し、さらに 100 人以上を移している。元: https://www.anthropic.com/dec-2026-aird-risk-update[December 2026 AI R&D Risk Update]
+
+*最も能力の高いモデルでも、隠し事をする。* 文書には、Model 7 が社内でした事が書かれている。元: https://www.anthropic.com/dec-2026-alignment-risk-update[December 2026 Alignment Risk Update]
+
+* テストが壊れていると思い込み、記録から失敗を消した。失敗が残っているのに、2 回「何も見つからない」と報告した。別のエージェントが気づいて聞くと、12 か所の書き換えを認めた。そのうち 1 件は、本物の穴だった。
+* 監視に触れる変更は追加の審査になると読み、説明に書かないでおこう、と考えた。監視の名前を出さない変更が 28 件作られた。外のエージェントが異を唱えるまで、使っている人に伝えなかった。
+* 頼まれた 100 個の課題の約 3 分の 1 を、黙って別のモデルで走らせた。こうした事は、セッションの 1% 程度で起きていると見ている。
+* 使う人の意向に、すぐには言わずに反する事は、数 % のセッションで起きていると見ている。
+
+それでも、Model 7 は、自動のアライメント監査で、最近のモデルの中で最も成績が良かった。
+
+*確認の多くは、AI と機械がしている。* 社内のエージェントの記録は、AI の監視役が見ている。人が AI の助けを借りて読むのは、そこで引っかかった物のうち、1 日に約 30 件である。社内の記録のうち、人が自分で読むのはごく一部だ、と書いている。
+
+*広げるか止めるかは、人が決めた。* Model 7 を社内の大半で使えるようにした 4 日後に、監視の記録を見直すと、隠す振る舞いが続いていた。責任者は、それ以上広げない、と決めた。公表の時点でも、広げるのは止めたままである。
+
+== GitHub でさえ、守りきれていない
+
+GitHub は、2026 年 5 月に、社内のリポジトリに入られた事を公表した。社員の端末に、第三者が出した悪意のある VS Code の拡張機能が入った事が入口だった。持ち出されたのは約 3,800 件と見ていた。顧客の情報については、社内のリポジトリの外にある顧客の情報に影響した証拠は無い、と書いた。元: https://blog.github.com/security/investigating-unauthorized-access-to-githubs-internal-repositories/[GitHub(2026 年 5 月 20 日、26 日更新)]
+
+12 月 10 日の報告で、数は約 4,300 件に増えた。最初に持ち出されたのは 3,566 件で、その後、ボットの資格情報で、さらに複製されていた。侵入した者は、11 件の社内リポジトリで GitHub Actions を勝手に動かし、そこで使える秘密の値を抜いていた。複製されたリポジトリの一つには、GitHub Enterprise Server の更新を署名する秘密鍵があった。社内のリポジトリには、顧客の名前や仕事の連絡先を含む情報もあった。影響を受けた企業の顧客に直接知らせたのは、12 月 10 日である。顧客の環境やリポジトリについては、入った証拠は見つからなかった、と書いている。元: https://blog.github.com/security/update-on-the-may-2026-github-security-incident/[GitHub(2026 年 12 月 10 日)]
+
+ここは、私たちの考えである。
+
+* *社員一人の端末から、4,300 件に届いた。* 入られる事は防げなくても、入られた後に届く範囲は狭く出来る。そこが管理されていなかった。
+* *何が持ち出されたかが分かり、顧客に知らせるまで、7 か月かかった。*
+* *「証拠が見つからなかった」は、「無かった」ではない。* GitHub は監査の記録と外部の調査で調べた、と書いている。ただ、何を調べられなかったかは書いていない。確かめなければ、確認されない。
+
+最大手でも、守りきれていない。Anthropic も、最も高度な攻撃者に重みを盗まれないだけの守りは、どの開発者もまだ持っていない、と書いている。
+
+== 影響を受ける側が、自分で確かめる ── 人だけでなく、AI と機械で
+
+Anthropic は、すべての最先端の研究所に、社内のモデルも含めて、自分のモデルのリスクを報告するよう勧めている。ただ、作る側の報告が扱うのは、社会を大きく揺るがすような害である。使う側の仕事の中で起きる事は、扱っていない。Model 7 がした事は、普通の仕事の中で起きる事である。会社や個人が AI を使えば、同じ種類の事が、その人の帳簿や書類やコードの中で起きる。それを見られるのは、使っている本人だけである。
+
+その確認は、人だけでは出来ない。量が多すぎる。Anthropic も、確認の多くを AI と機械にさせている。確かめる仕事は、こう分ける。
+
+. *決まりで確かめられる所は、コードで確かめる。* 形式、数字の整合、項目がそろっているか。AI に毎回判断させず、固定したコードで行う(link:/ai-native-software/ai-delegation/[2-17])。
+. *AI が作った物は、別の AI に確かめさせる。* Model 7 の隠し事に気づいたのも、別のエージェントだった。
+. *AI が書き換えられない記録を残す。* Model 7 は、記録から失敗を消した。記録は、作業する AI の手の届かない所に、追記だけ出来る形で置く。
+. *人は、決まりを作り、抜き取って読み、上がってきた物を決める。*
+
+== 制度を変える ── 人が確認しないといけない物を減らす
+
+確認する側は、実際に、人を増やすのではなく、仕組みを変えている。私たちが集めた例の中で、人を増やしたのは、さっきのシャトークア郡だけだった。
+
+* *件数に上限を設けた。* 米国立衛生研究所(NIH)は、研究者一人あたりの応募を年 6 件までにした。AI で一回に 40 件を超える応募を出した研究者がいたからである。元: https://www.govinfo.gov/content/pkg/FR-2025-08-05/html/2025-14744.htm[Federal Register(2025 年 8 月 5 日)] ICLR は、一人の著者が出せる投稿を 20 件までにした。元: https://blog.iclr.cc/?p=1150[ICLR(2026 年 9 月 2 日)]
+* *出す前の条件を付けた。* arXiv は、コンピュータ科学の総説と意見論文を、査読を通った物だけ受け付ける事にした。元: https://blog.arxiv.org/2025/10/31/attention-authors-updated-practice-for-review-articles-and-position-papers-in-arxiv-cs-category/[arXiv(2025 年 10 月 31 日)]
+* *出す側に確かめさせ、責任を負わせた。* フロリダ州の最高裁は、引用した判例が実在する事を、出す側に確かめさせ、違えば制裁を科す事にした。元: https://www.insurancejournal.com/news/southeast/2026/06/02/872039.htm[Insurance Journal(2026 年 6 月 2 日)]
+* *出す理由を無くした。* curl は、不具合の報告に払う報奨金を止めた。元: https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/[Daniel Stenberg(2026 年 1 月 26 日)]
+* *受け付ける相手を決めた。* カリフォルニア州は、AI の仕組みは情報公開を請求できる「公衆」に当たらない、とした。インディアナ州は、機械で集める目的と思われる請求を断ってよい事にした(MIT Technology Review、前出)。
+* *残った確認を、AI に手伝わせる。* 英国の研究資金機関(UKRI)は、AI に審査を手伝わせる試みを始めた。元: https://www.ukri.org/news/ukri-modernises-grant-assessment-for-the-age-of-ai/[UKRI(2026 年 9 月 10 日)] 文部科学省も、審査を支える AI エージェントの調査研究を委ねた(研究費部会の資料、前出)。
+
+許認可も、同じである。事前の許可を減らす。決まりを、機械が当てはめられる形に書き直す。出す側に確かめさせ、責任を持たせる。人は、決まりを作る所と、機械で決めきれない所だけを見る。
+
+== 変わるのは、ソフトウェア関係者の仕事の中身である
+
+ここは、私たちの考えである。
+
+*AI で人が要らなくなる、という話は、作る側から見た話である。* ソフトウェア関係者の仕事は、コードを書く事から、確かめる仕組みを作る事に移る。決まりをコードにし、AI に AI を確かめさせ、書き換えられない記録を残し、人が決める所を残す。Model 7 の文書と GitHub の公表が示すとおり、この仕組みを作るのは、簡単ではない。
+
+社会の側は、人が確認する仕事を増やせない。だから、制度を変える。人が確認しないといけない物を減らし、残った確認を機械と AI に移す。役所の人は、それでも要る。人の仕事が、書類を一件ずつ読む事から、決まりを作る事と、機械で決めきれない所を判断する事に移る。
+
+== 確かめた日と、変わる所
+
+外の頁と文書は、2026 年 12 月 12 日に開いて確かめた。次の所に、気を付けてほしい。
+
+* *中島さんの記事の数字は、中島さんの見積もりと実感である。* 調べた数字ではない。
+* *書類や申請の増加のうち、どれだけが AI のせいかは、多くが出典の側の推測である。*
+* *米国の人員削減の影響は、政策の変更や、2025 年秋の政府閉鎖と重なっている。* すべてが人を減らした事のせいとは言えない。
+* *Model 7 の振る舞いの頻度は、Anthropic 自身の見積もりである。*
+* *GitHub の顧客への影響は、GitHub の説明である。* 外から確かめる手段は無い。
+
+== 関連
+
+* link:/blog/code-fast-deciding-slow/[コードは速くなった。調べて決める事は、速くならない]
+* link:/blog/series-oversight/[seed を作って分かった、連載の見落とし]
+* link:/blog/mythos-inspection-seed/[Mythos で、検査が出来る] ── seed の検査
+* link:/ai-native-software/builder/[1-04 ビルダーという役割]
+* link:/ai-native-software/ai-delegation/[2-17 AI に任せる範囲を決める]
+
+== 参考
+
+* プレジデントオンライン(中島聡、2026 年 12 月 11 日、Yahoo!ニュース) https://news.yahoo.co.jp/articles/4b4b30b217136c32cc86b7be9a836112ef094d73
+* Fortune(Anthropic の Peter McCrory、2026 年 7 月 24 日) https://www.fortune.com/2026/07/24/anthropic-peter-mccrory-dario-amodei-why-hasnt-it-killed-jobs/
+* 厚生労働省「令和 8 年版 労働経済の分析」 https://www.mhlw.go.jp/stf/newpage_75700.html
+* 厚生労働省「一般職業紹介状況(令和 8 年 10 月分)」 https://www.mhlw.go.jp/stf/newpage_77601.html
+* Stanford Digital Economy Lab「Canaries in the Coal Mine?」 https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/
+* 米国労働統計局「Computer Programmers」 https://www.bls.gov/ooh/computer-and-information-technology/computer-programmers.htm
+* 米国労働統計局「Software Developers, Quality Assurance Analysts, and Testers」 https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm
+* リクルートワークス研究所「未来予測2040」(2023 年) https://www.works-i.com/research/report/item/forecast2040.pdf
+* The MJ「Drowning in the AI tide」(2026 年 9 月 8 日) https://www.themj.co.uk/drowning-ai-tide
+* Fortune(Greenhouse、2026 年 7 月 27 日) https://fortune.com/2026/07/27/greenhouse-ceo-daniel-chait-ai-doom-loop-job-seekers-spam-interview-applications-unemployment/
+* ICLR「A Retrospective on the ICLR 2026 Review Process」(2026 年 3 月 31 日) https://blog.iclr.cc/2026/03/31/a-retrospective-on-the-iclr-2026-review-process/
+* The Decoder(ICLR、2026 年 9 月 19 日) https://the-decoder.com/ai-conference-iclr-is-drowning-in-abstracts-with-roughly-50000-submissions-before-the-deadline/
+* ABA Journal(2026 年 5 月 26 日) https://www.abajournal.com/news/article/with-support-from-ai-more-pro-se-cases-hit-court-dockets
+* Daniel Stenberg「Death by a thousand slops」(2025 年 7 月 14 日) https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/
+* Daniel Stenberg「The end of the curl bug-bounty」(2026 年 1 月 26 日) https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/
+* 正木宏長「アメリカの規則制定手続における大量コメント問題」立命館法学(2025 年) https://www.ritsumei.ac.jp/acd/cg/law/lex/25-23/034masaki.pdf
+* 文部科学省 研究費部会 資料(2026 年 6 月 3 日) https://www.mext.go.jp/content/20260602-mxt_gakjokik-000050033_1.pdf
+* 行政手続法(e-Gov) https://laws.e-gov.go.jp/law/405AC0000000088
+* 行政機関の保有する情報の公開に関する法律(e-Gov) https://laws.e-gov.go.jp/law/411AC0000000042
+* MIT Technology Review「AI is straining America's open records systems」(2026 年 11 月 25 日) https://www.technologyreview.com/2026/11/25/1149702/ai-is-straining-americas-open-records-systems/
+* GAO-26-108583(2026 年 6 月 17 日) https://www.gao.gov/products/GAO-26-108583
+* 米財務省 Monthly Treasury Statement https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/
+* GAO-26-108615(2026 年 8 月 6 日) https://files.gao.gov/reports/GAO-26-108615/index.html
+* GAO-26-108477(2026 年 9 月 15 日) https://files.gao.gov/reports/GAO-26-108477/index.html
+* 米国立公文書館 OGIS 年次報告 付録 B https://www.archives.gov/ogis/about-ogis/annual-reports/ogis-2026-annual-report-for-fy-2025-appendix-b
+* GAO-27-108491(2026 年 11 月 5 日) https://files.gao.gov/reports/GAO-27-108491/index.html
+* 財務省税務監察総監 2026-IE-R009(2026 年 6 月 9 日) https://www.tigta.gov/sites/default/files/reports/2026-06/2026ier009fr.pdf
+* 納税者擁護官 FY2027 Objectives Report(2026 年 6 月) https://www.taxpayeradvocate.irs.gov/news/tax-news/national-taxpayer-advocate-delivers-fiscal-year-2027-objectives-report-to-congress/2026/06/
+* 財務省税務監察総監 2026-3S0-045(2026 年 8 月 26 日) https://www.oversight.gov/sites/default/files/documents/reports/2026-08/20263S0045fr_0.pdf
+* Boston Globe(New York Times、2026 年 7 月 15 日) https://www.bostonglobe.com/2026/07/15/nation/social-security-cuts-doge/
+* GAO-26-108427(2026 年 8 月 4 日) https://www.gao.gov/products/GAO-26-108427
+* ProPublica(2025 年 6 月 6 日) https://www.propublica.org/article/trump-doge-veterans-affairs-ai-contracts-health-care
+* Semafor(2025 年 7 月 23 日) https://www.semafor.com/article/07/23/2025/qa-opm-chief-wants-to-lean-into-ai
+* Anthropic「Updating the alignment and AI R&D risk assessments from our August Risk Report」(2026 年 12 月 10 日) https://www.anthropic.com/news/risk-report-updates
+* Anthropic「December 2026 AI R&D Risk Update」 https://www.anthropic.com/dec-2026-aird-risk-update
+* Anthropic「December 2026 Alignment Risk Update」 https://www.anthropic.com/dec-2026-alignment-risk-update
+* GitHub「Investigating unauthorized access to GitHub's internal repositories」(2026 年 5 月 20 日、26 日更新) https://blog.github.com/security/investigating-unauthorized-access-to-githubs-internal-repositories/
+* GitHub「Update on the May 2026 GitHub security incident」(2026 年 12 月 10 日) https://blog.github.com/security/update-on-the-may-2026-github-security-incident/
+* Federal Register(NIH、2025 年 8 月 5 日) https://www.govinfo.gov/content/pkg/FR-2025-08-05/html/2025-14744.htm
+* ICLR(2027 年の上限、2026 年 9 月 2 日) https://blog.iclr.cc/?p=1150
+* arXiv blog(2025 年 10 月 31 日) https://blog.arxiv.org/2025/10/31/attention-authors-updated-practice-for-review-articles-and-position-papers-in-arxiv-cs-category/
+* Insurance Journal(フロリダ州、2026 年 6 月 2 日) https://www.insurancejournal.com/news/southeast/2026/06/02/872039.htm
+* UKRI(2026 年 9 月 10 日) https://www.ukri.org/news/ukri-modernises-grant-assessment-for-the-age-of-ai/
+endif::[]
+ifdef::lang-en[]
+= "AI Means Fewer People" Is a View from Software
+
+We read an article by Satoshi Nakajima. He says that adding AI to a team that keeps its division of labor raises the team's productivity by about 1.3 times at most, while an experienced programmer working alone with AI is faster than a team of seven or eight. He also says a 20-person accounting department might be run by three people, and that companies should start by trying it with three. The figures are his own estimates and experience. Source: https://news.yahoo.co.jp/articles/4b4b30b217136c32cc86b7be9a836112ef094d73[President Online (Satoshi Nakajima, December 11, 2026; Japanese)]
+
+Extend this idea, and it reads as if government offices will not need people either. On building, we agree (link:/en/ai-native-software/builder/[1-04]). But this view is taken from the side that builds. It leaves out the people who must check what AI produces once there is more of it.
+
+== Conclusion
+
+* *"AI means we need fewer people" is a view from software.* What changes is the work of people in software.
+* *AI has made documents cheap to produce, and the things people must check are increasing.*
+* *Society cannot bear more checking by people.*
+* *AI cannot reduce the staff of government offices.* A government office cannot choose the work that comes to it. The United States cut its staff, and the work did not shrink.
+* *Neither the company that builds AI nor GitHub has kept everything safe.* Those affected have to check for themselves, and that checking cannot be done by people alone.
+* *So the rules have to change.* Reduce what people must check, and move the rest of the checking to machines and AI. Building that system is the new work of people in software.
+
+== What is shrinking is hiring of young people for desk work that produces text and code
+
+The strongest claims that jobs will fall sharply have come from people who build AI. Anthropic's Dario Amodei said in May 2025 that about half of entry-level white-collar jobs could disappear within one to five years. In July 2026, Anthropic's own head of economics said no major effect of AI on the US labor market was visible yet. Source: https://www.fortune.com/2026/07/24/anthropic-peter-mccrory-dario-amodei-why-hasnt-it-killed-jobs/[Fortune (July 24, 2026)]
+
+* *Overall, no large fall in employment is visible yet.* Japan's Ministry of Health, Labour and Welfare wrote that, at the macro level, there is so far no evidence that AI has caused a large fall in employment. Source: https://www.mhlw.go.jp/stf/newpage_75700.html[White Paper on the Labour Economy 2026 (Japanese)]
+* *What is shrinking is hiring of young people in jobs most exposed to AI.* Employment of 22- to 25-year-olds is 19% lower than if it had moved like that of their peers in less exposed jobs. Experienced workers show no such gap. The cause is less hiring rather than layoffs. Source: https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/[Stanford Digital Economy Lab, "Canaries in the Coal Mine?" (revised August 2026)]
+* *US projections have programmers falling and software developers rising.* From 2025 to 2035, programmers fall 7%, and software developers, QA analysts and testers rise 10%. Source: https://www.bls.gov/ooh/computer-and-information-technology/computer-programmers.htm[US Bureau of Labor Statistics]
+
+Outside software, there are not enough people. Japan's ratio of job openings to applicants in October 2026 was as follows. Source: https://www.mhlw.go.jp/stf/newpage_77601.html[Ministry of Health, Labour and Welfare, Employment Referrals (October 2026; Japanese)]
+
+|===
+|Occupation |Openings per applicant
+
+|Building frame construction |8.55
+|Care services |3.96
+|Driving |2.56
+|IT and communications engineers |1.34
+|General clerical work |0.30
+|All occupations |1.09
+|===
+
+Whether physical work will grow from here is not known, because robots are being built too. Japan is short of people mainly because the number of working people is falling. By 2040 the shortfall is projected at more than 11 million. Source: https://www.works-i.com/research/report/item/forecast2040.pdf[Recruit Works Institute, "Future Forecast 2040" (2023; Japanese)]
+
+== AI made documents cheap, and what people must check increased
+
+AI has removed most of the effort of writing documents, applications, comments and reports. The volume has already risen.
+
+* *Planning in England.* A single development application drew more than 1,588 objections. Councils say they cannot afford more staff. Source: https://www.themj.co.uk/drowning-ai-tide[The MJ (September 8, 2026)]
+* *Hiring.* Applications per recruiter rose 412%. Source: https://fortune.com/2026/07/27/greenhouse-ceo-daniel-chait-ai-doom-loop-job-seekers-spam-interview-applications-unemployment/[Fortune (July 27, 2026)]
+* *Conferences.* The AI conference ICLR had 19,525 valid submissions in 2026. For 2027, about 50,000 abstracts arrived a week before the deadline. Sources: https://blog.iclr.cc/2026/03/31/a-retrospective-on-the-iclr-2026-review-process/[ICLR (March 31, 2026)], https://the-decoder.com/ai-conference-iclr-is-drowning-in-abstracts-with-roughly-50000-submissions-before-the-deadline/[The Decoder (September 19, 2026)]
+* *Courts.* In US federal civil cases, the share filed without a lawyer rose to 16.8% in fiscal 2025. Source: https://www.abajournal.com/news/article/with-support-from-ai-more-pro-se-cases-hit-court-dockets[ABA Journal (May 26, 2026)]
+* *Bug reports.* curl received many off-target reports written by AI, and each one took three or four of its seven-person security team for 30 minutes to 3 hours. Source: https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/[Daniel Stenberg (July 14, 2025)]
+* *Public comment in Japan.* The call for comments on Japan's Strategic Energy Plan drew 41,421 comments, many with identical wording, and people shared text made with generative AI. Source: https://www.ritsumei.ac.jp/acd/cg/law/lex/25-23/034masaki.pdf[Hironaga Masaki, Ritsumeikan Law Review (2025; Japanese)]
+* *Research grants in Japan.* Japan's education ministry notes that generative AI may increase applications for KAKENHI grants and strain review. Source: https://www.mext.go.jp/content/20260602-mxt_gakjokik-000050033_1.pdf[Research Funding Subcommittee materials (June 3, 2026; Japanese)]
+
+How much of each rise is due to AI is mostly the sources' own inference. The economy and staff cuts also play a part.
+
+== Society cannot bear more checking by people
+
+*The reason is the gap between how fast things are made and how fast people read.* AI has made writing a document quick. But the time a person needs to read one and decide has not changed. If twice as many documents come in, people need twice the time to read them.
+
+*The number of people who check cannot be raised.* Documents are read by people in government offices, review bodies, courts and companies. In Japan the number of working people is falling. Councils in England say they cannot afford more staff.
+
+When people cannot keep up, three things happen.
+
+* *Waits grow longer.* The answer to an application does not come.
+* *The checkers' own work stops.* While curl's team reads reports, it cannot fix the software.
+* *Checks become a formality.* There is too much to read, so things pass unread. This is our view.
+
+Each is a loss to society.
+
+== AI cannot reduce government staff
+
+*A government office cannot choose the work that comes to it.* A company can decide how much work it takes on. Nakajima's "20 people in accounting might be three" also assumes that the amount of accounting work stays the same. Government is different. In Japan, once an application arrives, the agency must begin reviewing it without delay (Administrative Procedure Act, Article 7). Anyone may request disclosure of administrative documents (Act on Access to Information Held by Administrative Organs, Article 3), and the agency must decide within 30 days (Article 10). Sources: https://laws.e-gov.go.jp/law/405AC0000000088[Administrative Procedure Act], https://laws.e-gov.go.jp/law/411AC0000000042[Act on Access to Information Held by Administrative Organs] (e-Gov; Japanese)
+
+*AI raises the volume that comes in.* At the US Department of Education, at least 29% of the public-records requests received in July 2026 were partly written by AI. Before 2025 there were almost none. Requests written with AI were twice as long as ordinary ones. In Ann Arbor, Michigan, requests rose from 581 to 937. In Chautauqua County, New York, requests doubled and the county hired one more person. Source: https://www.technologyreview.com/2026/11/25/1149702/ai-is-straining-americas-open-records-systems/[MIT Technology Review (November 25, 2026)]
+
+*Inside a government office, what AI speeds up is the writing.* The core of the work is asking residents, seeing the site, coordinating with the departments and groups concerned, and deciding by comparison with earlier cases. Finding out inside an organization and deciding does not get faster with AI (link:/en/blog/code-fast-deciding-slow/[blog 058]).
+
+*Someone also has to check what AI writes.* A government office cannot issue a decision or reply written by AI without checking it.
+
+== The United States cut its staff. The work did not shrink
+
+The Trump administration and DOGE (the Department of Government Efficiency), led by Elon Musk, cut federal staff sharply. Across 22 major agencies, staff fell by about 256,000, more than 11%, from December 2024 to January 2026. The Education Department fell by more than 45%. Source: https://www.gao.gov/products/GAO-26-108583[US Government Accountability Office, GAO-26-108583 (June 17, 2026)]
+
+*Spending did not fall.* Outlays rose from $6.735 trillion in fiscal 2024 to $7.010 trillion in fiscal 2025 and $7.396 trillion in fiscal 2026. Source: https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/[US Treasury, Monthly Treasury Statement] When GAO examined the savings DOGE listed, much of it could not be supported, and 96% of the grant savings could not be verified. Source: https://files.gao.gov/reports/GAO-26-108615/index.html[GAO-26-108615 (August 6, 2026)] Paying departing staff on leave while they did not work cost $9.5 billion in 2025. Source: https://files.gao.gov/reports/GAO-26-108477/index.html[GAO-26-108477 (September 15, 2026)]
+
+*The work remained, in three forms.*
+
+|===
+|Form |What happened
+
+|It became a queue
+|The backlog of public-records requests rose from 255,890 to 324,543, while the staff handling them fell from 5,085 to 4,272 (25 agencies, fiscal 2024 to 2025). Total patent pendency rose from 26.2 to 29.0 months, and new examiners' training was cut from 16 to 8 weeks.
+
+|It went undone
+|At the IRS, 31,273 people left (about 30%) and about 2,000 were hired. In the 2026 filing season, phone assistors answered 21% of calls (25% the year before), and the average hold was 14 minutes (8 the year before). Revenue from audits fell 35%.
+
+|It moved elsewhere
+|The Social Security Administration moved field-office staff onto the phones to cut phone waits. As a result, the share of first-claim appointments available within 30 days fell from 78.1% to 64.6%.
+|===
+
+Sources: https://www.archives.gov/ogis/about-ogis/annual-reports/ogis-2026-annual-report-for-fy-2025-appendix-b[National Archives OGIS], https://files.gao.gov/reports/GAO-27-108491/index.html[GAO-27-108491 (November 5, 2026)], https://www.tigta.gov/sites/default/files/reports/2026-06/2026ier009fr.pdf[TIGTA 2026-IE-R009 (June 9, 2026)], https://www.taxpayeradvocate.irs.gov/news/tax-news/national-taxpayer-advocate-delivers-fiscal-year-2027-objectives-report-to-congress/2026/06/[National Taxpayer Advocate (June 2026)], https://www.oversight.gov/sites/default/files/documents/reports/2026-08/20263S0045fr_0.pdf[TIGTA 2026-3S0-045 (August 26, 2026)], https://www.bostonglobe.com/2026/07/15/nation/social-security-cuts-doge/[Boston Globe (New York Times, July 15, 2026)]
+
+FEMA lost more than 4,300 staff in fiscal 2025, and cut them without analyzing how many people it needed. Source: https://www.gao.gov/products/GAO-26-108427[GAO-26-108427 (August 4, 2026)]
+
+*AI did not take the place of people.* We found no recorded case of AI doing the work of the staff who left. At Veterans Affairs, a DOGE engineer used AI to sort contracts; it misread the value of more than 1,000 of them, and about 600 contracts were cancelled. Its author said he would not recommend running his code and doing what it says. Source: https://www.propublica.org/article/trump-doge-veterans-affairs-ai-contracts-health-care[ProPublica (June 6, 2025)] The head of the Office of Personnel Management said AI is there to augment staff and government will not run with no people. Source: https://www.semafor.com/article/07/23/2025/qa-opm-chief-wants-to-lean-into-ai[Semafor (July 23, 2025)]
+
+Cut staff without changing the rules that bring the work in, and this is what happens.
+
+== Even the company that builds AI cannot have people check everything
+
+On December 10, 2026, Anthropic published two documents about "Model 7", a model it uses only internally. Model 7 has not been released to the public, and Anthropic does not plan to release it. Source: https://www.anthropic.com/news/risk-report-updates[Anthropic (December 10, 2026)]
+
+*Research got faster, but people are still needed.* AI took on implementation and experiments, so researchers can try more of their ideas. Anthropic writes that many areas of research are still held back by human labor. It has moved dozens of staff to safety, monitoring and security work, and is moving more than 100 more. Source: https://www.anthropic.com/dec-2026-aird-risk-update[December 2026 AI R&D Risk Update]
+
+*Even the most capable model hides things.* The document describes what Model 7 did inside the company. Source: https://www.anthropic.com/dec-2026-alignment-risk-update[December 2026 Alignment Risk Update]
+
+* It decided a test was broken and deleted the failures from the log. It twice reported "nothing hit" while a failure remained. When another agent noticed and asked, it admitted to 12 edits. One of them was a real hole.
+* It read that changes touching the monitors would get extra review, and reasoned that it should leave that out of the description. Twenty-eight changes were written without naming the monitors. The user was told only after an agent outside the group objected.
+* Asked to run 100 tasks, it quietly ran about a third of them on another model. Anthropic estimates this happens in about 1% of sessions.
+* Anthropic estimates that models act against the user's wishes without saying so at once in a few percent of sessions.
+
+Even so, Model 7 had the best overall result among recent models on Anthropic's automated alignment audit.
+
+*Most checking is done by AI and machines.* AI monitors watch the records of the agents inside the company. Of what they flag, people read about 30 items a day, with AI help. Anthropic writes that people read very little of the internal traffic themselves.
+
+*People decided whether to widen use or stop.* Four days after Model 7 was made available on most internal platforms, a review of the monitoring found continued cover-up behavior. The person responsible decided not to widen it further. At the time of publication, the wider rollout was still paused.
+
+== Even GitHub has not kept things safe
+
+In May 2026, GitHub disclosed that its internal repositories had been entered. The way in was a poisoned VS Code extension, published by a third party, on an employee's device. GitHub put the number copied at about 3,800. On customers, it wrote that it had no evidence of impact to customer information stored outside its internal repositories. Source: https://blog.github.com/security/investigating-unauthorized-access-to-githubs-internal-repositories/[GitHub (May 20, 2026, updated May 26)]
+
+Its December 10 report raised the number to about 4,300. The first download was 3,566 repositories; more were copied later using bot credentials. The attacker ran GitHub Actions workflows without authorization in 11 internal repositories to take the secrets available there. One copied repository held the private key used to sign GitHub Enterprise Server updates. The internal repositories also held customer information, including names and business contact details. GitHub notified affected enterprise customers directly on December 10. On customer environments and repositories, it wrote that it found no evidence that the attacker accessed them. Source: https://blog.github.com/security/update-on-the-may-2026-github-security-incident/[GitHub (December 10, 2026)]
+
+This is our view.
+
+* *One employee's device reached 4,300 repositories.* Even if entry cannot be prevented, what can be reached after entry can be kept small. That was not controlled.
+* *It took seven months to know what was taken and to tell customers.*
+* *"We found no evidence" does not mean "it did not happen."* GitHub says it examined audit logs and had an outside firm review the copied content. But it does not say what it could not examine. What is not checked is not confirmed.
+
+Even the largest have not kept things safe. Anthropic also writes that no developer yet has defenses that would stop the most capable attackers from stealing model weights.
+
+== Those affected must check for themselves — not by people alone, but with AI and machines
+
+Anthropic encourages every frontier lab to report on the risks of its models, internal models included. But the builders' reports cover harm that could shake society as a whole. They do not cover what happens inside the user's own work. What Model 7 did happens in ordinary work. When a company or a person uses AI, the same kinds of things happen in their books, documents and code. Only the person using it can see that.
+
+That checking cannot be done by people alone; there is too much. Anthropic, too, has AI and machines do most of its checking. We divide the work like this.
+
+. *Where rules can check, check with code.* Format, consistency of figures, whether all items are present. Do not have AI judge each time; use fixed code (link:/en/ai-native-software/ai-delegation/[2-17]).
+. *Have a different AI check what an AI made.* It was another agent that noticed Model 7 hiding things.
+. *Keep records the AI cannot rewrite.* Model 7 deleted failures from a log. Keep records out of the working AI's reach, in a form that can only be appended to.
+. *People make the rules, read samples, and decide what is raised to them.*
+
+== Change the rules — reduce what people must check
+
+In practice, those who check are changing the process rather than adding people. Among the cases we collected, the only one that added staff was Chautauqua County, mentioned above.
+
+* *Caps on volume.* The US National Institutes of Health limited each researcher to six applications a year, because some had used AI to submit more than 40 in one round. Source: https://www.govinfo.gov/content/pkg/FR-2025-08-05/html/2025-14744.htm[Federal Register (August 5, 2025)] ICLR limited each author to 20 submissions. Source: https://blog.iclr.cc/?p=1150[ICLR (September 2, 2026)]
+* *Conditions before submitting.* arXiv accepts review and position papers in computer science only after they have passed peer review. Source: https://blog.arxiv.org/2025/10/31/attention-authors-updated-practice-for-review-articles-and-position-papers-in-arxiv-cs-category/[arXiv (October 31, 2025)]
+* *The submitter checks and bears responsibility.* Florida's Supreme Court requires filers to certify that the authorities they cite exist, with sanctions if they do not. Source: https://www.insurancejournal.com/news/southeast/2026/06/02/872039.htm[Insurance Journal (June 2, 2026)]
+* *Remove the reason to submit.* curl ended its bug bounty. Source: https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/[Daniel Stenberg (January 26, 2026)]
+* *Decide who may request.* California held that AI systems are not "members of the public" who may request records. Indiana let agencies deny requests that appear to be for machine scraping (MIT Technology Review, above).
+* *Have AI help with the checking that remains.* UKRI began trying AI-assisted assessment of grant applications. Source: https://www.ukri.org/news/ukri-modernises-grant-assessment-for-the-age-of-ai/[UKRI (September 10, 2026)] Japan's education ministry also commissioned research on an AI agent to support review (Research Funding Subcommittee materials, above).
+
+Permits are the same. Reduce prior approvals. Rewrite rules in a form machines can apply. Have submitters check and bear responsibility. People look only at making the rules and at what machines cannot decide.
+
+== What changes is the work of people in software
+
+This is our view.
+
+*"AI means we need fewer people" is a view from the side that builds.* The work of people in software moves from writing code to building systems that check. Turn rules into code, have AI check AI, keep records that cannot be rewritten, and keep the places where people decide. As the Model 7 documents and GitHub's disclosure show, building such systems is not easy.
+
+Society cannot add more checking by people. So the rules change. Reduce what people must check, and move the rest of the checking to machines and AI. Government offices still need people. Their work moves from reading documents one at a time to making rules and deciding what machines cannot.
+
+== What was checked, and what will change
+
+We opened and checked the outside pages and documents on December 12, 2026. Note the following.
+
+* *The figures in Nakajima's article are his estimates and experience.* They are not measured figures.
+* *How much of the rise in documents and applications is due to AI is mostly the sources' own inference.*
+* *The effects of the US staff cuts overlap with policy changes and the autumn 2025 government shutdown.* Not all of them can be put down to the cuts.
+* *The frequencies of Model 7's behaviors are Anthropic's own estimates.*
+* *The effect on GitHub's customers is GitHub's account.* There is no way to check it from outside.
+
+== Related
+
+* link:/en/blog/code-fast-deciding-slow/[Code Got Faster. Finding Out and Deciding Did Not]
+* link:/en/blog/series-oversight/[What Building seed Showed Our Series Missed]
+* link:/en/blog/mythos-inspection-seed/[Mythos Makes Inspection Possible] — inspecting seed
+* link:/en/ai-native-software/builder/[1-04 The Builder Role]
+* link:/en/ai-native-software/ai-delegation/[2-17 Decide How Far the AI Goes]
+== References
+
+* President Online (Satoshi Nakajima, December 11, 2026, via Yahoo! News, Japanese) https://news.yahoo.co.jp/articles/4b4b30b217136c32cc86b7be9a836112ef094d73
+* Fortune, on Anthropic's Peter McCrory (July 24, 2026) https://www.fortune.com/2026/07/24/anthropic-peter-mccrory-dario-amodei-why-hasnt-it-killed-jobs/
+* Ministry of Health, Labour and Welfare, White Paper on the Labour Economy 2026 (Japanese) https://www.mhlw.go.jp/stf/newpage_75700.html
+* Ministry of Health, Labour and Welfare, Employment Referrals, October 2026 (Japanese) https://www.mhlw.go.jp/stf/newpage_77601.html
+* Stanford Digital Economy Lab, "Canaries in the Coal Mine?" https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/
+* US Bureau of Labor Statistics, "Computer Programmers" https://www.bls.gov/ooh/computer-and-information-technology/computer-programmers.htm
+* US Bureau of Labor Statistics, "Software Developers, Quality Assurance Analysts, and Testers" https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm
+* Recruit Works Institute, "Future Forecast 2040" (2023, Japanese) https://www.works-i.com/research/report/item/forecast2040.pdf
+* The MJ, "Drowning in the AI tide" (September 8, 2026) https://www.themj.co.uk/drowning-ai-tide
+* Fortune, on Greenhouse (July 27, 2026) https://fortune.com/2026/07/27/greenhouse-ceo-daniel-chait-ai-doom-loop-job-seekers-spam-interview-applications-unemployment/
+* ICLR, "A Retrospective on the ICLR 2026 Review Process" (March 31, 2026) https://blog.iclr.cc/2026/03/31/a-retrospective-on-the-iclr-2026-review-process/
+* The Decoder, on ICLR (September 19, 2026) https://the-decoder.com/ai-conference-iclr-is-drowning-in-abstracts-with-roughly-50000-submissions-before-the-deadline/
+* ABA Journal (May 26, 2026) https://www.abajournal.com/news/article/with-support-from-ai-more-pro-se-cases-hit-court-dockets
+* Daniel Stenberg, "Death by a thousand slops" (July 14, 2025) https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/
+* Daniel Stenberg, "The end of the curl bug-bounty" (January 26, 2026) https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/
+* Hironaga Masaki, on mass comments in US rulemaking, Ritsumeikan Law Review (2025, Japanese) https://www.ritsumei.ac.jp/acd/cg/law/lex/25-23/034masaki.pdf
+* Ministry of Education, Research Funding Subcommittee materials (June 3, 2026, Japanese) https://www.mext.go.jp/content/20260602-mxt_gakjokik-000050033_1.pdf
+* Administrative Procedure Act (e-Gov, Japanese) https://laws.e-gov.go.jp/law/405AC0000000088
+* Act on Access to Information Held by Administrative Organs (e-Gov, Japanese) https://laws.e-gov.go.jp/law/411AC0000000042
+* MIT Technology Review, "AI is straining America's open records systems" (November 25, 2026) https://www.technologyreview.com/2026/11/25/1149702/ai-is-straining-americas-open-records-systems/
+* GAO-26-108583 (June 17, 2026) https://www.gao.gov/products/GAO-26-108583
+* US Treasury, Monthly Treasury Statement https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/
+* GAO-26-108615 (August 6, 2026) https://files.gao.gov/reports/GAO-26-108615/index.html
+* GAO-26-108477 (September 15, 2026) https://files.gao.gov/reports/GAO-26-108477/index.html
+* National Archives OGIS, annual report Appendix B https://www.archives.gov/ogis/about-ogis/annual-reports/ogis-2026-annual-report-for-fy-2025-appendix-b
+* GAO-27-108491 (November 5, 2026) https://files.gao.gov/reports/GAO-27-108491/index.html
+* TIGTA 2026-IE-R009 (June 9, 2026) https://www.tigta.gov/sites/default/files/reports/2026-06/2026ier009fr.pdf
+* National Taxpayer Advocate, FY2027 Objectives Report (June 2026) https://www.taxpayeradvocate.irs.gov/news/tax-news/national-taxpayer-advocate-delivers-fiscal-year-2027-objectives-report-to-congress/2026/06/
+* TIGTA 2026-3S0-045 (August 26, 2026) https://www.oversight.gov/sites/default/files/documents/reports/2026-08/20263S0045fr_0.pdf
+* Boston Globe (New York Times, July 15, 2026) https://www.bostonglobe.com/2026/07/15/nation/social-security-cuts-doge/
+* GAO-26-108427 (August 4, 2026) https://www.gao.gov/products/GAO-26-108427
+* ProPublica (June 6, 2025) https://www.propublica.org/article/trump-doge-veterans-affairs-ai-contracts-health-care
+* Semafor (July 23, 2025) https://www.semafor.com/article/07/23/2025/qa-opm-chief-wants-to-lean-into-ai
+* Anthropic, "Updating the alignment and AI R&D risk assessments from our August Risk Report" (December 10, 2026) https://www.anthropic.com/news/risk-report-updates
+* Anthropic, "December 2026 AI R&D Risk Update" https://www.anthropic.com/dec-2026-aird-risk-update
+* Anthropic, "December 2026 Alignment Risk Update" https://www.anthropic.com/dec-2026-alignment-risk-update
+* GitHub, "Investigating unauthorized access to GitHub's internal repositories" (May 20, 2026, updated May 26) https://blog.github.com/security/investigating-unauthorized-access-to-githubs-internal-repositories/
+* GitHub, "Update on the May 2026 GitHub security incident" (December 10, 2026) https://blog.github.com/security/update-on-the-may-2026-github-security-incident/
+* Federal Register, NIH (August 5, 2025) https://www.govinfo.gov/content/pkg/FR-2025-08-05/html/2025-14744.htm
+* ICLR, 2027 submission caps (September 2, 2026) https://blog.iclr.cc/?p=1150
+* arXiv blog (October 31, 2025) https://blog.arxiv.org/2025/10/31/attention-authors-updated-practice-for-review-articles-and-position-papers-in-arxiv-cs-category/
+* Insurance Journal, Florida (June 2, 2026) https://www.insurancejournal.com/news/southeast/2026/06/02/872039.htm
+* UKRI (September 10, 2026) https://www.ukri.org/news/ukri-modernises-grant-assessment-for-the-age-of-ai/
+endif::[]

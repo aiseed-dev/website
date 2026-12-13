@@ -840,7 +840,7 @@ ____
 == 関連記事
 
 * link:/ai-native-software/coder-top/[1-01: AI は、最難の数学や物理の問題を解く]
-* link:/ai-native-software/coder-end/[1-03: ソフトウェアエンジニアの仕事を AI がするようになる]
+* link:/ai-native-software/coder-end/[1-03: 設計もコードも検査も、AI がする]
 * link:/ai-native-software/builder/[1-04: ビルダーという役割]
 * link:/ai-native-software/python/[2-04: 処理を書く ── Python と Flet で、自分の道具を持つ]
 * link:/blog/code-fast-deciding-slow/[ブログ 058: コードは速くなった。調べて決める事は、速くならない]
@@ -1038,7 +1038,7 @@ in which outsourcing to the SIer stops paying, is taken up in the Shift part.
 == Related articles
 
 * link:/en/ai-native-software/coder-top/[1-01: AI Solves the Hardest Problems in Mathematics and Physics]
-* link:/en/ai-native-software/coder-end/[1-03: AI Now Does the Software Engineer's Work]
+* link:/en/ai-native-software/coder-end/[1-03: AI Does the Design, the Code, and the Inspection]
 * link:/en/ai-native-software/builder/[1-04: The Builder Role]
 * link:/en/ai-native-software/python/[2-04: Write the Logic — Own Your Tools with Python and Flet]
 * link:/en/blog/code-fast-deciding-slow/[Blog 058: Code Got Faster. Finding Out and Deciding Did Not]
@@ -1049,113 +1049,155 @@ endif::[]
 slug: coder-end
 number: 03
 part: 1
-title.ja: ソフトウェアエンジニアの仕事を AI がするようになる
-title.en: AI Now Does the Software Engineer's Work
-subtitle.ja: コーダーは当然消える ── 設計までするソフトウェアエンジニアも、自分で設計しコードを書く役割ではなく、AI と対話する役割(ビルダー)に変わる
-subtitle.en: The coder obviously goes — and the software engineer who designs and codes becomes, not a designer-coder, but someone who works in dialogue with AI (the builder)
-description.ja: コードを書く役割であるコーダーは、当然消える。だがこの章の主題はその先だ。設計までするソフトウェアエンジニアの仕事も、AI がするようになる。コードを書く力と構造を決める力は、別々の AI が分担しているのではなく、一つの力の別の顔だ。だから設計もコードも AI が担う。人間に残るのは、自分で設計しコードを書く仕事ではない。AI と対話してシステムを作り動かす仕事、つまりビルダーだ。電卓が算盤を押し出したときと同じ分岐が、いま起きている。消えるのは役割定義であって、人ではない。
-description.en: The coder, the code-writing role, obviously disappears. But the subject of this chapter is what lies beyond. AI now does the software engineer's work too. Writing code and deciding structure are not divided between separate AIs but are faces of one power, so design and code are both carried by AI. What stays with humans is not designing and coding yourself. It is building and operating a system in dialogue with AI — that is, the builder. The same split that followed the calculator replacing the abacus is happening now. What disappears is the role definition, not people.
+title.ja: 設計もコードも検査も、AI がする
+title.en: AI Does the Design, the Code, and the Inspection
+subtitle.ja: 人は、組織の中を調べて書き、確かめる決まりを書く
+subtitle.en: People find out what is inside the organization and write it down, and they write the rules that check the work
+description.ja: ソフトウェアエンジニアの仕事は、設計する、コードを書く、検査する、組織の中を調べて調整する、に分けられる。AI は、C のコンパイラを、設計からコードまで作った。出来たのは、書かれた仕様と、突き合わせる相手があったからである。作るのが速くなるほど、確かめる物が増え、人だけでは確かめられない。確かめるのは、決まりを書いた試験と、作った AI とは別の AI である。組織の中を調べる事は、速くならない。人の仕事は、調べて書く事と、確かめる決まりを書く事に移る。
+description.en: A software engineer's work divides into designing, writing code, inspecting, and finding out and coordinating inside the organization. AI built a C compiler, from design to code. It could, because there was a written spec and something to compare against. The faster things are built, the more there is to check, and people alone cannot check it all. The checking is done by tests that encode the rules and by an AI other than the one that built the thing. Finding out what is inside an organization does not get faster. People's work moves to finding things out and writing them down, and to writing the rules that check.
 date: 2026.06.15
 label: Introduction 3
-title_html.ja: ソフトウェアエンジニアの<br>仕事を、<span class="accent">AI</span> がする。
-title_html.en: AI now does the<br><span class="accent">software engineer's</span> work.
+title_html.ja: 設計もコードも検査も、<br><span class="accent">AI</span> がする。
+title_html.en: AI does the design,<br>the code, <span class="accent">and the inspection</span>.
 ---
 ifdef::lang-ja[]
-= ソフトウェアエンジニアの仕事を AI がするようになる
+= 設計もコードも検査も、AI がする
 
-*コードを書くコーダーという役割は、当然、立たなくなる。だがこの章の主題はその先だ。設計までするソフトウェアエンジニアの仕事も、AI がするようになる*。
+*設計し、コードを書き、検査する。ソフトウェアエンジニアのこの仕事は、AI がするようになる。人の仕事は、組織の中を調べて書く事と、確かめる決まりを書く事に移る*。
 
-1-02 で、保守の単位が、コードから書かれた仕様に移る事を見た。この章は、その
-裏面を扱う。役割の側の話だ。言っているのは「プログラマー全員が消える」では
-ない。「コーダーとソフトウェアエンジニアという役割定義が消える」だ。この
-区別が、この章の半分である。
+link:/ai-native-software/maintenance-shift/[1-02] で、保守の単位が、コードから
+書かれた仕様に移る事を見た。この章は、同じ変化を、仕事をする人の側から見る。
 
-== コーダーとソフトウェアエンジニアは、別の役割だ
+== コーダーとソフトウェアエンジニアは、別の役割である
 
 この連載では、二つの役割を区別する。
 
-* コーダー ── コードを書くこと自体が仕事の中心。要件も設計も、別の人から
-  降りてくる。評価軸は「速く、正しく、読みやすく書く」。
-* ソフトウェアエンジニア(SE)── 設計まで踏み込む。何をどう作るかの構造を
-  自分で決め、そのうえでコードを書く。コーダーより広い。
+* コーダー ── コードを書く事が仕事の中心である。要件も設計も、別の人から
+  渡される。評価の軸は、速く、正しく、読みやすく書く事である。
+* ソフトウェアエンジニア(SE)── 設計まで受け持つ。何をどう作るかの構造を
+  自分で考え、そのうえでコードを書き、試験をする。コーダーより広い。
 
-どちらも、具体的な人ではなく、*役割の定義*だ。同じ人が、ある場面では
-コーダー、別の場面では SE として働くことは普通にある。消えるのは、人では
-なく役割の方だ。
+どちらも、人ではなく、*役割の定義*である。同じ人が、ある場面ではコーダー、
+別の場面では SE として働く事は普通にある。
 
-これらの役割が成立してきたのは、人間がコードを書き、設計するのに時間が
-かかったからだ。一つのシステムを形にするだけで膨大な工数が要り、書く人手も
-設計する人手も揃える必要があった。SIer、受託開発、元請け下請け構造は、すべて
-この前提の上に建っている(3-04 で扱う)。
+これらの役割で委託が成り立ってきたのには、二つの理由がある。人がコードを書き、
+設計するのに時間がかかった事。そして、似た案件があったので、工数を見積もれた
+事である(link:/blog/fde-and-rebuilding/[ブログ 059])。SIer、受託開発、元請けと
+下請けの構造は、この上に立っている(3-04 で扱う)。
 
-== AI は、コーダーの仕事もソフトウェアエンジニアの仕事もする
+== AI は、設計からコードまでを作った
 
-1-01 で、AI が、答えを機械で確かめられる所で最上層に届いた事を据えた。
-コードを書く仕事では、二つの能力が、同時に最上層に達した。
+1-01 で、AI が、答えを機械で確かめられる所で最上層に届いた事を見た。
+ソフトウェアでも、同じ事が起きている。
 
-* *コードを書く力* ── 意図を渡せば、動くコードに翻訳する
-* *構造を決める力* ── 文脈を理解し、設計まで踏み込んで、何をどう作るかを決める
+Anthropic の研究者は、16 の Claude を並べて動かし、C のコンパイラを一から作らせた。
+2 週間に約 2 千回のセッションを回し、API の費用は 2 万ドル弱だった。出来たのは、
+Rust で書いた約 10 万行のコンパイラである。Linux 6.9 を、x86・ARM・RISC-V の
+三つで、起動できる形にビルドできる。GCC の torture test を含む多くの試験で、
+99% が通った。元: https://www.anthropic.com/engineering/building-c-compiler[Anthropic「Building a C compiler with a team of parallel Claudes」(2026 年 2 月 5 日)]
 
-この二つは、別々の AI が分担しているのではない。1-01 で見たとおり、攻撃・設計・
-検証と同じく、一つの力の別の顔だ。だから一つの AI が、コーダーの仕事も
-ソフトウェアエンジニアの仕事もする。
+人が決めたのは、要件と大きな形である。外の部品に頼らない事、GCC と同じように
+使える事、Linux のカーネルをビルドできる事、複数の CPU に対応できる作りにする事、
+そして最適化のための中間表現を持つ事。どう作るかの細部は、指示していない。
 
-コードを書くだけのコーダーは、当然消える。だが、設計までする SE も同じだ。設計も
-コードも AI がやるなら、人間が「自分で設計してコードを書く」役割で立つ場所は、
-なくなる。*設計とコードの帯には、もう価格が立たない*。労働観の話ではない。
-価格の話だ。
+これが出来たのは、答えを機械で確かめられたからである。C には、書かれた規格がある。
+試験の集まりがある。そして、突き合わせる相手として GCC があった。カーネルの
+ファイルの大半を GCC でビルドし、残りだけを Claude のコンパイラでビルドして、
+動くかどうかで確かめた。1-02 で見た並行稼働と、同じ形である。
 
-== 人間に残るのは、AI と対話する仕事だ
+== 作るのが速くなるほど、確かめる物が増える
 
-では、人間に何が残るのか。設計でもコーディングでもない。AI と対話して、
-システムを作り、動かす仕事だ。
+同じ報告は、限界も書いている。
 
-* 何を作るかを決める ── 文脈は、人間が持っている
-* ハードを調達する(物理の世界)
-* 関係者と協議する(社会の世界)
-* 動かし、直し続ける(運用・保守)
-* 方向を決め、責任を取る
+* 機能を足したり直したりするたびに、前に動いていた所が、よく壊れた。
+* アセンブラとリンカは、自分では持っていない。
+* 出すコードは、GCC が最適化をしない時よりも遅い。
+* Rust のコードの質は、熟練した人には届かない。
 
-AI は、文脈を与えられれば処理し、設計もする。だが、何を文脈に含め、現実と
-何をすり合わせるかを決めるのは人間だ。責任を取るのも人間だ。その主体は、
-現状の制度では AI ではない。これは、自分で設計しコードを書く「ソフトウェア
-エンジニアの仕事」ではない。AI と対話して形にする、別の役割だ。1-04 で
-「ビルダー」と呼ぶ。
+この研究者の手間の大半は、AI の周りの仕組みを作る事に使われた。試験と、試験を
+回す環境と、結果を AI に返す形である。報告は、確かめる仕組みがほぼ完全で
+なければ、AI は違う問題を解いてしまう、と書いている。また、試験が通っても、
+それで終わりという事はまず無い、とも書いている。
+
+だから、検査も、一つの仕組みでは足りない。作った AI とは別の AI に、検査させる。
+畑の記録アプリ seed では、作る AI とは別のセッションの、読むだけの AI が検査した。
+3 回検査した後に、別のモデルでもう一度検査すると、新しく 13 件の穴が見つかった。
+見つけるのも直すのも、ほとんど AI がした
+(link:/blog/mythos-inspection-seed/[ブログ 057])。
+
+作るのが速くなれば、確かめる物はその分増える。人が全部を確かめる事は出来ない。
+決まりをコードにした試験、作った AI とは別の AI、AI が書き換えられない記録で
+確かめる(link:/blog/people-cannot-check-everything/[ブログ 061])。
 
 ____
-人間に残るのは、設計でもコーディングでもない。
-AI と対話して、システムを作り、動かす仕事だ。それはもうソフトウェア
-エンジニアではなく、ビルダーである。
+作るのが速くなるほど、確かめる物が増える。
+確かめるのは、人だけではない。決まりを書いた試験と、作った AI とは別の AI である。
 ____
 
-== 自分で設計しコードを書く役割は、ビルダーに移る
+== 組織の中を調べる事は、速くならない
 
-だから退くのは、自分で設計しコードを書く役割 ── コーダーとソフトウェア
-エンジニア ── と、SIer がそれを量産するために組んだ役割分業だ。需要が減るの
-ではない。設計もコードも AI に置き換わって、価格が立たなくなる。一人が AI と
-対話して、システムを作り、動かす。その役割に移る。1-04 で「ビルダー」と
-呼ぶ役割だ。
+C のコンパイラには、書かれた規格があった。組織のシステムでは、ここが違う。
+何がどこで誰に使われているか、止めてよいか、誰が決めたかは、書かれていない事が
+多い。組織の中の人に聞かないと分からない。この調べと、人どうしの調整は、AI で
+速くならない(link:/blog/code-fast-deciding-slow/[ブログ 058])。
+
+調べるのは、組織の中の人である。外の業者が中に入って調べる形(FDE)は、急ぐ時の
+手として、しばらく増える。だが、分かった事は業者の側にたまる。自分で作り直せば、
+それは組織の側に戻る(ブログ 059)。
+
+== SE の仕事は、四つに分かれて移る
+
+ここまでを、SE の仕事ごとに並べる。
+
+|===
+| SE の仕事 | 行き先 | 根拠
+
+| 設計する、コードを書く
+| AI
+| C のコンパイラ
+
+| 検査する
+| 決まりを書いた試験と、作った AI とは別の AI
+| C のコンパイラ、ブログ 057・061
+
+| 試験と検査の決まりを書く
+| 人
+| C のコンパイラを作った研究者の手間の大半
+
+| 組織の中を調べる、人どうしで調整する
+| 組織の中の人(速くならない)
+| ブログ 058
+|===
+
+設計とコードを書く事は、AI に移る。検査も、AI と試験がする。人の仕事は、組織の
+中を調べて書く事と、確かめる決まりを書く事、そして何を作るかを計画する事に移る。
+これは、自分で設計してコードを書く SE の仕事ではない。1-04 で「ビルダー」と
+呼ぶ、別の役割である。
 
 ```mermaid
 flowchart LR
-  subgraph Old["旧来 ── 顧客が SIer に発注"]
+  subgraph Old["これまで ── 顧客が SIer に発注"]
     direction TB
     OClient["顧客"]
     OP["PM"]
-    OD["ソフトウェアエンジニア(設計)"]
+    OD["SE(設計・試験)"]
     OC["コーダー(書く)"]
     OClient ==>|発注| OP
     OP ---|工数で割る| OD ---|工数で割る| OC
   end
 
-  subgraph New["AI ネイティブ ── 一人 + AI が対話で"]
+  subgraph New["これから ── 組織の中の人 + AI"]
     direction TB
-    H["顧客(ビルダー)<br/>(計画と仕様・ハード調達<br/>関係者協議・運用・責任)"]
-    A["AI<br/>(コードを書く力<br/>構造を決める力)"]
-    H <-->|対話・相互理解| A
+    H["組織の中の人(ビルダー)<br/>(調べて書く・計画する<br/>確かめる決まりを書く)"]
+    A["AI<br/>(設計・コード)"]
+    V["別の AI と試験<br/>(検査)"]
+    H -->|書いた仕様| A
+    H -->|決まり| V
+    A -->|作った物| V
+    V -->|見つかった事| A
   end
 
-  Old ==>|設計とコードの価格が立たず分業が解ける| New
+  Old ==>|作る事が速くなり、工数で割る分業が解ける| New
 
   classDef good fill:#e8f5e9,stroke:#7a9a6d,color:#3a4d34
   classDef bad fill:#fef3e7,stroke:#c89559,color:#5a3f1a
@@ -1163,59 +1205,61 @@ flowchart LR
   class Old bad
 ```
 
-二つの図で、顧客は同じ場所にいる。違うのは、かつて SIer に発注するだけ
-だった顧客が、いまは自分で作り、動かす側に立つことだ。かつては発注する
-だけでも、RFP 作成、業者選定、要件すり合わせ、契約交渉と、相当の手間が
-かかった。設計まで踏み込める AI を相手にするなら、その発注する手間が
-あれば、顧客自身が作り上げてしまう(1-05 で扱う)。
+== 発注にかけた手間は、AI に渡す仕様になる
+
+SIer に発注するには、RFP を書き、業者を選び、要件をすり合わせ、契約を結ぶ必要が
+あった。この手間の大半は、要件を詰める事、つまり組織の中を調べて、人どうしで
+調整する事だった。これは、自分で作る時にも要る。
+
+違うのは、調べて書いた仕様を、業者ではなく AI に渡せる事である。1-02 で見た
+とおり、書かれた仕様は、AI に渡す最初の仕様になる。顧客自身が作る形は、1-05 で
+扱う。
 
 ____
-かつては、SIer に発注するだけでも相当の手間がかかった。
-いまは、その手間があれば、顧客自身が作ってしまう。
+調べて書いた仕様は、業者ではなく、AI に渡せる。
 ____
 
-これは「すべてのプログラマーが失業する」ではない。プログラマーと呼ばれて
-きた人々は、二つに分かれる。
+== 仕事は、発注する側の組織の中に移る
 
-* (a) ソフトウェア開発から離れる ── 別の業界、別の役割へ
-* (b) ビルダーに移る ── AI と対話してシステムを作り、動かす側に立つ
-  (1-04 で定義する)
+これは「すべてのプログラマーが職を失う」という話ではない。仕事の場所が、作る
+業者の側から、発注する側の組織の中に移る。そこでの仕事は、二つである。
 
-逆に、ビルダーになるのはプログラマーだけではない。現場の人 ── 業務や顧客を
-実際に知っている人 ── も、ビルダーになれる。ビルダーに要るのは、コードを
-書く力ではないからだ。現場の文脈を掴み、AI と対話して形にする力である。
-むしろ、文脈を手元に持っている現場の人のほうが、ビルダーに近い(1-05 で
-「顧客自身が作る」として詳しく扱う)。
+* 作る ── 組織の中を調べて書き、計画し、AI と作る(ビルダー、1-04 で定義する)
+* 守り、確かめる ── 確かめる決まりを書き、検査を回し続ける(ブログ 061)
 
-歴史にも同じ形がある。日本では、算盤による商業計算の技能が、計算機の側に
-移った。だが、数字の意味を読み、業務を回せる人は経理・会計に残った。欧米の
-計算手(human computer)も、活版から写植に移ったときの組版工も同じだ。
-手作業が機械に置き換わると、より広い側 ── 段取り、対話、運用、責任 ── に
-移れる人と移れない人で分かれる。同じことが、ソフトウェア開発で起きている。
-コーディングも設計も、まとめてだ。
+ビルダーになるのは、プログラマーだけではない。業務や顧客を実際に知っている現場の
+人も、ビルダーになれる。要るのは、コードを書く力ではなく、組織の中を調べて書く
+力だからである。調べる事の多くを、現場の人はすでに知っている。
 
-注意したいのは、安い道具が入るときの速さだ。カシオミニは 1972 年 8 月に
-12,800 円で出た。従来機種の三分の一を下回る値で、*発売から 10 か月で
-100 万台*売れた(カシオ計算機の社史、情報処理学会コンピュータ博物館)。
-そろばんの側も動いている。播州そろばんの生産は 1960 年の 360 万丁が頂で、
-いまは年に約 15 万丁 ── 頂の二十四分の一ほどだ。それでも全国の約 7 割を占める
-(小野市「小野市の地場産業」)。
+この仕事は、作って使ってみないと身につかない。だから、人を雇うだけでなく、
+育てるしかない(link:/blog/series-oversight/[ブログ 060]、3-06)。
 
-この数字が言っているのは「何年で入れ替わったか」ではない。*安い道具は、
-出たら一気に入る*ということだ。入れ替わりそのものは、そこから長く続く。
-今回の AI 化は、その「安い道具」の段階から始まっている(1-01)。入るのは、
-同じように速い。耐えられるかどうかは個人の選択ではなく、業界構造の問題に
+== 安い道具は、出たら一気に入る
+
+カシオミニは 1972 年 8 月に 12,800 円で出た。従来機種の三分の一を下回る値で、
+*発売から 10 か月で 100 万台*売れた(カシオ計算機の社史、情報処理学会
+コンピュータ博物館)。
+
+一方で、入れ替わりは長く続く。播州そろばんの生産は 1960 年の 360 万丁が頂で、
+いまも年に約 15 万丁が作られ、全国の約 7 割を占める(小野市「小野市の地場産業」)。
+
+*安い道具は、出たら一気に入る*。入れ替わりそのものは、そこから長く続く。今回の
+AI も、月 3 千円から使える安い道具として始まっている(1-01)。入るのは、同じ
+ように速い。それに耐えられるかどうかは、個人の選択ではなく、業界の構造の問題に
 なる(3-07)。
 
 == まとめ
 
-設計もコードも AI が担う。一方、何を作るか、ハード、人、運用、対話、責任は
-人間に残る。この役割を、誰が担うのか。
+* AI は、C のコンパイラを、設計からコードまで作った。出来たのは、書かれた規格と、
+  試験と、突き合わせる相手があったからである。
+* 作るのが速くなるほど、確かめる物が増える。確かめるのは、決まりを書いた試験と、
+  作った AI とは別の AI である。
+* 組織の中を調べる事と、人どうしの調整は、速くならない。組織の中の人がする。
+* 人の仕事は、調べて書く事、確かめる決まりを書く事、何を作るかを計画する事に
+  移る。
 
-そして、その役割の基盤となる学問は、ソフトウェア工学からリベラルアーツへ
-移る。これが、この連載の通奏低音だ。
-
-次の章で、その役割 ── ビルダー ── を定義する。
+次の章で、この役割 ── ビルダー ── を定義する。その基盤が、ソフトウェア工学
+ではなくリベラルアーツである事も、そこで書く。
 
 '''
 
@@ -1224,115 +1268,161 @@ ____
 * link:/ai-native-software/coder-top/[1-01: AI は、最難の数学や物理の問題を解く]
 * link:/ai-native-software/maintenance-shift/[1-02: 保守の単位は、コードから、書かれた仕様に移る]
 * link:/ai-native-software/builder/[1-04: ビルダーという役割]
-* link:/insights/enterprise-tax/[構造分析08: 企業ITの税を引く]
-* link:/insights/ai-and-individual/[構造分析12: AIと個人事業]
+* link:/blog/mythos-inspection-seed/[ブログ 057: Mythos で、検査が出来る]
+* link:/blog/code-fast-deciding-slow/[ブログ 058: コードは速くなった。調べて決める事は、速くならない]
+* link:/blog/people-cannot-check-everything/[ブログ 061: AI で人が要らなくなる、はソフトウェアの側から見た話]
 endif::[]
 ifdef::lang-en[]
-= AI Now Does the Software Engineer's Work
+= AI Does the Design, the Code, and the Inspection
 
-*The coder, as a role, obviously stops holding. But the subject of this chapter is what lies beyond. AI now does the work of the software engineer who designs, too*.
+*Designing, writing code, inspecting: AI comes to do this work of the software engineer. People's work moves to finding out what is inside the organization and writing it down, and to writing the rules that check*.
 
-1-02 showed that the unit of maintenance moves from code to the written
-spec. This chapter takes up the other face of that, the role
-itself. The claim is not "all programmers disappear." It is that the role
-definitions called coder and software engineer disappear. That
-distinction is half of the argument.
+link:/en/ai-native-software/maintenance-shift/[1-02] showed that the unit of
+maintenance moves from code to the written spec. This chapter looks at the same
+change from the side of the people who do the work.
 
 == The coder and the software engineer are different roles
 
 This series distinguishes two roles.
 
-* Coder — writing code itself is the center of the work. Requirements and
-  design both arrive from someone else. The yardstick is "writes fast,
-  correctly, readably."
-* Software engineer, or SE — goes into design. Decides the structure of
-  what to build and how, and then writes the code. Broader than the coder.
+* Coder — writing code is the center of the work. Requirements and design
+  both come from someone else. The yardstick is writing fast, correctly, and
+  readably.
+* Software engineer, or SE — takes on design too. Works out the structure of
+  what to build and how, then writes the code and tests it. Broader than the
+  coder.
 
-Both are *definitions of a role*, not labels for people. The same person
-can work as a coder in one situation and an SE in another. What disappears
-is the role, not the people.
+Both are *definitions of a role*, not people. The same person often works as a
+coder in one situation and an SE in another.
 
-These roles were viable because writing code and designing took humans a
-lot of time. Shaping even a single system demanded an enormous number of
-person-hours, and you had to assemble a workforce both to write and to
-design. In Japan, the SIer industry, contract development, and multi-tier
-subcontracting are all built on that premise. 3-04 takes it up.
+Contracting these roles out worked for two reasons. Writing code and designing
+took people a long time. And similar projects existed, so the person-hours could
+be estimated (link:/en/blog/fde-and-rebuilding/[blog 059]). The SIer industry,
+contract development, and multi-tier subcontracting stand on this. 3-04 takes
+it up.
 
-== AI does the coder's work and the software engineer's work alike
+== AI built a compiler, from design to code
 
-1-01 established that AI has reached the top where answers can be checked by
-machine. In the work of writing code, two abilities reached the top tier at once.
+1-01 showed that AI has reached the top where answers can be checked by machine.
+The same is happening in software.
 
-* *The ability to write code* — hand it intent and it translates that into
-  running code
-* *The ability to decide structure* — it understands context, goes into design,
-  and decides what to build and how
+A researcher at Anthropic ran 16 instances of Claude in parallel and had them
+build a C compiler from scratch. Over two weeks they ran nearly 2,000 sessions, at
+an API cost of just under $20,000. The result is a compiler of about 100,000 lines,
+written in Rust. It can build a bootable Linux 6.9 for x86, ARM, and RISC-V. It
+passed 99% on most test suites, including the GCC torture test suite.
+Source: https://www.anthropic.com/engineering/building-c-compiler[Anthropic, "Building a C compiler with a team of parallel Claudes" (February 5, 2026)]
 
-These are not divided between separate AIs. As 1-01 showed, they are faces of
-one power, like attack, design, and verification. So one AI does the coder's
-work and the software engineer's work alike.
+What the person decided were the requirements and the overall shape: no outside
+dependencies, usable the way GCC is used, able to build the Linux kernel, built
+to support several CPUs, and an intermediate representation for optimization.
+The researcher gave no detail on how to build it.
 
-The coder, who only writes code, obviously disappears. But the SE, who designs
-too, is in the same position. If AI does both the design and the code, there is
-no longer a place for a human to stand in the role of designing and writing the
-code themselves. *No price holds for the design-and-code band any more.* This is
-not a statement about labor ethics. It is a statement about prices.
+This worked because the answers could be checked by machine. C has a written
+standard. There are collections of tests. And GCC was there to compare against.
+Most of the kernel's files were built with GCC and only the rest with Claude's
+compiler, and the result was checked by whether it ran. That is the same shape
+as the parallel running in 1-02.
 
-== What stays with humans is dialogue with AI
+== The faster things are built, the more there is to check
 
-So what stays with humans? Not design and not coding. It is building and
-operating a system in dialogue with AI.
+The same report also states the limits.
 
-* Deciding what to build — the context is held by the human
-* Procuring hardware, which is the physical world
-* Negotiating with stakeholders, which is the social world
-* Running it and fixing it, continuously, which is operations and
-  maintenance
-* Deciding direction and taking responsibility
+* Each time a feature was added or fixed, things that had worked before often
+  broke.
+* It has no assembler or linker of its own.
+* The code it emits is slower than GCC's with optimization turned off.
+* The quality of the Rust code does not reach that of an expert.
 
-AI processes context when it is given, and it designs. But deciding what
-to count as context, and what to reconcile with reality, stays with
-humans. So does taking responsibility. Under current institutions, the
-subject that holds that responsibility is not the AI. This is not the
-software engineer's work of designing and writing the code yourself. It is
-shaping things in dialogue with AI, which is a different role. 1-04 names
-it the builder.
+Most of the researcher's effort went into building the setup around the AI: the
+tests, the environment that runs them, and the way results are fed back. The
+report says that unless the checking is nearly perfect, the AI will solve the
+wrong problem. It also says that passing tests rarely means the job is done.
+
+So one checking setup is not enough either. The inspection is done by an AI other
+than the one that built the thing. For the farm-record app seed, a read-only AI,
+in a session separate from the building AI, did the inspection. After three
+inspections, a further inspection with a different model found 13 new holes.
+Finding them and fixing them were mostly done by AI
+(link:/en/blog/mythos-inspection-seed/[blog 057]).
+
+The faster things are built, the more there is to check. People cannot check it
+all. The checking is done by tests that encode the rules in code, by an AI other
+than the one that built the thing, and by records the AI cannot rewrite
+(link:/en/blog/people-cannot-check-everything/[blog 061]).
 
 ____
-What stays with humans is not design and not coding.
-It is building and operating a system in dialogue with AI. That is no
-longer the software engineer, but the builder.
+The faster things are built, the more there is to check.
+The checking is not done by people alone. It is done by tests that encode the rules, and by an AI other than the one that built it.
 ____
 
-== The role of designing and coding yourself moves to the builder
+== Finding out what is inside an organization does not get faster
 
-So what steps back is the role of designing and writing the code yourself,
-the coder and the software engineer, together with the division of labor
-the SIer built to mass-produce it. Demand does not shrink. Both design and
-code get replaced by AI, so no price holds. One person, in dialogue with
-AI, builds and operates the system, and moves into that role. 1-04 names
-it the builder.
+The C compiler had a written standard. An organization's systems differ here.
+What is used where and by whom, whether it can be stopped, and who decided it are
+often not written down. They are known only by asking people inside the
+organization. This finding out, and the coordination between people, do not get
+faster with AI (link:/en/blog/code-fast-deciding-slow/[blog 058]).
+
+The finding out is done by people inside the organization. Outside vendors coming
+inside to do it (FDE) will grow for a while, as the option when things are
+urgent. But what is learned piles up on the vendor's side. Rebuilding it yourself
+brings it back to the organization (blog 059).
+
+== The SE's work splits four ways and moves
+
+Laid out by each part of the SE's work:
+
+|===
+| SE's work | Where it goes | Basis
+
+| Designing, writing code
+| AI
+| The C compiler
+
+| Inspecting
+| Tests that encode the rules, and an AI other than the one that built it
+| The C compiler; blogs 057 and 061
+
+| Writing the rules for tests and inspection
+| People
+| Most of the effort of the researcher who built the C compiler
+
+| Finding out inside the organization, coordinating between people
+| People inside the organization (does not get faster)
+| Blog 058
+|===
+
+Designing and writing code move to AI. Inspection, too, is done by AI and tests.
+People's work moves to finding out what is inside the organization and writing it
+down, writing the rules that check, and planning what to build. This is not the
+SE's work of designing and writing the code yourself. It is a different role,
+which 1-04 names the builder.
 
 ```mermaid
 flowchart LR
-  subgraph Old["Old — the customer commissions an SIer"]
+  subgraph Old["Until now — the customer commissions an SIer"]
     direction TB
     OClient["Customer"]
     OP["PM"]
-    OD["Software engineer (design)"]
+    OD["SE (design, testing)"]
     OC["Coder (writes)"]
     OClient ==>|commissions| OP
     OP ---|split by person-hours| OD ---|split by person-hours| OC
   end
 
-  subgraph New["AI-native — one person + AI, in dialogue"]
+  subgraph New["From now — people inside the organization + AI"]
     direction TB
-    H["Customer (builder)<br/>(plan and spec, hardware,<br/>stakeholders, operations, responsibility)"]
-    A["AI<br/>(writes code<br/>decides structure)"]
-    H <-->|dialogue, mutual understanding| A
+    H["People inside the organization (builder)<br/>(find out and write, plan,<br/>write the rules that check)"]
+    A["AI<br/>(design, code)"]
+    V["Another AI and tests<br/>(inspection)"]
+    H -->|written spec| A
+    H -->|rules| V
+    A -->|what was built| V
+    V -->|what was found| A
   end
 
-  Old ==>|no price holds for design and code, so the division dissolves| New
+  Old ==>|building gets faster, so the division by person-hours comes apart| New
 
   classDef good fill:#e8f5e9,stroke:#7a9a6d,color:#3a4d34
   classDef bad fill:#fef3e7,stroke:#c89559,color:#5a3f1a
@@ -1340,67 +1430,71 @@ flowchart LR
   class Old bad
 ```
 
-In both diagrams the customer stands in the same place. What changed is
-that the customer who used to only place the order now stands on the side
-that builds and runs it. Even just commissioning an SIer used to take real
-effort: writing the RFP, selecting the vendor, reconciling requirements,
-negotiating the contract. Working with an AI that goes into design, that
-same effort of ordering is enough for the customer to build the thing
-outright. 1-05 takes this up.
+== The effort that went into ordering becomes the spec handed to AI
+
+Commissioning an SIer meant writing the RFP, choosing a vendor, reconciling
+requirements, and signing a contract. Most of that effort went into settling the
+requirements, which means finding out inside the organization and coordinating
+between people. That is needed when you build it yourself, too.
+
+What differs is that the spec you found out and wrote can be handed to AI instead
+of a vendor. As 1-02 showed, the written spec becomes the first spec handed to AI.
+1-05 takes up the customer building it themselves.
 
 ____
-Once, even just placing the order with an SIer took real effort.
-Now, that same effort is enough, and the customer builds it.
+The spec you found out and wrote can be handed to AI, not to a vendor.
 ____
 
-This is not "every programmer loses their job." People who have been
-called programmers split in two directions.
+== The work moves inside the ordering organization
 
-* (a) Leave software development — move to a different industry or role
-* (b) Move to the builder — stand on the side that builds and runs a
-  system in dialogue with AI, defined in 1-04
+This is not "every programmer loses their job." The place of the work moves, from
+the vendor that builds to inside the organization that orders. The work there is
+of two kinds.
 
-Conversely, builders are not drawn only from programmers. People at the
-field, those who actually know the work and the customer, can become
-builders too. What a builder needs is not the ability to write code. It is
-the ability to grasp the field's context and shape it in dialogue with AI.
-If anything, the field people, who already hold the context, are closer to
-the builder. 1-05 takes this up as "the customer builds it themselves."
+* Building — finding out inside the organization and writing it down, planning,
+  and building with AI (the builder, defined in 1-04)
+* Protecting and checking — writing the rules that check, and keeping the
+  inspection running (blog 061)
 
-History has the same shape. In Japan, the skill of commercial calculation by
-abacus, the soroban, moved over to the machine. But people who
-could read what the numbers meant and keep the work running stayed on, in
-accounting and finance. The same happened with the human computer in the
-West, and with the typesetter when phototypesetting replaced letterpress.
-When handwork is replaced by machines, what splits is who can move to the
-broader side, meaning orchestration, dialogue, operations, and
-responsibility, and who cannot. The same thing is happening now in
-software development, across both coding and design.
+Builders are not drawn only from programmers. People in the field, who actually
+know the work and the customers, can become builders too. What is needed is not
+the ability to write code but the ability to find out what is inside the
+organization and write it down. Field people already know much of what has to be
+found out.
 
-The thing to flag is how fast a cheap tool arrives. The Casio Mini went on
-sale in August 1972 at ¥12,800 — under a third of the price of earlier models —
-and sold *one million units in its first ten months* (Casio's own company
-history; the Information Processing Society of Japan's computer museum). The
-abacus side moved too: Banshu soroban production peaked at 3.6 million units in
-1960 and is now around 150,000 a year — roughly a twenty-fourth of the peak, yet
-still about 70 percent of Japan's output (Ono City, "Local industries of Ono").
+This work is learned only by building something and using it. So hiring people is
+not enough; there is no way but to grow them (link:/en/blog/series-oversight/[blog 060], 3-06).
 
-What those numbers say is not "how many years the swap took." They say that *a
-cheap tool, once it exists, arrives all at once*. The swapping itself goes on
-for a long time after. The AI shift is starting from that same cheap-tool stage
-(1-01). Its arrival is just as fast. Whether one can absorb it becomes a
-question of industry structure, not personal choice. 3-07 takes that up.
+== A cheap tool, once it exists, arrives all at once
+
+The Casio Mini went on sale in August 1972 at ¥12,800 — under a third of the price
+of earlier models — and sold *one million units in its first ten months* (Casio's
+own company history; the Information Processing Society of Japan's computer
+museum).
+
+Yet the swap goes on for a long time. Banshu soroban production peaked at 3.6
+million units in 1960, and about 150,000 are still made each year, about 70
+percent of Japan's output (Ono City, "Local industries of Ono").
+
+*A cheap tool, once it exists, arrives all at once.* The swapping itself goes on
+for a long time after. This time, too, AI starts as a cheap tool, usable from
+about ¥3,000 a month (1-01). It arrives just as fast. Whether one can absorb it
+becomes a question of industry structure, not personal choice. 3-07 takes that
+up.
 
 == Summary
 
-AI carries both design and code. Meanwhile, deciding what to build,
-hardware, people, operations, dialogue, and responsibility stay with
-humans. Who carries that role?
+* AI built a C compiler, from design to code. It could, because there were a
+  written standard, tests, and something to compare against.
+* The faster things are built, the more there is to check. The checking is done
+  by tests that encode the rules and by an AI other than the one that built it.
+* Finding out inside the organization and coordinating between people do not get
+  faster. People inside the organization do them.
+* People's work moves to finding things out and writing them down, writing the
+  rules that check, and planning what to build.
 
-And the foundational discipline of that role shifts from software
-engineering to the liberal arts. That is the bass line of this series.
-
-The next chapter defines that role: the builder.
+The next chapter defines that role: the builder. It also shows that the role's
+foundation is the liberal arts, not software engineering.
 
 '''
 
@@ -1409,8 +1503,9 @@ The next chapter defines that role: the builder.
 * link:/en/ai-native-software/coder-top/[1-01: AI Solves the Hardest Problems in Mathematics and Physics]
 * link:/en/ai-native-software/maintenance-shift/[1-02: The Unit of Maintenance Moves from Code to the Written Spec]
 * link:/en/ai-native-software/builder/[1-04: The Builder Role]
-* link:/en/insights/enterprise-tax/[Structural analysis 08: Subtracting the enterprise-IT tax]
-* link:/en/insights/ai-and-individual/[Structural analysis 12: AI and the sole proprietor]
+* link:/en/blog/mythos-inspection-seed/[Blog 057: Mythos Makes Inspection Possible]
+* link:/en/blog/code-fast-deciding-slow/[Blog 058: Code Got Faster. Finding Out and Deciding Did Not]
+* link:/en/blog/people-cannot-check-everything/[Blog 061: "AI Means Fewer People" Is a View from Software]
 endif::[]
 // ===== article: 04-builder =====
 ---
@@ -1432,7 +1527,7 @@ ifdef::lang-ja[]
 = ビルダーという役割
 
 ビルダーとは、何を作るかを計画して仕様に書き、AI と対話して作り、動かし、全体を統合する役割である。
-1-03 では、コーダーとソフトウェアエンジニアの仕事を AI がするようになると書いた。
+1-03 では、設計もコードも検査も AI がするようになり、人の仕事は、組織の中を調べて書く事と、確かめる決まりを書く事に移ると書いた。
 その先にあるのは、自分で計画し、AI と対話してシステムを作り、動かす、もっと広い役割だ。
 この連載では、これをビルダーと呼ぶ。
 本章では、この役割の定義と、ソフトウェアエンジニアとの違いを固定する。
@@ -1588,7 +1683,7 @@ ____
 
 * link:/ai-native-software/coder-top/[1-01: AI は、最難の数学や物理の問題を解く]
 * link:/ai-native-software/maintenance-shift/[1-02: 保守の単位は、コードから、書かれた仕様に移る]
-* link:/ai-native-software/coder-end/[1-03: ソフトウェアエンジニアの仕事を AI がするようになる]
+* link:/ai-native-software/coder-end/[1-03: 設計もコードも検査も、AI がする]
 * link:/insights/enterprise-tax/[構造分析08: 企業ITの税を引く]
 * link:/insights/ai-and-individual/[構造分析12: AIと個人事業]
 endif::[]
@@ -1596,7 +1691,7 @@ ifdef::lang-en[]
 = The Builder Role
 
 A builder plans what to build and writes it as a spec, builds it in dialogue with AI, runs it, and integrates the whole.
-1-03 said that the work of both the coder and the software engineer comes to be done by AI.
+1-03 said that AI comes to do the design, the code, and the inspection, and that people's work moves to finding out what is inside the organization and writing it down, and to writing the rules that check.
 Beyond that lies a broader role: planning for yourself, then building and running systems in dialogue with AI.
 This series calls that role the builder.
 This chapter fixes the definition, and fixes where the builder differs from the software engineer.
@@ -1752,7 +1847,7 @@ The next chapter takes up the era in which customers themselves pair with AI and
 
 * link:/en/ai-native-software/coder-top/[1-01: AI Solves the Hardest Problems in Mathematics and Physics]
 * link:/en/ai-native-software/maintenance-shift/[1-02: The Unit of Maintenance Moves from Code to the Written Spec]
-* link:/en/ai-native-software/coder-end/[1-03: AI Now Does the Software Engineer's Work]
+* link:/en/ai-native-software/coder-end/[1-03: AI Does the Design, the Code, and the Inspection]
 * link:/en/insights/enterprise-tax/[Structural analysis 08: Subtracting the enterprise-IT tax]
 * link:/en/insights/ai-and-individual/[Structural analysis 12: AI and the sole proprietor]
 endif::[]
@@ -1875,7 +1970,7 @@ ____
 * *固有だけ AI と書く* ── コードを書くのは、土台を据えた後半になる
 * *AI にできないことは、SIer にもできない* ── 同じ AI を使っているからだ
 
-ここで導入編は終わる。AI が、答えを機械で確かめられる所で最上層に届き(1-01)、保守の単位が書かれた仕様に移り(1-02)、設計とコードの役割がビルダーに移り(1-03・1-04)、作る側に顧客自身が立つ(1-05)。残るのは、では実際に何をどう立てるのか、という問いだけだ。
+ここで導入編は終わる。AI が、答えを機械で確かめられる所で最上層に届き(1-01)、保守の単位が書かれた仕様に移り(1-02)、設計もコードも検査も AI がするようになって、人の役割がビルダーに移り(1-03・1-04)、作る側に顧客自身が立つ(1-05)。残るのは、では実際に何をどう立てるのか、という問いだけだ。
 
 次章から自立編に入る。link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 全体像と対応表]で、これから立てるものの全体像と対応表を置く。そこから一章ずつ、機械・土台・認証・コード・文書・メール・会議・Web・API・図・電子工作・AI を自分の側に立てていく。
 
@@ -1884,7 +1979,7 @@ ____
 == 関連記事
 
 * link:/ai-native-software/coder-top/[1-01: AI は、最難の数学や物理の問題を解く]
-* link:/ai-native-software/coder-end/[1-03: ソフトウェアエンジニアの仕事を AI がするようになる]
+* link:/ai-native-software/coder-end/[1-03: 設計もコードも検査も、AI がする]
 * link:/ai-native-software/builder/[1-04: ビルダーという役割]
 * link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 全体像と対応表]
 * link:/ai-native-software/lockin/[3-05: ロックイン問題]
@@ -1995,7 +2090,7 @@ The customer builds the generic on OSS and the specific with AI.
 * *Only the specific gets written with AI* — writing code comes in the later half, once the foundation is laid
 * *What AI cannot do, the SIer cannot do either* — because they are using the same AI
 
-That ends the Introduction part. AI reached the top where answers can be checked by machine (1-01); the unit of maintenance moved to the written spec (1-02); the roles of design and code moved to the builder (1-03, 1-04); and the customer now stands on the building side (1-05). What remains is only the question of what to actually stand up, and how.
+That ends the Introduction part. AI reached the top where answers can be checked by machine (1-01); the unit of maintenance moved to the written spec (1-02); AI came to do the design, the code, and the inspection, and people's role moved to the builder (1-03, 1-04); and the customer now stands on the building side (1-05). What remains is only the question of what to actually stand up, and how.
 
 The next chapter opens the Independence part. link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Whole Map] lays out the whole map and the replacement table, and from there, one chapter at a time, the machine, the data foundation, identity, code, documents, mail, meetings, web, APIs, diagrams, electronics, and AI all move to your own side.
 
@@ -2004,7 +2099,7 @@ The next chapter opens the Independence part. link:/en/ai-native-software/indepe
 == Related articles
 
 * link:/en/ai-native-software/coder-top/[1-01: AI Solves the Hardest Problems in Mathematics and Physics]
-* link:/en/ai-native-software/coder-end/[1-03: AI Now Does the Software Engineer's Work]
+* link:/en/ai-native-software/coder-end/[1-03: AI Does the Design, the Code, and the Inspection]
 * link:/en/ai-native-software/builder/[1-04: The Builder Role]
 * link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Whole Map]
 * link:/en/ai-native-software/lockin/[3-05: The Lock-In Problem]
@@ -15805,7 +15900,7 @@ Entra ID の脆弱性 CVE-2025-55241 (CVSS 10.0) は、後方互換のために�
 
 == 関連記事
 
-* link:/ai-native-software/coder-end/[1-03: ソフトウェアエンジニアの仕事を AI がするようになる]
+* link:/ai-native-software/coder-end/[1-03: 設計もコードも検査も、AI がする]
 * link:/ai-native-software/builder/[1-04: ビルダーという役割]
 * link:/ai-native-software/hiring-builders/[3-06: 各社がビルダーを雇用する時代]
 * link:/ai-native-software/japan-transition/[3-07: 日本の SIer 業界の転換と雇用流動性]
@@ -16082,7 +16177,7 @@ get positioned, how they are paid, and how they function.
 
 == Related articles
 
-* link:/en/ai-native-software/coder-end/[1-03: AI Now Does the Software Engineer's Work]
+* link:/en/ai-native-software/coder-end/[1-03: AI Does the Design, the Code, and the Inspection]
 * link:/en/ai-native-software/builder/[1-04: The Builder Role]
 * link:/en/ai-native-software/hiring-builders/[3-06: Companies Hire Builders]
 * link:/en/ai-native-software/japan-transition/[3-07: Japan's SIer Industry Transition and Labor Mobility]
@@ -16327,7 +16422,7 @@ ____
 
 == ビルダーの供給源は、コーダーだけではない
 
-1-03 で、コーダーから判断側に移れる人と移れない人が分かれると書いた。これだけ
+コーダーの中でも、判断側に移れる人と移れない人が分かれる。これだけ
 見ると、ビルダー人材は希少資源に見える。だが、もう一つの供給源を見落とすと
 構造を見誤る。AI による参入障壁の低下だ。
 
@@ -16418,7 +16513,7 @@ Raspberry Pi や ESP32 などのマイコン、MicroPython、AI による回路�
 して社会に参入する。SIer の縮小と顧客企業のビルダー雇用拡大が同時に起きるとき、
 供給側には元 SIer コーダーと工作派の合流が起きる。
 
-1-03 で「判断側に移れる人と移れない人で分かれる」と書いた。それは元 SIer
+判断側に移れる人と移れない人で分かれる、というのは、元 SIer
 コーダーの話だった。この章で追加するのは、判断側の入り口はコーダー出身者だけに
 開かれているのではない、ということだ。
 
@@ -16732,7 +16827,7 @@ be the trigger that reshapes how the company operates.
 
 == The builder supply is not limited to former coders
 
-1-03 said that people who can move to the judgment side and people who cannot will
+Even among coders, people who can move to the judgment side and people who cannot will
 separate. Read only that and builders look like a scarce resource. But missing one
 other supply source distorts the picture. AI is lowering the barrier to entry.
 
@@ -16833,8 +16928,8 @@ enter society as builders. While SIers shrink and customer companies expand buil
 hiring at the same time, the supply side sees former SIer coders converging with
 makers.
 
-1-03 said that those who can move to the judgment side and those who cannot will
-separate. That was a statement about former SIer coders. What this chapter adds is
+That those who can move to the judgment side and those who cannot will
+separate was a statement about former SIer coders. What this chapter adds is
 that the doorway to the judgment side is not open only to people who came from
 coding.
 
@@ -17036,8 +17131,7 @@ AI ネイティブ案件の比率が増え、コーダー需要が下がって�
   いた顧客企業に直接雇用される
 * 独立して個人事業主・小規模法人になる ── ビルダーとして直接顧客と契約する。
   3-06 で見た経営陣 (CIO) 型のモデルだ
-* 別業界に移る ── ソフトウェア開発を離れる選択肢もある。1-03 で見た、計算手や
-  組版工が別領域へ移った例と同じ形だ
+* 別業界に移る ── ソフトウェア開発を離れる選択肢もある
 
 中間から下層の下請けコーダーすべてが移れるわけではない。判断能力を持つ、
 あるいは持とうとする層から先に流動する。これは厳しい話だが、業界全体としては、
@@ -17134,8 +17228,7 @@ link:/phosphorus-and-farming/[リン資源枯渇と自然農法]で扱ってい�
 規則も、2024 年 4 月 29 日から、窓口と更新の期間の公開を求めている。作った物を売る
 会社には、この仕事が残る。
 
-1-03 で見た歴史的並行 ── 計算手や組版工が別領域に移った転換 ── が成立したのも、
-移った先の労働需要が偶然存在したからだ。今回も同じである。労働需要が消える側
+人が別の仕事に移れるのは、移った先に労働需要がある時だ。労働需要が消える側
 (コード生産) と、増える側 (物の生産、農業、AI 物理インフラ) が、同じ社会の中で
 同時に動く。
 
@@ -17203,7 +17296,7 @@ ____
 
 == 関連記事
 
-* link:/ai-native-software/coder-end/[1-03: ソフトウェアエンジニアの仕事を AI がするようになる]
+* link:/ai-native-software/coder-end/[1-03: 設計もコードも検査も、AI がする]
 * link:/ai-native-software/sier-uneconomic/[3-04: SIer委託モデルの構造的不経済]
 * link:/ai-native-software/hiring-builders/[3-06: 各社がビルダーを雇用する時代]
 * link:/ai-native-software/revolution-from-below/[3-08: AI 革命は下から起きる]
@@ -17334,9 +17427,7 @@ But for talented coders there are several exits.
   companies that used to commission SIers (3-06).
 * Go independent as an individual contractor or small firm — contracting directly
   with customers as a builder. This is the management (CIO)-style model from 3-06.
-* Move to a different industry — leaving software development is also a path. It
-  is the same kind of redistribution as human computers and typesetters moving to
-  adjacent fields, from 1-03.
+* Move to a different industry — leaving software development is also a path.
 
 Not every mid- or lower-tier coder will move successfully. The layer with judgment
 ability, or with the willingness to develop it, flows first. This is harsh, but the
@@ -17449,9 +17540,7 @@ reporting duty applies from 11 September 2026, and the whole Act from 11 Decembe
 The UK's PSTI regulations, too, have required a published contact point and update period
 since 29 April 2024. Companies that sell what they make keep this work.
 
-The historical parallel from 1-03 — human computers and typesetters moving to
-adjacent fields — was viable only because labor demand happened to exist where they
-landed. The same applies here. The side where labor demand disappears, code
+People can move to other work only when there is labor demand where they land. The side where labor demand disappears, code
 production, and the sides where it grows, physical production, agriculture and AI
 physical infrastructure, are moving in parallel inside the same society.
 
@@ -17531,7 +17620,7 @@ long the transition takes to complete is treated in the final chapter, 3-09.
 
 == Related articles
 
-* link:/en/ai-native-software/coder-end/[1-03: AI Now Does the Software Engineer's Work]
+* link:/en/ai-native-software/coder-end/[1-03: AI Does the Design, the Code, and the Inspection]
 * link:/en/ai-native-software/sier-uneconomic/[3-04: The Structural Uneconomy of the SIer Model]
 * link:/en/ai-native-software/hiring-builders/[3-06: Companies Hire Builders]
 * link:/en/ai-native-software/revolution-from-below/[3-08: The AI Revolution Starts From Below]
@@ -18051,7 +18140,7 @@ ifdef::lang-ja[]
 
 * *AI が、答えを機械で確かめられる所で最上層に届く*(1-01)── 数学の最難問、月 3 千円
 * *保守の単位が、書かれた仕様に移る*(1-02)
-* *コーダーという役割が消える*(1-03)
+* *設計もコードも検査も、AI がする*(1-03)
 * *ビルダーという新しい役割が出現する*(1-04)
 * *顧客自身がビルダーをやる*(1-05)── 9 割は内製、1 割だけ外注
 * *SIer 委託モデルが構造的に不経済になる*(3-04)── 同じ手間で自分で作れる
@@ -18067,7 +18156,7 @@ ifdef::lang-ja[]
 ```mermaid
 flowchart LR
   AI["AI が実行能力で<br/>人間トップ到達<br/>(1-01)"]
-  Coder["コーダー消滅<br/>(1-03)"]
+  Coder["設計・コード・検査は AI<br/>(1-03)"]
   Builder["ビルダー需要<br/>(1-04・3-06)"]
   Customer["顧客自製<br/>(1-05)"]
   SIer["SIer 縮小<br/>(3-04)"]
@@ -18129,8 +18218,8 @@ ____
 ____
 
 ソフトウェア開発の他の部分 ── 要件定義、計画と仕様、運用、障害対応、関係者調整 ── は、
-後で述べる自動運転や新幹線と同じ構造の 1% 問題を持つ。これが 1-03 の「コーダーは
-消えるがビルダーは残る」の意味だ。コーディングは完全置換、ビルダー業務は生産性向上。
+後で述べる自動運転や新幹線と同じ構造の 1% 問題を持つ。これが、1-03 で、組織の中を調べる事と
+人どうしの調整は速くならない、と書いた事の意味だ。コーディングは完全置換、ビルダー業務は生産性向上。
 両方が同じソフトウェア開発の中で同時に起きる。
 
 注意したいのは、コーディングが完全置換されたことで、要件定義側の重要性がむしろ
@@ -18643,7 +18732,7 @@ SIer から流出するコーダーは、業界の内と外で吸収される。
 
 * link:/ai-native-software/revolution-from-below/[3-08: AI 革命は下から起きる]
 * link:/ai-native-software/coder-top/[1-01: AI は、最難の数学や物理の問題を解く]
-* link:/ai-native-software/coder-end/[1-03: ソフトウェアエンジニアの仕事を AI がするようになる]
+* link:/ai-native-software/coder-end/[1-03: 設計もコードも検査も、AI がする]
 * link:/ai-native-software/builder/[1-04: ビルダーという役割]
 * link:/ai-native-software/japan-transition/[3-07: 日本の SIer 業界の転換と雇用流動性]
 * link:/phosphorus-and-farming/[リン資源枯渇と自然農法]
@@ -18672,7 +18761,7 @@ they cascade.
 * *AI reaches the top where answers can be checked by machine* (1-01) — the hardest
   math problems, $20 a month
 * *The unit of maintenance moves to the written spec* (1-02)
-* *The role called "coder" goes away* (1-03)
+* *AI does the design, the code, and the inspection* (1-03)
 * *A new role, the builder, emerges* (1-04)
 * *Customers themselves become builders* (1-05) — nine-tenths in-house, only
   one-tenth outsourced
@@ -18693,7 +18782,7 @@ AI took over execution.
 ```mermaid
 flowchart LR
   AI["AI reaches human-top<br/>execution capability<br/>(1-01)"]
-  Coder["Coder role<br/>goes away (1-03)"]
+  Coder["Design, code, inspection<br/>done by AI (1-03)"]
   Builder["Builder demand<br/>(1-04, 3-06)"]
   Customer["Customer<br/>self-build (1-05)"]
   SIer["SIer<br/>shrinkage (3-04)"]
@@ -18763,8 +18852,8 @@ ____
 
 The other parts of software development — requirements, planning and specification, operations,
 incident response, stakeholder coordination — carry the same structural 1%
-problem as the self-driving and Shinkansen cases below. This is what 1-03's
-"coders go away, builders remain" means. Coding gets complete replacement;
+problem as the self-driving and Shinkansen cases below. This is what 1-03
+means by saying that finding out inside the organization and coordinating between people do not get faster. Coding gets complete replacement;
 builder work gets a productivity gain. Both happen inside the same field at the
 same time.
 
@@ -19402,7 +19491,7 @@ that read the structure.
 
 * link:/en/ai-native-software/revolution-from-below/[3-08: The AI Revolution Starts From Below]
 * link:/en/ai-native-software/coder-top/[1-01: AI Solves the Hardest Problems in Mathematics and Physics]
-* link:/en/ai-native-software/coder-end/[1-03: AI Now Does the Software Engineer's Work]
+* link:/en/ai-native-software/coder-end/[1-03: AI Does the Design, the Code, and the Inspection]
 * link:/en/ai-native-software/builder/[1-04: The Builder Role]
 * link:/en/ai-native-software/japan-transition/[3-07: Japan's SIer Industry Transition and Labor Mobility]
 * link:/en/phosphorus-and-farming/[Phosphorus Depletion and Natural Farming]

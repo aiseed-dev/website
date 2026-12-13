@@ -8450,7 +8450,7 @@ ____
 
 * link:/ai-native-software/coder-top/[1-01: AI は、最難の数学や物理の問題を解く] ── 数学の最難問、答えを機械で確かめられる所、月3千円
 * link:/ai-native-software/maintenance-shift/[1-02: 保守の単位は、コードから、書かれた仕様に移る] ── 保守の単位がコードから書かれた仕様に移る
-* link:/ai-native-software/coder-end/[1-03: ソフトウェアエンジニアの仕事を AI がするようになる] ── そろばん → 電卓と同じ構造
+* link:/ai-native-software/coder-end/[1-03: 設計もコードも検査も、AI がする] ── 人は、組織の中を調べて書き、確かめる決まりを書く
 * link:/ai-native-software/builder/[1-04: ビルダーという役割] ── 決める・委譲する・評価する・統合する
 * link:/ai-native-software/customer-codev/[1-05: 顧客が AI と協働して開発する時代] ── 9 割は顧客自身が作る
 * link:/ai-native-software/two-worlds/[3-01: 企業は自分でコードを書かない ── 事務と基幹、二つの世界の並立] ── 二つの並立世界と二重の税、そしてその解消
@@ -8609,7 +8609,7 @@ This article compresses aiseed.dev's link:/en/ai-native-software/[AI-Native Soft
 
 * link:/en/ai-native-software/coder-top/[1-01: AI Solves the Hardest Problems in Mathematics and Physics] — the hardest math problems; where answers are machine-checkable; $20/month
 * link:/en/ai-native-software/maintenance-shift/[1-02: The Unit of Maintenance Moves from Code to the Written Spec] — the unit of maintenance moves from code to the written spec
-* link:/en/ai-native-software/coder-end/[1-03: AI Now Does the Software Engineer's Work] — same structure as abacus → calculator
+* link:/en/ai-native-software/coder-end/[1-03: AI Does the Design, the Code, and the Inspection] — people find out what is inside the organization, write it down, and write the rules that check
 * link:/en/ai-native-software/builder/[1-04: The Builder Role] — decide, delegate, evaluate, integrate
 * link:/en/ai-native-software/customer-codev/[1-05: Customers Co-Develop with AI] — 90% is the customer; 10% goes to a specialist
 * link:/en/ai-native-software/two-worlds/[3-01: Companies Don't Write Their Own Code — Office and Core, Two Parallel Worlds] — the two parallel worlds, the double tax, and their dissolution
@@ -18756,7 +18756,7 @@ FDE で業者が儲かるのは、コードを業者が持っているからで�
 == 関連
 
 * link:/blog/code-fast-deciding-slow/[コードは速くなった。調べて決める事は、速くならない] ── この記事の前の話
-* link:/ai-native-software/coder-end/[1-03 ソフトウェアエンジニアの仕事を AI がするようになる]
+* link:/ai-native-software/coder-end/[1-03 設計もコードも検査も、AI がする]
 * link:/ai-native-software/lockin/[3-05 ロックイン問題] ── Palantir の FDE を典型例として
 * link:/ai-native-software/hiring-builders/[3-06 各社がビルダーを雇用する時代]
 
@@ -18841,7 +18841,7 @@ Outside pages were opened and checked on December 7, 2026. Note the following.
 == Related
 
 * link:/en/blog/code-fast-deciding-slow/[Code Got Faster. Finding Out and Deciding Did Not] — the story before this one
-* link:/en/ai-native-software/coder-end/[1-03 AI Now Does the Software Engineer's Work]
+* link:/en/ai-native-software/coder-end/[1-03 AI Does the Design, the Code, and the Inspection]
 * link:/en/ai-native-software/lockin/[3-05 The Lock-In Problem] — with Palantir's FDE as the archetype
 * link:/en/ai-native-software/hiring-builders/[3-06 Companies Hire Builders]
 

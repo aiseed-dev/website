@@ -8452,7 +8452,7 @@ ____
 * link:/ai-native-software/maintenance-shift/[1-02: 保守の単位は、コードから、書かれた仕様に移る] ── 保守の単位がコードから書かれた仕様に移る
 * link:/ai-native-software/coder-end/[1-03: 設計もコードも検査も、AI がする] ── 人は、組織の中を調べて書き、確かめる決まりを書く
 * link:/ai-native-software/builder/[1-04: ビルダーは、AI と一緒に作り、守る] ── 決める・委譲する・評価する・統合する
-* link:/ai-native-software/customer-codev/[1-05: 顧客が AI と協働して開発する時代] ── 9 割は顧客自身が作る
+* link:/ai-native-software/customer-codev/[1-05: 発注してきた組織が、自分で作り、守る] ── 汎用は OSS、固有の所だけ AI と作る
 * link:/ai-native-software/two-worlds/[3-01: 企業は自分でコードを書かない ── 事務と基幹、二つの世界の並立] ── 二つの並立世界と二重の税、そしてその解消
 * link:/ai-native-software/sovereignty/[3-03: デジタル主権 ── Microsoft 問題と Trump 問題] ── OSS とソブリン AI が経済でも安全保障でも有利に
 * link:/ai-native-software/sier-uneconomic/[3-04: SIer委託モデルの構造的不経済]
@@ -8611,7 +8611,7 @@ This article compresses aiseed.dev's link:/en/ai-native-software/[AI-Native Soft
 * link:/en/ai-native-software/maintenance-shift/[1-02: The Unit of Maintenance Moves from Code to the Written Spec] — the unit of maintenance moves from code to the written spec
 * link:/en/ai-native-software/coder-end/[1-03: AI Does the Design, the Code, and the Inspection] — people find out what is inside the organization, write it down, and write the rules that check
 * link:/en/ai-native-software/builder/[1-04: The Builder Builds and Protects, Together with AI] — decide, delegate, evaluate, integrate
-* link:/en/ai-native-software/customer-codev/[1-05: Customers Co-Develop with AI] — 90% is the customer; 10% goes to a specialist
+* link:/en/ai-native-software/customer-codev/[1-05: The Organization That Used to Commission Now Builds and Protects] — OSS for the generic, AI only for the specific
 * link:/en/ai-native-software/two-worlds/[3-01: Companies Don't Write Their Own Code — Office and Core, Two Parallel Worlds] — the two parallel worlds, the double tax, and their dissolution
 * link:/en/ai-native-software/sovereignty/[3-03: Digital Sovereignty — The Microsoft Problem and the Trump Problem] — OSS and sovereign AI now win on both economics and security
 * link:/en/ai-native-software/sier-uneconomic/[3-04: The Structural Uneconomy of the SIer Model]

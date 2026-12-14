@@ -1730,7 +1730,7 @@ quadrivium(算術・幾何・音楽・天文)の七つである。近代以降�
 * 要る力は、聞く、書く、確かめる決まりを書く、守る、AI を理解する、である。
   基盤は、リベラルアーツにある。
 
-次の章では、発注してきた顧客が、自分で AI と作る側に回る事を扱う。急ぐ物は、
+次の章では、発注してきた組織が、自分で作り、守る側に回る事を扱う。急ぐ物は、
 しばらく業者が中に入って作る形(FDE)になる。それでも、自分で作り直せば、分かった
 事は組織の側に戻る(link:/blog/fde-and-rebuilding/[ブログ 059])。
 
@@ -1740,7 +1740,7 @@ quadrivium(算術・幾何・音楽・天文)の七つである。近代以降�
 
 * link:/ai-native-software/maintenance-shift/[1-02: 保守の単位は、コードから、書かれた仕様に移る]
 * link:/ai-native-software/coder-end/[1-03: 設計もコードも検査も、AI がする]
-* link:/ai-native-software/customer-codev/[1-05: 顧客が AI と協働して開発する時代]
+* link:/ai-native-software/customer-codev/[1-05: 発注してきた組織が、自分で作り、守る]
 * link:/blog/mythos-inspection-seed/[ブログ 057: Mythos で、検査が出来る]
 * link:/blog/code-fast-deciding-slow/[ブログ 058: コードは速くなった。調べて決める事は、速くならない]
 * link:/blog/series-oversight/[ブログ 060: seed を作って分かった、連載の見落とし]
@@ -1981,8 +1981,8 @@ to think about what to build for and what to protect. A builder needs both.
 * The abilities needed are asking, writing, writing the rules that check,
   protecting, and understanding the AI. Their foundation is the liberal arts.
 
-The next chapter takes up the customer who used to place orders moving over to
-building with AI themselves. Urgent things will, for a while, be built by vendors
+The next chapter takes up the organization that used to commission moving over to
+building and protecting itself. Urgent things will, for a while, be built by vendors
 working inside the organization (FDE). Even so, rebuilding it yourself brings what
 was learned back to the organization (link:/en/blog/fde-and-rebuilding/[blog 059]).
 
@@ -1992,7 +1992,7 @@ was learned back to the organization (link:/en/blog/fde-and-rebuilding/[blog 059
 
 * link:/en/ai-native-software/maintenance-shift/[1-02: The Unit of Maintenance Moves from Code to the Written Spec]
 * link:/en/ai-native-software/coder-end/[1-03: AI Does the Design, the Code, and the Inspection]
-* link:/en/ai-native-software/customer-codev/[1-05: Customers Co-Develop with AI]
+* link:/en/ai-native-software/customer-codev/[1-05: The Organization That Used to Commission Now Builds and Protects]
 * link:/en/blog/mythos-inspection-seed/[Blog 057: Mythos Makes Inspection Possible]
 * link:/en/blog/code-fast-deciding-slow/[Blog 058: Code Got Faster. Finding Out and Deciding Did Not]
 * link:/en/blog/series-oversight/[Blog 060: What Building seed Showed Our Series Missed]
@@ -2002,123 +2002,172 @@ endif::[]
 slug: customer-codev
 number: 05
 part: 1
-title.ja: 顧客が AI と協働して開発する時代
-title.en: Customers Co-Develop with AI
-subtitle.ja: 最初の一手は、コードではなく OSS ── 汎用は使い、個人はカスタマイズ(2-04・2-10・2-14)、組織は基盤から(自立編)。足りない固有だけ、AI と作る
-subtitle.en: The first move is OSS, not code — use it for the generic, customize it for the personal (2-04, 2-10, 2-14), build the foundation for the organization (the Independence part). Only the specific gets written with AI
-description.ja: 顧客自身がビルダーになる時代である。だが最初の一手は、コードを書くことではない。実績ある OSS を使うことだ。汎用的なものは、まず OSS を使う。これがいちばん経済的で、セキュリティ対策としても有効だ。個人的なものは、OSS の上に AI と対話して自分に合わせる。その実例は自立編の 2-04・2-10・2-14 にある。組織は、Microsoft 365・Copilot・WordPress を代替する OSS で基盤を立てる。これが自立編だ。足りない自社固有のロジックだけを、AI と書く。AI にできないことは、SIer にもできない。
-description.en: This is the era in which customers themselves become builders. But the first move is not writing code. It is using proven OSS. For generic things, use OSS first: it is the most economical path, and it is also effective as a security measure. Personal things are customized on top of OSS in dialogue with AI, and the worked examples live in 2-04, 2-10, and 2-14. Organizations stand up a foundation with OSS that replaces Microsoft 365, Copilot, and WordPress, which is the Independence part. Only the company-specific logic gets written with AI. What AI cannot do, the SIer cannot do either.
+title.ja: 発注してきた組織が、自分で作り、守る
+title.en: The Organization That Used to Commission Now Builds and Protects
+subtitle.ja: 汎用の物は OSS を使い、固有の所だけ AI と作る。組織の中を調べる事は、外の業者より中の人の方が近い
+subtitle.en: Use OSS for the generic, and build only the specific with AI. People inside are closer than an outside vendor to what has to be found out
+description.ja: 発注してきた組織が、自分で作り、守る側に回る。最初の一手は、コードを書く事ではなく、広く使われている OSS を使う事である。汎用の物は OSS を使い、直した版を入れ続ける。個人の物は、OSS の上に AI と作る。組織は、まず汎用の土台を OSS で立て、守り続ける。固有のロジックだけを、AI と書く。AI にできない事は、組織の中を調べる事と調整で、外の SIer には、もっとできない。急ぐ物は業者が中に入って作る形(FDE)になるが、作り直せば、分かった事は組織に戻る。
+description.en: The organization that used to commission now moves to the side that builds and protects. The first move is not writing code but using widely used OSS. For the generic, use OSS and keep installing the fixed versions. For the personal, build on top of OSS with AI. An organization first stands up the generic foundation on OSS and keeps protecting it. Only the logic specific to the organization gets written with AI. What AI cannot do is find things out inside the organization and coordinate people, and an outside SIer can do that even less. What is urgent becomes work done by a vendor inside the organization (FDE), but rebuilding it brings what was learned back to the organization.
 date: 2026.06.29
 label: Introduction 5
-title_html.ja: 汎用は <span class="accent">OSS</span>、<br>固有は <span class="accent">AI</span> と。
-title_html.en: Generic on <span class="accent">OSS</span>,<br>the specific with <span class="accent">AI</span>.
+title_html.ja: 発注してきた組織が、<br><span class="accent">自分で作り、守る</span>。
+title_html.en: The organization that commissioned<br>now <span class="accent">builds and protects</span>.
 ---
 ifdef::lang-ja[]
-= 顧客が AI と協働して開発する時代
+= 発注してきた組織が、自分で作り、守る
 
-顧客自身が、AI と組んで作る時代になる。だが、最初の一手はコードを書くことではない。
-1-04 では、ビルダーを、組織の中の人と AI とで作り、守る役割として見た。
-AI と対話して作る側に立てるなら、顧客自身がビルダーになる。
-しかも顧客は、業務の文脈を最初から手元に持っている。SIer が外から聞き取って翻訳していたものを、省ける。
-本章では、顧客が何から始めるのかを見ていく。
+*発注してきた組織が、自分で作り、守る側に回る。最初の一手は、コードを書く事ではない。広く使われている OSS を使う事である。*
 
-== 作りたいものは、三つに分かれる
+link:/ai-native-software/coder-end/[1-03] で、仕事は発注する側の組織の中に移ると書いた。
+link:/ai-native-software/builder/[1-04] では、その仕事をする役割をビルダーと呼んだ。
+ビルダーは、組織の中の人と AI とで、作り、守る。
 
-作りたいものを三つに分けると、見通しがいい。汎用的なもの、個人的なもの、組織の基盤である。この三つで、最初の一手が変わる。順に見ていく。
+組織の中を調べる事は、AI を使っても速くならない(link:/blog/code-fast-deciding-slow/[ブログ 058])。
+それでも、中の人は、外から来る業者より、調べる相手に近い。誰に聞けばいいかを知っている。
+
+この章では、発注してきた組織が、何から始めるかを書く。
+
+== 作りたい物は、三つに分かれる
+
+作りたい物は、汎用の物、個人の物、組織の土台、の三つに分かれる。三つで、最初の一手が違う。
+どれも、作った後は守り続ける。
 
 ```mermaid
-flowchart LR
-  Need["作りたいもの"]
-  Need -->|世界で共有済みだから| G["汎用的なもの"]
-  Need -->|自分に合わせる必要があるから| P["個人的なもの"]
-  Need -->|会社全体が載るから| O["組織の基盤"]
-  G --> GA["実績ある OSS を使う<br/>(いちばん経済的)"]
-  P --> PA["OSS + AI と対話して<br/>自分に合わせる<br/>(2-04・2-10・2-14)"]
-  O --> OA["OSS で基盤を立てる<br/>(M365・Copilot・WordPress 代替)<br/>(自立編)"]
+flowchart TB
+  Need["作りたい物"]
+  Need -->|もう書かれて、公開されている| G["汎用の物"]
+  Need -->|自分に合わせる| P["個人の物"]
+  Need -->|会社全体が載る| O["組織の土台"]
+  G --> GA["広く使われている<br/>OSS を使う"]
+  P --> PA["OSS の上に、AI と作る<br/>(2-04・2-10・2-14)"]
+  O --> OA["OSS で土台を立てる<br/>(自立編)"]
+  GA --> K["守る<br/>直した版を入れ続ける<br/>自分で書いた所は、<br/>検査し続ける"]
+  PA --> K
+  OA --> K
 
   classDef good fill:#e8f5e9,stroke:#7a9a6d,color:#3a4d34
   classDef bad  fill:#fef3e7,stroke:#c89559,color:#5a3f1a
-  class GA,PA,OA good
+  class Need,G,P,O,GA,PA,OA,K good
 ```
 
-== 汎用は OSS を使う。それがいちばん経済的だ
+== 汎用の物は、OSS を使う
 
-認証、文書、データベース、ビデオ会議、Web。こうした汎用的な機能は、すでに OSS として世界で共有されている。誰かが作り、公開し、何万人もが鍛えてきた。これをゼロから書く必要はない。ベンダーから買う必要もない。使えばいい。それが、いちばん経済的だ。
+認証、文書、データベース、ビデオ会議、Web。こうした汎用の機能は、もう OSS として
+書かれ、公開されている。一から書く必要はない。ベンダーから買う必要もない。使えば
+いい。かかる費用が、一番少ない。
 
-経済的なだけではない。セキュリティ対策としても有効だ。広く使われている OSS は、世界中の目に晒されている。無数の脆弱性が見つかっては塞がれてきた。自分でゼロから書いたコードより、よほど鍛えられている。中身の見えないベンダー製品より、よほど鍛えられている。
+守る事は、使う側の仕事である。広く使われている OSS は、穴が見つかると、直した版が
+公開される。その版を入れ続ける事が、守りになる。入れなければ、穴は開いたままに
+なる。
 
-ここに、見落とされがちな逆転がある。注目は AI に集まる。だが、汎用の大半を実際に担うのは、共有された OSS のほうだ。*AI の効果より、OSS の効果のほうが大きい*。AI は、その上に載る固有の部分を速く作る道具にすぎない。
+OSS にも、配られる途中で悪いコードを混ぜる攻撃がある。2024 年には、圧縮の道具 xz
+に、外から入るための仕掛けが混ぜられていたのが見つかった。元: https://nvd.nist.gov/vuln/detail/CVE-2024-3094[NVD「CVE-2024-3094」]
+だから、どこから入れるかを決め、入れた物を検査する
+(link:/blog/mythos-inspection-seed/[ブログ 057])。
+
+*私たちの考えでは、汎用の部分を支えているのは、AI ではなく、もう書かれて共有されて
+いる OSS である。* AI が速くするのは、その上に載る、組織に固有の部分である。
 
 ____
-汎用的なものは、書かない。買わない。OSS を使う。
-AI が脚光を浴びるが、土台を支えているのは OSS だ。
+汎用の物は、書かない。買わない。OSS を使い、直した版を入れ続ける。
 ____
 
-== 個人は、OSS の上に AI との対話で自分を足す
+== 個人の物は、OSS の上に、AI と作る
 
-個人が自分のための道具を作るとき、OSS をそのまま使うだけでは足りないことがある。そこで、OSS を土台にして、AI と対話しながら自分に合った形にカスタマイズする。フレームワークを学ぶ必要はない。やりたいことをふだんの言葉で伝え、返ってきたものを試し、また頼む。それだけだ。学ぶのは、何が欲しいかを言葉にすることだけである。
+個人が自分の道具を作る時、OSS をそのまま使うだけでは足りない事がある。その時は、
+OSS を土台にして、AI と話しながら、自分に合う形にする。フレームワークを学ぶ必要は
+ない。欲しい物をふだんの言葉で伝え、返ってきた物を試し、また頼む。
 
-これが可能になったのは、*学習コストが桁違いに下がった*からだ。かつては、文法を覚え、フレームワークに慣れ、動くものを一つ作るまでに、何ヶ月もかかった。AI と組むと、動くものを持つまでが数時間から数日になる。かける時間が月の単位なら諦めたものを、日の単位ならやってみる。その境目を越えた。
+*学ぶ事は、何が欲しいかを言葉にする事に縮んだ。* 前は、文法を覚え、フレームワーク
+に慣れてから、やっと一つ動く物ができた。今は、その前の段を AI が受け持つ。
 
-その実例は、自立編が扱う。
+例は、自立編にある。
 
-* link:/ai-native-software/python/[2-04] ── 処理を Python で書く(Excel マクロも Python へ)
-* link:/ai-native-software/web-build/[2-10] ── Web を、AI と対話して作る
+* link:/ai-native-software/python/[2-04] ── 処理を Python で書く(Excel のマクロも Python へ)
+* link:/ai-native-software/web-build/[2-10] ── Web を、AI と話して作る
 * link:/ai-native-software/embedded/[2-14] ── 電子工作から IoT まで
 
-どれも、専門のプログラマーでない個人が、OSS と AI で自分の道具を作る話だ。
+どれも、プログラマーではない人が、OSS と AI で自分の道具を作る話である。
 
-== 組織は、まず汎用の基盤を OSS で立てる
+== 組織は、まず汎用の土台を OSS で立てる
 
-組織の場合も、出発点は同じだ。まず、汎用的な基盤を OSS で立てる。会社のソフトウェアの大半は、もともと「作る」ものではなく「買う」ものだった。Microsoft 365、Copilot、WordPress、基幹のベンダーパッケージ。その置き換え先は、すでに世界中で動いている。
+組織でも、始めは同じである。まず、汎用の土台を OSS で立てる。会社のソフトウェアの
+多くは、作る物ではなく、買う物だった。Microsoft 365、Copilot、WordPress、基幹の
+ベンダーパッケージ。置き替える先の OSS は、もう世界中で動いている。
 
-* 機械は役割で分けた Debian の四台と予備(link:/ai-native-software/ai-pc/[2-02])── 重要な仕事は人が確認する
-* 土台は SQLite・PostgreSQL・DuckDB・Polars(link:/ai-native-software/foundation/[2-03])
-* 認証は PocketBase(Entra ID の代わり、link:/ai-native-software/auth/[2-05])
-* 共有と版管理は Forgejo(GitHub の代わり、link:/ai-native-software/code/[2-06])
-* 文書は読む物を adoc の文字で持ち、触る表は格子、刷る紙はテンプレート(link:/ai-native-software/documents/[2-07])
+* 機械は、役割で分けた Debian の四台と予備(link:/ai-native-software/ai-pc/[2-02])
+* 土台は、SQLite・PostgreSQL・DuckDB・Polars(link:/ai-native-software/foundation/[2-03])
+* 認証は、PocketBase(Entra ID の代わり、link:/ai-native-software/auth/[2-05])
+* 共有と版の管理は、Forgejo(GitHub の代わり、link:/ai-native-software/code/[2-06])
+* 文書は、読む物を adoc の文字で持ち、触る表は格子、刷る紙はテンプレート(link:/ai-native-software/documents/[2-07])
 * メールは Postfix と Dovecot(link:/ai-native-software/mail/[2-08])、会議は Jitsi(link:/ai-native-software/meetings/[2-09])
-* Web は焼いた HTML を自分の外に向く機械(Caddy)か Cloudflare Pages へ(WordPress の代わり、link:/ai-native-software/web/[2-11])
-* 基幹のロジックは FastAPI で API に出す(ベンダーパッケージの代わり、link:/ai-native-software/fastapi/[2-12])
-* AI は手元の LLM + RAG(Copilot の代わり、link:/ai-native-software/ai/[2-16])
+* Web は、作った HTML を、自分の機械(Caddy)か Cloudflare Pages で公開する(WordPress の代わり、link:/ai-native-software/web/[2-11])
+* 基幹のロジックは、FastAPI で API にする(ベンダーパッケージの代わり、link:/ai-native-software/fastapi/[2-12])
+* AI は、手元の LLM と RAG(Copilot の代わり、link:/ai-native-software/ai/[2-16])
 
-どれも、いまこの瞬間に全部そろっているという話ではない。文書は、道具を一つ立てるのではなく持ち方を決める話で、格子は Excel のままでもよい(2-07)。Web の公開は、自分の機械なら全部自分の側、Cloudflare Pages なら窓だけ借りる形になる。*借りる所と自分で持つ所を、分けて決める* ── それが土台づくりの中身である。
+全部が今そろっている、という話ではない。文書は、道具を一つ立てる話ではなく、どう
+持つかを決める話で、表は Excel のままでもよい(2-07)。Web は、自分の機械で公開
+すれば、全部が自分の側にある。Cloudflare Pages で公開すれば、公開する所だけを
+借りる。*借りる所と、自分で持つ所を、分けて決める。*
 
-*まず汎用をベンダーから外す*。そして、認証・データ・文書・メール・Web・AI という土台を自分の側に置く。その上で、本当に自社固有のロジックだけを、AI と一緒に書く。コードを書くのは、土台を据えた後半だ。しかも、書く量は自社固有の部分に縮む。
+土台を自分の側に置いてから、組織に固有のロジックだけを、AI と書く。コードを書くの
+は、土台を立てた後である。書く量は、固有の部分だけになる。
 
-この基盤づくりが、この連載の自立編(第二部)だ。一つずつ OSS を立てて、Microsoft 365・Copilot・WordPress・基幹システム・GitHub から自立していく。
+立てた物は、守り続ける。毎日検査して直し、入られても抜けない形に作り、止めて
+立て直せるようにする(1-04)。外の業者に任せていた更新と検査も、組織の中でする。
+中の人は、立てて、使ってみて、覚える
+(link:/blog/series-oversight/[ブログ 060])。
 
-____
-組織のソフトウェアは、まず汎用の基盤を OSS で立てる。
-固有のロジックだけを AI と書く。自立編が、その手順だ。
-____
-
-== AI にできないことは、SIer にもできない
-
-ここまでをひっくり返すと、強い帰結が一つ出る。汎用は OSS で、固有は AI と自分で作れる。それなら、SIer に丸ごと発注する理由は、どこにあるのか。
-
-旧来、SIer に頼む理由は「自分には作れないから」だった。だが、AI ネイティブな世界では、SIer が使う AI と、顧客が使う AI は、同じ AI だ。最上層のモデルは、誰にでも同じ値段で売られている(1-01)。*SIer だけが使える、特別に強い AI は無い*。だから、*AI にできないことは、SIer にもできない*。AI が解けない問題は、SIer の中の人が同じ AI で解いても、同様に詰まる。
-
-SIer の真の優位は、AI が届かない領域での経験と判断に残る。真に新しい技術、専門規制、組織横断の交渉、経験的にしか分からない落とし穴である。だが、それはごく一部だ。助言の形で取り込めば足りる。弁護士や税理士に定常業務を丸投げしないのと同じである(3-06)。多年契約の SIer 委託は、もう要らない。
+この土台作りが、この連載の自立編である。
 
 ____
-SIer の独自能力は、AI の届かないごく一部にしかない。
-残りは、OSS と AI で、顧客自身が作れる。
+組織は、まず汎用の土台を OSS で立て、守り続ける。
+固有のロジックだけを、AI と書く。
+____
+
+== AI にできない事は、外の SIer には、もっとできない
+
+SIer に頼んできた理由は、「自分では作れないから」だった。今は、SIer が使う AI と、
+発注してきた組織が使う AI は、同じである。公開されているモデルは、誰でも同じ値段で
+使える。攻撃と守りの力が強いモデル(Mythos)は、審査を通った組織だけが使える。この
+審査は、SIer だけでなく、発注してきた組織も受けられる。元: https://support.claude.com/en/articles/14604842[Anthropic「Cyber Verification Program」]
+*SIer だけが使える、特別に強い AI は無い。*
+
+では、AI にできない事は何か。組織の中を調べる事と、人どうしの調整である
+(1-03、ブログ 058)。誰が何を知っていて、何が書かれていないかは、中の人が調べる
+しかない。外から来る SIer は、これが中の人より遅い。*AI にできない事は、外の SIer
+には、もっとできない。*
+
+それでも、急ぐ物を、中の人だけでは作れない組織はある。その時は、業者が組織の中に
+入って作る形(FDE)になる。FDE の求人は、2026 年 1〜8 月に、前の年の同じ時期より
+1,000% を超えて増えた。元: https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/[Fortune(2026 年 9 月 3 日)]
+
+ただ、FDE が作ると、分かった事と著作権が業者の側に残る。中の人が AI と作り直せば、
+分かった事は組織の側に戻る(link:/blog/fde-and-rebuilding/[ブログ 059])。だから、
+私たちの考えでは、FDE は短い間は増え、長い目で見ると減っていく。
+
+____
+外の業者が要る所は、中に入って作る形(FDE)になる。
+作り直せば、分かった事は組織に戻る。
 ____
 
 == まとめ
 
-顧客は、汎用を OSS で、固有を AI で作る。
+* *汎用の物は OSS* ── 書かない、買わない。直した版を入れ続ける
+* *個人の物は OSS と AI* ── 欲しい物を言葉にして、AI と作る
+* *組織は土台から* ── 機械・土台・処理・認証・コード・文書・メール・会議・Web・API・AI を自分の側に置き、守り続ける
+* *固有の所だけ AI と書く* ── コードを書くのは、土台を立てた後になる
+* *AI にできない事は、外の SIer には、もっとできない* ── 急ぐ物は FDE になるが、作り直せば組織に戻る
 
-* *汎用は OSS* ── 書かない、買わない。いちばん経済的で、守りとしても鍛えられている
-* *個人は OSS + AI* ── 土台の上に、ふだんの言葉で自分を足す
-* *組織は基盤から* ── 機械・土台・認証・コード・文書・メール・会議・Web・API・AI を自分の側に置く
-* *固有だけ AI と書く* ── コードを書くのは、土台を据えた後半になる
-* *AI にできないことは、SIer にもできない* ── 同じ AI を使っているからだ
+ここで導入編は終わる。AI は、答えを機械で確かめられる問題で、最も難しい物を解く
+ようになった(1-01)。保守の単位は、書かれた仕様に移った(1-02)。設計もコードも
+検査も AI がし、人は AI と一緒に作り、守るビルダーになる(1-03・1-04)。発注して
+きた組織が、自分で作り、守る側に回る(1-05)。次は、何をどう立てるかである。
 
-ここで導入編は終わる。AI が、答えを機械で確かめられる所で最上層に届き(1-01)、保守の単位が書かれた仕様に移り(1-02)、設計もコードも検査も AI がするようになって、人は、AI と一緒に作り、守るビルダーになり(1-03・1-04)、作る側に顧客自身が立つ(1-05)。残るのは、では実際に何をどう立てるのか、という問いだけだ。
-
-次章から自立編に入る。link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 全体像と対応表]で、これから立てるものの全体像と対応表を置く。そこから一章ずつ、機械・土台・認証・コード・文書・メール・会議・Web・API・図・電子工作・AI を自分の側に立てていく。
+次章から自立編に入る。link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 全体像と対応表]
+で、これから立てる物の全体像と対応表を置く。そこから一章ずつ、機械、土台、処理、
+認証、コード、文書、メール、会議、Web、API、図、電子工作、社内情報、AI、AI に任せる
+範囲を、自分の側に立てていく。
 
 '''
 
@@ -2130,115 +2179,179 @@ ____
 * link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 全体像と対応表]
 * link:/ai-native-software/lockin/[3-05: ロックイン問題]
 * link:/ai-native-software/hiring-builders/[3-06: 各社がビルダーを雇用する時代]
+* link:/blog/fde-and-rebuilding/[ブログ 059: FDE は急増する。でも、自分で作り直せばいい]
 * link:/insights/enterprise-tax/[構造分析08: 企業ITの税を引く]
 * link:/insights/ai-and-individual/[構造分析12: AIと個人事業]
 endif::[]
 ifdef::lang-en[]
-= Customers Co-Develop with AI
+= The Organization That Used to Commission Now Builds and Protects
 
-Customers themselves come to build, paired with AI. But the first move is not writing code.
-1-04 described the builder as the role that builds and protects, together with the people inside the organization and with AI.
-If you can stand on the building side in dialogue with AI, the customer becomes the builder.
-And the customer holds the business context from the start, so what the SIer used to gather from the outside and translate can be skipped.
-This chapter looks at where the customer starts.
+*The organization that used to commission now moves to the side that builds and protects. The first move is not writing code. It is using widely used OSS.*
+
+link:/en/ai-native-software/coder-end/[1-03] said that the work moves inside the commissioning organization.
+link:/en/ai-native-software/builder/[1-04] called the role that does that work the builder.
+The builder builds and protects, with the people inside the organization and with AI.
+
+Finding things out inside an organization does not get faster with AI (link:/en/blog/code-fast-deciding-slow/[blog 058]).
+Even so, people inside are closer than an outside vendor to the people they have to ask. They know whom to ask.
+
+This chapter sets out where the commissioning organization starts.
 
 == What you want to build splits into three
 
-It helps to split what you want to build into three: the generic, the personal, and the organization's foundation. The first move differs for each of the three. We take them in turn.
+What you want to build splits into three: the generic, the personal, and the organization's foundation. The first move differs for each.
+In every case, what is built is protected afterward.
 
 ```mermaid
-flowchart LR
+flowchart TB
   Need["What you want to build"]
-  Need -->|already shared with the world| G["Generic"]
-  Need -->|has to be fitted to you| P["Personal"]
+  Need -->|already written and published| G["Generic"]
+  Need -->|fitted to you| P["Personal"]
   Need -->|the whole company sits on it| O["Organization's foundation"]
-  G --> GA["Use proven OSS<br/>(most economical)"]
-  P --> PA["OSS + dialogue with AI<br/>to fit yourself<br/>(2-04, 2-10, 2-14)"]
-  O --> OA["Stand up a foundation with OSS<br/>(replacing M365, Copilot, WordPress)<br/>(the Independence part)"]
+  G --> GA["Use widely used OSS"]
+  P --> PA["Build on top of OSS with AI<br/>(2-04, 2-10, 2-14)"]
+  O --> OA["Stand up a foundation on OSS<br/>(the Independence part)"]
+  GA --> K["Protect<br/>Keep installing the fixed versions<br/>Keep inspecting<br/>what you wrote yourself"]
+  PA --> K
+  OA --> K
 
   classDef good fill:#e8f5e9,stroke:#7a9a6d,color:#3a4d34
   classDef bad  fill:#fef3e7,stroke:#c89559,color:#5a3f1a
-  class GA,PA,OA good
+  class Need,G,P,O,GA,PA,OA,K good
 ```
 
-== Use OSS for the generic, because that is the most economical
+== Use OSS for the generic
 
-Authentication, documents, the database, video conferencing, the web. These generic capabilities are already shared with the world as OSS. Someone built them, released them, and tens of thousands of people hardened them. There is no need to write them from scratch. There is no need to buy them from a vendor either. Just use them. That is the most economical path.
+Authentication, documents, the database, video conferencing, the web. These generic
+functions are already written and published as OSS. There is no need to write them
+from scratch. There is no need to buy them from a vendor either. Just use them. It
+costs the least.
 
-It is not only economical. It is also effective as a security measure. Widely used OSS is exposed to eyes all over the world. Countless vulnerabilities have been found and closed in it. It is far more battle-tested than code you wrote from scratch. It is far more battle-tested than a vendor product whose insides you cannot see.
+Protecting them is the user's work. When a hole is found in widely used OSS, a fixed
+version is published. Installing those versions, again and again, is what protects
+you. If you do not install them, the hole stays open.
 
-There is an inversion here that is easy to miss. The attention goes to AI. But most of the generic work is actually carried by shared OSS. *The effect of OSS is greater than the effect of AI*. AI is only the tool that quickly builds the specific part sitting on top.
+OSS also faces attacks that slip bad code in while it is being distributed. In 2024,
+the compression tool xz was found to contain code inserted to let someone in from
+outside. Source: https://nvd.nist.gov/vuln/detail/CVE-2024-3094[NVD, "CVE-2024-3094"]
+So decide where you install from, and inspect what you install
+(link:/en/blog/mythos-inspection-seed/[blog 057]).
+
+*In our view, what holds up the generic part is not AI but the OSS that is already
+written and shared.* What AI speeds up is the part on top, the part specific to the
+organization.
 
 ____
-For generic things: do not write them, do not buy them. Use OSS.
-AI takes the spotlight, but OSS is what holds up the foundation.
+For the generic: do not write it, do not buy it. Use OSS and keep installing the fixed versions.
 ____
 
-== For the personal, add yourself onto OSS in dialogue with AI
+== Build the personal on top of OSS, with AI
 
-When an individual builds a tool for themselves, using OSS as it comes is sometimes not enough. So you take OSS as the base and customize it, in dialogue with AI, into a shape that fits you. There is no need to learn a framework. Say what you want in ordinary words, try what comes back, and ask again. That is all. What you learn is only how to put into words what you want.
+When an individual builds a tool for themselves, using OSS as it comes is sometimes
+not enough. Then you take OSS as the base and, talking with AI, shape it to fit you.
+There is no need to learn a framework. Say what you want in everyday words, try what
+comes back, and ask again.
 
-This became possible because *the cost of learning fell by orders of magnitude*. It used to take months to memorize the syntax, get used to a framework, and get one thing running. Paired with AI, having something that runs takes hours to days. What you gave up on when the unit was months, you try when the unit is days. That line has been crossed.
+*What you have to learn has shrunk to putting into words what you want.* Before, you
+learned the syntax and got used to a framework before one thing finally ran. Now AI
+takes on that earlier stage.
 
-The worked examples are handled by the Independence part.
+The examples are in the Independence part.
 
 * link:/en/ai-native-software/python/[2-04] — write the processing in Python (Excel macros move to Python too)
-* link:/en/ai-native-software/web-build/[2-10] — build a website in dialogue with AI
+* link:/en/ai-native-software/web-build/[2-10] — build a website by talking with AI
 * link:/en/ai-native-software/embedded/[2-14] — from electronics to IoT
 
-Each of these is about an individual who is not a professional programmer building their own tool with OSS and AI.
+Each is about someone who is not a programmer building their own tool with OSS and AI.
 
 == For an organization, first stand up the generic foundation on OSS
 
-For an organization, the starting point is the same. First, stand up the generic foundation with OSS. Most of a company's software was never something to build; it was something to buy. Microsoft 365, Copilot, WordPress, the vendor packages under the core systems. What replaces them already runs all over the world.
+For an organization, the start is the same. First, stand up the generic foundation on
+OSS. Most of a company's software was something to buy, not something to build.
+Microsoft 365, Copilot, WordPress, the vendor packages under the core systems. The OSS
+that replaces them already runs all over the world.
 
-* The machines: four Debian machines and a spare, split by role (link:/en/ai-native-software/ai-pc/[2-02]) — important work is checked by a person
+* The machines: four Debian machines and a spare, split by role (link:/en/ai-native-software/ai-pc/[2-02])
 * The foundation: SQLite, PostgreSQL, DuckDB, Polars (link:/en/ai-native-software/foundation/[2-03])
 * Authentication: PocketBase, in place of Entra ID (link:/en/ai-native-software/auth/[2-05])
 * Sharing and version control: Forgejo, in place of GitHub (link:/en/ai-native-software/code/[2-06])
 * Documents: things you read held as AsciiDoc text, tables you work in in a grid, pages you print from templates (link:/en/ai-native-software/documents/[2-07])
 * Mail: Postfix and Dovecot (link:/en/ai-native-software/mail/[2-08]); meetings: Jitsi (link:/en/ai-native-software/meetings/[2-09])
-* Web: baked HTML on your own public-face machine with Caddy, or on Cloudflare Pages, in place of WordPress (link:/en/ai-native-software/web/[2-11])
-* Core logic: exposed as an API with FastAPI, in place of the vendor package (link:/en/ai-native-software/fastapi/[2-12])
-* AI: a local LLM plus RAG, in place of Copilot (link:/en/ai-native-software/ai/[2-16])
+* Web: publish the HTML you built from your own machine (Caddy) or from Cloudflare Pages, in place of WordPress (link:/en/ai-native-software/web/[2-11])
+* Core logic: made into an API with FastAPI, in place of the vendor package (link:/en/ai-native-software/fastapi/[2-12])
+* AI: a local LLM and RAG, in place of Copilot (link:/en/ai-native-software/ai/[2-16])
 
-None of this means every piece is finished today. Documents are not a tool to stand up but a way of holding content, and the grid can stay Excel (2-07). For publishing the web, your own machine keeps everything on your side, while Cloudflare Pages means borrowing only the window. *Decide separately what to borrow and what to hold* — that is what laying the foundation consists of.
+None of this means everything is ready today. Documents are not about standing up one
+tool but about deciding how to hold them, and the table can stay in Excel (2-07). If
+you publish the web from your own machine, all of it is on your side. If you publish
+from Cloudflare Pages, you borrow only the publishing part. *Decide separately what to
+borrow and what to hold.*
 
-*First, untie the generic from the vendor*. Then put the foundation — identity, data, documents, mail, web, AI — on your own side. On top of that, write only the logic that is genuinely your company's own, together with AI. Writing code comes in the later half, after the foundation is laid. And the amount to write shrinks to the company-specific part.
+Once the foundation is on your side, write only the logic specific to the
+organization, with AI. Writing code comes after the foundation is up. The amount to
+write is only the specific part.
 
-This foundation-building is the Independence part, Part 2 of this series. One OSS stack at a time, you become independent of Microsoft 365, Copilot, WordPress, the core systems, and GitHub.
+What you stand up, you keep protecting. Inspect and fix it every day, build it so
+nothing leaks even when someone gets in, and keep it possible to stop and rebuild
+(1-04). The updates and inspections you left to an outside vendor are now done inside
+the organization. People inside learn by standing things up and using them
+(link:/en/blog/series-oversight/[blog 060]).
+
+This foundation-building is the Independence part of this series.
 
 ____
-An organization's software starts by standing up the generic foundation on OSS.
-Only the specific logic gets written with AI. The Independence part is that procedure.
+An organization first stands up the generic foundation on OSS and keeps protecting it.
+Only the specific logic gets written with AI.
 ____
 
-== What AI cannot do, the SIer cannot do either
+== What AI cannot do, an outside SIer can do even less
 
-Turn all of this over and one strong consequence falls out. The generic can be built on OSS, and the specific can be built with AI by yourself. If so, where is the reason to commission an SIer for the whole thing?
+The reason for asking an SIer was "we cannot build it ourselves." Now the AI the SIer
+uses and the AI the commissioning organization uses are the same. The published models
+can be used by anyone at the same price. The model with strong attack and defense
+capabilities (Mythos) is used only by organizations that pass a review. That review is
+open not only to SIers but to the commissioning organization too. Source: https://support.claude.com/en/articles/14604842[Anthropic, "Cyber Verification Program"]
+*There is no specially strong AI that only an SIer can use.*
 
-The old reason to hire an SIer was "we cannot build it ourselves." But in the AI-native world, the AI the SIer uses and the AI the customer uses are the same AI. The top-tier model is sold to anyone at the same price (1-01). *There is no specially stronger AI that only an SIer can reach.* So *what AI cannot do, the SIer cannot do either*. A problem AI cannot solve gets the people inside the SIer stuck the same way, because they use the same AI.
+Then what can AI not do? Finding things out inside the organization, and coordinating
+people (1-03, blog 058). Who knows what, and what is not written down, only people
+inside can find out. An SIer coming from outside is slower at this than people inside.
+*What AI cannot do, an outside SIer can do even less.*
 
-The SIer's real advantage remains in experience and judgment in the areas AI cannot reach. Genuinely new technology, specialized regulation, cross-organizational negotiation, the pitfalls you only learn from experience. But that is a small slice. Taking it in as advice is enough. It is the same as not handing routine business wholesale to a lawyer or a tax accountant (3-06). The multi-year SIer commission is no longer needed.
+Even so, some organizations cannot build what is urgent with people inside alone. Then
+a vendor comes inside the organization and builds it (FDE). FDE job postings rose more
+than 1,000% in January–August 2026 over the same period a year before. Source: https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/[Fortune (September 3, 2026)]
+
+But when an FDE builds it, what was learned and the copyright stay with the vendor. If
+people inside rebuild it with AI, what was learned comes back to the organization
+(link:/en/blog/fde-and-rebuilding/[blog 059]). So, in our view, FDE work grows in the
+short term and shrinks in the long run.
 
 ____
-The SIer's distinctive capability lives only in the small slice AI cannot reach.
-The rest, the customer can build with OSS and AI.
+Where an outside vendor is needed, it becomes work done inside the organization (FDE).
+Rebuilding it brings what was learned back to the organization.
 ____
 
 == Summary
 
-The customer builds the generic on OSS and the specific with AI.
+* *The generic runs on OSS* — do not write it, do not buy it. Keep installing the fixed versions
+* *The personal runs on OSS and AI* — put what you want into words and build it with AI
+* *An organization starts from the foundation* — machines, data foundation, processing, identity, code, documents, mail, meetings, web, API, AI, all on your own side, and kept protected
+* *Only the specific gets written with AI* — writing code comes after the foundation is up
+* *What AI cannot do, an outside SIer can do even less* — what is urgent becomes FDE work, but rebuilding brings it back to the organization
 
-* *The generic runs on OSS* — do not write it, do not buy it. It is the most economical path, and it is hardened as a defense too
-* *The personal runs on OSS plus AI* — add yourself on top of the foundation, in everyday words
-* *An organization starts from the foundation* — machine, data, identity, code, documents, mail, meetings, web, API, AI, all on your own side
-* *Only the specific gets written with AI* — writing code comes in the later half, once the foundation is laid
-* *What AI cannot do, the SIer cannot do either* — because they are using the same AI
+That ends the Introduction part. AI came to solve the hardest problems where answers
+can be checked by machine (1-01). The unit of maintenance moved to the written spec
+(1-02). AI does the design, the code, and the inspection, and people become builders
+who build and protect together with AI (1-03, 1-04). The organization that used to
+commission moves to the side that builds and protects (1-05). Next is what to stand
+up, and how.
 
-That ends the Introduction part. AI reached the top where answers can be checked by machine (1-01); the unit of maintenance moved to the written spec (1-02); AI came to do the design, the code, and the inspection, and people became builders who build and protect together with AI (1-03, 1-04); and the customer now stands on the building side (1-05). What remains is only the question of what to actually stand up, and how.
-
-The next chapter opens the Independence part. link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Whole Map] lays out the whole map and the replacement table, and from there, one chapter at a time, the machine, the data foundation, identity, code, documents, mail, meetings, web, APIs, diagrams, electronics, and AI all move to your own side.
+The next chapter opens the Independence part. link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Whole Map]
+lays out the whole map and the replacement table. From there, one chapter at a time,
+the machines, the data foundation, processing, identity, code, documents, mail,
+meetings, the web, APIs, diagrams, electronics, internal knowledge, AI, and the scope
+handed to AI all move to your own side.
 
 '''
 
@@ -2250,6 +2363,7 @@ The next chapter opens the Independence part. link:/en/ai-native-software/indepe
 * link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Whole Map]
 * link:/en/ai-native-software/lockin/[3-05: The Lock-In Problem]
 * link:/en/ai-native-software/hiring-builders/[3-06: Companies Hire Builders]
+* link:/en/blog/fde-and-rebuilding/[Blog 059: FDEs Are Surging. But You Can Rebuild It Yourself]
 * link:/en/insights/enterprise-tax/[Structural analysis 08: Subtracting the enterprise-IT tax]
 * link:/en/insights/ai-and-individual/[Structural analysis 12: AI and the sole proprietor]
 endif::[]
@@ -3967,7 +4081,7 @@ uv run python -c "import duckdb, polars; print('ok')"
 
 * link:/ai-native-software/ai-pc/[2-02: 機械を役割で分ける ── 重要な仕事は人が確認する]
 * link:/ai-native-software/auth/[2-05: 門番を立てる ── PocketBase で認証を一つに]
-* link:/ai-native-software/customer-codev/[1-05: 顧客が AI と協働して開発する時代]
+* link:/ai-native-software/customer-codev/[1-05: 発注してきた組織が、自分で作り、守る]
 * link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 全体像と対応表]
 * link:/ai-native-software/fastapi/[2-12: API を作る ── FastAPI で基幹のロジックを出す]
 endif::[]
@@ -4200,7 +4314,7 @@ putting a Flet screen on where one is needed.
 
 * link:/en/ai-native-software/ai-pc/[2-02: Split the Machines by Role — Important Work Is Checked by a Person]
 * link:/en/ai-native-software/auth/[2-05: Stand Up the Gate — One Login with PocketBase]
-* link:/en/ai-native-software/customer-codev/[1-05: Customers Co-Develop with AI]
+* link:/en/ai-native-software/customer-codev/[1-05: The Organization That Used to Commission Now Builds and Protects]
 * link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Whole Map]
 * link:/en/ai-native-software/fastapi/[2-12: Build an API — Expose Core Logic with FastAPI]
 endif::[]
@@ -4711,7 +4825,7 @@ uv run python -c "import polars, altair, flet; print('ok')"
 * link:/ai-native-software/auth/[2-05: 門番を立てる ── PocketBase で認証を一つに]
 * link:/ai-native-software/documents/[2-07: 文書を取り戻す ── 読む物は adoc、触る表は格子、刷る紙はテンプレート]
 * link:/ai-native-software/fastapi/[2-12: API を作る ── FastAPI で基幹のロジックを出す]
-* link:/ai-native-software/customer-codev/[1-05: 顧客が AI と協働して開発する時代]
+* link:/ai-native-software/customer-codev/[1-05: 発注してきた組織が、自分で作り、守る]
 endif::[]
 ifdef::lang-en[]
 = Write the Logic — Own Your Tools with Python and Flet
@@ -5230,7 +5344,7 @@ one place, so every app comes through the same entrance.
 * link:/en/ai-native-software/auth/[2-05: Stand Up the Gate — One Login with PocketBase]
 * link:/en/ai-native-software/documents/[2-07: Take Documents Back — Prose in AsciiDoc, Working Tables in a Grid, Printed Pages from Templates]
 * link:/en/ai-native-software/fastapi/[2-12: Build an API — Expose Core Logic with FastAPI]
-* link:/en/ai-native-software/customer-codev/[1-05: Customers Co-Develop with AI]
+* link:/en/ai-native-software/customer-codev/[1-05: The Organization That Used to Commission Now Builds and Protects]
 endif::[]
 
 // ===== article: 10-auth =====
@@ -12503,8 +12617,8 @@ curl -sI https://ai.example.com | head -1  # 窓口の頁が返る
 API・情報の整備・AI ── そのどれも、書いたのではなく、立てた。
 
 ____
-1-05 に書いたとおり ── AI の効果より、OSS の効果のほうが大きい。汎用は、
-すでに世界で共有されている。
+1-05 に書いたとおり、汎用の部分を支えているのは、AI ではなく OSS である。汎用は、
+もう書かれて共有されている。
 ____
 
 立て終えたら、次に決まるのは運用だ。次章では、据えた AI にどこまで任せるかの線を
@@ -12702,7 +12816,7 @@ the information preparation, and the AI — none of it was written; it was stood
 up.
 
 ____
-As written in 1-05 — the effect of OSS is greater than the effect of AI. The generic is already shared with the world.
+As written in 1-05, what holds up the generic part is not AI but OSS. The generic is already written and shared.
 ____
 
 Once it is all stood up, what comes next is how it runs. The next chapter draws
@@ -15538,7 +15652,7 @@ SIer 委託も、規模が違うだけで、同じ構造を持つ。顧客は「
 
 * link:/ai-native-software/coder-top/[1-01: AI は、最難の数学や物理の問題を解く]
 * link:/ai-native-software/builder/[1-04: ビルダーは、AI と一緒に作り、守る]
-* link:/ai-native-software/customer-codev/[1-05: 顧客が AI と協働して開発する時代]
+* link:/ai-native-software/customer-codev/[1-05: 発注してきた組織が、自分で作り、守る]
 * link:/ai-native-software/lockin/[3-05: ロックイン問題]
 * link:/blog/code-fast-deciding-slow/[ブログ 058: コードは速くなった。調べて決める事は、速くならない]
 * link:/insights/enterprise-tax/[構造分析08: 企業ITの税を引く]
@@ -15783,7 +15897,7 @@ chapter takes up that lock-in (3-05).
 
 * link:/en/ai-native-software/coder-top/[1-01: AI Solves the Hardest Problems in Mathematics and Physics]
 * link:/en/ai-native-software/builder/[1-04: The Builder Builds and Protects, Together with AI]
-* link:/en/ai-native-software/customer-codev/[1-05: Customers Co-Develop with AI]
+* link:/en/ai-native-software/customer-codev/[1-05: The Organization That Used to Commission Now Builds and Protects]
 * link:/en/ai-native-software/lockin/[3-05: The Lock-In Problem]
 * link:/en/blog/code-fast-deciding-slow/[Blog 058: Code Got Faster. Finding Out and Deciding Did Not]
 * link:/en/insights/enterprise-tax/[Structural analysis 08: Subtracting the enterprise-IT tax]
@@ -16713,7 +16827,7 @@ ____
 == 関連記事
 
 * link:/ai-native-software/builder/[1-04: ビルダーは、AI と一緒に作り、守る]
-* link:/ai-native-software/customer-codev/[1-05: 顧客が AI と協働して開発する時代]
+* link:/ai-native-software/customer-codev/[1-05: 発注してきた組織が、自分で作り、守る]
 * link:/ai-native-software/lockin/[3-05: ロックイン問題]
 * link:/ai-native-software/japan-transition/[3-07: 日本の SIer 業界の転換と雇用流動性]
 * link:/ai-native-software/python/[2-04: 処理を書く ── Python と Flet で、自分の道具を持つ]
@@ -17137,7 +17251,7 @@ subcontractor structure? Which intermediate forms appear during the transition?
 == Related articles
 
 * link:/en/ai-native-software/builder/[1-04: The Builder Builds and Protects, Together with AI]
-* link:/en/ai-native-software/customer-codev/[1-05: Customers Co-Develop with AI]
+* link:/en/ai-native-software/customer-codev/[1-05: The Organization That Used to Commission Now Builds and Protects]
 * link:/en/ai-native-software/lockin/[3-05: The Lock-In Problem]
 * link:/en/ai-native-software/japan-transition/[3-07: Japan's SIer Industry Transition and Labor Mobility]
 * link:/en/ai-native-software/python/[2-04: Write the Logic — Own Your Tools with Python and Flet]
@@ -17328,8 +17442,7 @@ ____
   成果が出れば、転籍が選択肢になる
 * 社内ベンチャー / スピンオフ ── SIer 内部で AI ネイティブ事業を立ち上げる。
   既存事業との利益相反を避けるため、別会社化が選ばれる場合もある
-* 逆委託 ── 顧客企業のビルダーが、専門領域で他社に助言を売る。1-05 の
-  「専門家は助言の形で取り込む」と同型だ
+* 逆委託 ── 顧客企業のビルダーが、専門領域で他社に助言を売る
 
 これらは恒久的な構造ではなく、転換期の緩衝装置だ。日本社会は、急激な変化を
 中間形態で吸収しながら進める文化を持っている。多重下請け構造は急激な縮小を
@@ -17631,8 +17744,7 @@ The transition does not happen overnight. It passes through intermediate forms.
   inside, or spins it out as a separate company to avoid conflict with existing
   engagements.
 * Reverse-commission — a customer's in-house builder sells advice to other
-  companies in their domain of expertise. This is the same shape as 1-05's
-  "bring specialists in as advice."
+  companies in their domain of expertise.
 
 These are not permanent structures. They are shock absorbers for the transition.
 Japanese society has a cultural habit of moving through rapid change by absorbing
@@ -18288,7 +18400,7 @@ ifdef::lang-ja[]
 * *保守の単位が、書かれた仕様に移る*(1-02)
 * *設計もコードも検査も、AI がする*(1-03)
 * *ビルダーという新しい役割が出現する*(1-04)
-* *顧客自身がビルダーをやる*(1-05)── 9 割は内製、1 割だけ外注
+* *発注してきた組織が、自分で作り、守る*(1-05)
 * *SIer 委託モデルが構造的に不経済になる*(3-04)── 同じ手間で自分で作れる
 * *ロックインが解消する*(3-05)── AI ネイティブな標準コード、Palantir FDE の対極
 * *各社がビルダーを雇用する*(3-06)── 上級ビルダーは経営陣(CIO)の位置へ。
@@ -18461,7 +18573,7 @@ AI だけでは、事実誤認、論旨の偏り、語感のずれ ── その
 
 * *AI の能力曲線* ── 2024-2025 年に閾値を超えた(1-01)。能力の面では、すでに
   転換できる
-* *顧客の学習曲線* ── 顧客が AI と組んで作れるようになるまで数年(1-05)。いま
+* *顧客の学習曲線* ── 顧客が AI と組んで作れるようになるまで数年。いま
   動いている
 * *既存契約の満了サイクル* ── SIer の長期保守契約は典型的に 3〜5 年。次の更新の
   タイミングで、置き換えが評価される(3-05)
@@ -18496,7 +18608,7 @@ AI だけでは、事実誤認、論旨の偏り、語感のずれ ── その
 巻き戻す力は存在しない。だから変化は一方向にしか動かない。その一方向性は、次の
 具体例に表れる。
 
-* 顧客が一度 AI ネイティブな内製を経験すると、SIer 委託には戻らない(1-05)。学習
+* 顧客が一度 AI ネイティブな内製を経験すると、SIer 委託には戻らない。学習
   コストはすでに支払われた
 * SIer が一度多重下請けを縮小すると、また下請けを大量採用しない(3-07)。縮小した
   契約関係は再構築されない
@@ -18909,8 +19021,7 @@ they cascade.
 * *The unit of maintenance moves to the written spec* (1-02)
 * *AI does the design, the code, and the inspection* (1-03)
 * *A new role, the builder, emerges* (1-04)
-* *Customers themselves become builders* (1-05) — nine-tenths in-house, only
-  one-tenth outsourced
+* *The organization that used to commission builds and protects* (1-05)
 * *The SIer commission model becomes structurally uneconomic* (3-04) — the same
   effort builds it in-house
 * *Lock-in dissolves* (3-05) — AI-native standard code, the opposite end from
@@ -19121,7 +19232,7 @@ Why near? Several independent time scales all converge on the near side.
 * *The AI capability curve* — the threshold was crossed in 2024-2025 (1-01). In
   terms of capability, the transition is already possible
 * *The customer learning curve* — it takes a few years for customers to learn to
-  build alongside AI (1-05). That is moving now
+  build alongside AI. That is moving now
 * *The contract-renewal cycle* — SIer long-term maintenance contracts typically
   run three to five years. The next renewal is when replacement gets evaluated
   (3-05)
@@ -19164,7 +19275,7 @@ structure. That is why the change moves only one way. That one-directionality
 shows in the following concrete cases.
 
 * Once a customer has experienced AI-native in-house development, they do not go
-  back to SIer commissioning (1-05). The learning cost has already been paid
+  back to SIer commissioning. The learning cost has already been paid
 * Once an SIer has shrunk its multi-tier subcontracting, it does not hire
   subcontractors back at scale (3-07). Contract relationships that were closed
   do not re-form

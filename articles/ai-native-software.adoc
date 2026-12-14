@@ -1555,30 +1555,20 @@ link:https://github.com/aiseed-dev/seed[seed] は、一週間で作った
 
 ```mermaid
 flowchart TB
-  U["お互いに理解する<br/>(人は事情と書かれていない事を渡す<br/>AI は分かった事と分からない事を返す)"]
+  U["お互いに理解する<br/>人は、事情と、<br/>書かれていない事を渡す<br/>AI は、分かった事と、<br/>分からない事を返す"]
+  S["調べる"]
+  P["計画して書く"]
+  B["AI と作る"]
+  C["確かめる<br/>試験と、別の AI で"]
+  R["動かす"]
+  G["守る<br/>毎日検査して直す<br/>抜けない形に作る<br/>止めて立て直せるようにする"]
 
-  subgraph Make["作る"]
-    direction LR
-    S["調べる"] --> P["計画して書く"] --> B["AI と作る"] --> C["確かめる<br/>(試験と別の AI)"] --> R["動かす"]
-  end
-
-  subgraph Protect["守る"]
-    direction LR
-    I["毎日検査して直す"]
-    F["抜けない形に作る"]
-    Rb["止めて立て直す"]
-  end
-
-  U --> S
-  R -->|動いている物| I
-  I -->|見つかった事を、仕様に戻す| P
-  F -->|守れる形を、計画に入れる| P
-  R -.->|結果が、次に調べる事になる| S
+  U --> S --> P --> B --> C --> R --> G
+  G -->|見つかった事を、計画に戻す| P
 
   classDef good fill:#e8f5e9,stroke:#7a9a6d,color:#3a4d34
   classDef bad  fill:#fef3e7,stroke:#c89559,color:#5a3f1a
-  class Make good
-  class Protect good
+  class U,S,P,B,C,R,G good
 ```
 
 == 共同作業は、お互いに理解する事から始まる
@@ -1792,30 +1782,20 @@ network, and the backups. Inspection after building is still going on.
 
 ```mermaid
 flowchart TB
-  U["Understand each other<br/>(people hand over circumstances and what is unwritten<br/>AI returns what it understood and what it did not)"]
+  U["Understand each other<br/>People hand over circumstances<br/>and what is unwritten<br/>AI returns what it understood<br/>and what it did not"]
+  S["Find out"]
+  P["Plan and write"]
+  B["Build with AI"]
+  C["Check<br/>with tests and another AI"]
+  R["Run"]
+  G["Protect<br/>Inspect and fix every day<br/>Build it so nothing leaks<br/>Be able to stop and rebuild"]
 
-  subgraph Make["Build"]
-    direction LR
-    S["Find out"] --> P["Plan and write"] --> B["Build with AI"] --> C["Check<br/>(tests and another AI)"] --> R["Run"]
-  end
-
-  subgraph Protect["Protect"]
-    direction LR
-    I["Inspect and fix every day"]
-    F["Build it so nothing leaks"]
-    Rb["Stop and rebuild"]
-  end
-
-  U --> S
-  R -->|what is running| I
-  I -->|what was found goes back into the spec| P
-  F -->|protectable shape goes into the plan| P
-  R -.->|results become the next thing to find out| S
+  U --> S --> P --> B --> C --> R --> G
+  G -->|what was found goes back into the plan| P
 
   classDef good fill:#e8f5e9,stroke:#7a9a6d,color:#3a4d34
   classDef bad  fill:#fef3e7,stroke:#c89559,color:#5a3f1a
-  class Make good
-  class Protect good
+  class U,S,P,B,C,R,G good
 ```
 
 == Working together starts with understanding each other

@@ -19634,7 +19634,7 @@ ifdef::lang-ja[]
 
 == aiseed office の今
 
-aiseed office は、今、試験公開(アルファ版)の段階である。2026 年 12 月 15 日の時点の様子を書く。
+aiseed office は、今、試験公開(アルファ版)の段階である。2026 年 12 月 15 日の時点の様子を書く。何が出来て、どう入手するかは、link:/office/[aiseed office の頁]にまとめた。
 
 * 2026 年 12 月 15 日に、0.1.0-alpha.12 を出した。Mac、Windows、Linux 用のファイルは、https://github.com/aiseed-dev/officework/releases[GitHub の Releases] にある。
 * ソースは、https://github.com/aiseed-dev/officework[GitHub] で公開している。ライセンスは AGPL である。
@@ -19644,21 +19644,21 @@ aiseed office は、今、試験公開(アルファ版)の段階である。2026
 
 writer(文書)では、縦書き、ルビ、均等割り付けを含む日本語の組版、記入欄、変更履歴、コメント、PDF の出力が出来る。calc(表)では、約 400 の関数と再計算、ピボットテーブル、条件付き書式、グラフ、PDF の出力が出来る。docx と xlsx は、開いて、編集して、保存できる。
 
-今取り組んでいる事は、次の通りである。実際に使われている文書で、Word、Excel との表示の違いを比べている。数は、私たちが比べた結果である。
+今取り組んでいる事は、次の通りである。実際に使われている文書で、Word、Excel との表示の違いを比べて、直している。
 
-* 縦書きの docx 16 個を、Word と比べた。4 個は、ほぼ同じである。8 個は、表示に違いが残っている。4 個は、縦書きの表のセルで表示が崩れていて、直している。
-* セルに縦書きのある役所の xlsx 27 個を、Excel と比べた。どれも文字の間が広すぎるので、直している。
-* 表の編集画面の動きを、Excel に合わせている。違いは約 40 件あり、一覧にした。
+* 縦書きの docx を、Word と比べている。縦書きの表のセルなどで表示が違う所を、直している。
+* セルに縦書きのある役所の xlsx を、Excel と比べている。文字の間が広すぎる所を、直している。
+* 表の編集画面の動きを、Excel に合わせている。違いは一覧にした。
 * セルの配置の「両端揃え」と「均等割り付け」を、Excel に合わせている。
 * プリンターへ直接印刷できる様にしている。今は PDF に保存する。Python のマクロからも印刷できる様にする。
-* openpyxl との互換を、12 個の見本のプログラムで確かめた。足りない所が 6 つあり、直している。
-* コマンドの手引きの英語版(257 頁)を足した。
+* openpyxl との互換を、見本のプログラムで確かめている。足りない所を、直している。
+* コマンドの手引きの英語版を足した。
 
 次の版(alpha.13)では、記号の挿入のダイアログと、コメントの日付を足す。
 
 == 昔は、職員が自分で道具を作っていた
 
-私は、県の職員として、30 年、事務の仕事をしてきた。昔の事務の現場では、普通の職員が、Excel のマクロや Access で、自分の仕事に合う道具を作っていた。台帳の集計、帳票の印刷、決まった形の文書の作成である。プログラムの専門家ではない人が、仕事を楽にするために作っていた。
+1990 年頃から、事務の現場では、普通の職員が、Excel のマクロや Access で、自分の仕事に合う道具を作る様になった。台帳の集計、帳票の印刷、決まった形の文書の作成である。プログラムの専門家ではない人が、仕事を楽にするために作っていた。
 
 == 情報システム部門が「野良」を禁じた
 
@@ -19702,6 +19702,7 @@ aiseed office なら、AI が書いた Python で帳票を作り、印刷でき�
 * link:/blog/no-more-nadella-microsoft/[ブログ 055: もう、ナデラの Microsoft は必要ない ── Office と Microsoft の ID を外す]
 * link:/blog/people-cannot-check-everything/[ブログ 061: AI で人が要らなくなる、はソフトウェアの側から見た話]
 * link:/ai-native-software/documents/[2-07 文書を取り戻す]
+* link:/office/[aiseed office の紹介]
 
 == 参考
 
@@ -19718,7 +19719,7 @@ Office staff once built tools that fit their own work. IT departments called tho
 
 == Where aiseed office stands now
 
-aiseed office is now in public testing (alpha). This section describes it as of December 15, 2026.
+aiseed office is now in public testing (alpha). This section describes it as of December 15, 2026. What it does and how to get it are on the link:/en/office/[aiseed office page].
 
 * On December 15, 2026, we released 0.1.0-alpha.12. The files for Mac, Windows and Linux are on https://github.com/aiseed-dev/officework/releases[GitHub Releases].
 * The source is public on https://github.com/aiseed-dev/officework[GitHub]. The license is AGPL.
@@ -19728,21 +19729,21 @@ What works now is as follows. Source: https://github.com/aiseed-dev/officework/b
 
 In writer (documents), it does Japanese typesetting including vertical writing, ruby and distributed alignment, form fields, track changes, comments, and PDF output. In calc (spreadsheets), it has about 400 functions with recalculation, pivot tables, conditional formatting, charts, and PDF output. docx and xlsx files can be opened, edited and saved.
 
-What we are working on now is as follows. We compare the display with Word and Excel using documents in real use. The numbers are the results of our own comparisons.
+What we are working on now is as follows. We compare the display with Word and Excel using documents in real use, and fix the differences.
 
-* We compared 16 docx files with vertical writing against Word. 4 are nearly the same. 8 still display with differences. 4 break in vertical-writing table cells, and we are fixing them.
-* We compared 27 government xlsx files with vertical text in cells against Excel. In all of them the character spacing is too wide, and we are fixing it.
-* We are making the spreadsheet editing screen behave like Excel. There are about 40 differences, and we have listed them.
+* We are comparing docx files with vertical writing against Word, and fixing where the display differs, such as in vertical-writing table cells.
+* We are comparing government xlsx files with vertical text in cells against Excel, and fixing character spacing that is too wide.
+* We are making the spreadsheet editing screen behave like Excel. We have listed the differences.
 * We are matching the "Justify" and "Distributed" cell alignments to Excel.
 * We are adding printing straight to a printer. Now it saves a PDF. Python macros will also be able to print.
-* We checked compatibility with openpyxl using 12 example programs. There are 6 gaps, and we are fixing them.
-* We added the English version of the command manual (257 pages).
+* We are checking compatibility with openpyxl using example programs, and fixing the gaps.
+* We added the English version of the command manual.
 
 The next version (alpha.13) will add a symbol dialog and dates on comments.
 
 == Office staff once built their own tools
 
-I worked for 30 years in office work as an employee of a Japanese prefecture. In the offices of those days, ordinary staff built tools that fit their work with Excel macros and Access. They totaled ledgers, printed forms, and produced documents of a fixed shape. People who were not programming specialists built them to make their work easier.
+From around 1990, ordinary office staff began to build tools that fit their work with Excel macros and Access. They totaled ledgers, printed forms, and produced documents of a fixed shape. People who were not programming specialists built them to make their work easier.
 
 == IT departments banned "shadow IT"
 
@@ -19786,6 +19787,7 @@ What takes time is the organization's rules. The rule "shadow IT is banned" belo
 * link:/en/blog/no-more-nadella-microsoft/[Blog 055: No More Need for Nadella's Microsoft — Remove Office and Microsoft's ID]
 * link:/en/blog/people-cannot-check-everything/[Blog 061: "AI Means Fewer People" Is a View from Software]
 * link:/en/ai-native-software/documents/[2-07 Take Documents Back]
+* link:/en/office/[About aiseed office]
 
 == References
 

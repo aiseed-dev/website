@@ -2038,6 +2038,8 @@ STATIC_PAGES_FOR_ASSETS = [
     "en/light-farming/index.html",
     "privacy/index.html",
     "en/privacy/index.html",
+    "office/index.html",
+    "en/office/index.html",
 ]
 
 _CSS_REF_RE = re.compile(r'(href="[^"]*style\.css)(?:\?v=[^"]*)?(")')
@@ -2354,6 +2356,8 @@ def build_sitemap():
     urls.append((f"{site_url}/en/light-farming/", latest, "0.7"))
     urls.append((f"{site_url}/privacy/", latest, "0.3"))
     urls.append((f"{site_url}/en/privacy/", latest, "0.2"))
+    urls.append((f"{site_url}/office/", latest, "0.6"))
+    urls.append((f"{site_url}/en/office/", latest, "0.5"))
 
     xml_lines = ['<?xml version="1.0" encoding="UTF-8"?>']
     xml_lines.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')

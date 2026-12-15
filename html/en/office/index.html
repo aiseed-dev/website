@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Apply saved theme immediately to avoid FOUC -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('aiseed-theme');
+          if (t === 'light' || t === 'dark') {
+            document.documentElement.setAttribute('data-theme', t);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9FLQ963JXM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-9FLQ963JXM');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com https://challenges.cloudflare.com 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com https://challenges.cloudflare.com">
+    <meta name="description" content="aiseed office is an open-source Office for Japanese documents and spreadsheets. It is in public testing (alpha) and available from GitHub Releases. Macros live outside documents in .py files, so opening a document never runs code.">
+    <link rel="canonical" href="https://aiseed.dev/en/office/">
+    <link rel="alternate" hreflang="ja" href="https://aiseed.dev/office/">
+    <link rel="alternate" hreflang="en" href="https://aiseed.dev/en/office/">
+    <link rel="alternate" hreflang="x-default" href="https://aiseed.dev/office/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Living in the AI Era">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="ja_JP">
+    <meta property="og:title" content="aiseed office | Living in the AI Era">
+    <meta property="og:description" content="aiseed office is an open-source Office for Japanese documents and spreadsheets. It is in public testing (alpha) and available from GitHub Releases. Macros live outside documents in .py files, so opening a document never runs code.">
+    <meta property="og:url" content="https://aiseed.dev/en/office/">
+    <meta property="og:image" content="https://aiseed.dev/images/IMG_3285.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="aiseed office | Living in the AI Era">
+    <meta name="twitter:description" content="aiseed office is an open-source Office for Japanese documents and spreadsheets. It is in public testing (alpha) and available from GitHub Releases. Macros live outside documents in .py files, so opening a document never runs code.">
+    <meta name="twitter:image" content="https://aiseed.dev/images/IMG_3285.jpg">
+    <title>aiseed office | Living in the AI Era</title>
+    <link rel="stylesheet" href="../../css/style.css?v=36fe4824">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="/en/" class="logo">
+                Living in the AI Era
+                <span>aiseed.dev</span>
+            </a>
+            <nav class="nav">
+                <a href="/en/">Home</a>
+                <div class="nav-group">
+                    <button type="button" class="nav-parent" aria-haspopup="true" aria-expanded="false">Articles<span class="nav-caret" aria-hidden="true">▾</span></button>
+                    <div class="nav-submenu" role="menu">
+                        <a href="/en/insights/" role="menuitem">Structural Analysis</a>
+                        <a href="/en/ai-native-software/" role="menuitem">AI-Native Software Development</a>
+                        <a href="/en/claude-debian/" role="menuitem">Learning Debian with Claude</a>
+                        <a href="/en/debian-server/" role="menuitem">Growing a Debian Server with Claude</a>
+                    </div>
+                </div>
+                <a href="/en/blog/">Blog</a>
+                <a href="/en/natural-farming/">Natural Farming</a>
+                <a href="/en/light-farming/">Light Farming</a>
+                <a href="/gallery/">Field Notes</a>
+                <a href="/office/" class="lang-switch" hreflang="ja" aria-label="日本語版を表示">🌐 日本語</a>
+                <button type="button" class="theme-toggle" aria-label="Switch theme" title="Theme (Light / Dark)">
+                    <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+                    <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+                </button>
+            </nav>
+            <button class="nav-toggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="section">
+        <div class="container-narrow">
+            <div class="section-header">
+                <p class="section-label">aiseed office</p>
+                <h1 class="section-title">aiseed office</h1>
+            </div>
+            <p class="text-center">An open-source Office for Japanese documents and spreadsheets. It is now in public testing (alpha).</p>
+        </div>
+    </section>
+
+    <!-- Body -->
+    <section class="section">
+        <div class="container-narrow">
+            <div class="prose">
+                <h2>What aiseed office is</h2>
+                <p>aiseed office is an app that runs <strong>writer</strong> for documents and <strong>calc</strong> for spreadsheets in one window. It runs on Linux, Mac and Windows.</p>
+                <ul>
+                    <li>The engine is called officework. You can install the engine alone and read and write docx and xlsx from Python.</li>
+                    <li>The source is public on <a href="https://github.com/aiseed-dev/officework" target="_blank" rel="noopener noreferrer">GitHub</a>. The license is AGPL. Anyone can read it, check it and fix it.</li>
+                    <li>aiseed.dev builds it with AI (Claude). It draws on public software such as Euro-Office and LibreOffice.</li>
+                </ul>
+
+                <h2>What works now</h2>
+                <ul>
+                    <li><strong>writer (documents)</strong>: Japanese typesetting including vertical writing, ruby and distributed alignment, form fields, tables of contents, track changes, comments, and PDF output. docx files can be opened, edited and saved. .doc files can be opened.</li>
+                    <li><strong>calc (spreadsheets)</strong>: about 400 functions with recalculation, multiple sheets, pivot tables, conditional formatting, data validation, charts, and PDF output. xlsx and xlsm files can be opened, edited and saved. .xls files can be opened.</li>
+                    <li>Commands that are not finished yet are shown greyed out.</li>
+                </ul>
+                <p>The full list is in the <a href="https://github.com/aiseed-dev/officework/blob/main/docs/en/writer-manual.adoc" target="_blank" rel="noopener noreferrer">writer manual</a> and the <a href="https://github.com/aiseed-dev/officework/blob/main/docs/en/calc-manual.adoc" target="_blank" rel="noopener noreferrer">calc manual</a>. The manuals describe only what works now.</p>
+
+                <h2>Macros stay outside the document</h2>
+                <ul>
+                    <li>Macro code is kept as <code>.py</code> files in a folder. It is not put inside documents or spreadsheets. Opening a file you received does not run any code inside it.</li>
+                    <li>VBA inside .docm or .xlsm files is never run.</li>
+                    <li>On Linux, macros run in a sandbox and reach neither the network nor the home folder. macOS and Windows have no sandbox. Instead, code an AI wrote does not run by itself.</li>
+                    <li>Python runs on your own computer. Data is not sent out for calculation.</li>
+                    <li>Every feature works without a network connection. It does not check for updates or send usage data.</li>
+                    <li>You choose which AI to connect. Anything that speaks an OpenAI-compatible API will do, including a model running on your own machine. The AI sees only the folder and files you have open.</li>
+                </ul>
+
+                <h2>It is in public testing</h2>
+                <ul>
+                    <li>It is now in public testing (alpha). Many things are not fixed yet. Known holes are listed in the <a href="https://github.com/aiseed-dev/officework/blob/main/RELEASE.adoc" target="_blank" rel="noopener noreferrer">release notes</a>.</li>
+                    <li>On Windows, document macros run from inside the app do not work yet.</li>
+                    <li>Please report what is broken in <a href="https://github.com/aiseed-dev/officework/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.</li>
+                </ul>
+                <p>You do not have to wait for every feature. You can ask AI to add or fix only the parts your work needs. This is our view.</p>
+
+                <h2>Get it</h2>
+                <p>For the <strong>app</strong>, pick the file for your computer from <a href="https://github.com/aiseed-dev/officework/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>. The current version is listed there too.</p>
+                <ul>
+                    <li>Linux: <code>.deb</code> or <code>.tar.gz</code>. The screen needs some system libraries (listed under "Get it" in the <a href="https://github.com/aiseed-dev/officework/blob/main/README.adoc" target="_blank" rel="noopener noreferrer">README</a>).</li>
+                    <li>macOS: <code>.dmg</code>.</li>
+                    <li>Windows: <code>setup.exe</code>. No administrator rights are needed. It is not signed yet, so SmartScreen appears.</li>
+                </ul>
+                <p>The <strong>engine</strong> installs from PyPI.</p>
+                <pre><code>pip install officework</code></pre>
+                <p>The <strong>source</strong> is on <a href="https://github.com/aiseed-dev/officework" target="_blank" rel="noopener noreferrer">GitHub</a>. The README also explains how to build it.</p>
+
+                <h2>Read more</h2>
+                <ul>
+                    <li><a href="/en/blog/nora-tools-again-with-ai/">Blog 062: Tools Once Banned as Shadow IT, Built by Ourselves Again with AI</a></li>
+                    <li><a href="/en/blog/vba-cannot-be-fixed/">Blog 054: VBA Cannot Be Fixed</a></li>
+                    <li><a href="/en/ai-native-software/documents/">Series 2-07: Take Documents Back</a></li>
+                    <li><a href="https://github.com/aiseed-dev/officework/blob/main/README.adoc" target="_blank" rel="noopener noreferrer">aiseed office README (GitHub)</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-about">
+                <h3>Living in the AI Era</h3>
+                <p>AI changes how we work, farm, and live. Fossil resources, food, energy, AI, healthcare, pensions — every structure connects.</p>
+            </div>
+            <div class="footer-nav">
+                <h4>Pages</h4>
+                <ul>
+                    <li><a href="/en/">Home</a></li>
+                    <li><a href="/en/insights/">Structural Analysis</a></li>
+                    <li><a href="/en/ai-native-software/">AI-Native Software Development</a></li>
+                    <li><a href="/en/claude-debian/">Learning Debian with Claude</a></li>
+                    <li><a href="/en/debian-server/">Growing a Debian Server with Claude</a></li>
+                    <li><a href="/en/blog/">Blog</a></li>
+                    <li><a href="/en/natural-farming/">Natural Farming</a></li>
+                    <li><a href="/en/light-farming/">Light Farming</a></li>
+                    <li><a href="/en/about/">Our Approach</a></li>
+                    <li><a href="/gallery/">Field Notes</a></li>
+                    <li><a href="/en/privacy/">Privacy</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Related Sites</h4>
+                <ul>
+                    <li><a href="https://aiai.aiseed.dev/">aiai — Learning in the AI Era</a></li>
+                    <li><a href="https://weather.time-j.net/">Personal Weather Statistics for Japan</a></li>
+                </ul>
+                <h4 style="margin-top: 1.5rem;">Community</h4>
+                <ul>
+                    <li><a href="https://www.facebook.com/groups/vegitage" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: -2px; margin-right: 4px;"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>AISeed — Biodiversity, Food, AI and Living</a></li>
+                    <li><a href="https://www.amazingcarbon.com/" target="_blank" rel="noopener noreferrer">Amazing Carbon</a></li>
+                    <li><a href="https://github.com/aiseed-dev/website" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    <li><a href="/office/">日本語版</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copyright">&copy; 2026 aiseed.dev — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">CC BY 4.0</a></p>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js?v=36fe4824"></script>
+</body>
+
+</html>

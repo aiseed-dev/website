@@ -17118,7 +17118,7 @@ AI を使えば、自分で作れる時代になった。ナデラ氏の三つ�
 * link:/blog/vba-cannot-be-fixed/[VBA は直せない] ── 無ければ AI で作る。作るより、守る
 * link:/blog/python-in-excel-eight-years-later/[ExcelにPythonが搭載？ ── それから8年後] ── 2017 年の記事の答え合わせ
 * link:/blog/cyber-war-mythos-and-humans/[サイバー戦争は、もう始まっています] ── Mythos と人間で守る
-* link:/ai-native-software/independence/[2-01 Microsoft と Google から自立する] ── 全体像と対応表
+* link:/ai-native-software/independence/[2-01 Microsoft と Google から自立する] ── 対応表と、作って守る順番
 * link:/ai-native-software/auth/[2-05 門番を立てる] ── PocketBase で認証を一つに
 
 == 参考
@@ -17368,7 +17368,7 @@ The facts were checked against the source pages on November 27, 2026. The code r
 * link:/en/blog/vba-cannot-be-fixed/[VBA Cannot Be Fixed] — if it does not exist, build it with AI; protecting matters more than building
 * link:/en/blog/python-in-excel-eight-years-later/[Python in Excel? — Eight Years Later] — checking the 2017 article against what happened
 * link:/en/blog/cyber-war-mythos-and-humans/[The Cyber War Has Already Begun] — defending with Mythos and people
-* link:/en/ai-native-software/independence/[2-01 Becoming Independent from Microsoft and Google] — the whole map
+* link:/en/ai-native-software/independence/[2-01 Becoming Independent from Microsoft and Google] — the map, and the order to build and protect
 * link:/en/ai-native-software/auth/[2-05 Stand Up the Gate] — one login with PocketBase
 
 == References

@@ -2164,7 +2164,7 @@ ____
 検査も AI がし、人は AI と一緒に作り、守るビルダーになる(1-03・1-04)。発注して
 きた組織が、自分で作り、守る側に回る(1-05)。次は、何をどう立てるかである。
 
-次章から自立編に入る。link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 全体像と対応表]
+次章から自立編に入る。link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 対応表と、作って守る順番]
 で、これから立てる物の全体像と対応表を置く。そこから一章ずつ、機械、土台、処理、
 認証、コード、文書、メール、会議、Web、API、図、電子工作、社内情報、AI、AI に任せる
 範囲を、自分の側に立てていく。
@@ -2176,7 +2176,7 @@ ____
 * link:/ai-native-software/coder-top/[1-01: AI は、最難の数学や物理の問題を解く]
 * link:/ai-native-software/coder-end/[1-03: 設計もコードも検査も、AI がする]
 * link:/ai-native-software/builder/[1-04: ビルダーは、AI と一緒に作り、守る]
-* link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 全体像と対応表]
+* link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 対応表と、作って守る順番]
 * link:/ai-native-software/lockin/[3-05: ロックイン問題]
 * link:/ai-native-software/hiring-builders/[3-06: 各社がビルダーを雇用する時代]
 * link:/blog/fde-and-rebuilding/[ブログ 059: FDE は急増する。でも、自分で作り直せばいい]
@@ -2347,7 +2347,7 @@ who build and protect together with AI (1-03, 1-04). The organization that used 
 commission moves to the side that builds and protects (1-05). Next is what to stand
 up, and how.
 
-The next chapter opens the Independence part. link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Whole Map]
+The next chapter opens the Independence part. link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Map, and the Order to Build and Protect]
 lays out the whole map and the replacement table. From there, one chapter at a time,
 the machines, the data foundation, processing, identity, code, documents, mail,
 meetings, the web, APIs, diagrams, electronics, internal knowledge, AI, and the scope
@@ -2360,7 +2360,7 @@ handed to AI all move to your own side.
 * link:/en/ai-native-software/coder-top/[1-01: AI Solves the Hardest Problems in Mathematics and Physics]
 * link:/en/ai-native-software/coder-end/[1-03: AI Does the Design, the Code, and the Inspection]
 * link:/en/ai-native-software/builder/[1-04: The Builder Builds and Protects, Together with AI]
-* link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Whole Map]
+* link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Map, and the Order to Build and Protect]
 * link:/en/ai-native-software/lockin/[3-05: The Lock-In Problem]
 * link:/en/ai-native-software/hiring-builders/[3-06: Companies Hire Builders]
 * link:/en/blog/fde-and-rebuilding/[Blog 059: FDEs Are Surging. But You Can Rebuild It Yourself]
@@ -2372,103 +2372,100 @@ endif::[]
 slug: independence
 number: 01
 part: 2
-title.ja: Microsoft と Google から自立する ── 全体像と対応表
-title.en: Becoming Independent from Microsoft and Google — The Whole Map
-subtitle.ja: ビジネスの土台を、ベンダーの檻から自分の手元へ
-subtitle.en: Move the foundation of your business out of the vendor's cage and into your own hands
-description.ja: ロックインの正体は、機能の弱さではない。中身が閉じていること、そして鍵(認証)が他人の手元に集中していることだ。Office スイートも業務システム(基幹)も、同じ構造で立っている。閉じたものを開かせること、それが AI の役割だ。独自形式を解き、読めないコードを読み、閉じ込められた業務知識を取り出す。自立編は、AI と一緒にこの閉じた束を一層ずつ開いた OSS に解き、鍵を自分の手元に移す。機械は役割で分けた Debian の四台と予備、処理は Python と Flet、認証は PocketBase、文書は adoc、コードと共有は Forgejo、メールは Postfix と Dovecot、会議とカレンダーは Jitsi と Radicale、Web は自分の機械か Cloudflare Pages、データは PostgreSQL と SQLite と DuckDB、基幹は FastAPI、AI はローカル LLM + RAG。この章はその全体像と対応表であり、続く各章が一本ずつ実際に立てる。
-description.en: The lock-in is not weak features. It is that the layers are closed, and that the key (identity) is concentrated in someone else's hands. The Office suite and the core business systems stand on the same structure. Opening what is closed is AI's role. It unseals proprietary formats, reads unreadable code, and extracts imprisoned business knowledge. The Independence part, working with AI, unties the closed bundle into open OSS and moves the key to your side — the machines are four Debian machines and a spare split by role, logic is Python and Flet, auth is PocketBase, documents are AsciiDoc, code and sharing are Forgejo, mail is Postfix and Dovecot, meetings and calendars are Jitsi and Radicale, the web is your own machine or Cloudflare Pages, data is PostgreSQL, SQLite and DuckDB, core logic is FastAPI, and AI is a local LLM plus RAG. This chapter is the map; the chapters that follow stand each one up.
+title.ja: Microsoft と Google から自立する ── 対応表と、作って守る順番
+title.en: Becoming Independent from Microsoft and Google — The Map, and the Order to Build and Protect
+subtitle.ja: 一社の認証で束ねた道具を、中の見える道具に一つずつ替え、認証を自分の側に移す
+subtitle.en: Replace the tools bundled under one company's sign-in, one at a time, with tools you can see into, and move sign-in to your own side
+description.ja: Microsoft 365 と Google Workspace は、文書、メール、会議、AI を、一社の認証の下に束ねている。問題は、束ねてある事ではなく、中が見えない事と、認証を一社が持つ事である。2026 年 11 月と 12 月に、Microsoft 365 と Azure は長く止まり、使う会社は待つしかなかった。自立編は、この束を一層ずつ、中の見える OSS に替え、認証を自分の側に移す。機械は役割で分けた Debian の四台と予備、処理は Python と Flet、認証は PocketBase、文書は adoc、コードと共有は Forgejo、メールは Postfix と Dovecot、会議とカレンダーは Jitsi と Radicale、Web は自分の機械か Cloudflare Pages、データは PostgreSQL と SQLite と DuckDB、基幹は FastAPI、AI は自前の LLM と RAG。この章は、その対応表と、作って守る順番である。
+description.en: Microsoft 365 and Google Workspace bundle documents, mail, meetings and AI under one company's sign-in. The problem is not the bundling. It is that you cannot see inside, and that one company holds the sign-in. In November and December 2026, Microsoft 365 and Azure were down for long stretches, and the companies using them could only wait. The Independence part replaces this bundle, one layer at a time, with OSS you can see into, and moves sign-in to your own side. The machines are four Debian machines and a spare split by role, logic is Python and Flet, sign-in is PocketBase, documents are AsciiDoc, code and sharing are Forgejo, mail is Postfix and Dovecot, meetings and calendars are Jitsi and Radicale, the web is your own machine or Cloudflare Pages, data is PostgreSQL, SQLite and DuckDB, core logic is FastAPI, and AI is your own LLM plus RAG. This chapter is the map, and the order to build and protect.
 date: 2026.07.01
 label: Independence 1
-title_html.ja: <span class="accent">Microsoft と Google</span> を、<br>自前の道具に解く。
-title_html.en: Dissolve <span class="accent">Microsoft and Google</span><br>into tools you own.
+title_html.ja: <span class="accent">Microsoft と Google</span> を、<br>自分の道具に替える。
+title_html.en: Replace <span class="accent">Microsoft and Google</span><br>with tools you own.
 ---
 ifdef::lang-ja[]
-= Microsoft と Google から自立する ── 全体像と対応表
+= Microsoft と Google から自立する ── 対応表と、作って守る順番
 
-Microsoft 365 と Google Workspace の問題は、中身が閉じていること、そして鍵(認証)が一社の手元に集中していることだ。束は、その二つを全層に広げる増幅器である。
+*Microsoft 365 と Google Workspace は、文書、メール、会議、AI を、一社の認証の下に束ねている。この束を、中の見える道具に一つずつ替え、認証を自分の側に移す。*
 
-導入編で、組み込みのロジックを Python に外部化し、基幹ロジックを書けるようにした。自立編は、その手元の力を会社全体の土台に広げる。認証・文書・共有・メール・会議・Web・データ・AI が一社に束ねられた SaaS スイートを、契約から解いて、自分の側に置き直す。ここからは「コードを書く」ではなく「基盤を立てる」段になる。
+link:/ai-native-software/customer-codev/[1-05] で、発注してきた組織が、自分で作り、守る事を書いた。組織は、まず汎用の土台を OSS で立てる。自立編は、その土台を一層ずつ立てる。この章は地図である。各層が何に替わるか、どの章で立てるか、どの順で替えて守るかを、初めに示す。
 
-やることは一つだ。*閉じた束を、開いた道具に解いて、鍵を自分の手元に移す*。その「開かせる」力が AI である。Office スイートも、業務システムも、同じやり方で開く。この章は地図だ。各層が何にどう対応し、どの章で立てるかを、最初に一望する。
+== 問題は、中が見えない事と、認証を一社が持つ事である
 
-== ロックインの正体は、閉じていることと、他人の鍵だ
+Microsoft 365 では、ログイン(Entra ID)が、文書(Office)、共有(SharePoint)、メール(Exchange)、AI(Copilot)に、同じアカウントで繋がっている。Google Workspace も同じで、Google ID が Gmail、Drive、Meet、Gemini に繋がっている。
 
-Microsoft 365 が便利なのは、ログイン(Entra ID)が文書(Office)に、文書が共有(SharePoint)に、共有がメール(Exchange)に、そして全部に AI(Copilot)が、同じアカウントで一直線に繋がっているからだ。
+束ねる事そのものは、問題ではない。道具は繋がっているから仕事に使える。自立編で立てる道具も、認証を一か所に集め、道具を繋いで使う。問題は、束の中身の二つの性質である。
 
-Google Workspace も同じ構造である。Google ID が Gmail に、Drive に、Meet に、Gemini に一直線に繋がる。名前が違うだけで、束ね方は同じだ。一つのアカウントで、文書も、メールも、会議も、AI も、すべてが一社の中で連結している。
+一つ目は、中が見えない事である。書式は独自の形式で、コードは読めず、データは相手のクラウドにある。中で何が起きているかを確かめられず、全部を持ち出す事も難しい。
 
-ここで正確に切り分ける。束ねること自体は、罪ではない。道具は繋がっているから仕事になるのであり、この自立編が立てるスタックも、認証を一つの門に集め、道具同士を継いで使う。束が危険になるのは、束の中身が次の二つの性質を持つときだ。
+二つ目は、認証を一社が持つ事である。全部の層が、Entra ID か Google ID に繋がっている。価格も、データの扱いの決まりも、アカウントを止めるかどうかも、その会社が決める。
 
-第一に、閉じている。書式は独自形式、コードは読めず、データは向こうのクラウドにある。中で何が起きているかを検証できず、丸ごと持ち出すこともできない。開いた束なら、いつでも解ける。閉じた束は、出口が塞がれている。
+業務システム(基幹)も、同じ形をしている。コードは読めず、仕様は書かれていない。仕組みを知っているのは、作った SIer である。
 
-第二に、鍵が他人の手元にある。全層が Entra ID や Google ID という一つの門にぶら下がる。文書に触るにも、メールを読むにも、まず他人の門を通る。鍵を握る者は、価格も、ポリシーも、アカウントの生殺与奪も握る。
+束ねてあると、次の事が、全部の層に同時に効く。
 
-この構造は、Office スイートだけのものではない。業務システム(基幹)も、同じ立ち方をしている。コードは読めず、仕様は文書化されていない。これが閉である。仕組みの理解と保守は SIer の手元にある。これが他人の鍵だ。会社の情報基盤は、事務と基幹の両側で、閉じたものが他人の鍵にぶら下がってきた。
-
-そして束は、この二つを全層に増幅する。
-
-* 値上げは全層まとめて効く。逃げ場が無い
-* データポリシーの変更は全層まとめて効く
-* 一社の障害は全層まとめて止まる。単一障害点が、全層に一つだけになる
-* 門を閉じられれば、全層から同時に締め出される
-* ベンダー AI(Copilot / Gemini)の判断基準は全層に浸透する
+* 値上げは、全部の層に効く。一つだけ替える事が出来ない
+* データの扱いの決まりの変更も、全部の層に効く
+* 一社が止まると、全部の層が止まる
+* アカウントを止められると、全部の層から締め出される
+* ベンダーの AI(Copilot、Gemini)の判断の基準が、全部の層に入る
 
 ____
-束ねられているから危険なのではない。
-閉じた束が、他人の鍵にぶら下がっている。それがロックインの正体だ。
+問題は、束ねてある事ではない。
+中の見えない束を、一社の認証が握っている事である。
 ____
 
-だから解き方も決まる。各層を開いた道具に分け、鍵を自分の手元に移す。開いていれば検証でき、持ち出せる。鍵が手元にあれば、締め出されない。そして解けた束は、一本ずつ置き換えられて、一本が倒れても他は動く。これは一人 + AI と同じ形で、自立した N は集中した 1 より強い、の会社版である。
+だから、替え方も決まる。層ごとに、中の見える道具に分け、認証を自分の側に移す。中が見えれば、確かめられ、持ち出せる。認証が自分の側にあれば、締め出されない。層が分かれていれば、一つずつ替えられ、一つが止まっても、ほかは動く。
 
-== 閉じたものを開かせる ── それが AI の役割だ
+== 2026 年の 11 月と 12 月に、Microsoft は長く止まった
 
-なぜ、いまになって解けるのか。閉が防壁として機能してきたのは、*開くコストが人間には高すぎた*からだ。独自形式を解析する。読めないコードを読み解く。文書化されていない業務の仕組みを復元する。どれも数年・数億円の仕事だった。だから「動いているものに触るな」が正解であり続けた。
+一社が止まると全部の層が止まる事は、2026 年の秋に二度起きた。
 
-AI は、まさにこのコストを潰す。
+* 2026 年 11 月 12 日に、Microsoft 365 が世界で止まった。Outlook、Teams、Copilot が使えなくなり、70 を超える国に及んだ。戻り始めたのは、24 時間近く経ってからである。Microsoft は、14 日の朝に、全部が戻ったと言った。原因は「ネットワークの容量を増やす作業」の中で入った不具合で、攻撃ではない、と Microsoft は説明した。元: https://www.bbc.co.uk/news/articles/c6rrg51rkz09o[BBC「Microsoft says services fully restored after day-long global outage」(2026 年 11 月 13 日)]
+* 2026 年 12 月 13 日 17 時 20 分から 14 日 4 時 30 分(協定世界時。日本時間では 14 日の 2 時 20 分ごろから 13 時 30 分)まで、Azure のストレージが、複数のリージョンで止まった。それに頼る仮想マシンとデータベースのサービスも止まった。Microsoft は、サーバーを管理するソフトウェア(Host Agent)が止まるか起動しなくなり、その中にメモリ破損の兆しがあった、と書いている。どの変更が原因かは、まだ調べている。元: https://azure.status.microsoft/en-us/status/history/[Azure の状態の履歴(追跡 ID YG6T-SK8)]
 
-* 独自形式を開く。Office / Docs の書式は、読む物は adoc、触る表は格子、刷る紙はテンプレートに分けて扱い(2-07)、埋め込まれたマクロやロジックは AI が Python に外部化する(導入編・2-04)
-* 読めないコードを開く。レガシー基幹のコード・SQL・手順書を、ローカル LLM が読み解いて、Markdown の業務知識に取り出す(2-12・2-16)
-* 閉じ込められた知識を開く。紙・画像・属人知を、OCR と対話で構造化された情報に変える(2-15)
+12 月の件について、Microsoft は「調べ始めた段階では、攻撃が原因という証拠は無かった」と書いている。原因がまだ分からないので、言えるのは「分からない」までである。これは私たちの考えである。
 
-Office スイートも、業務システムも、同じ「閉じた束が他人の鍵にぶら下がる」構造で立っている。AI は、その両方の閉を同じ操作で開く。読む・抽出する・翻訳する。AI が最も得意な操作は、そのまま開錠の操作である。
+どちらも、一社の中の一つの不具合が、その上に載る仕事を全部止めた。使う会社は、中を見る事も、自分で直す事も出来ず、待つしかなかった。中が見えず、一社が束ねている事の、そのままの例である。
+
+== AI で速くなるのは、形式とコードを読む事である
+
+これまで替えられなかったのは、替える手間が大きかったからである。独自の形式を読み解く事、読めないコードを読む事が、どちらも重かった。
+
+AI は、この二つを速くする。
+
+* 独自の形式を読む。Office と Google の文書は、読む物は adoc、触る表は格子、刷る紙はテンプレートに分けて扱う(2-07)。埋め込まれたマクロやロジックは、AI が Python に書き出す(2-04)
+* 読めないコードを読む。古い基幹のコード、SQL、手順書を、AI が読んで、業務の決まりを文字に書き出す(2-12、2-16)
+* 紙と画像を文字にする。OCR で読み取り、分類する(2-15)
+
+速くならない事もある。書かれていない決まりと、なぜそうなっているかは、AI にも確かめられない。中の人に聞いて、書く(link:/ai-native-software/maintenance-shift/[1-02]、link:/blog/code-fast-deciding-slow/[ブログ 058])。
 
 ____
-閉は、開くコストが高いあいだだけ、防壁だった。
-AI がそのコストを潰した。閉じたものは、開かせればいい。
+AI が速くするのは、形式とコードを読む事である。
+書かれていない事は、中の人に聞いて書く。
 ____
 
-鍵も同じだ。これまで鍵を自分の手元に移せなかったのは、門番(認証基盤)を自前で立てて運用する力が、普通の会社に無かったからだ。その運用も、AI が相棒になった(後述「一人 + AI」)。閉を開く力と、鍵を持つ力。二つとも、AI が自分の手に戻した。だから自立編は、いま書ける。
+認証を自分の側に移す事も、同じ理由で出来る様になった。認証の仕組みを立てて動かすには、設定を書き、ログを読む手間が要った。今は AI が設定を書き、ログを読む(2-05)。
 
-== ベンダーは自分からは開かない ── だから、開いた道具を AI で育てる
+== ベンダーは、自分からは開かない ── 開いた道具を、AI と直して使う
 
-もし Microsoft と Google が、スイートを開いた部品に分けて提供してくれたら、会社の IT は一気に簡単になる。書式を開き、鍵を返し、層ごとに差し替え可能にしてくれればいい。SIer が納品物を、読めるコードと文書で開いてくれても同じだ。
+Microsoft と Google が、スイートを中の見える部品に分けてくれれば、会社の IT は簡単になる。SIer が、納めた物を読めるコードと文書で渡してくれても同じである。
 
-だが、それは起きない。閉じていることと、鍵を握っていることが、商売の本体だからだ。開くことは、自らの堀を埋めることと同義になる(ロックインが商品そのものである構造は 3-05 で詳述)。ベンダーの善意を待つ道は、構造的に閉じている。
+しかし、それは起きない。中が見えない事と、認証を握っている事が、売り上げの元だからである(ロックインが商品そのものである事は 3-05 で書く)。
 
-だから、進む道は逆側にある。*開いた道具を、AI の速度で育てる*。AI の役割は「閉じたものを開かせる」だけではない。開いたものを育てるときにこそ、最も速く回る。OSS はコードも仕様も開いているから、あなたの連れてきた AI がそのまま開発者になれる。足りない機能は AI と書き足し、自社の業務に合わない癖は AI と直す。かつて OSS の弱点だった「痒いところは自分で書くしかない」は、AI が相棒になった瞬間、一番速い改善経路に変わった。
+だから、逆の側から進む。OSS は、コードも仕様も公開されているので、AI が読める。足りない機能は AI と足し、自分の業務に合わない所は AI と直す。閉じた道具では、要望を出して、ベンダーの予定を待つしかない。
 
-閉じた道具では、この経路が塞がっている。あなたが AI を連れて行っても、中身に触れない。要望を出して、ベンダーのロードマップを待つだけだ。開いた道具と閉じた道具の差は、AI の登場で縮まったのではない。AI の速度で、これから開き続ける。
+足す時も、一から書かない。汎用の所は、実績のある OSS をそのまま使い、自分の組織に固有の所だけを AI と作る(1-05)。
 
-ベンダーが開くのを待つ必要はない。開いた道具を、AI の速度で育てればいい。
+== AI は、束の中ではなく、外に置く
 
-== AI は、束の中の一機能ではなく、独立したインフラだ
+ベンダーは、AI を束の中に入れている。Copilot も Gemini も、束の一番上に置かれ、束の中のデータを読む。
 
-現実は、むしろ逆方向に動いている。ベンダーは AI を、開く道具としてではなく束を締め直す道具として組み込んでいる。ベンダー AI は束の最上層に座り、閉じた各層を AI ごしに縫い合わせ、解く理由をまた一つ消しにかかる。そして既存の IT 関係者の多くも、同じ方向に流れる。使い慣れた閉じたスタックの上にベンダー AI を載せる提案が、いちばん摩擦が少ないからだ。開く方向は、内側からは出てこない。
+束の中の AI は、束の中の道具とデータしか扱えない。AI を束の中に入れるほど、束から出る理由が減る。だから、AI は束の外に置き、どの道具からも使える様にする。自立編では、自前の AI を、別のサーバーに、最後に立てる(2-16)。
 
-この動きの筋の悪さは、革命の見立てを一つ正すと、はっきり見える。AI はよく産業革命、つまり機械が労働を置き換えた話にたとえられる。だが、AI をどこに置くかを考えるときの正しい先例は、活版印刷と同じ「情報革命」のほうだ。活版印刷は、写本という既存の仕組みに足された便利な機能ではなかった。文字を扱う新しいインフラとして独立に立ち、既存の情報の流れのほうが、その上で組み直された。写本工房の隅に印刷機を据えて「写本が速くなった」と呼んだ者はいない。OS も Office スイートも、情報を置いて動かすインフラだ。そして AI は、情報を読み、変換し、作る別のインフラである。ベンダーの組み込み AI とは、別のインフラを既存インフラの一機能として埋め込むことだ。新しいインフラを、旧いインフラの付属品に格下げしている。独立したインフラは、独立に立てて、どの道具からも使えるようにする。自立編が AI を束の中ではなく外に、それも最後に(2-16)据えるのは、この見立ての帰結だ。
+== 対応表 ── Microsoft と Google を、別々の OSS に替える
 
-見立てには、続きがある。活版印刷にも前段があった。紙が普及し、写本が数世紀かけて文字を蓄えた。印刷機が爆発させたのは、その蓄積だ。同じ関係で、「IT 革命」と呼ばれた数十年は、AI 革命の前段だった(1-01 の「成就」を、AI 革命の側から言い直した読み方だ)。そして前段が遺した最大の資産は、閉じたスイートではなく、OSS という開いたコードと知識の共有財のほうだ。新しいインフラは、この開いた蓄積の上でこそ最も速く回る。だから「開いた道具を AI の速度で育てる」は、迂回路ではなく本流である。そう見れば、IT 業界が AI に与えている扱い、つまり写本工房の隅に印刷機を据えることも説明がつく。前段の担い手が、次の革命を自分の工房の一角に収めようとする、いつもの反応にすぎない。
-
-== 土台に据えてから、差分だけを AI と書く
-
-同じ見立てから、もう一つの無駄遣いも名指しできる。何もないところから、AI にその場その場でコードを書かせて積み上げるやり方だ。ライブコーディングだけでは、世の中の平均的なソフトウェアを、高い計算資源で再発明することにしかならない。*AI の出力は、渡す構造が薄いほど平均に収束する*。
-
-積み上がる使い方は一つだ。実績ある開いた道具を土台に据え、足りない差分だけを AI と書く(1-05 の OSS ファースト)。インフラとして独立に立てた AI は、独立に立てた道具の上でこそ速く回る。この章の対応表が、その土台の一覧になる。
-
-== 対応表 ── Microsoft と Google を、独立した OSS に解く
-
-束を解くと、Microsoft 365 と Google Workspace の各層は、同じ独立した OSS に着地する。左の二列を、同じ右に置き換える。
+Microsoft 365 と Google Workspace の各層は、同じ OSS に替わる。左の二列を、同じ右の列に替える。
 
 |===
 | Microsoft 365 | Google Workspace | 自前(OSS) | 立てる章
@@ -2485,25 +2482,24 @@ ____
 | Excel マクロ / VBA | Apps Script | Python(画面は Flet) | link:/ai-native-software/python/[2-04]
 | Power Apps | (Apps Script) | FastAPI | link:/ai-native-software/fastapi/[2-12]
 | Visio / Designer | Drawings / Slides | Mermaid・Marp・CAD | link:/ai-native-software/design/[2-13]
-| Copilot | Gemini | ローカル LLM + RAG(別のサーバー) | link:/ai-native-software/ai/[2-16]
+| Copilot | Gemini | 自前の LLM + RAG(別のサーバー) | link:/ai-native-software/ai/[2-16]
 |===
 
-表の右端に一つだけ、OSS でない行がある。Web を公開する側(2-11)の Cloudflare Pages
-だ。これは借りる窓で、自分で持つ道具ではない。同じ章で、2-02 の外に向く機械に Caddy を
-立てて自分の側で公開する道も置いてある。*借りる所と自分で持つ所を、分けて決める*
-── それが 2-11 の中身だ。
+右の列に一つだけ、OSS でない物がある。Web を公開する所(2-11)の Cloudflare Pages
+である。これは借りる物で、自分で持つ道具ではない。同じ章に、2-02 の外に向く機械に Caddy を
+立てて、自分の側で公開する道も書いた。*借りる所と、自分で持つ所を、分けて決める。*
 
 表に出てこない章もある。2-14(電子工作から IoT)、2-15(情報の整備)、2-17(AI に
-任せる範囲)の三つで、どれもスイートに対応する層が無い。だが自立編の一部であり、
-解く順番には入る。
+任せる範囲)の三つで、どれもスイートに当たる層が無い。それでも自立編の一部で、
+順番には入る。
 
-一番上の行が、新しく入った層である。機械は役割で分けた Debian の四台と予備で、設定は AI が書き、機械を変えるのは人だ。以降の道具は、それぞれの役割の機械に立てる(自前の LLM は別のサーバー)。文書の層は、道具を一つ立てるのではなく、持ち方を決める。読む物は adoc でフォルダーに、触る表は格子のまま、刷る紙はテンプレートに値を流す。2-07 が受け持つ。
+一番上の行は、新しく入った層である。機械は、役割で分けた Debian の四台と予備で、設定は AI が書き、機械を変えるのは人である。ほかの道具は、それぞれの役割の機械に立てる(自前の LLM は別のサーバー)。文書の層は、道具を一つ立てるのではなく、持ち方を決める。読む物は adoc でフォルダーに、触る表は格子のまま、刷る紙はテンプレートに値を流し込む。2-07 が受け持つ。
 
-右側の道具は、別々の組織が作った、別々の開いた道具だ。中が読めて、形式が開いていて、データはどこへでも持ち出せる。だから、一本の方針変更が他に波及せず、一本を別のものに差し替えても、残りは何も変わらない。開いていて、鍵が自分の手元にある。これが核心で、束が解けているのはその帰結だ。
+右の列の道具は、別々の組織が作った、別々の道具である。中が読めて、形式が公開されていて、データはどこへでも持ち出せる。一つの方針の変更が、ほかに及ばない。一つを別の物に替えても、残りは変わらない。
 
 ```mermaid
 flowchart TB
-  subgraph Bundle["Microsoft / Google ── 閉じた束、鍵は一社の手元"]
+  subgraph Bundle["Microsoft / Google ── 一社の認証で束ねた、中の見えない道具"]
     direction TB
     E1["認証(Entra ID / Google ID)"]
     O1["文書(Office / Docs)"]
@@ -2514,17 +2510,17 @@ flowchart TB
     E1 --- O1 --- S1 --- X1 --- M1 --- C1
   end
 
-  subgraph Unbundled["自前 ── 開いた道具、鍵は自分の手元"]
+  subgraph Unbundled["自前 ── 別々の、中の見える道具。認証は自分の側"]
     direction TB
     E2["PocketBase"]
     O2["adoc + git / 格子 / テンプレート"]
     S2["Forgejo + Zed"]
     X2["Postfix + Dovecot"]
     M2["Jitsi / Radicale"]
-    C2["ローカル LLM + RAG"]
+    C2["自前の LLM + RAG"]
   end
 
-  Bundle ==>|束を解く = 値上げ・障害・方針が層をまたがなくなる| Unbundled
+  Bundle ==>|層ごとに替える。値上げも、障害も、方針も、ほかの層に及ばなくなる| Unbundled
 
   classDef bad fill:#fef3e7,stroke:#c89559,color:#5a3f1a
   classDef good fill:#e8f5e9,stroke:#7a9a6d,color:#3a4d34
@@ -2532,96 +2528,102 @@ flowchart TB
   class E2,O2,S2,X2,M2,C2 good
 ```
 
-この章は地図だ。構築の手順は書かない。各層の入れ方や設定や移行は、それぞれの章にある。ここでは、どの層がどこに対応し、どの順で解けるかだけを押さえる。Microsoft でも Google でも、置き換わる先は同じだ。だから、どちらのスイートに縛られていても、進む道は一本に合流する。そして、各章が固定するのは方式であって、コマンドの網羅ではない。手順の細部は、作業のたびに AI に聞けばよい。Gmail や Google Drive 側の記述が薄く見えるのも同じ理由で、方式が同じなら、細部は AI が埋める。手順書を厚くすることこそ、旧常識である。
+この章は地図で、立てる手順は書かない。入れ方、設定、移し方は、それぞれの章にある。各章が決めるのは方式で、細かい手順は、そのつど AI に聞けばよい。Microsoft でも Google でも、替える先は同じである。
 
-== 変わるのはコストではなく、主導権だ
+== 変わるのは、費用より、誰が決めるかである
 
-自前に解くと、月額の構造が変わる。Microsoft 365 も Google Workspace も人数 × 月額である。公開価格でいうと、Microsoft 365 Business は一人あたり月 1,049 円(Basic)から 3,298 円(Premium)── 2026 年 7 月の改定後、税抜・年払いの月額換算だ。Google Workspace Business Standard は一人あたり月 1,600 円(年払い)で、Gemini は 2025 年 3 月から Business 以上に標準で入っている。Microsoft 側は Copilot が別売りで上に乗る。どれも、人が増えるほど線形に増える。
+自前に替えると、毎月の費用の形が変わる。Microsoft 365 も Google Workspace も、人数 × 月額である。
 
-自前の道具一式は、機械五台の買い切りと、電気代と回線だ(2-02)。人が増えても、ほぼ増えない。
+* Microsoft 365 は、一人あたり月 1,049 円(Business Basic)、2,098 円(Business Standard)、3,298 円(Business Premium)である。税抜で、年払いの月額換算である。Copilot は別売りで、Microsoft 365 Copilot Business は一人あたり月 3,148 円である(同じ条件)。元: https://www.microsoft.com/ja-jp/microsoft-365/business/microsoft-365-plans-and-pricing[Microsoft 365 のプランと価格](2026 年 12 月 15 日に確かめた)
+* Google Workspace Business Standard は、一人あたり月 1,600 円(税別、年間プラン)で、Gmail、ドキュメント、Meet などの Gemini が入っている。元: https://workspace.google.com/intl/ja/pricing.html[Google Workspace の料金](2026 年 12 月 15 日に確かめた)
 
-しかし本質はコストではない。本質は、開いていて、鍵が自分の手元にあることだ。
+どれも、人が増えるほど、同じ割合で増える。自前の道具は、機械の買い切りと、電気代と、回線である(2-02)。人が増えても、ほとんど増えない。
 
-* 入口(認証)の生殺与奪を、他人に握られない
-* 一社が値上げしても、その一層だけ差し替えればいい
-* 一社が障害を起こしても、他の層は動き続ける
-* 一社がデータポリシーを変えても、影響はその層に閉じる
-* AI の判断基準を、会社が選べる
+しかし、大事なのは費用より、誰が決めるかである。中が見えて、認証が自分の側にあれば、次の事を自分で決められる。
 
-束のままでは、この五つがどれも効かない。一層だけ替えたいと思っても、全層まとめて移行するしかなく、それは事実上できない。解けていれば、その一本だけを差し替えて、他は無傷で残る。
+* 認証を、他の会社に止められない
+* 一社が値上げしても、その層だけを替えればよい
+* 一社が止まっても、ほかの層は動き続ける
+* 一社がデータの扱いの決まりを変えても、影響はその層だけである
+* どの AI を使うかを、会社が選べる
 
-== 解く順番は、機械から始まる
+束のままでは、この五つのどれも出来ない。一つの層だけを替えたくても、全部の層をまとめて移すしかない。
 
-一気にやらなくていい。束から外しやすい順に、一本ずつ進める。自立編は、その順番でそのまま章立ててある。
+== 作って守る順番は、機械から始まる
 
-. 機械(2-02)。役割で分けた Debian の四台と予備を据える。小さな会社は、最初はサービスを借りてよい(自前の LLM は別のサーバー)
-. データ基盤(2-03)。PostgreSQL・SQLite・DuckDB。分析も RAG も予約も基幹も、すべてこの上に乗る。だから最初に据える
-. 処理(2-04)。Python と Flet。Excel と Word に埋まったマクロとグラフを外に出し、画面が要るところに被せる
-. 認証(2-05)。PocketBase。全アプリ共通の門番。ここを自分の側に移すと、束の根が切れる
-. 共有と版管理(2-06)。Forgejo + Zed。SharePoint / Drive を畳む
-. 文書(2-07)。読む物は adoc の文字、触る表は格子、刷る紙はテンプレート。Office / Docs 形式は入口と出口で通過させる
-. メール(2-08)。Postfix と Dovecot。通信の中身を手元に置く
-. 会議・カレンダー(2-09)。Jitsi・Radicale。会議と予定の共有を自前で。予約の受付は 2-12 で書く
+一度に全部を替えなくてよい。外しやすい順に、一つずつ進める。自立編の章は、この順番に並べてある。
+
+. 機械(2-02)。役割で分けた Debian の四台と予備を据える。小さな会社は、初めはサービスを借りてよい(自前の LLM は別のサーバー)
+. データの土台(2-03)。PostgreSQL・SQLite・DuckDB。分析も RAG も予約も基幹も、この上に載る。だから初めに据える
+. 処理(2-04)。Python と Flet。Excel と Word に埋まったマクロとグラフを外に出し、画面が要る所に画面を付ける
+. 認証(2-05)。PocketBase。全部のアプリが使う門番である。ここを自分の側に移すと、一社の認証から離れる
+. 共有と版の管理(2-06)。Forgejo + Zed。SharePoint と Drive をやめる
+. 文書(2-07)。読む物は adoc の文字、触る表は格子、刷る紙はテンプレート。Office と Google の形式は、受け取る所と渡す所でだけ使う
+. メール(2-08)。Postfix と Dovecot。やり取りの中身を手元に置く
+. 会議とカレンダー(2-09)。Jitsi・Radicale。会議と予定の共有を自前で。予約の受け付けは 2-12 で書く
 . Web を作る(2-10)。中身は AsciiDoc、外枠は HTML と CSS、繋ぐのは Python
 . Web を公開する(2-11)。自分の外に向く機械(Caddy)か Cloudflare Pages。借りる所と自分で持つ所を分ける
-. 基幹ロジック(2-12)。FastAPI。Power Apps / Apps Script を読めるコードに戻す
+. 基幹のロジック(2-12)。FastAPI。Power Apps と Apps Script を、読めるコードに戻す
 . 図と資料(2-13)。Mermaid・Marp・CAD。図もスライドも筐体も、文字とコードから作る
 . 電子工作から IoT(2-14)。要る現場だけ。基板は Python で考え、受け口は FastAPI、保存は 2-03
-. 情報の整備(2-15)。OCR・分類・属人知の成文化。AI に載せる前に、載せるに値する情報を作る。整備こそ本体、AI は最後の一手
-. AI(2-16)。ローカル LLM + RAG。データを社外に出さず AI を持つ
-. AI に任せる範囲を決める(2-17)。自律で動かさず、決まったことはコードに凍結する
+. 情報の整備(2-15)。OCR、分類、人の頭の中にある事を書く。AI に載せる前に、載せる値打ちのある情報を作る
+. AI(2-16)。自前の LLM + RAG。データを社外に出さずに AI を持つ
+. AI に任せる範囲を決める(2-17)。AI を自律で動かさず、決まった事はコードにする
 
-各ステップは、2-12 の並行稼働で進める。旧(Microsoft / Google)を止めず、横で新を動かし、同じ仕事が回ることを確かめてから、旧を解約する。契約更新の時期に間に合わせる。これも 2-12 どおりだ。一気に乗り換える必要はない。解けた分だけ、束が緩む。
+どの段も、2-12 の並行稼働で進める。古い物(Microsoft と Google)を止めずに、横で新しい物を動かし、同じ仕事が回る事を確かめてから、古い物を解約する。契約の更新の日に間に合わせる。替えた分だけ、一社への依存が減る。
 
-== 立てて動かすのは一人 + AI、守り続けるのは小さな組織
+立てた層は、その日から守る。守り方は次の節に書く。
 
-ここで当然の疑問が出る。これだけ自前で抱えて、誰が面倒を見るのか。立てて動かすのは、一人 + AI だ。守り続けるには、小さな組織が要る(この節の終わり)。「一人 + AI」という新しい仕事の単位が、そのまま会社のインフラ運用に効く。
+== 立てるのは AI と少ない人、守り続けるのは小さな組織
 
-なぜ一人で立てて動かせるのか。理由は三つある。
+これだけの道具を、誰が立てて、誰が守るのか。
 
-* どれも標準的なオープンな道具だ。Debian の apt か公式の単体ファイル一つで入り、systemd で動く。Docker は使わない(理由は 2-02)。AI が設定を書き、DNS と DKIM を整え、ログを読み、不調を切り分ける。運用の相棒が AI である
-* 束が解けているから、障害が連鎖しない。スイートなら一社の不調が全部を巻き込むが、ここでは Forgejo が落ちてもメールは生き、AI が止まっても会議は続く。一個ずつ、独立に直せる
-* 見える・読める・テストできる。設定もログも自分の手元にある。ブラックボックスのベンダー AI と違い、AI と一緒に中を読んで直せる
+立てる事は、AI と少ない人で出来る。理由は三つある。
 
-正直に、重いところも書く。運用負荷が集中するのは二つ、メールと講座(BigBlueButton)だ。メールは配送(DKIM / SPF / 評判)が繊細なので、送信だけ外部リレーに逃がす手もある。講座サーバーは重いので、講座の期間だけ立てて、終わったら畳む。残りは、立てたらほぼ放っておける。そして「残りの運用」、つまりバックアップ・監視・更新・障害を、旧来の運用手順書の常識で書く必要はない。ここでも前提が変わっている。
+* どれも標準の OSS である。Debian の apt か、公式の単体のファイル一つで入り、systemd で動く。Docker は使わない(理由は 2-02)。入れ方は広く書かれているので、AI が設定を書き、DNS と DKIM を整え、ログを読み、不調を切り分けられる
+* 層が分かれているので、不具合が連鎖しない。Forgejo が止まってもメールは動き、AI が止まっても会議は続く。一つずつ直せる
+* 設定もログも手元にあるので、AI と一緒に中を読んで直せる
 
-*守るのは、データと仕様だけだ*。実装と環境は、仕様と OSS から AI がいつでも立て直せる(2-12)。だから複製するのは、再生成できないものだけでいい。データベース・ファイル・メール・リポジトリ・業務ルールの Markdown を、毎日、機械の外へ(2-02)。それだけだ。復旧の試験も、儀式ではない。人が予備の機械に、仕様とバックアップから実際に立て直す。手順は AI に書かせてよいが、手を動かして確かめるのは人だ。鍵の作り直しも、同じように人が実際にやる(2-02)。
+重い所もある。手間が集まるのは、メールと、講座(BigBlueButton)である。メールは、届けるための設定(DKIM、SPF、送り手の評判)が細かいので、送る所だけ外の中継に任せる手もある。講座のサーバーは重いので、講座の期間だけ立てて、終わったら畳む。
 
-監視は、読めるログがあれば足りる。監視基盤を別に立てるのは旧常識だ。ログは全部手元にあり、死活確認と通知は AI が書く数十行で済み、ログの異常は AI に読ませる。セキュリティ更新は自動で当てる(2-02)。版を上げるのは、意図した操作として行う。版を上げるときはリリースノートを AI に読ませ、2-12 の並行稼働の要領で横で確かめてから切り替える。版は勝手に上がるのではなく、上げる。秘密(パスワード・鍵)は環境ファイルに分離して、それを使う機械の外に出さない。これだけは一行の決まりとして最初に書いておく。
+守る事は、立てた後も毎日続く(link:/ai-native-software/builder/[1-04])。
 
-可用性は、冗長化ではなく、再構築の速さで受ける。機械が壊れたら、予備の機械に仕様とバックアップから立て直す。復旧が AI の速度なら、クラスタは要らない。ただし、機械は役割で分ける。一台に集めると、一つの不具合か一つの破られた口が全部に届くからだ(2-02)。
+* 直した版を入れ続ける。セキュリティの更新は自動で当てる(2-02)。版を上げる時は、リリースノートを AI に読ませ、2-12 の並行稼働の様に横で確かめてから切り替える
+* 毎日、検査して直す。自分で書いたコードは、書いた AI とは別の AI に検査させる(link:/blog/mythos-inspection-seed/[ブログ 057])
+* 止めて、立て直せる様にする。作り直せない物 ── データベース、ファイル、メール、リポジトリ、業務の決まりを書いた文書 ── を、毎日、機械の外に写す(2-02)。人が予備の機械に、写しから実際に立て直してみる。鍵の作り直しも、実際にやる(2-02)
+* ログを手元に置く。止まっていないかの確かめと知らせは、AI が書く短いプログラムで足りる。ログの異常は、AI に読ませる
+* パスワードと鍵は、環境のファイルに分け、それを使う機械の外に出さない
+* 機械は役割で分ける。一台に集めると、一つの不具合か、一つの破られた口が、全部に届く(2-02)
 
-ただし、守り続けるには、小さな組織が要る。一人では、休んだときや倒れたときに守りが止まる。攻撃は、そのときを選ばない。人の物を預かるなら、三人は要る。ただし、大きくはしない。人が増えるほど、誰が何を持っているかが見えなくなる。
+守り続けるには、小さな組織が要る。一人では、休んだ時や倒れた時に、守りが止まる。攻撃は、その時を選ばない。人の物を預かるなら、三人は要る。大きくはしない。人が増えるほど、誰が何を持っているかが見えなくなる。ここは、私たちの考えである。
 
 ____
-守るのは、データと仕様だけ。
-箱と実装は、いつでも立て直せる。運用の非機能要件は、AI への依頼文の数行に潰れる。
+立てる事は、AI と速く出来る。
+守る事は、毎日続く。だから、守る人を小さな組織で持つ。
 ____
 
-機械そのもの、つまり役割で分けた Debian の四台と予備を据えるところは、2-02 が受け持つ。その床にあたる OS の入れ方・SSH・守りの基本・データを守るは、link:/debian-server/[「Claudeと一緒に育てるDebian サーバー」]がそのまま仕様になる。ここでも、汎用は参照で済む。
-
-ここで一人 + AI が成り立つ。縦割りの情報システム部門は要らない。業務を分かっている一人が、AI を相棒に、認証からメール、会議、AI、データベースまでを横断して持つ。個人の自立が、会社のインフラのレベルで成立する。これだけのオープンな道具を、一人 + AI が運用する。スイートを一社に預けるのと、手間は変わらない。主導権だけが、自分の側に移る。
+機械そのもの、役割で分けた Debian の四台と予備を据える所は、2-02 が受け持つ。OS の入れ方、SSH、守りの基本、データの守り方は、link:/debian-server/[「Claudeと一緒に育てるDebian サーバー」]をそのまま仕様に使える。
 
 == この土台は、そのまま基幹システムの土台になる
 
-ここまで組んだものは、そのまま基幹システムを書き換える土台になる。2-12「API を作る」で説く並行稼働の書き換えは、実は立つ場所(プラットフォーム)を前提にしていた。その場所が、自立編で全部そろう。
+ここまで立てた物は、そのまま、基幹システムを書き換える土台になる。2-12 の並行稼働の書き換えは、立つ場所を前提にしていた。その場所が、自立編で揃う。
 
-* 新しい基幹システムが動く DB。PostgreSQL + pgvector(2-03)
-* 実行系。FastAPI / Python + Rust 下層(2-12)
-* 版管理と CI。Forgejo(2-06)
-* 認証。PocketBase が、新システムのログインを一手に引き受ける(2-05)
-* 業務ロジックの抽出。レガシーのコード・SQL・手順書を、ローカル LLM + RAG(2-16)で読み解いて Markdown に出す。ソースを一歩も社外に出さずに
+* 新しい基幹システムが動くデータベース。PostgreSQL + pgvector(2-03)
+* 動かす所。FastAPI と Python(2-12)
+* 版の管理と CI。Forgejo(2-06)
+* 認証。PocketBase が、新しいシステムのログインを受け持つ(2-05)
+* 業務の決まりを書き出す。古いコード、SQL、手順書を、自前の LLM + RAG(2-16)で読み、文字に書き出す。ソースは社外に出さない。書かれていない理由は、中の人に聞く
 
-そもそも、これまで基幹システムと Microsoft / Google が共有していたのは、たった二つだけだった。認証(Entra ID / Google ID)と、文書共有(SharePoint / Drive)である。業務システムの世界とオフィスの世界は本来ほとんど別物で、この二つの継ぎ目だけで繋がっていた。
+これまで、基幹システムと Microsoft / Google が共有していたのは、主に二つである。認証(Entra ID / Google ID)と、文書の共有(SharePoint / Drive)である。業務システムとオフィスの道具は、ほとんど別の物で、この二つで繋がっていた。
 
-その二つは、自立編で PocketBase と Forgejo に置き換える。つまり継ぎ目は、もう自分の側にある。新しい基幹システムは、オフィス系と同じ PocketBase で認証し、同じ Forgejo で文書と版を共有する。ベンダーを介さずに、二つの世界が再び一点で出会う。
+この二つは、自立編で PocketBase と Forgejo に替わる。新しい基幹システムは、オフィスの道具と同じ PocketBase で認証し、同じ Forgejo で文書と版を共有する。
 
 ```mermaid
 flowchart TB
   Core["基幹システム<br/>FastAPI + PostgreSQL"]
-  Office["オフィス系<br/>文書 / メール / 会議 / 講座"]
-  Auth["PocketBase<br/>認証 = 旧 Entra ID / Google ID の継ぎ目"]
-  Share["Forgejo<br/>共有・版管理 = 旧 SharePoint / Drive の継ぎ目"]
+  Office["オフィスの道具<br/>文書 / メール / 会議 / 講座"]
+  Auth["PocketBase<br/>認証(前の Entra ID / Google ID)"]
+  Share["Forgejo<br/>共有と版の管理(前の SharePoint / Drive)"]
   Core -->|同じ認証| Auth
   Office -->|同じ認証| Auth
   Core -->|同じ共有| Share
@@ -2631,238 +2633,230 @@ flowchart TB
   class Core,Office,Auth,Share good
 ```
 
-二つの継ぎ目は、同じ重さではない。共有は「置き場所」、認証は「鍵」だ。文書の置き場所は後からいくらでも動かせる。だが認証は、両方の世界のすべてのアプリ・ログイン・権限がぶら下がる一点である。ここを握られている限り、何を自前にしても入口は他人のものだ。
+二つは、同じ重さではない。共有は置き場所で、後から動かせる。認証には、両方の全部のアプリ、ログイン、権限が繋がっている。ここを他の会社が持っている限り、ほかを全部自前にしても、入口は他の会社の物である。
 
-だから、*自立編で本当に効く一手は、認証 → PocketBase(2-05)だ*。識別の継ぎ目を自分の側に移した瞬間、基幹もオフィスも自分の門番に対して認証する。Microsoft も Google も最も深く食い込ませようとするのは、ここである。ID 基盤こそ、束の根だからだ。ここを押さえれば、残りは時間の問題になる。
+だから、*自立編で一番効くのは、認証を PocketBase に移す事である(2-05)。* 認証を自分の側に移せば、基幹もオフィスの道具も、自分の認証を使う。Microsoft も Google も、一番深く入り込ませようとするのは、この ID の仕組みである。
 
-念のため言えば、PocketBase もまた、認証を一点に集める。集中そのものは消せない。全アプリが同じ門を使うから便利なのであり、それは自前でも変わらない。違いは二つだけだ。鍵が自分の手元にあること。そして開いているから、いつでも差し替えられること。冒頭の解剖に戻れば、集中が問題なのではない。閉じた集中が、他人の手元にあることが問題だったのだ。
+PocketBase も、認証を一か所に集める。集める事は、自前でも変わらない。全部のアプリが同じ認証を使うから便利なのである。違いは二つである。認証を自分が持つ事と、中が見えるので、いつでも替えられる事である。
 
-== AI ネイティブの時代には、作り直しが当然になる
+== 作り直す時は、古い物を止めずに、横で動かして移る
 
-最後に、一段引いて見る。Microsoft や Google のスイートを書き換えるのは、特別な決断ではない。AI ネイティブの時代には、作り直しのほうが当然になる。
+Microsoft や Google のスイートを替える事は、作り直す事でもある。
 
-理由は二つが噛み合っている。
+作る事は、AI で速くなった。書き換えの費用は、桁で下がった(2-12)。AI が業務の決まりを読み出し、Python に書き直し、試験を書く。
 
-一つ目。スイートの作りは、構造的に「反 AI ネイティブ」だ。中身を Office / Docs の書式に閉じ込め、データをクラウドに幽閉し、ベンダー AI を検証層なしで業務に直結する。これらは偶然ではない。AI が触れる場所、つまり素のテキスト・開いた形式・手元実行・読めるコードから、中身を遠ざける設計である。AI を同僚にしようとするほど、この壁にぶつかる。
+古い仕組みを調べる事は、速くならない。なぜそうなっているか、誰がどう使っているかは、書かれていない事が多い。中の人に聞いて、書くしかない(link:/blog/code-fast-deciding-slow/[ブログ 058])。
 
-二つ目。書き換えのコストが、桁で下がった(2-12)。AI が業務ロジックを抽出し、Python に翻訳し、テストを書く。かつて年単位でしか考えられなかった書き換えが、現場の一人 + AI で回る規模になった。
+だから、古い物を止めずに、横で新しい物を動かす。同じ入力を両方に入れ、同じ出力が出る事を確かめてから移る(2-12)。違いが出た所が、書かれていなかった決まりである。
 
-古い構造が AI ネイティブと噛み合わず、しかも作り直しが安い。この二つが重なれば、結論は一つだ。残すほうが不自然になる。かつて「動いているものに触るな」が正解だったのは、書き換えが高すぎたからにすぎない。その前提が消えた今、作り直さない理由のほうが、説明を要する。
-
-これは Microsoft や Google への敵意ではない。IT 革命が積み上げたものを、AI 革命が作り直して引き継ぐ。その自然な一巡だ(導入編)。問われているのは「やるか」ではなく「いつ、誰が主導でやるか」。ベンダーに預けたままにするか、自分の側で作り直すか。それだけだ。
-
-== この解き方は、公開リポジトリで確かめられる
-
-この解き方を道具一式にしたのが、公開リポジトリ aiseed-migration-kit(https://github.com/aiseed-dev/aiseed-migration-kit[`aiseed-dev/aiseed-migration-kit`])だ。公開 Web の静的化(取り込み → 分類 → Markdown 化 → 生成 → 配信)と、問い合わせの様式方式(Web フォームを作らず、xlsx 様式とメール受付で機械可読に受ける)を、CLI 一式と設計書で持つ。設計書(DESIGN.md)には本章の対応表が、認証・境界・配置の理由づけごと書いてある。読んでから、自分の組織に当てはめられる。文書側の参考実装は kura(2-07)、業務システム側の実例は seminar-kit(2-12)。章で言葉にした設計は、どれもコードで確かめられる。
+作り直しを外の業者に頼むと、作りながら分かった事は、業者の側に残る。自分で作り直せば、分かった事は組織に残る(link:/blog/fde-and-rebuilding/[ブログ 059])。替えるかどうかより、いつ、誰が替えるかを決める事になる。これは私たちの考えである。
 
 == 確かめ方
 
-この章は、次の四つができていれば済みだ。手を動かすのは紙か画面の上だけで、サーバーはまだ立てない。
+この章は、次の五つが出来ていれば済みである。手を動かすのは紙か画面の上だけで、サーバーはまだ立てない。
 
-. 自分の会社がいま使っている道具を、対応表の左の二列に書き出せている。機械・認証・文書・共有・メール・会議・Web・データ・基幹・AI の各層について、Microsoft 365 側か Google Workspace 側かを埋める
+. 自分の会社が今使っている道具を、対応表の左の二列に書き出せている。機械、認証、文書、共有、メール、会議、Web、データ、基幹、AI の各層について、Microsoft 365 か Google Workspace かを埋める
 . その一行ずつに、右の列(自前の OSS)と、立てる章の番号を書けている。使っていない層は、空のまま残してよい
-. 層ごとの契約更新日を書き出せている。並行稼働は、この日付に間に合わせる
-. 解く順番を、先頭から順に自分の言葉で並べられている。先頭は機械(2-02)で、そこから先は自分の会社の事情で入れ替えてよい
+. 層ごとの契約の更新日を書き出せている。並行稼働は、この日に間に合わせる
+. 替える順番を、先頭から順に、自分の言葉で並べられている。先頭は機械(2-02)で、その先は、自分の会社の事情で入れ替えてよい
+. 層ごとに、誰が守るか(版を上げる、検査する、写しを取って立て直す)を書けている
 
-この章で動かすものは無い。確かめるコマンドも無い。表が一枚できていれば、次の章に進める。
+この章で動かす物は無い。確かめるコマンドも無い。表が一枚出来ていれば、次の章に進める。
 
 == 人が持つ物
 
 *人が渡す値*
 
-* いま契約している SaaS の一覧。Microsoft 365 か Google Workspace か、そのうちどの層を実際に使っているか
-* 層ごとの契約更新日と、一人あたりの月額
-* 解く順番の決定。どの層から手を付けるかは、会社の事情で人が決める
+* 今契約している SaaS の一覧。Microsoft 365 か Google Workspace か、そのうちどの層を実際に使っているか
+* 層ごとの契約の更新日と、一人あたりの月額
+* 替える順番。どの層から手を付けるかは、会社の事情で人が決める
+* 守る人。誰が守り、誰が代わるか
 
 *AI が「やる前に言う」操作*
 
-* 旧スイートの解約。並行稼働で同じ仕事が回ることを確かめる前に、解約してはいけない
-* 旧スイートからのデータの書き出しと、書き出し元の削除。消す側は、写しが手元で開けることを確かめてからにする
+* 古いスイートの解約。並行稼働で同じ仕事が回る事を確かめる前に、解約しない
+* 古いスイートからのデータの書き出しと、書き出した元の削除。消すのは、写しが手元で開ける事を確かめてからにする
 
 == 確かめた版と日付
 
-* この章で版を決める道具は無い。対応表に載るのは製品名だけで、版はそれぞれを立てる章で決める。PocketBase、Forgejo、Zed、Postfix、Dovecot、Jitsi、Radicale、Cloudflare Pages、PostgreSQL、SQLite、DuckDB、Polars、FastAPI、ローカル LLM
-* 手順を書いたのは 2026.07.01
+* この章で版を決める道具は無い。対応表に載るのは製品の名前だけで、版はそれぞれを立てる章で決める。PocketBase、Forgejo、Zed、Postfix、Dovecot、Jitsi、Radicale、Cloudflare Pages、PostgreSQL、SQLite、DuckDB、Polars、FastAPI、自前の LLM
+* 初めに書いたのは 2026.07.01。見直したのは 2026.12.15
+* 価格と、Microsoft 365 と Azure の停止は、2026 年 12 月 15 日に、元の頁で確かめた。12 月の Azure の停止は、Microsoft の報告(72 時間以内に出すと書いている)が出たら、確かめ直す
 * 版が上がっていたら、AI に公式の手順を確かめさせてから進める
 
 == まとめ
 
-ビジネス用の Microsoft 365 と Google Workspace は、閉じた層を一社に束ね、その全部を一つの鍵(認証)にぶら下げた SaaS スイートだ。業務システムも、同じ構造で立ってきた。危険なのは束ねられていることではない。閉じた束が、他人の鍵にぶら下がっていることだ。そして、その閉を開かせることが AI の役割である。自立編は、AI と一緒にこの束を一層ずつ開いた OSS に解き、鍵を自分の手元に移す。二つのスイートが、同じ右側に着地する。
+Microsoft 365 と Google Workspace は、中の見えない層を一社に束ね、その全部を一つの認証に繋いでいる。業務システムも、同じ形で立ってきた。問題は、束ねてある事ではなく、中が見えない事と、認証を一社が持つ事である。2026 年の 11 月と 12 月に Microsoft が長く止まった時、使う会社は待つしかなかった。自立編は、この束を一層ずつ、中の見える OSS に替え、認証を自分の側に移す。二つのスイートは、同じ右の列に替わる。
 
 * 機械:ベンダーのクラウド → 役割で分けた Debian の四台と予備(2-02)
 * 認証:Entra ID / Google ID → PocketBase(2-05)
 * 文書:Office / Docs → adoc、格子、テンプレート(2-07)
-* 共有・版管理:SharePoint+GitHub / Drive → Forgejo + Zed(2-06)
+* 共有と版の管理:SharePoint+GitHub / Drive → Forgejo + Zed(2-06)
 * メール:Exchange / Gmail → Postfix と Dovecot(2-08)
-* 会議・カレンダー:Teams / Meet → Jitsi・Radicale(2-09)。予約の受付は 2-12
+* 会議とカレンダー:Teams / Meet → Jitsi・Radicale(2-09)。予約の受け付けは 2-12
 * Web を作る:Power Pages / Sites → AsciiDoc + HTML・CSS を Python で焼く(2-10)
 * Web を公開する:Power Pages / Sites → 自分の外に向く機械(Caddy)か Cloudflare Pages(2-11)
-* データ基盤:Azure SQL / Cloud SQL → PostgreSQL・SQLite(2-03)
-* データ分析:Power BI / Looker → DuckDB + Polars(2-03)
+* データの土台:Azure SQL / Cloud SQL → PostgreSQL・SQLite(2-03)
+* データの分析:Power BI / Looker → DuckDB + Polars(2-03)
 * 処理:Excel マクロ / VBA → Python(画面は Flet)(2-04)
-* 基幹ロジック:Power Apps → FastAPI(2-12)
+* 基幹のロジック:Power Apps → FastAPI(2-12)
 * 図と資料:Visio / Drawings → Mermaid・Marp・CAD(2-13)
-* AI:Copilot / Gemini → ローカル LLM + RAG、別のサーバーに(2-16)
+* AI:Copilot / Gemini → 自前の LLM + RAG、別のサーバーに(2-16)
 
-一対一で、左を右に置き換える。右の道具は別々の組織が作った別々の開いた道具だから、中が読めて、持ち出せて、一本の方針変更が他に波及しない。これは効率化の話ではない。一人 + AI を、会社の土台の高さで言い直したものだ。*集中した 1 より、自立した N が強い*。
+左を、一つずつ右に替える。右の道具は、別々の組織が作った、中の見える道具なので、読めて、持ち出せて、一つの方針の変更がほかに及ばない。立てた層は、その日から守る。立てる事は AI と少ない人で出来て、守り続けるのは小さな組織である。
 
-閉じた束を、開いた道具に解く。鍵を、自分の手元に。開かせる力(AI)は、もう手元にある。一本ずつ、自分のペースで。解けた分だけ、会社はベンダーの人質ではなくなり、自分たちの判断で動けるようになる。次の章では、その一本目を立てる。機械を役割で分け、重要な仕事は人が確認する。以降のすべては、その機械の上に乗る。
+次の章では、一つ目の層、機械を立てる。機械は役割で分ける。ほかの全部は、その機械の上に載る。
 
 '''
 
 == 関連記事
 
+* link:/ai-native-software/customer-codev/[1-05: 発注してきた組織が、自分で作り、守る]
 * link:/ai-native-software/ai-pc/[2-02: 機械を役割で分ける ── 重要な仕事は人が確認する]
-* link:/ai-native-software/foundation/[2-03: 土台を据える ── SQLite・PostgreSQL・pgvector・DuckDB・Polars]
 * link:/ai-native-software/documents/[2-07: 文書を取り戻す]
 * link:/ai-native-software/fastapi/[2-12: API を作る ── FastAPI で基幹のロジックを出す]
 * link:/insights/enterprise-tax/[構造分析08: 企業ITの税を引く]
 * link:/blog/windows-office-facts/[それでも Windows と Office を使い続けますか?]
 endif::[]
 ifdef::lang-en[]
-= Becoming Independent from Microsoft and Google — The Whole Map
+= Becoming Independent from Microsoft and Google — The Map, and the Order to Build and Protect
 
-The problem with Microsoft 365 and Google Workspace is that the layers are closed, and that the key (identity) is concentrated in one vendor's hands. The bundle is the amplifier that spreads both across every layer.
+*Microsoft 365 and Google Workspace bundle documents, mail, meetings and AI under one company's sign-in. Replace this bundle, one layer at a time, with tools you can see into, and move sign-in to your own side.*
 
-The Introduction part moved embedded logic out into Python and made core logic something you could write yourself. The Independence part widens that hands-on power to the whole company. It unties identity, documents, sharing, mail, meetings, web, data, and AI from a single contract and puts them back on your side. From here on it is not "writing code" but "standing up the foundation."
+link:/en/ai-native-software/customer-codev/[1-05] described the organization that used to commission software now building and protecting it itself. The organization first stands up the generic foundation on OSS. The Independence part stands up that foundation one layer at a time. This chapter is the map. It shows first what each layer turns into, which chapter stands it up, and in what order to replace and protect.
 
-There is one thing to do: *untie the closed bundle into open tools, and move the key into your own hands.* The force that does the opening is AI. It opens the Office suite and the core business systems the same way. This chapter is the map. It lays out, up front, what each layer maps to and which chapter stands it up.
+== The problem is that you cannot see inside, and that one company holds the sign-in
 
-== The lock-in is closedness, and someone else's key
+In Microsoft 365, the login (Entra ID) is connected with the same account to documents (Office), sharing (SharePoint), mail (Exchange) and AI (Copilot). Google Workspace is the same. The Google ID is connected to Gmail, Drive, Meet and Gemini.
 
-Microsoft 365 is convenient because login (Entra ID) connects straight into documents (Office), documents into sharing (SharePoint), sharing into mail (Exchange), and AI (Copilot) into all of them, all on one account, in one straight line.
+Bundling itself is not the problem. Tools are useful for work because they are connected. The tools the Independence part stands up also gather sign-in in one place and connect the tools. The problem is two properties of what is inside the bundle.
 
-Google Workspace has exactly the same shape. A Google ID connects straight into Gmail, into Drive, into Meet, into Gemini. Only the names differ; the binding is identical. One account, with documents, mail, meetings, and AI all chained together inside one vendor.
+The first is that you cannot see inside. The formats are proprietary, the code cannot be read, and the data sits in the vendor's cloud. You cannot check what happens inside, and taking everything out is hard.
 
-Be precise here. Bundling, by itself, is not the sin. Tools do work because they connect, and the stack this Independence part stands up also gathers authentication behind one gate and joins its tools together. A bundle turns dangerous when what is bundled has two properties.
+The second is that one company holds the sign-in. Every layer is connected to Entra ID or the Google ID. That company decides the price, the rules for handling data, and whether to suspend an account.
 
-First, it is closed. The formats are proprietary, the code is unreadable, the data sits in someone else's cloud. You cannot verify what happens inside, and you cannot carry it all out. An open bundle can always be untied. A closed bundle has its exits sealed.
+Core business systems have the same shape. The code cannot be read and the spec is not written down. The SIer that built the system is the one who knows how it works.
 
-Second, the key is in someone else's hands. Every layer hangs from one gate, Entra ID or Google ID. To touch a document or read your mail, you pass through another's door first. Whoever holds the key holds the pricing, the policy, and the life and death of your account.
+Because of the bundling, the following hit every layer at once.
 
-Nor is this structure unique to the Office suite. The core business systems stand the same way. The code is unreadable and the specs undocumented, which is closedness. The understanding and the maintenance sit with the SIer, which is someone else's key. On both sides of the company's information base, office and core, closed things have hung from other people's keys.
-
-And the bundle amplifies both across every layer.
-
-* A price hike hits every layer at once. There is nowhere to escape
-* A data-policy change hits every layer at once
-* One vendor's outage stops every layer at once — one single point of failure for all of them
-* Close the gate, and you are locked out of every layer at the same time
-* The vendor AI's judgment (Copilot / Gemini) seeps into every layer
+* A price rise hits every layer. You cannot replace just one
+* A change in the rules for handling data also hits every layer
+* When the one company stops, every layer stops
+* When your account is suspended, you are shut out of every layer
+* The judgement criteria of the vendor's AI (Copilot, Gemini) enter every layer
 
 ____
-Being bundled is not what makes it dangerous.
-A closed bundle, hanging from someone else's key. That is the lock-in.
+The problem is not that the tools are bundled.
+It is that one company's sign-in holds a bundle you cannot see into.
 ____
 
-So the way out follows. Split each layer into an open tool, and move the key into your own hands. Open means you can verify and carry out. Your own key means you cannot be locked out. And once untied, each layer can be replaced on its own, and if one falls, the others keep running. This is the same shape as one person plus AI, at the scale of the company: autonomous N beats centralized 1.
+So the way to replace it follows. Split each layer into a tool you can see into, and move sign-in to your own side. If you can see inside, you can check and take things out. If sign-in is on your side, you cannot be shut out. If the layers are separate, you can replace them one by one, and when one stops, the others keep running.
 
-== Opening what is closed — that is AI's role
+== In November and December 2026, Microsoft was down for long stretches
 
-Why does it come apart now? Closedness worked as a rampart only because *the cost of opening was too high for humans.* Reverse-engineer a proprietary format. Read code no one can read. Reconstruct undocumented business logic. Each was a multi-year, multi-million job, which is why "don't touch what's working" stayed correct for so long.
+That every layer stops when the one company stops happened twice in autumn 2026.
 
-AI crushes exactly that cost.
+* On November 12, 2026, Microsoft 365 went down worldwide. Outlook, Teams and Copilot became unusable, in more than 70 countries. Recovery began nearly 24 hours later. Microsoft said on the morning of the 14th that everything was restored. Microsoft explained that the cause was a fault introduced during a "network capacity upgrade" and that it was not an attack. Source: https://www.bbc.co.uk/news/articles/c6rrg51rkz09o[BBC, "Microsoft says services fully restored after day-long global outage" (November 13, 2026)]
+* From 17:20 on December 13 to 04:30 on December 14, 2026 (UTC; in Japan, from about 02:20 to 13:30 on the 14th), Azure Storage went down in multiple regions. The virtual machines and database services that depend on it went down too. Microsoft writes that the software that manages the servers (the Host Agent) stopped or failed to start, and that there were signs of memory corruption inside it. Which change caused it is still under investigation. Source: https://azure.status.microsoft/en-us/status/history/[Azure status history (tracking ID YG6T-SK8)]
 
-* It opens proprietary formats. The Office / Docs formats are split into things you read (adoc), tables you work in (a grid), and pages you print (templates) (2-07), and AI externalizes the embedded macros and logic into Python (the Introduction part; 2-04)
-* It opens unreadable code. A local LLM reads the legacy core's code, SQL, and procedure manuals and extracts the business knowledge into Markdown (2-12, 2-16)
-* It opens imprisoned knowledge. Paper, images, and tacit know-how become structured information through OCR and dialogue (2-15)
+About the December incident, Microsoft writes that "during the early stages of our investigation, we found no evidence" that it was caused by an attack. Since the cause is not yet known, what can be said is only "unknown". This is our view.
 
-The Office suite and the core systems stand on the same structure, a closed bundle hanging from someone else's key, and AI opens both with the same operations. Read, extract, translate. What AI does best is, precisely, the work of unlocking.
+In both cases, one fault inside one company stopped all the work that sat on top of it. The companies using it could neither see inside nor fix it themselves, and could only wait. It is a plain example of a bundle you cannot see into, held by one company.
+
+== What AI speeds up is reading formats and code
+
+Until now these tools could not be replaced because replacing them took too much work. Decoding proprietary formats and reading unreadable code were both heavy.
+
+AI speeds up both.
+
+* Reading proprietary formats. Office and Google documents are handled in three kinds: prose to read in AsciiDoc, working tables in a grid, printed pages from templates (2-07). Embedded macros and logic are written out into Python by AI (2-04)
+* Reading unreadable code. AI reads old core code, SQL and runbooks, and writes the business rules out as text (2-12, 2-16)
+* Turning paper and images into text. OCR reads them, and they are classified (2-15)
+
+Some things do not speed up. Rules that are not written down, and why things are the way they are, cannot be confirmed by AI either. You ask the people inside and write it down (link:/en/ai-native-software/maintenance-shift/[1-02], link:/en/blog/code-fast-deciding-slow/[Blog 058]).
 
 ____
-Closedness was a rampart only while opening cost too much.
-AI crushed that cost. What is closed can simply be made to open.
+What AI speeds up is reading formats and code.
+What is not written down, you ask the people inside and write down.
 ____
 
-The same goes for the key. What kept the key out of your hands was that an ordinary company had no way to stand up and operate its own gatekeeper, meaning an identity base. That operation, too, now has AI as a partner (see "one person + AI" below). The power to open what is closed, and the power to hold the key. AI returned both to your own hands. That is why the Independence part can be written now.
+Moving sign-in to your own side became possible for the same reason. Standing up and running a sign-in system took the work of writing settings and reading logs. Now AI writes the settings and reads the logs (2-05).
 
-== Vendors will not open themselves — so grow open tools at AI speed
+== Vendors will not open up by themselves — use open tools and fix them with AI
 
-If Microsoft and Google offered their suites as open components, company IT would become easy overnight. Open the formats, hand back the key, make each layer swappable. The same holds if the SIer delivered its work as readable code and documents.
+If Microsoft and Google split their suites into parts you could see into, company IT would become simple. The same would be true if SIers handed over what they deliver as readable code and documents.
 
-It will not happen. Being closed and holding the key is the business itself. To open up would be to fill in their own moat (the structure in which lock-in is itself the product is covered in detail in 3-05). The road that waits on a vendor's goodwill is structurally closed.
+But that does not happen. That you cannot see inside, and that they hold the sign-in, is where their revenue comes from (chapter 3-05 covers how lock-in is the product itself).
 
-So the road runs the other way: *grow the open tools, at AI speed.* AI's role is not only to open what is closed. It runs fastest when growing what is already open. OSS exposes its code and its specs, so the AI you bring along can simply become a developer on it. A missing feature gets written with AI. A habit that does not fit your business gets fixed with AI. What used to be OSS's weakness, "if it itches, you scratch it yourself," became the fastest path of improvement the moment AI joined as a partner.
+So go from the other side. OSS publishes its code and its spec, so AI can read it. Add missing features with AI, and fix with AI whatever does not fit your work. With closed tools, all you can do is file a request and wait for the vendor's schedule.
 
-With closed tools, that path is walled off. Bring your AI along and it still cannot touch the insides. You file a request and wait on the vendor's roadmap. The gap between open and closed tools did not narrow when AI arrived. It will keep widening, at AI speed.
+When you add, do not write from scratch either. Use proven OSS as it is for the generic parts, and build with AI only the parts specific to your organization (1-05).
 
-You do not need to wait for the vendors to open up. Grow the open tools, at AI speed.
+== Put AI outside the bundle, not inside
 
-== AI is separate infrastructure, not a feature inside the bundle
+Vendors put AI inside the bundle. Copilot and Gemini sit at the top of the bundle and read the data inside it.
 
-Reality is moving in the opposite direction. The vendors are embedding AI not as a tool that opens, but as a tool that re-tightens the bundle. The vendor AI sits on top of the stack, stitches the closed layers together through itself, and removes one more reason to untie. And much of the existing IT profession flows the same way, because proposing vendor AI on top of the familiar closed stack is the path of least friction. The opening move does not come from the inside.
+AI inside the bundle can handle only the tools and data inside the bundle. The more AI is put inside the bundle, the fewer reasons there are to leave it. So put AI outside the bundle, usable from any tool. In the Independence part, your own AI is stood up last, on a separate server (2-16).
 
-How wrong this move is comes into focus once you correct one analogy. AI is usually likened to the industrial revolution, machines replacing labor. But when the question is where AI belongs, the right precedent is an information revolution, the same kind as movable-type printing. The printing press was not a convenient feature added to the scriptorium. It stood alone as a new infrastructure for handling text, and the existing flow of information reorganized itself on top of it. Nobody set a press in the corner of a copying workshop and called it faster manuscripts. The OS and the office suite are infrastructure, the place where information sits and moves. And AI is another, separate infrastructure, the one that reads, transforms, and produces information. Vendor built-in AI embeds one infrastructure inside another as a feature. It demotes the new infrastructure to an accessory of the old. Separate infrastructure stands separately, reachable from every tool. That is why this part of the series stands AI outside the bundle, not inside it, and last (2-16). That placement is a consequence of this reading.
+== The map — replacing Microsoft and Google with separate OSS
 
-The reading has a sequel. Movable-type printing had a preparatory stage of its own. Paper spread, and manuscripts spent centuries accumulating text. What the press detonated was that accumulation. In the same relation, the decades called the "IT revolution" were the preparatory stage of the AI revolution (the "completion" of 1-01, restated from the AI revolution's side). And the preparatory stage's greatest legacy is not the closed suites. It is OSS, the open commons of code and knowledge. The new infrastructure runs fastest on exactly this open accumulation. Which makes "grow the open tools at AI speed" not a detour but the main current. Seen this way, the treatment the IT industry gives AI, a press set in the corner of the scriptorium, also explains itself. The custodians of the preparatory stage are trying to fit the next revolution into a corner of their own workshop, the usual reflex.
-
-== Stand the base first, then write only the difference with AI
-
-The same reading names one more waste: having AI write code on the spot, from nothing, pile upon pile. Live coding alone only reinvents the world's average software at premium compute. *The thinner the structure you hand AI, the more its output converges on the average.*
-
-There is one use that compounds: stand proven open tools as the base, and write only the missing difference with AI (the OSS-first move of 1-05). AI stood up as separate infrastructure runs fastest on tools that were also stood up separately. This chapter's map is the list of that base.
-
-== The map — dissolving Microsoft and Google into independent OSS
-
-Untie the bundle and the layers of Microsoft 365 and Google Workspace land on the same independent OSS. Replace the two left columns with the same right.
+Each layer of Microsoft 365 and Google Workspace turns into the same OSS. Replace the two left columns with the same right column.
 
 |===
-| Microsoft 365 | Google Workspace | Self-hosted (OSS) | Chapter
-| Microsoft's cloud | Google's cloud | Debian machines split by role (four and a spare) | link:/en/ai-native-software/ai-pc/[2-02]
+| Microsoft 365 | Google Workspace | Self-held (OSS) | Chapter
+| Microsoft's cloud | Google's cloud | Debian machines split by role (four plus a spare) | link:/en/ai-native-software/ai-pc/[2-02]
 | Entra ID | Google ID / Cloud Identity | PocketBase | link:/en/ai-native-software/auth/[2-05]
-| Word / Excel / PowerPoint | Docs / Sheets / Slides | adoc + git (read), grid (work), templates (print) | link:/en/ai-native-software/documents/[2-07]
+| Word / Excel / PowerPoint | Docs / Sheets / Slides | AsciiDoc + git (prose to read), a grid (working tables), templates (printed pages) | link:/en/ai-native-software/documents/[2-07]
 | SharePoint + GitHub | Drive | Forgejo + Zed | link:/en/ai-native-software/code/[2-06]
 | Exchange / Outlook | Gmail | Postfix and Dovecot | link:/en/ai-native-software/mail/[2-08]
-| Teams / Bookings | Google Meet / Calendar | Jitsi / Radicale (booking is written in 2-12) | link:/en/ai-native-software/meetings/[2-09]
-| Power Pages (building) | Google Sites (building) | AsciiDoc + HTML/CSS baked by Python | link:/en/ai-native-software/web-build/[2-10]
-| Power Pages (publishing) | Google Sites (publishing) | your own machine with Caddy, or Cloudflare Pages | link:/en/ai-native-software/web/[2-11]
-| Azure SQL | Cloud SQL / BigQuery | PostgreSQL / SQLite | link:/en/ai-native-software/foundation/[2-03]
+| Teams / Bookings | Google Meet / Calendar | Jitsi, Radicale (booking is written in 2-12) | link:/en/ai-native-software/meetings/[2-09]
+| Power Pages (build) | Google Sites (build) | AsciiDoc + HTML and CSS baked by Python | link:/en/ai-native-software/web-build/[2-10]
+| Power Pages (publish) | Google Sites (publish) | Your own outward-facing machine (Caddy) or Cloudflare Pages | link:/en/ai-native-software/web/[2-11]
+| Azure SQL | Cloud SQL / BigQuery | PostgreSQL, SQLite | link:/en/ai-native-software/foundation/[2-03]
 | Power BI / Excel | Looker / Sheets | DuckDB + Polars | link:/en/ai-native-software/foundation/[2-03]
-| Excel macros / VBA | Apps Script | Python (Flet for the screen) | link:/en/ai-native-software/python/[2-04]
+| Excel macros / VBA | Apps Script | Python (screens in Flet) | link:/en/ai-native-software/python/[2-04]
 | Power Apps | (Apps Script) | FastAPI | link:/en/ai-native-software/fastapi/[2-12]
 | Visio / Designer | Drawings / Slides | Mermaid, Marp, CAD | link:/en/ai-native-software/design/[2-13]
-| Copilot | Gemini | local LLM + RAG (on a separate server) | link:/en/ai-native-software/ai/[2-16]
+| Copilot | Gemini | Your own LLM + RAG (on a separate server) | link:/en/ai-native-software/ai/[2-16]
 |===
 
-One row on the right is not OSS: Cloudflare Pages, on the publishing side of the
-web (2-11). That is a borrowed window, not a tool you hold. The same chapter also
-lays out the other route — Caddy on the public-face machine from 2-02, publishing from
-your own side. *Decide separately what to borrow and what to hold* — that is what
-2-11 is about.
+Only one item in the right column is not OSS. It is Cloudflare Pages, in the place where the web is
+published (2-11). It is borrowed, not a tool you hold yourself. The same chapter also describes
+standing up Caddy on 2-02's outward-facing machine and publishing from your own side. *Decide
+separately what you borrow and what you hold yourself.*
 
-Some chapters do not appear in the table at all: 2-14 (electronics to IoT), 2-15
-(preparing the information), and 2-17 (deciding how far AI runs). None of them has
-a matching suite layer, but all three are part of the Independence part, and they
-are in the order below.
+Some chapters do not appear in the table. They are 2-14 (from electronics to IoT), 2-15 (putting
+information in order) and 2-17 (deciding what to leave to AI). None of them has a matching layer in
+the suites. They are still part of the Independence part and are in the order.
 
-The top row is the layer that is new. The machines are four Debian machines and a spare, split by role; the AI writes the configuration, and a person changes the machine. The tools that follow are stood up on the machine for their role (the self-hosted LLM goes on a separate server). With a suite you never had a machine of your own, because everything ran in the vendor's cloud. The document layer is not one tool stood up but a way of holding content: things you read as AsciiDoc in folders, tables you work in staying in a grid, pages you print poured from templates. That is 2-07's job.
+The top row is a new layer. The machines are four Debian machines and a spare split by role. AI writes the settings, and a person changes the machines. The other tools are stood up on the machine for their role (your own LLM goes on a separate server). The document layer does not stand up one tool. It decides how documents are held. Prose to read goes in a folder as AsciiDoc, working tables stay in a grid, and printed pages pour values into templates. Chapter 2-07 covers it.
 
-The tools on the right are separate open tools built by separate organizations. You can read inside them, the formats are open, and the data can be carried anywhere. So one vendor's decision cannot ripple into the others, and swapping any one for something else changes nothing around it. Open, with the key in your own hands. That is the point, and the untied bundle is its consequence.
+The tools in the right column are separate tools made by separate organizations. They can be read inside, their formats are public, and the data can be taken anywhere. A policy change in one does not reach the others. Replace one with something else, and the rest do not change.
 
 ```mermaid
 flowchart TB
-  subgraph Bundle["Microsoft / Google — a closed bundle, key in one vendor's hands"]
+  subgraph Bundle["Microsoft / Google — tools you cannot see into, bundled under one company's sign-in"]
     direction TB
-    E1["auth (Entra ID / Google ID)"]
-    O1["documents (Office / Docs)"]
-    S1["sharing (SharePoint / Drive)"]
-    X1["mail (Exchange / Gmail)"]
-    M1["meetings (Teams / Meet)"]
+    E1["Sign-in (Entra ID / Google ID)"]
+    O1["Documents (Office / Docs)"]
+    S1["Sharing (SharePoint / Drive)"]
+    X1["Mail (Exchange / Gmail)"]
+    M1["Meetings (Teams / Meet)"]
     C1["AI (Copilot / Gemini)"]
     E1 --- O1 --- S1 --- X1 --- M1 --- C1
   end
 
-  subgraph Unbundled["Self-hosted — open tools, key in your hands"]
+  subgraph Unbundled["Self-held — separate tools you can see into; sign-in on your side"]
     direction TB
     E2["PocketBase"]
-    O2["adoc + git / grid / templates"]
+    O2["AsciiDoc + git / grid / templates"]
     S2["Forgejo + Zed"]
     X2["Postfix + Dovecot"]
     M2["Jitsi / Radicale"]
-    C2["local LLM + RAG"]
+    C2["Your own LLM + RAG"]
   end
 
-  Bundle ==>|untie the bundle = hikes, outages, policy stop crossing layers| Unbundled
+  Bundle ==>|Replace layer by layer. Price rises, outages and policy no longer reach the other layers| Unbundled
 
   classDef bad fill:#fef3e7,stroke:#c89559,color:#5a3f1a
   classDef good fill:#e8f5e9,stroke:#7a9a6d,color:#3a4d34
@@ -2870,98 +2864,104 @@ flowchart TB
   class E2,O2,S2,X2,M2,C2 good
 ```
 
-This chapter is the map. It includes no build steps. The installation, config, and migration for each layer live in that layer's own chapter. Here we fix only which layer maps to which, and in what order they untie. Microsoft or Google, the destination is the same, so whichever suite holds you, the road ahead merges into one. And what each chapter fixes is the method, not an exhaustive command list. Ask the AI for the fine steps each time you work. That is also why the Google-side specifics, Gmail and Drive, look thin: when the method is the same, the AI fills in the details. Fattening the manual is itself the old common sense.
+This chapter is the map and does not give the steps to stand things up. Installing, configuring and moving over are in each chapter. What each chapter fixes is the method. For the detailed steps, ask AI each time. Whether you start from Microsoft or Google, the replacements are the same.
 
-== What changes is not the cost but the control
+== What changes is less the cost than who decides
 
-Untie it yourself and the monthly structure changes. Microsoft 365 and Google Workspace both bill per seat per month. At list price, Microsoft 365 Business runs ¥1,049 (Basic) to ¥3,298 (Premium) per seat per month — after the July 2026 revision, excluding tax, annual commitment averaged monthly. Google Workspace Business Standard is ¥1,600 per seat per month on an annual plan, with Gemini included in Business and above since March 2025; on the Microsoft side, Copilot is sold separately on top. All of it grows linearly as you add people.
+Moving to self-held tools changes the shape of the monthly cost. Microsoft 365 and Google Workspace are both headcount × monthly fee.
 
-A full self-hosted set is five machines bought once, plus the electricity and the line (2-02). It barely grows as you add people.
+* Microsoft 365 is 1,049 yen (Business Basic), 2,098 yen (Business Standard) and 3,298 yen (Business Premium) per user per month, excluding tax, as the monthly equivalent of annual payment. Copilot is sold separately: Microsoft 365 Copilot Business is 3,148 yen per user per month (same terms). Source: https://www.microsoft.com/ja-jp/microsoft-365/business/microsoft-365-plans-and-pricing[Microsoft 365 plans and pricing (Japan)] (checked December 15, 2026)
+* Google Workspace Business Standard is 1,600 yen per user per month (excluding tax, annual plan), with Gemini in Gmail, Docs, Meet and more. Source: https://workspace.google.com/intl/ja/pricing.html[Google Workspace pricing (Japan)] (checked December 15, 2026)
 
-But cost is not the point. The point is that it is open, and the key is in your own hands.
+All of them grow in step with headcount. Self-held tools are the purchase of the machines, electricity and the line (2-02). They barely grow as people are added.
 
-* No one else holds life-and-death power over your entrance (auth)
-* One vendor raises prices, and you replace only that one layer
-* One vendor has an outage, and the other layers keep running
-* One vendor changes its data policy, and the effect stays inside that layer
-* The AI's judgment is something the company chooses
+But what matters is less the cost than who decides. If you can see inside and sign-in is on your side, you decide the following yourself.
 
-Inside the bundle none of these five works. You may want to replace a single layer, but the only way is to migrate every layer at once, which is effectively impossible. Untied, you swap that one tool and the rest is untouched.
+* Another company cannot stop your sign-in
+* If one company raises its price, you replace only that layer
+* If one company goes down, the other layers keep running
+* If one company changes its rules for handling data, only that layer is affected
+* The company chooses which AI to use
 
-== The order of untying starts with the machine
+In the bundle, none of these five works. Even if you want to replace only one layer, you can only move every layer together.
 
-You do not have to do it all at once. Go in order of what is easiest to pull out of the bundle, one at a time. The Independence part is structured in exactly that order.
+== The order to build and protect starts with the machines
 
-. The machines (2-02). Set up four Debian machines and a spare, split by role. A small company may borrow services at first (the self-hosted LLM goes on a separate server)
-. Data layer (2-03). PostgreSQL, SQLite, DuckDB. Analysis, RAG, scheduling, and the core systems all sit on this, so it goes first
-. Logic (2-04). Python and Flet. Move the macros and charts buried in Excel and Word outside, and put a screen on where one is needed
-. Auth (2-05). PocketBase. The shared gate for every app. Move this to your side and the root of the bundle is cut
-. Sharing and versioning (2-06). Forgejo + Zed. Folds in SharePoint and Drive
-. Documents (2-07). Things you read as AsciiDoc text, tables you work in in a grid, pages you print from templates. Office and Docs formats pass through at the entrance and the exit
-. Mail (2-08). Postfix and Dovecot. Keep the contents of your communication on your own disk
-. Meetings and calendars (2-09). Jitsi, Radicale. Meetings and shared calendars on your own side; booking is written in 2-12
-. Build the web (2-10). Content in AsciiDoc, the frame in HTML and CSS, Python connecting the two
-. Publish the web (2-11). Your own machine with Caddy, or Cloudflare Pages. Decide separately what to borrow and what to hold
+You do not have to replace everything at once. Go one at a time, in the order that is easiest to take out. The chapters of the Independence part are arranged in this order.
+
+. Machines (2-02). Set up four Debian machines and a spare split by role. A small company may borrow services at first (your own LLM goes on a separate server)
+. The data foundation (2-03). PostgreSQL, SQLite, DuckDB. Analysis, RAG, booking and core systems all sit on top of it. That is why it is set up first
+. Logic (2-04). Python and Flet. Take the macros and charts buried in Excel and Word out, and add screens where screens are needed
+. Sign-in (2-05). PocketBase, the gate every app uses. Moving it to your own side takes you off the one company's sign-in
+. Sharing and version control (2-06). Forgejo + Zed. Stop using SharePoint and Drive
+. Documents (2-07). Prose to read as AsciiDoc text, working tables in a grid, printed pages from templates. Office and Google formats are used only where documents come in and go out
+. Mail (2-08). Postfix and Dovecot. Keep the content of what you exchange on your side
+. Meetings and calendars (2-09). Jitsi, Radicale. Meetings and shared calendars on your own side. Taking bookings is written in 2-12
+. Building the web (2-10). Content in AsciiDoc, the frame in HTML and CSS, joined by Python
+. Publishing the web (2-11). Your own outward-facing machine (Caddy) or Cloudflare Pages. Separate what you borrow from what you hold
 . Core logic (2-12). FastAPI. Turn Power Apps and Apps Script back into readable code
-. Diagrams and documents (2-13). Mermaid, Marp, CAD. Diagrams, slides, and enclosures, all made from text and code
-. Electronics to IoT (2-14). Only where the field needs it. Think in Python on the board, take the values in with FastAPI, store them in 2-03
-. Prepare the information (2-15). OCR, classification, codifying tacit knowledge. Before you put AI on it, build information worth putting it on. Preparation is the main body, AI the last move
-. AI (2-16). Local LLM + RAG. Hold AI without your data leaving the building
-. Decide how far AI runs (2-17). Do not run it autonomously; freeze what is settled into code
+. Diagrams and materials (2-13). Mermaid, Marp, CAD. Diagrams, slides and enclosures, all made from text and code
+. From electronics to IoT (2-14). Only where needed. Think about the board in Python; the receiving end is FastAPI and storage is 2-03
+. Putting information in order (2-15). OCR, classification, writing down what is in people's heads. Before putting information on AI, make information worth putting there
+. AI (2-16). Your own LLM + RAG. Have AI without sending data out of the company
+. Deciding what to leave to AI (2-17). Do not run AI autonomously; turn what has been decided into code
 
-Run each step in parallel, the way 2-12 describes. Do not stop the old suite. Run the new alongside it, confirm the same work flows through, and only then cancel the old. Time it to the renewal date. That, too, follows 2-12. You do not need to switch all at once. Each layer you untie loosens the bundle a little more.
+Each step runs as 2-12's parallel run. Do not stop the old (Microsoft and Google). Run the new alongside it, confirm the same work gets done, and then cancel the old. Time it to the contract renewal date. Each layer replaced reduces the dependence on one company.
 
-== Building and running it takes one person + AI; keeping it safe takes a small organization
+A layer you have stood up is protected from that day. The next section describes how.
 
-The obvious question arises. With this much self-hosted, who maintains it? Building and running it takes one person plus AI. Keeping it safe takes a small organization (the end of this section). That new unit of work — one person plus AI — applies directly to running the company's infrastructure.
+== AI and a few people stand it up; a small organization keeps protecting it
 
-Why can one person build and run it? Three reasons.
+Who stands up all these tools, and who protects them?
 
-* Every piece is a standard open tool. Each installs from Debian's apt or as a single file from its project, and runs under systemd. No Docker (the reasons are in 2-02). The AI writes the configuration, sets up DNS and DKIM, reads the logs, and isolates the fault. Your operations partner is the AI
-* Because the bundle is untied, faults do not cascade. With a suite, one vendor's trouble drags everything down. Here, mail lives even if Forgejo falls, and meetings continue even if the AI stops. You fix them one at a time, independently
-* Visible, readable, testable. Config and logs are in your own hands. Unlike a black-box vendor AI, you can read inside and fix it together with the AI
+Standing them up can be done by AI and a few people. There are three reasons.
 
-The heavy parts deserve honesty too. Operational load concentrates in two places, mail and the course server (BigBlueButton). Mail delivery (DKIM, SPF, reputation) is delicate, so you can offload just the outbound to an external relay. The course server is heavy, so stand it up only for the duration of a course and tear it down after. The rest you can mostly leave alone once it is up. And the rest of operations, meaning backup, monitoring, updates, and failure, need not be written in the idiom of the old operations manual. The premise has changed here too.
+* All of them are standard OSS. They install with Debian's apt or a single official file, and run under systemd. Docker is not used (the reasons are in 2-02). Because how to install them is widely written down, AI can write the settings, set up DNS and DKIM, read the logs and isolate faults
+* Because the layers are separate, faults do not cascade. When Forgejo stops, mail keeps running; when AI stops, meetings go on. You can fix them one at a time
+* The settings and logs are on your side, so you can read inside with AI and fix things
 
-*Protect only the data and the specification.* The implementation and the environment can be rebuilt at any time by AI, from the spec and the OSS (2-12). So replicate only what cannot be regenerated: the databases, the files, the mail, the repositories, and the business rules in Markdown, daily, off the machines (2-02). That is all. Restore testing is not a ritual either. A person actually rebuilds on the spare machine from the spec and the backup. The AI may write the procedure, but the hands that check it are a person's. Regenerating keys, too, is done by a person for real (2-02).
+There are heavy parts. The work gathers in two places: mail, and courses (BigBlueButton). Mail has detailed settings for delivery (DKIM, SPF, sender reputation), so you can also hand just the sending to an outside relay. The course server is heavy, so stand it up only for the duration of a course and fold it away afterwards.
 
-Monitoring needs nothing more than readable logs. Standing up a separate monitoring stack is the old common sense. The logs are all in your hands, liveness checks and notifications are a few dozen lines the AI writes, and log anomalies are something the AI reads. Security updates are applied automatically (2-02). Raising a version is a deliberate act. When you raise a version, have the AI read the release notes and verify alongside, parallel-run style (2-12), before switching. Versions do not get raised on you. You raise them. Secrets, meaning passwords and keys, live in an environment file and never leave the machine that uses them. Write that one line of policy first.
+Protecting goes on every day after things are stood up (link:/en/ai-native-software/builder/[1-04]).
 
-Availability is taken by speed of rebuild, not by redundancy. If a machine dies, rebuild on the spare from the spec and the backup. When recovery runs at AI speed, you do not need a cluster. The machines, though, are split by role. Gather everything on one, and one defect or one breached port reaches all of it (2-02).
+* Keep installing fixed versions. Security updates are applied automatically (2-02). When raising a version, have AI read the release notes, and switch over after checking alongside, like 2-12's parallel run
+* Inspect and fix every day. Code you wrote yourself is inspected by an AI other than the one that wrote it (link:/en/blog/mythos-inspection-seed/[Blog 057])
+* Make it possible to stop and rebuild. Copy what cannot be recreated — databases, files, mail, repositories, documents that set down the business rules — off the machine every day (2-02). A person actually rebuilds from the copies on the spare machine. Recreating the keys is also actually done (2-02)
+* Keep the logs on your side. Checking that things are running, and sending alerts, takes only a short program written by AI. Have AI read the logs for anything unusual
+* Keep passwords and keys in environment files, and do not take them off the machine that uses them
+* Split the machines by role. If everything is on one machine, one fault or one breached opening reaches all of it (2-02)
 
-Keeping it safe, though, takes a small organization. With one person, protection stops when that person rests or falls ill. Attacks do not pick their moment for your convenience. If you hold other people's things, it takes three people. But do not make it large. The more people, the harder it is to see who holds what.
+Keeping on protecting needs a small organization. With one person, protection stops when that person rests or falls ill. Attacks do not choose their timing. If you hold other people's things, you need three people. Do not make it large. The more people there are, the harder it is to see who holds what. This part is our view.
 
 ____
-Protect only the data and the spec.
-The box and the implementation can always be rebuilt. The non-functional requirements collapse into a few lines of instructions to AI.
+Standing things up goes fast with AI.
+Protecting goes on every day. So keep the people who protect in a small organization.
 ____
 
-The machines themselves, meaning four Debian machines and a spare split by role, are 2-02's job. The floor under them, installing the OS, SSH, the basics of defense, and protecting the data, is specified by link:/en/debian-server/[Growing a Debian Server with Claude]. Here too, the generic is handled by reference.
+Setting up the machines themselves — four Debian machines and a spare split by role — is 2-02's job. For installing the OS, SSH, basic protection and protecting data, link:/en/debian-server/[Growing a Debian Server with Claude] can be used as the spec as it is.
 
-This is where one person plus AI holds. You do not need a siloed IT department. One person who understands the business holds, with the AI as partner, everything from auth to mail, meetings, AI, and the database. Individual independence holds at the level of company infrastructure. One person plus AI operates this whole set of open tools. Compared with handing the suite to one vendor, the effort is the same. Only the control moves to your side.
+== This foundation becomes the foundation for core systems as it is
 
-== This foundation is also the foundation of the core systems
+What has been stood up so far becomes, as it is, the foundation for rewriting core business systems. The parallel-run rewrite in 2-12 assumed a place to stand. The Independence part provides that place.
 
-What you have assembled becomes, directly, the foundation for rewriting the core systems. The parallel-run rewrite 2-12 describes actually assumed a place to stand, a platform, and that place is fully in place by the end of the Independence part.
+* The database the new core system runs on. PostgreSQL + pgvector (2-03)
+* What runs it. FastAPI and Python (2-12)
+* Version control and CI. Forgejo (2-06)
+* Sign-in. PocketBase handles the login of the new system (2-05)
+* Writing out the business rules. Your own LLM + RAG (2-16) reads old code, SQL and runbooks and writes them out as text. The source does not leave the company. Reasons that are not written down, you ask the people inside
 
-* The DB the new core runs on. PostgreSQL + pgvector (2-03)
-* The runtime. FastAPI / Python with a Rust layer beneath (2-12)
-* Versioning and CI. Forgejo (2-06)
-* Auth. PocketBase takes on login for the new system, all in one place (2-05)
-* Extracting business logic. Read legacy code, SQL, and procedure manuals with a local LLM + RAG (2-16) and emit Markdown, without the source ever leaving the building
+Until now, what core systems shared with Microsoft and Google was mainly two things: sign-in (Entra ID / Google ID) and document sharing (SharePoint / Drive). Business systems and office tools are mostly separate things, connected through these two.
 
-In fact, all the core systems and Microsoft or Google ever shared were just two things: auth (Entra ID / Google ID) and document sharing (SharePoint / Drive). The world of business systems and the world of the office are mostly separate by nature, joined only at those two seams.
-
-Those two are replaced, in the Independence part, with PocketBase and Forgejo. That means the seams are already on your side. The new core system authenticates with the same PocketBase as the office side and shares documents and versions through the same Forgejo. The two worlds meet again at a single point, with no vendor in between.
+In the Independence part, these two become PocketBase and Forgejo. The new core system signs in with the same PocketBase as the office tools, and shares documents and versions in the same Forgejo.
 
 ```mermaid
 flowchart TB
-  Core["core systems<br/>FastAPI + PostgreSQL"]
-  Office["office side<br/>documents / mail / meetings / courses"]
-  Auth["PocketBase<br/>auth = the old Entra ID / Google ID seam"]
-  Share["Forgejo<br/>sharing, versioning = the old SharePoint / Drive seam"]
-  Core -->|same auth| Auth
-  Office -->|same auth| Auth
+  Core["Core system<br/>FastAPI + PostgreSQL"]
+  Office["Office tools<br/>documents / mail / meetings / courses"]
+  Auth["PocketBase<br/>sign-in (formerly Entra ID / Google ID)"]
+  Share["Forgejo<br/>sharing and version control (formerly SharePoint / Drive)"]
+  Core -->|same sign-in| Auth
+  Office -->|same sign-in| Auth
   Core -->|same sharing| Share
   Office -->|same sharing| Share
 
@@ -2969,89 +2969,86 @@ flowchart TB
   class Core,Office,Auth,Share good
 ```
 
-The two seams are not the same weight. Sharing is a place to put things; auth is the key. A place to put documents can be moved later, any number of times. But auth is the single point from which every app, login, and permission in both worlds hangs. As long as that is held by someone else, no matter what you self-host, the entrance belongs to another.
+The two do not weigh the same. Sharing is a place to put things, and can be moved later. Every app, login and permission on both sides is connected to sign-in. As long as another company holds it, the entrance belongs to that company even if everything else is self-held.
 
-So *the move that really tells in the Independence part is auth to PocketBase (2-05).* The moment you move the seam of identity to your side, both the core and the office authenticate against your own gate. It is exactly here that Microsoft and Google try to dig in deepest, because identity is the root of the bundle. Hold this, and the rest is a matter of time.
+So *the most effective step in the Independence part is moving sign-in to PocketBase (2-05).* Once sign-in is on your side, both the core systems and the office tools use your own sign-in. This ID system is exactly where Microsoft and Google both try to reach in deepest.
 
-To be clear, PocketBase also concentrates authentication at a single point. The concentration itself cannot be removed. Everything is convenient because every app uses the same gate, and that holds for the self-hosted stack too. The difference is two things only. The key is in your own hands. And because it is open, it can be replaced at any time. Back to the anatomy at the top: concentration was never the problem. Closed concentration, in someone else's hands, was.
+PocketBase also gathers sign-in in one place. Gathering it does not change when it is self-held. It is useful because every app uses the same sign-in. There are two differences: you hold the sign-in yourself, and because you can see inside, you can replace it at any time.
 
-== In the AI-native era, rebuilding becomes the default
+== When rebuilding, run the new beside the old without stopping it, then move
 
-Finally, step back one notch. Rewriting the Microsoft or Google suite is not a special decision. In the AI-native era, rebuilding becomes the default.
+Replacing Microsoft's or Google's suite is also rebuilding.
 
-Two reasons interlock.
+Building got faster with AI. The cost of rewriting dropped by an order of magnitude (2-12). AI reads out the business rules, rewrites them in Python and writes the tests.
 
-First, the suites are structurally anti-AI-native. They lock content into Office and Docs formats, imprison data in the cloud, and wire the vendor AI directly into work with no verification layer. None of this is accidental. It is a design that keeps content away from where AI can reach it: plain text, open formats, local execution, readable code. The more you try to make AI a colleague, the harder you hit this wall.
+Finding out how the old system works does not get faster. Why things are the way they are, and who uses them how, is often not written down. The only way is to ask the people inside and write it down (link:/en/blog/code-fast-deciding-slow/[Blog 058]).
 
-Second, the cost of rewriting has fallen by an order of magnitude (2-12). The AI extracts the business logic, translates it to Python, and writes the tests. A rewrite that could once only be thought about in years becomes something one person on the ground plus AI can turn.
+So do not stop the old. Run the new alongside it. Put the same input into both, and move over after confirming the same output comes out (2-12). Where the outputs differ is where a rule was not written down.
 
-The old structure does not fit AI-native, and rebuilding is cheap. When those two overlap, the conclusion is one. Keeping it becomes the unnatural choice. "Don't touch what's working" was once correct only because rewriting was too expensive. Now that the premise is gone, it is the reason not to rebuild that needs explaining.
-
-This is not hostility toward Microsoft or Google. It is the natural turn in which the AI revolution rebuilds and inherits what the IT revolution stacked up (the Introduction part). The question is not whether, but when and led by whom. Leave it with the vendor, or rebuild it on your own side. That is all.
-
-== This way of untying can be checked in a public repository
-
-This way of untying the bundle exists as a toolkit: the public repo aiseed-migration-kit (https://github.com/aiseed-dev/aiseed-migration-kit[`aiseed-dev/aiseed-migration-kit`]). It carries the static-site migration pipeline (ingest, classify, Markdown, build, publish) and the form-sheet method for inquiries, where instead of a web form you accept an xlsx sheet by mail and read it as machine-readable data, as a CLI plus a design document. The DESIGN.md holds this chapter's mapping table with its reasoning, covering identity, boundaries, and placement, so you can read it first and then fit it to your own organization. The document-side reference is kura (2-07); the business-system-side examples are seminar-kit and mfg-kit (2-12). Every design put into words in these chapters can be checked in code.
+If you ask an outside vendor to rebuild, what was learned while building stays with the vendor. If you rebuild yourself, what was learned stays in your organization (link:/en/blog/fde-and-rebuilding/[Blog 059]). The question becomes less whether to replace than when, and who replaces. This is our view.
 
 == How to check you are done
 
-This chapter is done when the following four are true. The work happens on paper or on screen. No server is stood up yet.
+This chapter is done when the following five are in place. The work is on paper or on screen only; no server is stood up yet.
 
-. You have written the tools your company uses today into the two left columns of the mapping table, covering machine, auth, documents, sharing, mail, meetings, web, data, core logic, and AI, on whichever side applies, Microsoft 365 or Google Workspace
-. Each of those rows carries the right-hand column (the self-hosted OSS) and the number of the chapter that stands it up. Layers you do not use can stay blank
-. You have written down the contract renewal date for each layer. Parallel running has to finish by that date
-. You can list the order of untying, in sequence, in your own words. The first is the machine (2-02); after that you may reorder to suit your own company
+. You have written the tools your company uses now into the two left columns of the map. For each layer — machines, sign-in, documents, sharing, mail, meetings, web, data, core, AI — fill in whether it is Microsoft 365 or Google Workspace
+. For each row, you have written the right column (the self-held OSS) and the chapter number that stands it up. Layers you do not use may stay empty
+. You have written down the contract renewal date for each layer. The parallel run is timed to these dates
+. You can list the order of replacement from the top, in your own words. The first is the machines (2-02); after that, you may reorder to suit your company
+. For each layer, you have written who protects it (raising versions, inspecting, copying and rebuilding)
 
-Nothing runs in this chapter, and there is no command to check. One completed table is enough to move on.
+Nothing runs in this chapter. There is no command to check. Once you have one table, you can move to the next chapter.
 
 == What the human holds
 
-*Values the human supplies*
+*Values the human hands over*
 
-* The list of SaaS contracts in force: Microsoft 365 or Google Workspace, and which of its layers you actually use
-* The renewal date and the per-seat monthly price for each layer
-* The decision on the order of untying. Which layer you start with is a human call, made on the company's circumstances
+* The list of SaaS you have under contract now. Microsoft 365 or Google Workspace, and which of its layers you actually use
+* The contract renewal date for each layer, and the monthly fee per user
+* The order of replacement. Which layer to start with is decided by a person, from the company's circumstances
+* Who protects. Who protects, and who stands in
 
-*Actions the AI states before performing*
+*Operations the AI announces before doing*
 
-* Cancelling the old suite. Nothing is cancelled before parallel running has shown the same work flowing through the new side
-* Exporting data out of the old suite, and deleting it at the source. Delete only after confirming the copy opens on your own side
+* Cancelling the old suite. Do not cancel before confirming, in the parallel run, that the same work gets done
+* Exporting data from the old suite, and deleting the source of the export. Delete only after confirming the copy opens on your side
 
 == Versions checked, and when
 
-* No tool version is fixed in this chapter. The table carries product names only, and the versions are fixed in the chapters that stand each one up: PocketBase, Forgejo, Zed, Postfix, Dovecot, Jitsi, Radicale, Cloudflare Pages, PostgreSQL, SQLite, DuckDB, Polars, FastAPI, and a local LLM
-* These steps were written on 2026.07.01
-* If a version has moved on, have the AI check the official procedure before proceeding
+* No tool in this chapter has its version fixed here. The map lists only product names; versions are fixed in the chapter that stands each one up. PocketBase, Forgejo, Zed, Postfix, Dovecot, Jitsi, Radicale, Cloudflare Pages, PostgreSQL, SQLite, DuckDB, Polars, FastAPI, your own LLM
+* First written 2026.07.01. Revised 2026.12.15
+* The prices, and the Microsoft 365 and Azure outages, were checked against the original pages on December 15, 2026. For the December Azure outage, check again when Microsoft's report comes out (Microsoft writes that it will publish one within 72 hours)
+* If a version has moved, have the AI confirm the official procedure first
 
 == Summary
 
-Business Microsoft 365 and Google Workspace are SaaS suites that bundle closed layers into one vendor and hang all of them from a single key, identity. The core business systems have stood the same way. The danger was never the bundling. It was a closed bundle hanging from someone else's key. And opening what is closed is AI's role. The Independence part, working with AI, unties that bundle, layer by layer, into open OSS and moves the key to your side, and the two suites land on the same right-hand side.
+Microsoft 365 and Google Workspace bundle layers you cannot see into under one company, and connect all of them to one sign-in. Business systems have stood in the same shape. The problem is not the bundling. It is that you cannot see inside, and that one company holds the sign-in. When Microsoft was down for long stretches in November and December 2026, the companies using it could only wait. The Independence part replaces this bundle, one layer at a time, with OSS you can see into, and moves sign-in to your own side. Both suites turn into the same right column.
 
-* Machines: the vendor's cloud to four Debian machines and a spare, split by role (2-02)
-* Auth: Entra ID / Google ID to PocketBase (2-05)
-* Documents: Office / Docs to adoc, a grid, and templates (2-07)
-* Sharing and versioning: SharePoint + GitHub / Drive to Forgejo + Zed (2-06)
-* Mail: Exchange / Gmail to Postfix and Dovecot (2-08)
-* Meetings and calendars: Teams / Meet to Jitsi and Radicale (2-09); booking in 2-12
-* Building the web: Power Pages / Sites to AsciiDoc + HTML/CSS baked by Python (2-10)
-* Publishing the web: Power Pages / Sites to your own public-face machine with Caddy, or Cloudflare Pages (2-11)
-* Data layer: Azure SQL / Cloud SQL to PostgreSQL and SQLite (2-03)
-* Data analysis: Power BI / Looker to DuckDB + Polars (2-03)
-* Logic: Excel macros / VBA to Python, with Flet for the screen (2-04)
-* Core logic: Power Apps to FastAPI (2-12)
-* Diagrams and documents: Visio / Drawings to Mermaid, Marp, CAD (2-13)
-* AI: Copilot / Gemini to a local LLM + RAG, on a separate server (2-16)
+* Machines: the vendor's cloud → Debian machines split by role, four plus a spare (2-02)
+* Sign-in: Entra ID / Google ID → PocketBase (2-05)
+* Documents: Office / Docs → AsciiDoc, a grid, templates (2-07)
+* Sharing and version control: SharePoint+GitHub / Drive → Forgejo + Zed (2-06)
+* Mail: Exchange / Gmail → Postfix and Dovecot (2-08)
+* Meetings and calendars: Teams / Meet → Jitsi, Radicale (2-09). Taking bookings is in 2-12
+* Building the web: Power Pages / Sites → AsciiDoc + HTML and CSS baked by Python (2-10)
+* Publishing the web: Power Pages / Sites → your own outward-facing machine (Caddy) or Cloudflare Pages (2-11)
+* The data foundation: Azure SQL / Cloud SQL → PostgreSQL, SQLite (2-03)
+* Data analysis: Power BI / Looker → DuckDB + Polars (2-03)
+* Logic: Excel macros / VBA → Python (screens in Flet) (2-04)
+* Core logic: Power Apps → FastAPI (2-12)
+* Diagrams and materials: Visio / Drawings → Mermaid, Marp, CAD (2-13)
+* AI: Copilot / Gemini → your own LLM + RAG, on a separate server (2-16)
 
-One to one, replace the left with the right. The tools on the right are separate open tools built by separate organizations, readable inside and portable out, so one vendor's decision cannot ripple into the others. This is not about efficiency. It restates one person plus AI at the height of the company's foundation. *Autonomous N beats centralized 1.*
+Replace the left with the right, one at a time. The tools on the right are separate tools made by separate organizations that you can see into, so they can be read and taken out, and a policy change in one does not reach the others. A layer you have stood up is protected from that day. Standing things up can be done by AI and a few people; a small organization keeps protecting them.
 
-Untie the closed bundle into open tools. Move the key into your own hands. The force that opens, AI, is already at hand. One at a time, at your own pace. With each layer untied, the company is that much less a vendor's hostage and that much more able to move on its own judgment. The next chapter stands up the first one. Split the machines by role, and have a person check important work. Everything after that sits on those machines.
+The next chapter stands up the first layer, the machines. The machines are split by role. Everything else sits on top of them.
 
 '''
 
 == Related articles
 
+* link:/en/ai-native-software/customer-codev/[1-05: The Organization That Used to Commission Now Builds and Protects]
 * link:/en/ai-native-software/ai-pc/[2-02: Split the Machines by Role — Important Work Is Checked by a Person]
-* link:/en/ai-native-software/foundation/[2-03: Lay the Foundation — SQLite, PostgreSQL, pgvector, DuckDB, Polars]
 * link:/en/ai-native-software/documents/[2-07: Take Documents Back]
 * link:/en/ai-native-software/fastapi/[2-12: Build an API — Expose Core Logic with FastAPI]
 * link:/en/insights/enterprise-tax/[Structural Analysis 08: Subtracting the Enterprise IT Tax]
@@ -3078,7 +3075,7 @@ ifdef::lang-ja[]
 
 *自立編で立てるものは、全部どこかで動く。その置き場を、最初に決める*。
 
-2-01 で、Microsoft と Google に束ねられた層を、開いた道具に解く地図を引いた。
+2-01 で、Microsoft と Google に束ねられた層を、中の見える道具に替える地図を引いた。
 この章は、その道具を載せる機械の話だ。決めることは二つ。機械は役割で分ける。
 重要な仕事は人が確認する。
 
@@ -3203,8 +3200,7 @@ OS に付いている守り(Debian の自動のセキュリティ更新、Window
 == 小さな会社は、借りるところから
 
 小さな会社は、最初はサービスを借りてよい。四台を一度に揃えなくていい。
-借りる物は借りると書き、自分の機械に移す順番を決めておく。順番は 2-01 の解く
-順番に合わせる。
+借りる物は借りると書き、自分の機械に移す順番を決めておく。順番は 2-01 の順番に合わせる。
 
 == Debian の上に、apt と systemd で立てる
 
@@ -3291,7 +3287,7 @@ AI は、この八つを「やる前に言う」。AI が一行ずつ意味を�
 人が持つ。
 
 * *鍵と認証* ── ドメインの登録と、契約・支払いの管理は、どの機械にも置かない。秘密は、それを使う機械にだけ置く。作業機に置くのは、AI のサービスの鍵と、コードを送る鍵だけだ
-* *データの写し* ── データベース・ファイル・メール・リポジトリを、毎日、機械の外へ写す。写しは外の側から取りに来させて、どの機械の root からも消せないようにする。取りに行く鍵は、向こうの機械で読むだけに縛る(`rrsync -ro`)(2-01 の「守るのは、データと仕様だけ」)
+* *データの写し* ── データベース・ファイル・メール・リポジトリを、毎日、機械の外へ写す。写しは外の側から取りに来させて、どの機械の root からも消せないようにする。取りに行く鍵は、向こうの機械で読むだけに縛る(`rrsync -ro`)(2-01 の「止めて、立て直せる様にする」)
 * *鍵と秘密の一覧* ── どの秘密が、どの機械にあり、いつまで使い、どう作り直すかを一覧にする。値は書かない
 * *誰が何をしたかの記録* ── 人も AI も外の人も、やったことを記録に残す。追記だけにして、書き換えたら分かる形にする
 * *立て直しと鍵の作り直し* ── 予備の機械に一台を立て直すことと、DKIM の秘密鍵・署名の秘密・ssh の鍵・API の鍵を作り直すことを、年に何度か人が実際にやって確かめる
@@ -3445,7 +3441,7 @@ sudo ss -tlnp                   # 4 ── 待ち受けている口を見る
 
 == 関連記事
 
-* link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 全体像と対応表]
+* link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 対応表と、作って守る順番]
 * link:/ai-native-software/foundation/[2-03: 土台を据える ── SQLite・PostgreSQL・pgvector・DuckDB・Polars]
 * link:/ai-native-software/lockin/[3-05: ロックイン問題]
 * link:/claude-debian/[Claudeと一緒に学ぶDebian ── Debian への移行を、対話しながら]
@@ -3455,8 +3451,8 @@ ifdef::lang-en[]
 
 *Everything the Independence part stands up runs somewhere. Decide where, first.*
 
-2-01 drew the map for untying the layers that Microsoft and Google bundle into open
-tools. This chapter is about the machines those tools sit on. Two decisions. Split
+2-01 drew the map for replacing the layers that Microsoft and Google bundle with
+tools you can see into. This chapter is about the machines those tools sit on. Two decisions. Split
 the machines by role. Important work is checked by a person.
 
 == An entry point for each scale — for an individual, start with three machines
@@ -3590,7 +3586,7 @@ Records on the data machine can only be added to from the entrance. The API offe
 
 A small company may borrow services at first. There is no need to have all four
 machines at once. Say plainly what is borrowed, and decide the order in which it moves
-onto your own machines. Follow the order of untying in 2-01.
+onto your own machines. Follow the order in 2-01.
 
 == Build on Debian, with apt and systemd
 
@@ -3685,7 +3681,7 @@ it is rebuilt on the spare from that folder and the copies of the data. The huma
 only what a reinstall cannot restore.
 
 * *Keys and accounts* — domain registration and the management of contracts and payment live on no machine. Each secret lives only on the machine that uses it. The workstation holds only the AI service's key and the key for pushing code
-* *Copies of the data* — databases, files, mail, and repositories are copied off the machines every day. The copy is pulled from outside, so root on no machine can delete it. The key used to pull is restricted to read-only on the other machine (`rrsync -ro`) (2-01: "protect only the data and the spec")
+* *Copies of the data* — databases, files, mail, and repositories are copied off the machines every day. The copy is pulled from outside, so root on no machine can delete it. The key used to pull is restricted to read-only on the other machine (`rrsync -ro`) (2-01: "make it possible to stop and rebuild")
 * *The list of keys and secrets* — which secret sits on which machine, until when it is used, and how it is regenerated. The values are not written down
 * *The record of who did what* — people, the AI, and outsiders alike leave what they did in a record. Append only, so that any rewrite shows
 * *Rebuilding and regenerating keys* — a few times a year, a person actually rebuilds a machine on the spare, and regenerates the DKIM private key, the signing secret, the ssh keys, and the API keys, to confirm it all works
@@ -3847,7 +3843,7 @@ authentication-and-data machine.
 
 == Related articles
 
-* link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Whole Map]
+* link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Map, and the Order to Build and Protect]
 * link:/en/ai-native-software/foundation/[2-03: Lay the Foundation — SQLite, PostgreSQL, pgvector, DuckDB, Polars]
 * link:/en/ai-native-software/lockin/[3-05: The Lock-In Problem]
 * link:/en/claude-debian/[Learning Debian with Claude — migrating to Debian, in dialogue]
@@ -3874,7 +3870,7 @@ ifdef::lang-ja[]
 *自立編で最初に据えるのは、すべてが乗るデータ基盤である*。分析も、AI の RAG も、
 講座の予約も、基幹システムも、データはこの上に乗る。
 
-link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 全体像と対応表]
+link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 対応表と、作って守る順番]
 で地図を引いた。この編では、その地図にある OSS を一つずつ実際に立てていく。立てる先は、
 link:/ai-native-software/ai-pc/[2-02: 機械を役割で分ける]の認証とデータの機械だ。
 
@@ -4082,7 +4078,7 @@ uv run python -c "import duckdb, polars; print('ok')"
 * link:/ai-native-software/ai-pc/[2-02: 機械を役割で分ける ── 重要な仕事は人が確認する]
 * link:/ai-native-software/auth/[2-05: 門番を立てる ── PocketBase で認証を一つに]
 * link:/ai-native-software/customer-codev/[1-05: 発注してきた組織が、自分で作り、守る]
-* link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 全体像と対応表]
+* link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 対応表と、作って守る順番]
 * link:/ai-native-software/fastapi/[2-12: API を作る ── FastAPI で基幹のロジックを出す]
 endif::[]
 ifdef::lang-en[]
@@ -4092,7 +4088,7 @@ ifdef::lang-en[]
 Analysis, the AI's RAG, course booking, the core systems — all of the data sits
 on top of this.
 
-link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Whole Map]
+link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Map, and the Order to Build and Protect]
 drew the map. From here, this part stands up the OSS on that map, one by one. It
 all goes on the authentication-and-data machine of
 link:/en/ai-native-software/ai-pc/[2-02: Split the Machines by Role].
@@ -4315,7 +4311,7 @@ putting a Flet screen on where one is needed.
 * link:/en/ai-native-software/ai-pc/[2-02: Split the Machines by Role — Important Work Is Checked by a Person]
 * link:/en/ai-native-software/auth/[2-05: Stand Up the Gate — One Login with PocketBase]
 * link:/en/ai-native-software/customer-codev/[1-05: The Organization That Used to Commission Now Builds and Protects]
-* link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Whole Map]
+* link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Map, and the Order to Build and Protect]
 * link:/en/ai-native-software/fastapi/[2-12: Build an API — Expose Core Logic with FastAPI]
 endif::[]
 // ===== article: 09-python =====
@@ -5505,7 +5501,7 @@ Microsoft Entra ID の無料版は Microsoft 365 に含まれていて、人数�
 既製の OSS)は、一つずつ止める。その一覧を持っておき、止めたら本当に入れないかを確かめる。
 
 旧世界で退職処理が大仕事だったのは、鍵が SaaS ごとに散らばっていたからだ。棚卸しを
-して、一つずつ止めて回る。2-01 で見た「門を閉じられれば、全層から同時に締め出される」という
+して、一つずつ止めて回る。2-01 で見た「アカウントを止められると、全部の層から締め出される」という
 怖さは、鍵が自分の手元にある世界では、そのまま退職処理の確実さに裏返る。
 
 == 確かめ方
@@ -5570,7 +5566,7 @@ sudo systemctl stop pocketbase                 # 止めても業務アプリが�
 
 * link:/ai-native-software/foundation/[2-03: 土台を据える ── SQLite・PostgreSQL・pgvector・DuckDB・Polars]
 * link:/ai-native-software/code/[2-06: コードを手元に ── Forgejo と Zed]
-* link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 全体像と対応表]
+* link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 対応表と、作って守る順番]
 * link:/ai-native-software/fastapi/[2-12: API を作る ── FastAPI で基幹のロジックを出す]
 endif::[]
 ifdef::lang-en[]
@@ -5729,8 +5725,8 @@ cannot get in.
 
 In the old world, offboarding was a major task because the keys were scattered
 across SaaS products — take inventory, then walk around turning them off one by
-one. The fear we saw in 2-01, that "close the gate and you are locked out of every
-layer at once," flips, when the key is in your own hands, into the reliability of
+one. The fear we saw in 2-01, that "when your account is suspended, you are shut out
+of every layer," flips, when the key is in your own hands, into the reliability of
 offboarding.
 
 == How to check you are done
@@ -5796,7 +5792,7 @@ side.
 
 * link:/en/ai-native-software/foundation/[2-03: Lay the Foundation — SQLite, PostgreSQL, pgvector, DuckDB, Polars]
 * link:/en/ai-native-software/code/[2-06: Bring Code In-House — Forgejo and Zed]
-* link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Whole Map]
+* link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Map, and the Order to Build and Protect]
 * link:/en/ai-native-software/fastapi/[2-12: Build an API — Expose Core Logic with FastAPI]
 endif::[]
 // ===== article: 11-code =====
@@ -6432,7 +6428,7 @@ uv run python build.py                  # 同じ原稿から PDF と HTML
 * link:/ai-native-software/code/[2-06: コードを手元に ── Forgejo と Zed]
 * link:/ai-native-software/foundation/[2-03: 土台を据える ── SQLite・PostgreSQL・pgvector・DuckDB・Polars]
 * link:/ai-native-software/python/[2-04: 処理を書く ── Python と Flet で、自分の道具を持つ]
-* link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 全体像と対応表]
+* link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 対応表と、作って守る順番]
 endif::[]
 ifdef::lang-en[]
 = Take Documents Back — Prose in AsciiDoc, Working Tables in a Grid, Printed Pages from Templates
@@ -6726,7 +6722,7 @@ The next chapter puts the other big piece of office work, mail, on your own side
 * link:/en/ai-native-software/code/[2-06: Bring Code In-House — Forgejo and Zed]
 * link:/en/ai-native-software/foundation/[2-03: Lay the Foundation — SQLite, PostgreSQL, pgvector, DuckDB, Polars]
 * link:/en/ai-native-software/python/[2-04: Write the Logic — Own Your Tools with Python and Flet]
-* link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Whole Map]
+* link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Map, and the Order to Build and Protect]
 endif::[]
 
 // ===== article: 13-mail =====
@@ -6897,7 +6893,7 @@ SPF を確かめる。旧サーバを解約するときに、残したいフォ�
 
 メールの保存に、専用のアーカイブ製品は要らない。メールは Maildir の形で、一通が
 一つのファイルとしてサーバのディスクにある。そのディレクトリを、2-01 の
-「守るのはデータと仕様」の複製対象に入れる。何年残すかは、業務ルールの
+「作り直せない物を、毎日、機械の外に写す」対象に入れる。何年残すかは、業務ルールの
 Markdown に一行書く。保存の仕様は、それで全部だ。
 
 安全側も一行で済む。実行ファイルの添付は、開かない。疑わしいメールは、添付を
@@ -6969,7 +6965,7 @@ dig +short -x <サーバの IP>                     # 逆引き(PTR)が引ける
 * link:/ai-native-software/foundation/[2-03: 土台を据える ── SQLite・PostgreSQL・pgvector・DuckDB・Polars]
 * link:/ai-native-software/auth/[2-05: 門番を立てる ── PocketBase で認証を一つに]
 * link:/ai-native-software/web/[2-11: Web を公開する ── 自分の機械か、Cloudflare Pages か]
-* link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 全体像と対応表]
+* link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 対応表と、作って守る順番]
 endif::[]
 ifdef::lang-en[]
 = Mail on Your Own Side — Postfix, Dovecot, and Thunderbird
@@ -7134,8 +7130,8 @@ across to the new side in Thunderbird.
 == Retention and safety are a few lines of rules
 
 Mail retention needs no dedicated archive product. Mail is kept as Maildir, one
-file per message, on the server's disk. Put that directory inside the 2-01 rule
-"protect the data and the spec" as something to copy. How many years to keep is
+file per message, on the server's disk. Add that directory to what 2-01 says to copy off the machine
+every day, the things that cannot be recreated. How many years to keep is
 one line in the business-rules Markdown. That is the entire retention spec.
 
 The safety side is one line too. Never open executable attachments. For a
@@ -7208,7 +7204,7 @@ Teams and calendar sharing to our own side.
 * link:/en/ai-native-software/foundation/[2-03: Lay the Foundation — SQLite, PostgreSQL, pgvector, DuckDB, Polars]
 * link:/en/ai-native-software/auth/[2-05: Stand Up the Gate — One Login with PocketBase]
 * link:/en/ai-native-software/web/[2-11: Publish the Web — Your Own Machine, or Cloudflare Pages]
-* link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Whole Map]
+* link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Map, and the Order to Build and Protect]
 endif::[]
 // ===== article: 14-meetings =====
 ---
@@ -7347,7 +7343,7 @@ curl -sI https://meet.example.com | head -1                   # 会議の頁が�
 
 * link:/ai-native-software/mail/[2-08: メールを自分の側に ── Postfix・Dovecot と Thunderbird]
 * link:/ai-native-software/fastapi/[2-12: API を作る ── FastAPI で基幹のロジックを出す]
-* link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 全体像と対応表]
+* link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 対応表と、作って守る順番]
 endif::[]
 ifdef::lang-en[]
 = Meetings and Calendars on Your Own Side — Jitsi and CalDAV
@@ -7475,7 +7471,7 @@ them to the outside.
 
 * link:/en/ai-native-software/mail/[2-08: Mail on Your Own Side — Postfix, Dovecot, and Thunderbird]
 * link:/en/ai-native-software/fastapi/[2-12: Build an API — Expose Core Logic with FastAPI]
-* link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Whole Map]
+* link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Map, and the Order to Build and Protect]
 endif::[]
 
 // ===== article: 15-web-build =====
@@ -10714,7 +10710,7 @@ AI を介して手元に降りる専門領域:
 * link:/ai-native-software/documents/[2-07: 文書を取り戻す ── 読む物は adoc、触る表は格子、刷る紙はテンプレート]
 * link:/ai-native-software/web/[2-11: Web を公開する ── 自分の機械か、Cloudflare Pages か]
 * link:/ai-native-software/structure-knowledge/[2-15: 社内情報を整える ── 整備こそ本体、AI は最後の一手]
-* link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 全体像と対応表]
+* link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 対応表と、作って守る順番]
 endif::[]
 ifdef::lang-en[]
 = Make Diagrams and Documents — Mermaid, Marp, and the Other Tools
@@ -11159,7 +11155,7 @@ things you can touch, from electronics to IoT.
 * link:/en/ai-native-software/documents/[2-07: Take Documents Back — Prose in AsciiDoc, Working Tables in a Grid, Printed Pages from Templates]
 * link:/en/ai-native-software/web/[2-11: Publish the Web — Your Own Machine, or Cloudflare Pages]
 * link:/en/ai-native-software/structure-knowledge/[2-15: Make Your Knowledge Legible — Preparation Is the Main Body, AI the Last Move]
-* link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Whole Map]
+* link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Map, and the Order to Build and Protect]
 endif::[]
 
 // ===== article: 19-embedded =====
@@ -14028,7 +14024,7 @@ OSS で立て、固有は AI と書く。*これが、新しい合理的な既�
 
 == 関連記事
 
-* link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 全体像と対応表]
+* link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 対応表と、作って守る順番]
 * link:/ai-native-software/sier-uneconomic/[3-04: SIer委託モデルの構造的不経済]
 * link:/ai-native-software/python/[2-04: 処理を書く ── Python と Flet で、自分の道具を持つ]
 endif::[]
@@ -14087,7 +14083,7 @@ eras, by different vendors, from different talent pools. Office was carried
 by global product vendors. Core was carried by the domestic SIer pyramid.
 Inside the same company, the two stood side by side and barely touched.
 
-The connection was just two thin seams. As link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Whole Map] showed, they were auth
+The connection was just two thin seams. As link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Map, and the Order to Build and Protect] showed, they were auth
 (Entra ID) and document sharing (SharePoint). Those two points were all that
 the core-system world and the office world shared.
 
@@ -14258,7 +14254,7 @@ sovereign AI are now better on both economics and security.
 
 == Related articles
 
-* link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Whole Map]
+* link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Map, and the Order to Build and Protect]
 * link:/en/ai-native-software/sier-uneconomic/[3-04: The Structural Uneconomy of the SIer Model]
 * link:/en/ai-native-software/python/[2-04: Write the Logic — Own Your Tools with Python and Flet]
 endif::[]
@@ -15020,8 +15016,8 @@ ____
 == Microsoft 問題 ── 便利さこそが、依存だ
 
 第一の反転は、依存そのものから来る。Microsoft 365 の便利さは、そのまま
-依存の構造でもある。2-01 で「便利さと人質は同じ一本の鎖の表と裏」と書いた
-が、その鎖を、ここでは安全保障の露出として見る。
+依存の構造でもある。2-01 で、束ねてあると値上げも障害も全部の層に効く、と書いた
+が、その形を、ここでは安全保障の露出として見る。
 
 経済の面から見る。人数 × 月額は、上がり続ける。一度乗れば、価格はベンダーが
 決める。逃げ場のない人質に、値上げは効く。さらに Copilot がその上に積まれる。
@@ -15040,8 +15036,7 @@ ____
 
 これらは機能の弱さではない。便利であることの、裏の構造だ。同じアカウントで
 全層が繋がっているから便利で、同じ一点を握られているから依存している。
-2-01 が「閉じた束が、他人の鍵にぶら下がっている ── それがロックインの
-正体」と言ったのと、同じ構造を、ここではセキュリティの露出として読む。
+2-01 が「中の見えない束を、一社の認証が握っている」と書いたのと、同じ構造を、ここではセキュリティの露出として読む。
 
 == Trump 問題 ── 米国政府は、信頼できない
 
@@ -15191,7 +15186,7 @@ Microsoft から離れることを、選べる選択肢ではなく合理的な�
 
 == 関連記事
 
-* link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 全体像と対応表]
+* link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 対応表と、作って守る順番]
 * link:/ai-native-software/two-worlds/[3-01: 企業は自分でコードを書かない ── 事務と基幹、二つの世界の並立]
 * link:/ai-native-software/sier-uneconomic/[3-04: SIer委託モデルの構造的不経済]
 endif::[]
@@ -15237,8 +15232,8 @@ inverted. Take them in turn.
 
 The first inversion comes from the dependence itself. The convenience of
 Microsoft 365 is, in the same stroke, the structure of dependence. 2-01 wrote
-that the convenience and the hostage are two sides of the same chain. Here we
-read that chain as a security exposure.
+that in a bundle, price rises and outages hit every layer at once. Here we
+read that shape as a security exposure.
 
 Take economics first. The per-seat charge only rises. Once you are on it, the
 vendor sets the price. A price hike lands on a hostage with nowhere to flee.
@@ -15260,8 +15255,8 @@ Now take control. This is the heart of the security case.
 None of this is a weakness of feature. It is the underside of the
 convenience. It is convenient because every layer is wired through one
 account, and you are dependent because that one point is held by another. The
-same structure 2-01 named — a closed bundle, hanging from someone else's key,
-and that is the lock-in — is read here as a security exposure.
+same structure 2-01 named — a bundle you cannot see into, held by one company's
+sign-in — is read here as a security exposure.
 
 == The Trump Problem — The US Government Cannot Be Trusted
 
@@ -15431,7 +15426,7 @@ We examine that structure (3-04).
 
 == Related articles
 
-* link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Whole Map]
+* link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Map, and the Order to Build and Protect]
 * link:/en/ai-native-software/two-worlds/[3-01: Companies Don't Write Their Own Code — Office and Core, Two Parallel Worlds]
 * link:/en/ai-native-software/sier-uneconomic/[3-04: The Structural Uneconomy of the SIer Model]
 endif::[]

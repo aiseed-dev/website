@@ -19613,3 +19613,185 @@ We opened and checked the outside pages and documents on December 12, 2026. Note
 * US National Cybersecurity Strategy (March 2023) https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/03/National-Cybersecurity-Strategy-2023.pdf
 * President Trump's Cyber Strategy for America (March 2026) https://www.whitehouse.gov/wp-content/uploads/2026/03/president-trumps-cyber-strategy-for-america.pdf
 endif::[]
+// ===== article: 062-nora-tools-again-with-ai =====
+---
+slug: nora-tools-again-with-ai
+title.ja: 「野良」と呼ばれた道具を、AI でもう一度自分で作る ── 基幹システムは、データを出せば足りる
+title.en: Tools Once Banned as Shadow IT, Built by Ourselves Again with AI — Core Systems Only Need to Hand Over the Data
+subtitle.ja: 昔は、事務の職員が自分の仕事に合う道具を作っていた。情報システム部門は、それを「野良」と呼んで禁じた。AI は、禁じた理由を消していく。aiseed office は、2026 年 12 月 15 日に 0.1.0-alpha.12 を出した
+subtitle.en: Office staff once built tools that fit their own work. IT departments called them shadow IT and banned them. AI is removing the reasons for the ban. aiseed office released 0.1.0-alpha.12 on December 15, 2026
+date: 2026.12.15
+description.ja: aiseed office は試験公開の段階で、2026 年 12 月 15 日に 0.1.0-alpha.12 を出した。今は、実際に使われている文書で、Word、Excel との表示の違いを比べて直している。昔は、事務の職員が Excel のマクロや Access で道具を作っていた。情報システム部門は、作った人にしか直せない事と、マクロがウイルスの入り口になる事を理由に、それを「野良」と呼んで禁じた。AI に頼めばマクロを書いてもらえ、AI に読ませれば直せる。aiseed office はコードを文書に入れない。基幹システムは、正しいデータを出せば足りる。
+description.en: aiseed office is in public testing and released 0.1.0-alpha.12 on December 15, 2026. It is now being compared with Word and Excel on documents in real use, and the differences in display are being fixed. Office staff once built tools with Excel macros and Access. IT departments called them shadow IT and banned them, because only the builder could fix them and macros became a way in for viruses. With AI, anyone can have a macro written and have it read and fixed. aiseed office keeps code out of documents. Core systems only need to hand over correct data.
+label: Blog
+category.ja: 構造分析ノート
+category.en: Structural Analysis Notes
+---
+ifdef::lang-ja[]
+= 「野良」と呼ばれた道具を、AI でもう一度自分で作る
+
+昔は、事務の職員が、自分の仕事に合う道具を自分で作っていた。情報システム部門は、それを「野良」と呼んで禁じた。AI は、禁じた理由を消していく。初めに、私たちが AI と作っている Office、aiseed office の今を書く。
+
+== aiseed office の今
+
+aiseed office は、今、試験公開(アルファ版)の段階である。2026 年 12 月 15 日の時点の様子を書く。
+
+* 2026 年 12 月 15 日に、0.1.0-alpha.12 を出した。Mac、Windows、Linux 用のファイルは、https://github.com/aiseed-dev/officework/releases[GitHub の Releases] にある。
+* ソースは、https://github.com/aiseed-dev/officework[GitHub] で公開している。ライセンスは AGPL である。
+* エンジンは、`pip install officework` で入る。元: https://pypi.org/project/officework/[PyPI の officework]
+
+今出来る事は、次の通りである。元: https://github.com/aiseed-dev/officework/blob/main/README.ja.adoc[aiseed office の README]
+
+writer(文書)では、縦書き、ルビ、均等割り付けを含む日本語の組版、記入欄、変更履歴、コメント、PDF の出力が出来る。calc(表)では、約 400 の関数と再計算、ピボットテーブル、条件付き書式、グラフ、PDF の出力が出来る。docx と xlsx は、開いて、編集して、保存できる。
+
+今取り組んでいる事は、次の通りである。実際に使われている文書で、Word、Excel との表示の違いを比べている。数は、私たちが比べた結果である。
+
+* 縦書きの docx 16 個を、Word と比べた。4 個は、ほぼ同じである。8 個は、表示に違いが残っている。4 個は、縦書きの表のセルで表示が崩れていて、直している。
+* セルに縦書きのある役所の xlsx 27 個を、Excel と比べた。どれも文字の間が広すぎるので、直している。
+* 表の編集画面の動きを、Excel に合わせている。違いは約 40 件あり、一覧にした。
+* セルの配置の「両端揃え」と「均等割り付け」を、Excel に合わせている。
+* プリンターへ直接印刷できる様にしている。今は PDF に保存する。Python のマクロからも印刷できる様にする。
+* openpyxl との互換を、12 個の見本のプログラムで確かめた。足りない所が 6 つあり、直している。
+* コマンドの手引きの英語版(257 頁)を足した。
+
+次の版(alpha.13)では、記号の挿入のダイアログと、コメントの日付を足す。
+
+== 昔は、職員が自分で道具を作っていた
+
+私は、県の職員として、30 年、事務の仕事をしてきた。昔の事務の現場では、普通の職員が、Excel のマクロや Access で、自分の仕事に合う道具を作っていた。台帳の集計、帳票の印刷、決まった形の文書の作成である。プログラムの専門家ではない人が、仕事を楽にするために作っていた。
+
+== 情報システム部門が「野良」を禁じた
+
+やがて、情報システム部門が、そうした道具を「野良」と呼んで禁じる様になった。理由はもっともだった。作った人が異動すると、誰も直せなくなる。中身の分からない道具が残り、どこで何が計算されているのか分からなくなる。メールで届いたファイルのマクロが、ウイルスの入り口にもなった。
+
+Microsoft は、2022 年 7 月から、インターネットから来たファイルのマクロを、既定で止めている。元: https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked[Microsoft Learn「Macros from the internet are blocked by default in Office」]。詳しくは link:/blog/vba-cannot-be-fixed/[「VBA は直せない」]に書いた。
+
+同じころ、Office の機能が増えて、たいていの事はボタンで出来る様になった。こうして、普通の人がプログラムを書く事は無くなった。足りない機能があっても、次の版を待つか、諦めるしかない。
+
+== AI が、禁止の理由を消していく
+
+AI は、この状況を変える。
+
+プログラムを書けなくても、AI に頼めばマクロを書いてもらえる。作った人がいなくなっても、AI に読ませれば中身が分かり、直す事も出来る。*「作った人にしか直せない」という、野良が禁じられた一番の理由が無くなる。*
+
+残る問題は、安全である。aiseed office では、マクロのコードを文書やブックの中に入れない。コードは `.py` のファイルとして、フォルダーに置く。受け取ったファイルを開いても、中のコードが勝手に動く事は無い。Linux では、マクロはサンドボックスの中で動き、ネットにもホームのフォルダーにも届かない。macOS と Windows にはサンドボックスが無い。その代わり、AI が書いたコードは自動では動かない。元: https://github.com/aiseed-dev/officework/blob/main/README.ja.adoc[aiseed office の README]
+
+== 自分に要る機能だけを直す
+
+aiseed office はソースを公開していて、マクロは Python で書く。Python は、AI が最も得意とする言語の一つである。これは私たちの見方である。そのため、自分の仕事に要る機能だけを、AI に頼んで足したり直したり出来る。
+
+aiseed office は、まだアルファ版である。それでも、自分に要る所だけを直せば、仕事に使える。全部の機能が揃うのを待つ必要は無い。これは私たちの考えである。
+
+== 基幹システムは、データを出せば足りる
+
+基幹システムも同じである。最近の基幹システムは、帳票、分析、ワークフロー、ポータルの画面まで抱えている。機能が増えるほど、法改正や組織の変更のたびに直す所が増える。
+
+ここから先は、*私たちの考えである。* 基幹システムが正しいデータを持っていれば、帳票はすぐに作れる。データを CSV などで出してもらい、帳票は使う人が AI に作らせる。基幹システムは、データを正しく持って、集計を合わせる事に絞れる。
+
+aiseed office なら、AI が書いた Python で帳票を作り、印刷できる。今は、PDF に出してから印刷する。表示と印刷は、Word、Excel と同じになる様に作っている。
+
+== いつ普通になるか
+
+道具は、もう揃っている。AI はマクロを書けるし、Python は手元のパソコンで動く。
+
+時間が掛かるのは、組織の決まりである。「野良は禁止」という決まりは、作った人にしか直せなかった時代の物である。AI が中身を読んで直せる様になった今、その決まりを見直す時期に来ている。個人や小さな会社では、今日から出来る。ここは、私たちの考えである。
+
+== 関連
+
+* link:/blog/vba-cannot-be-fixed/[ブログ 054: VBA は直せない ── 無ければ AI で作る。作るより、守る]
+* link:/blog/no-more-nadella-microsoft/[ブログ 055: もう、ナデラの Microsoft は必要ない ── Office と Microsoft の ID を外す]
+* link:/blog/people-cannot-check-everything/[ブログ 061: AI で人が要らなくなる、はソフトウェアの側から見た話]
+* link:/ai-native-software/documents/[2-07 文書を取り戻す]
+
+== 参考
+
+* aiseed office の Releases(GitHub) https://github.com/aiseed-dev/officework/releases
+* officework(GitHub) https://github.com/aiseed-dev/officework
+* officework(PyPI) https://pypi.org/project/officework/
+* aiseed office の README https://github.com/aiseed-dev/officework/blob/main/README.ja.adoc
+* Microsoft Learn「Macros from the internet are blocked by default in Office」 https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked
+endif::[]
+ifdef::lang-en[]
+= Tools Once Banned as Shadow IT, Built by Ourselves Again with AI
+
+Office staff once built tools that fit their own work. IT departments called those tools "nora" (stray), which English calls shadow IT, and banned them. AI is removing the reasons for the ban. First, we describe where aiseed office, the Office we are building with AI, stands now.
+
+== Where aiseed office stands now
+
+aiseed office is now in public testing (alpha). This section describes it as of December 15, 2026.
+
+* On December 15, 2026, we released 0.1.0-alpha.12. The files for Mac, Windows and Linux are on https://github.com/aiseed-dev/officework/releases[GitHub Releases].
+* The source is public on https://github.com/aiseed-dev/officework[GitHub]. The license is AGPL.
+* The engine installs with `pip install officework`. Source: https://pypi.org/project/officework/[officework on PyPI]
+
+What works now is as follows. Source: https://github.com/aiseed-dev/officework/blob/main/README.adoc[aiseed office README]
+
+In writer (documents), it does Japanese typesetting including vertical writing, ruby and distributed alignment, form fields, track changes, comments, and PDF output. In calc (spreadsheets), it has about 400 functions with recalculation, pivot tables, conditional formatting, charts, and PDF output. docx and xlsx files can be opened, edited and saved.
+
+What we are working on now is as follows. We compare the display with Word and Excel using documents in real use. The numbers are the results of our own comparisons.
+
+* We compared 16 docx files with vertical writing against Word. 4 are nearly the same. 8 still display with differences. 4 break in vertical-writing table cells, and we are fixing them.
+* We compared 27 government xlsx files with vertical text in cells against Excel. In all of them the character spacing is too wide, and we are fixing it.
+* We are making the spreadsheet editing screen behave like Excel. There are about 40 differences, and we have listed them.
+* We are matching the "Justify" and "Distributed" cell alignments to Excel.
+* We are adding printing straight to a printer. Now it saves a PDF. Python macros will also be able to print.
+* We checked compatibility with openpyxl using 12 example programs. There are 6 gaps, and we are fixing them.
+* We added the English version of the command manual (257 pages).
+
+The next version (alpha.13) will add a symbol dialog and dates on comments.
+
+== Office staff once built their own tools
+
+I worked for 30 years in office work as an employee of a Japanese prefecture. In the offices of those days, ordinary staff built tools that fit their work with Excel macros and Access. They totaled ledgers, printed forms, and produced documents of a fixed shape. People who were not programming specialists built them to make their work easier.
+
+== IT departments banned "shadow IT"
+
+In time, IT departments began to call such tools "nora" (stray) and to ban them. The reasons were sound. When the builder moved to another post, nobody could fix the tool. Tools whose contents nobody understood remained, and nobody knew where what was being calculated. Macros in files that arrived by email also became a way in for viruses.
+
+Since July 2022, Microsoft has blocked macros in files from the internet by default. Source: https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked[Microsoft Learn, "Macros from the internet are blocked by default in Office"]. We wrote more in link:/en/blog/vba-cannot-be-fixed/[VBA Cannot Be Fixed].
+
+Around the same time, Office gained more features, and most things could be done with buttons. So ordinary people stopped writing programs. When a feature was missing, the only choices were to wait for the next version or to give up.
+
+== AI is removing the reasons for the ban
+
+AI changes this situation.
+
+People who cannot write programs can ask AI to write a macro. When the builder is gone, AI can read the tool, explain its contents and fix it. *The main reason for banning shadow IT, "only the builder can fix it", goes away.*
+
+The remaining problem is safety. aiseed office does not put macro code inside documents or workbooks. Code is kept as `.py` files in a folder. Opening a file you received does not run any code inside it. On Linux, macros run in a sandbox and reach neither the network nor the home folder. macOS and Windows have no sandbox. Instead, code an AI wrote does not run by itself. Source: https://github.com/aiseed-dev/officework/blob/main/README.adoc[aiseed office README]
+
+== Fix only the features you need
+
+aiseed office publishes its source, and macros are written in Python. Python is one of the languages AI handles best. This is our view. So you can ask AI to add or fix only the features your work needs.
+
+aiseed office is still alpha. Even so, if you fix only the parts you need, you can use it for work. There is no need to wait for every feature. This is our view.
+
+== Core systems only need to hand over the data
+
+The same holds for core business systems. Recent core systems carry forms, analysis, workflow, and even portal screens. The more features they have, the more there is to fix at every change in law or organization.
+
+From here on, *this is our view.* If the core system holds correct data, forms can be made quickly. Have the data exported as CSV or similar, and let the people who use the forms have AI make them. The core system can narrow its job to holding the data correctly and keeping the totals right.
+
+With aiseed office, forms can be made with Python that AI wrote, and printed. For now, they are output as PDF and then printed. Display and printing are being built to match Word and Excel.
+
+== When this becomes normal
+
+The tools are already here. AI can write macros, and Python runs on your own computer.
+
+What takes time is the organization's rules. The rule "shadow IT is banned" belongs to the time when only the builder could fix a tool. Now that AI can read and fix the contents, it is time to review that rule. Individuals and small companies can start today. This is our view.
+
+== Related
+
+* link:/en/blog/vba-cannot-be-fixed/[Blog 054: VBA Cannot Be Fixed — If It Does Not Exist, Build It with AI. Protecting Matters More Than Building]
+* link:/en/blog/no-more-nadella-microsoft/[Blog 055: No More Need for Nadella's Microsoft — Remove Office and Microsoft's ID]
+* link:/en/blog/people-cannot-check-everything/[Blog 061: "AI Means Fewer People" Is a View from Software]
+* link:/en/ai-native-software/documents/[2-07 Take Documents Back]
+
+== References
+
+* aiseed office Releases (GitHub) https://github.com/aiseed-dev/officework/releases
+* officework (GitHub) https://github.com/aiseed-dev/officework
+* officework (PyPI) https://pypi.org/project/officework/
+* aiseed office README https://github.com/aiseed-dev/officework/blob/main/README.adoc
+* Microsoft Learn, "Macros from the internet are blocked by default in Office" https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked
+endif::[]

@@ -19658,11 +19658,11 @@ writer(文書)では、縦書き、ルビ、均等割り付けを含む日本語
 
 == 昔は、職員が自分で道具を作っていた
 
-1990 年頃から、事務の現場では、普通の職員が、Excel のマクロや Access で、自分の仕事に合う道具を作る様になった。台帳の集計、帳票の印刷、決まった形の文書の作成である。プログラムの専門家ではない人が、仕事を楽にするために作っていた。
+1990 年代の事務の現場では、普通の職員が、Excel のマクロや Access で、自分の仕事に合う道具を作っていた。台帳の集計、帳票の印刷、決まった形の文書の作成である。プログラムの専門家ではない人が、仕事を楽にするために作っていた。
 
 == 情報システム部門が「野良」を禁じた
 
-やがて、情報システム部門が、そうした道具を「野良」と呼んで禁じる様になった。理由はもっともだった。作った人が異動すると、誰も直せなくなる。中身の分からない道具が残り、どこで何が計算されているのか分からなくなる。メールで届いたファイルのマクロが、ウイルスの入り口にもなった。
+2000 年頃から、Web でのシステム化が進んだ。情報システム部門がシステムを独占する様になり、職員が作った道具を「野良」と呼んで禁じた。理由はもっともだった。作った人が異動すると、誰も直せなくなる。中身の分からない道具が残り、どこで何が計算されているのか分からなくなる。メールで届いたファイルのマクロが、ウイルスの入り口にもなった。
 
 Microsoft は、2022 年 7 月から、インターネットから来たファイルのマクロを、既定で止めている。元: https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked[Microsoft Learn「Macros from the internet are blocked by default in Office」]。詳しくは link:/blog/vba-cannot-be-fixed/[「VBA は直せない」]に書いた。
 
@@ -19743,11 +19743,11 @@ The next version (alpha.13) will add a symbol dialog and dates on comments.
 
 == Office staff once built their own tools
 
-From around 1990, ordinary office staff began to build tools that fit their work with Excel macros and Access. They totaled ledgers, printed forms, and produced documents of a fixed shape. People who were not programming specialists built them to make their work easier.
+In the 1990s, ordinary office staff built tools that fit their work with Excel macros and Access. They totaled ledgers, printed forms, and produced documents of a fixed shape. People who were not programming specialists built them to make their work easier.
 
 == IT departments banned "shadow IT"
 
-In time, IT departments began to call such tools "nora" (stray) and to ban them. The reasons were sound. When the builder moved to another post, nobody could fix the tool. Tools whose contents nobody understood remained, and nobody knew where what was being calculated. Macros in files that arrived by email also became a way in for viruses.
+From around 2000, systems moved onto the Web. IT departments came to hold all systems themselves, called the tools staff had built "nora" (stray), and banned them. The reasons were sound. When the builder moved to another post, nobody could fix the tool. Tools whose contents nobody understood remained, and nobody knew where what was being calculated. Macros in files that arrived by email also became a way in for viruses.
 
 Since July 2022, Microsoft has blocked macros in files from the internet by default. Source: https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked[Microsoft Learn, "Macros from the internet are blocked by default in Office"]. We wrote more in link:/en/blog/vba-cannot-be-fixed/[VBA Cannot Be Fixed].
 

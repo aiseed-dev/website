@@ -14674,7 +14674,7 @@ Microsoft 365 Copilot を使い続ける理由として、こういう声があ�
 == 関連
 
 * link:/ai-native-software/maintenance-shift/[AI ネイティブなソフトウェア開発 1-02 保守の単位は、コードから、書かれた仕様に移る] ── 保守の単位は書かれた仕様へ
-* link:/ai-native-software/ai-pc/[同 2-02 機械を役割で分ける] ── フォルダーを置く作業機
+* link:/ai-native-software/ai-pc/[同 2-02 サーバーを立てる] ── フォルダーを置く作業機
 * link:/insights/defense-cannot-be-bought/[構造分析 3-10 守りは買えない] ── 上から導入する AI は第四の形
 
 endif::[]
@@ -14713,7 +14713,7 @@ The point that you cannot make every employee use a CLI is also correct. So do n
 == Related
 
 * link:/en/ai-native-software/maintenance-shift/[AI-Native Software Development 1-02 — The Unit of Maintenance Moves from Code to the Written Spec] — the unit of maintenance moves to the written spec
-* link:/en/ai-native-software/ai-pc/[2-02 — Split the Machines by Role] — the workstation where the folder sits
+* link:/en/ai-native-software/ai-pc/[2-02 — Standing Up the Servers] — the workstation where the folder sits
 * link:/en/insights/defense-cannot-be-bought/[Structural Analysis 3-10 — Defense Cannot Be Bought] — AI from above as the fourth form
 
 endif::[]

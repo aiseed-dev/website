@@ -15170,7 +15170,7 @@ AI は「一つの最強モデル」に向かって収束していない。多�
 
 実務に引きつけると、含意は三つに絞れる。
 
-* *目的ごとに道具を選ぶ*——モデルの使い分けを、製品や会社の単位にも広げて考える。link:/ai-native-software/ai-pc/[2-02] が別の会社の AI を二つ契約して相互に見張らせるのは、この含意の実装だ
+* *目的ごとに道具を選ぶ*——モデルの使い分けを、製品や会社の単位にも広げて考える。link:/ai-native-software/ai-pc/[2-02] が、作った AI とは別の会社の AI に確かめさせるのは、この含意の実装だ
 * *個人事業や中小の実務に、独自モデルは要らない*——価値はあなたのデータと仕事の流れの側にあり、そこはあなたしか持っていない。自前で持つのは、link:/ai-native-software/ai/[2-16] のとおり、オープンウェイトのモデルと自社データの RAG で足りる
 * *モデルは差し替え可能な部品として扱う*——特定のモデルにしかできない形で業務を組まない。link:/ai-native-software/ai-delegation/[2-17] の「コードに凍結する」は、差し替えを安くする仕組みでもある
 
@@ -15233,7 +15233,7 @@ First, *when regulation demands an independent model*. If medicine or finance ma
 
 Brought down to practice, the implications are three.
 
-* *Choose the tool per purpose* — extend the habit of picking models to the level of products and companies. 2-02's decision to subscribe to two vendors' AIs and have them check each other (link:/en/ai-native-software/ai-pc/[2-02]) is this implication implemented
+* *Choose the tool per purpose* — extend the habit of picking models to the level of products and companies. 2-02's decision to have an AI from a company other than the builder's check the work (link:/en/ai-native-software/ai-pc/[2-02]) is this implication implemented
 * *A sole proprietor or small business needs no model of its own* — the value sits on the side of your data and your flow of work, and only you hold those. What you keep in-house is, as link:/en/ai-native-software/ai/[2-16] sets out, an open-weight model and RAG over your own data
 * *Treat the model as a replaceable part* — never build work in a shape only one model can serve. "Freeze it into code" in link:/en/ai-native-software/ai-delegation/[2-17] is also a mechanism that makes swapping cheap
 

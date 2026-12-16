@@ -748,7 +748,7 @@ ____
 AI に作り直させる。
 
 その仕様は、どこに置くか。原稿と同じく文字で持ち、課題ごとのフォルダーに置く
-(link:/ai-native-software/ai-pc/[2-02: 機械を役割で分ける]・
+(link:/ai-native-software/ai-pc/[2-02: サーバーを立てる]・
 link:/ai-native-software/documents/[2-07: 文書を取り戻す])。git は必須ではない。
 履歴が欲しくなったら足す(link:/ai-native-software/code/[2-06: コードを手元に])。
 文字なら、人も AI も同じ物を読む。仕様が古くなるのは、文字でない形で、AI が
@@ -945,7 +945,7 @@ From here, the unit of maintenance changes. With a written spec, AI rebuilds the
 check it with tests made from the spec. People do not fix code. They fix the spec and have AI rebuild.
 
 Where does the spec live? Like any manuscript, hold it as text and put it in a folder for each piece of
-work (link:/en/ai-native-software/ai-pc/[2-02: Split the Machines by Role] and
+work (link:/en/ai-native-software/ai-pc/[2-02: Standing Up the Servers] and
 link:/en/ai-native-software/documents/[2-07: Take Documents Back]). git is not required. Add it when you
 want history (link:/en/ai-native-software/code/[2-06: Bring Code In-House]). As text, people and AI read
 the same thing. A spec goes stale when it is kept in a form that is not text, in a place AI cannot read.
@@ -1645,7 +1645,7 @@ ____
   (ブログ 057)。
 * *止めて、立て直せるようにする。* 鍵を作り直せるか。予備の機械に立て直せるか。
   記録から不審を見つけられるか。記録は、AI が書き換えられない所に残す
-  (ブログ 061)。出る向きの防火壁が開いたまま、パスワードの入口が残ったまま、
+  (ブログ 061)。パスワードの入口が残ったまま、
   表に無い鍵が入ったまま ── こういう形は、作った本人の機械でも、見直すまで
   分からない。
 
@@ -1885,8 +1885,8 @@ Protecting has three parts.
   before building (blog 057).
 * *Keep it possible to stop and rebuild.* Can the keys be remade? Can it be rebuilt
   on a spare machine? Can something suspicious be found in the records? Keep the
-  records where the AI cannot rewrite them (blog 061). An outbound firewall left
-  open, a password entrance left in place, a key that is not on the list — shapes
+  records where the AI cannot rewrite them (blog 061). A password entrance left
+  in place, a key that is not on the list — shapes
   like these are invisible, even on the builder's own machine, until someone
   reviews.
 
@@ -2095,7 +2095,7 @@ OSS を土台にして、AI と話しながら、自分に合う形にする。�
 多くは、作る物ではなく、買う物だった。Microsoft 365、Copilot、WordPress、基幹の
 ベンダーパッケージ。置き替える先の OSS は、もう世界中で動いている。
 
-* 機械は、役割で分けた Debian の四台と予備(link:/ai-native-software/ai-pc/[2-02])
+* 機械は Debian で、一つずつ強くし、要る所だけ分ける(link:/ai-native-software/ai-pc/[2-02])
 * 土台は、SQLite・PostgreSQL・DuckDB・Polars(link:/ai-native-software/foundation/[2-03])
 * 認証は、PocketBase(Entra ID の代わり、link:/ai-native-software/auth/[2-05])
 * 共有と版の管理は、Forgejo(GitHub の代わり、link:/ai-native-software/code/[2-06])
@@ -2271,7 +2271,7 @@ OSS. Most of a company's software was something to buy, not something to build.
 Microsoft 365, Copilot, WordPress, the vendor packages under the core systems. The OSS
 that replaces them already runs all over the world.
 
-* The machines: four Debian machines and a spare, split by role (link:/en/ai-native-software/ai-pc/[2-02])
+* The machines: Debian, each one made strong, split only where needed (link:/en/ai-native-software/ai-pc/[2-02])
 * The foundation: SQLite, PostgreSQL, DuckDB, Polars (link:/en/ai-native-software/foundation/[2-03])
 * Authentication: PocketBase, in place of Entra ID (link:/en/ai-native-software/auth/[2-05])
 * Sharing and version control: Forgejo, in place of GitHub (link:/en/ai-native-software/code/[2-06])
@@ -2376,8 +2376,8 @@ title.ja: Microsoft と Google から自立する ── 対応表と、作っ�
 title.en: Becoming Independent from Microsoft and Google — The Map, and the Order to Build and Protect
 subtitle.ja: 一社の認証で束ねた道具を、中の見える道具に一つずつ替え、認証を自分の側に移す
 subtitle.en: Replace the tools bundled under one company's sign-in, one at a time, with tools you can see into, and move sign-in to your own side
-description.ja: Microsoft 365 と Google Workspace は、文書、メール、会議、AI を、一社の認証の下に束ねている。問題は、束ねてある事ではなく、中が見えない事と、認証を一社が持つ事である。2026 年 11 月と 12 月に、Microsoft 365 と Azure は長く止まり、使う会社は待つしかなかった。自立編は、この束を一層ずつ、中の見える OSS に替え、認証を自分の側に移す。機械は役割で分けた Debian の四台と予備、処理は Python と Flet、認証は PocketBase、文書は adoc、コードと共有は Forgejo、メールは Postfix と Dovecot、会議とカレンダーは Jitsi と Radicale、Web は自分の機械か Cloudflare Pages、データは PostgreSQL と SQLite と DuckDB、基幹は FastAPI、AI は自前の LLM と RAG。この章は、その対応表と、作って守る順番である。
-description.en: Microsoft 365 and Google Workspace bundle documents, mail, meetings and AI under one company's sign-in. The problem is not the bundling. It is that you cannot see inside, and that one company holds the sign-in. In November and December 2026, Microsoft 365 and Azure were down for long stretches, and the companies using them could only wait. The Independence part replaces this bundle, one layer at a time, with OSS you can see into, and moves sign-in to your own side. The machines are four Debian machines and a spare split by role, logic is Python and Flet, sign-in is PocketBase, documents are AsciiDoc, code and sharing are Forgejo, mail is Postfix and Dovecot, meetings and calendars are Jitsi and Radicale, the web is your own machine or Cloudflare Pages, data is PostgreSQL, SQLite and DuckDB, core logic is FastAPI, and AI is your own LLM plus RAG. This chapter is the map, and the order to build and protect.
+description.ja: Microsoft 365 と Google Workspace は、文書、メール、会議、AI を、一社の認証の下に束ねている。問題は、束ねてある事ではなく、中が見えない事と、認証を一社が持つ事である。2026 年 11 月と 12 月に、Microsoft 365 と Azure は長く止まり、使う会社は待つしかなかった。自立編は、この束を一層ずつ、中の見える OSS に替え、認証を自分の側に移す。機械は Debian で要る所だけ分け、処理は Python と Flet、認証は PocketBase、文書は adoc、コードと共有は Forgejo、メールは Postfix と Dovecot、会議とカレンダーは Jitsi と Radicale、Web は自分の機械か Cloudflare Pages、データは PostgreSQL と SQLite と DuckDB、基幹は FastAPI、AI は自前の LLM と RAG。この章は、その対応表と、作って守る順番である。
+description.en: Microsoft 365 and Google Workspace bundle documents, mail, meetings and AI under one company's sign-in. The problem is not the bundling. It is that you cannot see inside, and that one company holds the sign-in. In November and December 2026, Microsoft 365 and Azure were down for long stretches, and the companies using them could only wait. The Independence part replaces this bundle, one layer at a time, with OSS you can see into, and moves sign-in to your own side. The machines are Debian, split only where needed, logic is Python and Flet, sign-in is PocketBase, documents are AsciiDoc, code and sharing are Forgejo, mail is Postfix and Dovecot, meetings and calendars are Jitsi and Radicale, the web is your own machine or Cloudflare Pages, data is PostgreSQL, SQLite and DuckDB, core logic is FastAPI, and AI is your own LLM plus RAG. This chapter is the map, and the order to build and protect.
 date: 2026.07.01
 label: Independence 1
 title_html.ja: <span class="accent">Microsoft と Google</span> を、<br>自分の道具に替える。
@@ -2469,7 +2469,7 @@ Microsoft 365 と Google Workspace の各層は、同じ OSS に替わる。左�
 
 |===
 | Microsoft 365 | Google Workspace | 自前(OSS) | 立てる章
-| Microsoft のクラウド | Google のクラウド | 役割で分けた Debian の機械(四台と予備) | link:/ai-native-software/ai-pc/[2-02]
+| Microsoft のクラウド | Google のクラウド | Debian の機械(要る所だけ分ける) | link:/ai-native-software/ai-pc/[2-02]
 | Entra ID | Google ID / Cloud Identity | PocketBase | link:/ai-native-software/auth/[2-05]
 | Word / Excel / PowerPoint | Docs / Sheets / Slides | adoc + git(読む物)、格子(触る表)、テンプレート(刷る紙) | link:/ai-native-software/documents/[2-07]
 | SharePoint + GitHub | Drive | Forgejo + Zed | link:/ai-native-software/code/[2-06]
@@ -2493,7 +2493,7 @@ Microsoft 365 と Google Workspace の各層は、同じ OSS に替わる。左�
 任せる範囲)の三つで、どれもスイートに当たる層が無い。それでも自立編の一部で、
 順番には入る。
 
-一番上の行は、新しく入った層である。機械は、役割で分けた Debian の四台と予備で、設定は AI が書き、機械を変えるのは人である。ほかの道具は、それぞれの役割の機械に立てる(自前の LLM は別のサーバー)。文書の層は、道具を一つ立てるのではなく、持ち方を決める。読む物は adoc でフォルダーに、触る表は格子のまま、刷る紙はテンプレートに値を流し込む。2-07 が受け持つ。
+一番上の行は、新しく入った層である。機械は Debian で、数は決めず、要る所だけ分ける。AI は各機械の上で設定を書き、機械を変えるのは人である。ほかの道具は、それぞれの役割の機械に立てる(自前の LLM は別のサーバー)。文書の層は、道具を一つ立てるのではなく、持ち方を決める。読む物は adoc でフォルダーに、触る表は格子のまま、刷る紙はテンプレートに値を流し込む。2-07 が受け持つ。
 
 右の列の道具は、別々の組織が作った、別々の道具である。中が読めて、形式が公開されていて、データはどこへでも持ち出せる。一つの方針の変更が、ほかに及ばない。一つを別の物に替えても、残りは変わらない。
 
@@ -2553,7 +2553,7 @@ flowchart TB
 
 一度に全部を替えなくてよい。外しやすい順に、一つずつ進める。自立編の章は、この順番に並べてある。
 
-. 機械(2-02)。役割で分けた Debian の四台と予備を据える。小さな会社は、初めはサービスを借りてよい(自前の LLM は別のサーバー)
+. 機械(2-02)。Debian の機械を据え、一つずつ強くする。分けるのは、守っても問題が起きる所と、大事なデータのある所だけである。小さな会社は、初めはサービスを借りてよい(自前の LLM は別のサーバー)
 . データの土台(2-03)。PostgreSQL・SQLite・DuckDB。分析も RAG も予約も基幹も、この上に載る。だから初めに据える
 . 処理(2-04)。Python と Flet。Excel と Word に埋まったマクロとグラフを外に出し、画面が要る所に画面を付ける
 . 認証(2-05)。PocketBase。全部のアプリが使う門番である。ここを自分の側に移すと、一社の認証から離れる
@@ -2590,10 +2590,10 @@ flowchart TB
 
 * 直した版を入れ続ける。セキュリティの更新は自動で当てる(2-02)。版を上げる時は、リリースノートを AI に読ませ、2-12 の並行稼働の様に横で確かめてから切り替える
 * 毎日、検査して直す。自分で書いたコードは、書いた AI とは別の AI に検査させる(link:/blog/mythos-inspection-seed/[ブログ 057])
-* 止めて、立て直せる様にする。作り直せない物 ── データベース、ファイル、メール、リポジトリ、業務の決まりを書いた文書 ── を、毎日、機械の外に写す(2-02)。人が予備の機械に、写しから実際に立て直してみる。鍵の作り直しも、実際にやる(2-02)
+* 止めて、立て直せる様にする。作り直せない物 ── データベース、ファイル、メール、リポジトリ、業務の決まりを書いた文書 ── を、毎日、機械の外に写す(2-02)。人が別の機械に、写しから実際に立て直してみる。鍵の作り直しも、実際にやる(2-02)
 * ログを手元に置く。止まっていないかの確かめと知らせは、AI が書く短いプログラムで足りる。ログの異常は、AI に読ませる
 * パスワードと鍵は、環境のファイルに分け、それを使う機械の外に出さない
-* 機械は役割で分ける。一台に集めると、一つの不具合か、一つの破られた口が、全部に届く(2-02)
+* 大事なデータのある機械は、外から届く機械と分ける。一台に集めると、一つの破られた口が、全部に届く(2-02)
 
 守り続けるには、小さな組織が要る。一人では、休んだ時や倒れた時に、守りが止まる。攻撃は、その時を選ばない。人の物を預かるなら、三人は要る。大きくはしない。人が増えるほど、誰が何を持っているかが見えなくなる。ここは、私たちの考えである。
 
@@ -2602,7 +2602,7 @@ ____
 守る事は、毎日続く。だから、守る人を小さな組織で持つ。
 ____
 
-機械そのもの、役割で分けた Debian の四台と予備を据える所は、2-02 が受け持つ。OS の入れ方、SSH、守りの基本、データの守り方は、link:/debian-server/[「Claudeと一緒に育てるDebian サーバー」]をそのまま仕様に使える。
+機械そのものを立てる所は、2-02 が受け持つ。OS の入れ方、SSH、守りの基本、データの守り方は、link:/debian-server/[「Claudeと一緒に育てるDebian サーバー」]をそのまま仕様に使える。
 
 == この土台は、そのまま基幹システムの土台になる
 
@@ -2688,7 +2688,7 @@ Microsoft や Google のスイートを替える事は、作り直す事でも�
 
 Microsoft 365 と Google Workspace は、中の見えない層を一社に束ね、その全部を一つの認証に繋いでいる。業務システムも、同じ形で立ってきた。問題は、束ねてある事ではなく、中が見えない事と、認証を一社が持つ事である。2026 年の 11 月と 12 月に Microsoft が長く止まった時、使う会社は待つしかなかった。自立編は、この束を一層ずつ、中の見える OSS に替え、認証を自分の側に移す。二つのスイートは、同じ右の列に替わる。
 
-* 機械:ベンダーのクラウド → 役割で分けた Debian の四台と予備(2-02)
+* 機械:ベンダーのクラウド → Debian の機械、要る所だけ分ける(2-02)
 * 認証:Entra ID / Google ID → PocketBase(2-05)
 * 文書:Office / Docs → adoc、格子、テンプレート(2-07)
 * 共有と版の管理:SharePoint+GitHub / Drive → Forgejo + Zed(2-06)
@@ -2705,14 +2705,14 @@ Microsoft 365 と Google Workspace は、中の見えない層を一社に束ね
 
 左を、一つずつ右に替える。右の道具は、別々の組織が作った、中の見える道具なので、読めて、持ち出せて、一つの方針の変更がほかに及ばない。立てた層は、その日から守る。立てる事は AI と少ない人で出来て、守り続けるのは小さな組織である。
 
-次の章では、一つ目の層、機械を立てる。機械は役割で分ける。ほかの全部は、その機械の上に載る。
+次の章では、一つ目の層、サーバーを立てる。一台ずつ強くし、そのサーバーで AI を動かす。ほかの全部は、その機械の上に載る。
 
 '''
 
 == 関連記事
 
 * link:/ai-native-software/customer-codev/[1-05: 発注してきた組織が、自分で作り、守る]
-* link:/ai-native-software/ai-pc/[2-02: 機械を役割で分ける ── 重要な仕事は人が確認する]
+* link:/ai-native-software/ai-pc/[2-02: サーバーを立てる ── 一台ずつ強くし、そのサーバーで AI を動かす]
 * link:/ai-native-software/documents/[2-07: 文書を取り戻す]
 * link:/ai-native-software/fastapi/[2-12: API を作る ── FastAPI で基幹のロジックを出す]
 * link:/insights/enterprise-tax/[構造分析08: 企業ITの税を引く]
@@ -2804,7 +2804,7 @@ Each layer of Microsoft 365 and Google Workspace turns into the same OSS. Replac
 
 |===
 | Microsoft 365 | Google Workspace | Self-held (OSS) | Chapter
-| Microsoft's cloud | Google's cloud | Debian machines split by role (four plus a spare) | link:/en/ai-native-software/ai-pc/[2-02]
+| Microsoft's cloud | Google's cloud | Debian machines (split only where needed) | link:/en/ai-native-software/ai-pc/[2-02]
 | Entra ID | Google ID / Cloud Identity | PocketBase | link:/en/ai-native-software/auth/[2-05]
 | Word / Excel / PowerPoint | Docs / Sheets / Slides | AsciiDoc + git (prose to read), a grid (working tables), templates (printed pages) | link:/en/ai-native-software/documents/[2-07]
 | SharePoint + GitHub | Drive | Forgejo + Zed | link:/en/ai-native-software/code/[2-06]
@@ -2829,7 +2829,7 @@ Some chapters do not appear in the table. They are 2-14 (from electronics to IoT
 information in order) and 2-17 (deciding what to leave to AI). None of them has a matching layer in
 the suites. They are still part of the Independence part and are in the order.
 
-The top row is a new layer. The machines are four Debian machines and a spare split by role. AI writes the settings, and a person changes the machines. The other tools are stood up on the machine for their role (your own LLM goes on a separate server). The document layer does not stand up one tool. It decides how documents are held. Prose to read goes in a folder as AsciiDoc, working tables stay in a grid, and printed pages pour values into templates. Chapter 2-07 covers it.
+The top row is a new layer. The machines are Debian; their number is not fixed, and they are split only where needed. The AI writes the settings on each machine, and a person changes the machines. The other tools are stood up on the machine for their role (your own LLM goes on a separate server). The document layer does not stand up one tool. It decides how documents are held. Prose to read goes in a folder as AsciiDoc, working tables stay in a grid, and printed pages pour values into templates. Chapter 2-07 covers it.
 
 The tools in the right column are separate tools made by separate organizations. They can be read inside, their formats are public, and the data can be taken anywhere. A policy change in one does not reach the others. Replace one with something else, and the rest do not change.
 
@@ -2889,7 +2889,7 @@ In the bundle, none of these five works. Even if you want to replace only one la
 
 You do not have to replace everything at once. Go one at a time, in the order that is easiest to take out. The chapters of the Independence part are arranged in this order.
 
-. Machines (2-02). Set up four Debian machines and a spare split by role. A small company may borrow services at first (your own LLM goes on a separate server)
+. Machines (2-02). Set up Debian machines and make each one strong. Split only where problems persist despite protection, and where important data lives. A small company may borrow services at first (your own LLM goes on a separate server)
 . The data foundation (2-03). PostgreSQL, SQLite, DuckDB. Analysis, RAG, booking and core systems all sit on top of it. That is why it is set up first
 . Logic (2-04). Python and Flet. Take the macros and charts buried in Excel and Word out, and add screens where screens are needed
 . Sign-in (2-05). PocketBase, the gate every app uses. Moving it to your own side takes you off the one company's sign-in
@@ -2926,10 +2926,10 @@ Protecting goes on every day after things are stood up (link:/en/ai-native-softw
 
 * Keep installing fixed versions. Security updates are applied automatically (2-02). When raising a version, have AI read the release notes, and switch over after checking alongside, like 2-12's parallel run
 * Inspect and fix every day. Code you wrote yourself is inspected by an AI other than the one that wrote it (link:/en/blog/mythos-inspection-seed/[Blog 057])
-* Make it possible to stop and rebuild. Copy what cannot be recreated — databases, files, mail, repositories, documents that set down the business rules — off the machine every day (2-02). A person actually rebuilds from the copies on the spare machine. Recreating the keys is also actually done (2-02)
+* Make it possible to stop and rebuild. Copy what cannot be recreated — databases, files, mail, repositories, documents that set down the business rules — off the machine every day (2-02). A person actually rebuilds from the copies on another machine. Recreating the keys is also actually done (2-02)
 * Keep the logs on your side. Checking that things are running, and sending alerts, takes only a short program written by AI. Have AI read the logs for anything unusual
 * Keep passwords and keys in environment files, and do not take them off the machine that uses them
-* Split the machines by role. If everything is on one machine, one fault or one breached opening reaches all of it (2-02)
+* Keep machines with important data apart from those reachable from outside. If everything is on one machine, one breached opening reaches all of it (2-02)
 
 Keeping on protecting needs a small organization. With one person, protection stops when that person rests or falls ill. Attacks do not choose their timing. If you hold other people's things, you need three people. Do not make it large. The more people there are, the harder it is to see who holds what. This part is our view.
 
@@ -2938,7 +2938,7 @@ Standing things up goes fast with AI.
 Protecting goes on every day. So keep the people who protect in a small organization.
 ____
 
-Setting up the machines themselves — four Debian machines and a spare split by role — is 2-02's job. For installing the OS, SSH, basic protection and protecting data, link:/en/debian-server/[Growing a Debian Server with Claude] can be used as the spec as it is.
+Standing up the machines themselves is 2-02's job. For installing the OS, SSH, basic protection and protecting data, link:/en/debian-server/[Growing a Debian Server with Claude] can be used as the spec as it is.
 
 == This foundation becomes the foundation for core systems as it is
 
@@ -3024,7 +3024,7 @@ Nothing runs in this chapter. There is no command to check. Once you have one ta
 
 Microsoft 365 and Google Workspace bundle layers you cannot see into under one company, and connect all of them to one sign-in. Business systems have stood in the same shape. The problem is not the bundling. It is that you cannot see inside, and that one company holds the sign-in. When Microsoft was down for long stretches in November and December 2026, the companies using it could only wait. The Independence part replaces this bundle, one layer at a time, with OSS you can see into, and moves sign-in to your own side. Both suites turn into the same right column.
 
-* Machines: the vendor's cloud → Debian machines split by role, four plus a spare (2-02)
+* Machines: the vendor's cloud → Debian machines, split only where needed (2-02)
 * Sign-in: Entra ID / Google ID → PocketBase (2-05)
 * Documents: Office / Docs → AsciiDoc, a grid, templates (2-07)
 * Sharing and version control: SharePoint+GitHub / Drive → Forgejo + Zed (2-06)
@@ -3041,352 +3041,215 @@ Microsoft 365 and Google Workspace bundle layers you cannot see into under one c
 
 Replace the left with the right, one at a time. The tools on the right are separate tools made by separate organizations that you can see into, so they can be read and taken out, and a policy change in one does not reach the others. A layer you have stood up is protected from that day. Standing things up can be done by AI and a few people; a small organization keeps protecting them.
 
-The next chapter stands up the first layer, the machines. The machines are split by role. Everything else sits on top of them.
+The next chapter stands up the first layer, the servers: make each one strong, and run the AI on that server. Everything else sits on top of them.
 
 '''
 
 == Related articles
 
 * link:/en/ai-native-software/customer-codev/[1-05: The Organization That Used to Commission Now Builds and Protects]
-* link:/en/ai-native-software/ai-pc/[2-02: Split the Machines by Role — Important Work Is Checked by a Person]
+* link:/en/ai-native-software/ai-pc/[2-02: Standing Up the Servers — Make Each One Strong, and Run the AI on That Server]
 * link:/en/ai-native-software/documents/[2-07: Take Documents Back]
 * link:/en/ai-native-software/fastapi/[2-12: Build an API — Expose Core Logic with FastAPI]
 * link:/en/insights/enterprise-tax/[Structural Analysis 08: Subtracting the Enterprise IT Tax]
 * link:/en/blog/windows-office-facts/[Will You Continue Using Windows and Office?]
 endif::[]
 // ===== article: 07-ai-pc =====
+
 ---
 slug: ai-pc
 number: 02
 part: 2
-title.ja: 機械を役割で分ける ── 重要な仕事は人が確認する
-title.en: Split the Machines by Role — Important Work Is Checked by a Person
-subtitle.ja: 外に向く口、メールと会議、認証とデータ、AI の作業機の四台と予備。重要な仕事は人が確認する
-subtitle.en: Four machines and a spare: the public face, mail and meetings, authentication and data, the AI workstation. Important work is checked by a person
-description.ja: 自立編で立てるものは、全部どこかで動く。その置き場をここで決める。機械は役割で分ける ── 外に向く口、メールと会議、認証とデータ、AI の作業機の四台と予備。仮想化ではなく物理の機械で分け、自前の LLM は別のサーバーに置く。小さな会社は、最初はサービスを借りてよい。OS は Debian、サービスは Docker を使わず apt で入れて systemd で動かす。設定は AI が書き、機械を変えるのは人だ。AI が動くアカウントには sudo を渡さない。秘密のある機械への反映や鍵の作り直しなど八つの重要な仕事は、人が一行ずつ確かめて打つ
-description.en: Everything the Independence part stands up runs somewhere. This chapter decides where. Split the machines by role — four machines and a spare: the public face, mail and meetings, authentication and data, the AI workstation. Split with physical machines, not virtualization, and put the self-hosted LLM on a separate server. A small company may borrow services at first. Debian as the OS; services installed with apt and run under systemd, without Docker. The AI writes the configuration and a person changes the machine; the AI's account gets no sudo. Eight kinds of important work — applying changes to machines that hold secrets, regenerating keys, and the rest — are checked line by line and typed by a person
+title.ja: サーバーを立てる ── 一台ずつ強くし、そのサーバーで AI を動かす
+title.en: Standing Up the Servers — Make Each One Strong, and Run the AI on That Server
+subtitle.ja: 物そのものを強くする。守っても問題が起きる所と、大事なデータのある所は分ける。AI のエージェントはそのサーバーの上で動かし、sudo は渡さない
+subtitle.en: Make each thing strong. Split where problems persist despite protection, and where important data lives. Run the AI agent on the server itself, without sudo
+description.ja: 自立編で立てる物は、全部どこかの機械で動く。その立て方をここで決める。守りの初めは、壁で囲む事ではなく、一つずつを強くする事である。要らない物を入れず、更新をすぐ当て、作った AI とは別の AI に検査させ、見つかった所はその物を直す。機械の数は決めない。守っても問題が起きる所と、大事なデータのある所だけ分ける。AI は各機械の上で動かして設定とログを読ませ、sudo は渡さない。OS は Debian、サービスは Docker を使わず apt で入れて systemd で動かす。ブラウザーとメールは、仕事の利用者とは分けて見る
+description.en: Everything the Independence part stands up runs on some machine. This chapter decides how to stand those machines up. Protection begins not with a wall around them but with making each thing strong: install nothing you do not need, apply updates at once, have an AI other than the one that built the code inspect it, and fix the thing itself where a problem is found. The number of machines is not fixed. Split only where problems persist despite protection, and where important data lives. Run the AI on each machine to read its configuration and logs, and do not give it sudo. Debian as the OS; services installed with apt and run under systemd, without Docker. Browse and read mail apart from the work user
 date: 2026.09.20
 label: Independence 2
-title_html.ja: 機械を<span class="accent">役割で</span>分ける。
-title_html.en: Split the machines<br><span class="accent">by role</span>.
+title_html.ja: サーバーを、<span class="accent">一台ずつ強く</span>する。
+title_html.en: Make each server<br><span class="accent">strong</span>.
 ---
 ifdef::lang-ja[]
-= 機械を役割で分ける ── 重要な仕事は人が確認する
+= サーバーを立てる ── 一台ずつ強くし、そのサーバーで AI を動かす
 
-*自立編で立てるものは、全部どこかで動く。その置き場を、最初に決める*。
+*自立編で立てる物は、全部どこかの機械で動く。その機械の立て方を、最初に決める*。
 
-2-01 で、Microsoft と Google に束ねられた層を、中の見える道具に替える地図を引いた。
-この章は、その道具を載せる機械の話だ。決めることは二つ。機械は役割で分ける。
-重要な仕事は人が確認する。
+link:/ai-native-software/independence/[2-01] で、Microsoft と Google に束ねられた層を、中の見える道具に替える地図を引いた。この章は、その道具を載せるサーバーの話である。ここで言うサーバーは、電源を入れたままの PC で、以下では機械と呼ぶ。決める事は三つある。一つずつを強くする。要る所だけ分ける。AI は、その機械の上で動かす。
 
-== 規模ごとの入り口 ── 個人なら、三台から
+== 守りは、一つずつを強くする事から始める
 
-この章の形(四台と予備)は、会社を想定している。個人のビルダーには重い。守る物が
-少ないうちは軽い形から始め、守る物が増えたら、この章の形に寄せる。
+守りの初めは、機械を壁で囲む事ではない。物そのものを強くする事である。Web の脆弱性は、開けておくしかない Web の口から届く。壁を足しても、そこは止められない。
 
-|===
-| 規模 | 始める形
-| 個人 | 入口の機械、資料の機械、机の PC の三台(下の例)
-| 小さな会社 | サービスを借りるところから始め、この章の形へ移す
-| 会社 | 四台と予備(この章の形)
-|===
+* 要らない物は入れない。使わない機能とサービスは、止めて外す
+* 待ち受ける口は、役割の口だけにする。ほかは待ち受けさせないか、その機械のファイアウォールで閉じる。これは囲む壁ではなく、その物を強くする事である
+* セキュリティの更新は、自動で当てる(`unattended-upgrades`)。公表された脆弱性は、すぐ直す。版を上げるのは、人の操作にする
+* 自分で書いたコードは、作った AI とは別の AI に検査させる。見つかった所は、周りに守りを足さず、その物を直す(link:/blog/mythos-inspection-seed/[ブログ 057])
+* ssh は鍵だけにし、パスワードと root でのログインを切る(link:/debian-server/04-ssh/[サーバー編 第4章])
+* サービスは、それぞれ専用の利用者で動かし、systemd の制限を掛ける
+* ログイン・ワンタイム・受け口には、試行回数の制限を掛ける(`fail2ban` か、アプリの側で)
+* 依存は、固定した版で入れる(`uv.lock` をフォルダーに置く。2-10)
 
-個人の例として、畑のアプリ(link:https://github.com/aiseed-dev/seed[seed])を自分の
-機械で動かす場合を書く。
+危険を一つ見つけるたびに、守りや手順を足さない。足す前に、それを毎日続けられるか、減らせないかを見る。続けられない守りは、書いても動かない。出来ない所は、「ここは、やっていない」と書いておく。ここは、私たちの考えである。
 
-* *入口の機械* ── 公開する物と、公開するために受け取った物だけを置く。ここに残る秘密(外の API の鍵、TLS の鍵、token の台帳、決済からの知らせを確かめる鍵)は一覧にし、漏れたときの止め方(一日の上限、取り消し)を決めておく。ほかの機械の控えと、人ごとの記録は置かない
-* *外の鍵の渡し方* ── 外の API の鍵は root だけが読めるファイルに置き、systemd が、それを使うサービスにだけ渡す。鍵がまだ無くてもサービスは起き、鍵の要る口だけが「準備中です」と返す。鍵を置く前に、紹介の頁だけを先に出せる(link:/debian-server/08-fastapi/[サーバー編 第8章])
-* *公開する記録* ── AI が下書きし、本人が全文を読んで「出す」と言った物だけを送る。入口の機械に届いた物も、機械を預かる人が読んでから載せる。読む前の物は、外から見えない場所に置く
-* *手順の文書* ── 立て方の手順は公開してよい。機械の番地と口の表、同じ機械に載っているほかの物は、公開しない別の場所に置く
-* *資料の機械* ── 分析用の資料を置く。入口の機械からは届かないようにする。元の資料は人が直し、AI は課題のフォルダーに書き出す
-* *机の PC* ── 資料の機械の控えを取る。机の PC から取りに行き、日ごとの版を残す(restic)。何を控えるかは、置き場と持ち主で先に決める。一度、実際に戻してみる
-* *お金* ── 支払いは外の決済に任せる。カードの情報は、自分の機械を通らない
-* *宣伝の email* ── 一覧は社内の側に置く。公開のサイトの窓で受け、社内の側が取りに行き、入口からは消す。確認のメールは社内の側から送る。配信を止めるリンクには、email ではなく人ごとの番号を入れる。送るには本人の同意と、その記録が要る(特定電子メール法)
+== 機械の数は決めない。要る所だけ分ける
 
-先にやるのは、閉じることだ。誰が入れるかから始める。
+機械の数は、状況で変わる。だから、この章では数を決めない。初めは少なくてよい。分けるのは、次の二つの時である。
 
-. 入れる鍵の一覧を見て、表に無い鍵を外す
-. ssh のパスワードの入口を閉じる(link:/debian-server/04-ssh/[サーバー編 第4章])
-. ルーターの管理の口に、入口の機械から届かないようにする
-. 認証の無い口を閉じる
-. 出る向きを閉じる(link:/debian-server/05-security-basics/[サーバー編 第5章])
+* *守っても問題が起きる所* ── 一つを強くしても止まる事がある所は、数を増やす。一台が止まっても、ほかが動く
+* *大事なデータのある所* ── 顧客の個人情報、署名の鍵、データベースは、外から届く機械と分ける。一台に集めると、一つの破られた口が、全部に届く。同じ機械の中で利用者を分けても、カーネルは一つである
 
-AI のアカウントに sudo を渡さず、サービスを専用の利用者で動かすのは、規模によらず
-同じだ。
-
-重い形 ── 個人情報の機械、機械をまたぐときにデータの側で本人を確かめる形 ── は、
-守る物が増えてから入れる。販売を始める、個人情報を持つ、が、その時期だ。
-
-== 機械を役割で分ける
-
-機械は四台と予備にする。一台ずつ別の物理の機械で、安い小型の PC でよい。
+機械に載せる役割は、次の様になる。一台にいくつの役割を重ねるかは、上の二つで決める。
 
 |===
-| 機械 | 載せる物 | 外から届く口 | 置く秘密
+| 役割 | 載せる物 | 外から届く口 | 置く秘密
 | 外に向く口 | Caddy、公開の Web、API と IoT の受け口 | 80 と 443 | 証明書
-| メールと会議 | Postfix と Dovecot(2-08)、Jitsi と Cal.com(2-09) | メールの口と、会議の音声の口 | DKIM の秘密鍵
+| メールと会議 | Postfix と Dovecot(2-08)、Jitsi(2-09) | メールの口と、会議の音声の口 | DKIM の秘密鍵
 | 認証とデータ | 門番(2-05)、土台(2-03)、Forgejo(2-06)、文書の置き場(2-07) | 無い。社内からだけ届く | 署名の秘密、DB のパスワード
-| AI の作業機 | AI のエージェント、課題のフォルダー、CI のランナー | 無い | AI のサービスの鍵、コードを送る鍵
-| 予備 | 何も載せずに置いておく | 無い | 無い
+| 作業機 | AI のエージェント、課題のフォルダー、CI のランナー | 無い | AI のサービスの鍵、コードを送る鍵
 |===
 
-2-16 で据える自前の LLM は、これとは別のサーバーに置く。GPU と大きなメモリが
-要り、ほかの道具と要るものが違うからだ。
+2-16 で据える自前の LLM は、別のサーバーに置く。GPU と大きなメモリが要り、ほかの道具と要る物が違うからである。
 
-*一台に集めると、一つの不具合か、一つの破られた口が、全部に届く*。同じ機械の中で
-利用者を分けても、カーネルは一つだ。仮想マシンで分けても、仮想マシンからホストを
-乗っ取れる不具合が、2026 年だけで二つ公表された(CVE-2026-53359 と
-CVE-2026-64561。どちらも入れ子の仮想化が有効な場合)。だから、仮想化ではなく
-物理の機械で分ける。
+公開の Web は、ほとんどが公開してよいデータである。破られない事を求めて守りを足すより、すぐ元に戻せる様にしておく。設定とデータの写しから、別の機械に立て直せればよい。残るのは二つである。公開でないデータ(フォームで受けた物、鍵)は、外に向く機械に溜めず、社内の側が取りに行く。書き換えられた事には、公開している物と、手元の元を突き合わせて気付く。
 
-分ける線は、外から届くかどうかと、どの秘密を持つかだ。外に向く口が破られても、
-認証とデータの機械には外から届かない。メールの機械が破られても、署名の秘密と
-DB のパスワードはそこに無い。
+小さな会社は、初めはサービスを借りてよい。借りる物は借りると書き、自分の機械に移す順番を決めておく。順番は 2-01 に合わせる。
 
-顧客の名前や連絡先のような個人情報を多く持つなら、それを認証とデータの機械から
-もう一台に分ける。データを持つ機械のディスクは暗号化する。
+機械は、作る会社と、BIOS の更新を誰が出すかが見える物にする。2024 年には、安い小型 PC がマルウェアの入ったまま出荷された(link:https://www.theregister.com/2024/02/29/acemagic_chinese_pc_malware_infection/[The Register])。BIOS に試し用の鍵が入ったまま出荷された機種も、数百あった(link:https://binarly.io/blog/pkfail-untrusted-platform-keys-undermine-secure-boot-on-uefi-ecosystem[Binarly「PKfail」])。
 
-AI の作業機には、ほかの人のデータを置かない。AI に渡すのは、課題のフォルダーと、
-自分の物だけにする。機械を分けるには、PC とルーターを買うしかない。ルーターは、
-網を分けられる物にする。
+== 機械をまたいでデータを見る時は、データの側が本人を確かめる
 
-ルーターに小さな PC を使う時は、作る会社と、BIOS の更新を誰が出すかが見える物に
-する。2024 年には、安い小型 PC がマルウェアの入ったまま出荷された
-(link:https://www.theregister.com/2024/02/29/acemagic_chinese_pc_malware_infection/[The Register])。BIOS に試し用の鍵が入ったまま出荷された機種も、数百
-あった(link:https://binarly.io/blog/pkfail-untrusted-platform-keys-undermine-secure-boot-on-uefi-ecosystem[Binarly「PKfail」])。ルーターは網の出口なので、ここを破られると、
-分けた網が意味を失う。
+外に向く機械とデータの機械を分けても、外に向くアプリはデータを見る必要がある。
 
-== ブラウザーとメールは、守る物の無い機械で見る
+外に向く機械が「この人の分を出して」と頼み、データの機械がそれを信じて出す形にすると、外に向く機械が破られた時、全員の分が出る。
 
-外から来た物を開くのは、メールとブラウザーだ。だから、*仕事の PC では、ブラウザーを使わず、メールを見ない*。見るのは、守る物の無い、別の機械にする。スマートフォンでも、タブレットでも、画面の大きな PC でもよい。字の大きさは人によるので、読める物を選ぶ。高いセキュリティが要る業務でなければ、社内で私物のスマートフォンを使ってよい。厳しい決まりだが、「気を付ける」に頼るより確かだ。
+だから、*データの機械は、利用者本人の証を自分で確かめる*。利用者が門番(2-05)から受け取った token を、外に向く機械はそのまま渡すだけにする。データの機械は、小さな API(2-12)でその署名を確かめ、その人の分だけを返す。これが成り立つのは、門番の署名の鍵が外に向く機械に無い時だけである。だから門番は、認証とデータの機械に置く。
 
-ウイルス対策のソフトを入れたから安心、という常識も変える。
+データの機械の記録は、外に向く機械からは足す事しか出来ない様にする。API に「消す」と「書き換える」を出さない。
 
-* 侵入の入口で一番多いのは、盗んだログインの悪用だ。2025 年の報告では 22% で、穴を突く攻撃(20%)が続く(link:https://www.verizon.com/about/news/2025-data-breach-investigations-report[Verizon「2025 Data Breach Investigations Report」])。盗んだログインで入る相手は、ウイルスではない
+== ブラウザーとメールは、仕事の利用者とは分けて見る
+
+外から来た物を開くのは、メールとブラウザーである。だから、*仕事の鍵とデータのある利用者では、ブラウザーを使わず、メールを見ない*。
+
+初めは、同じ PC の別の利用者でよい。条件は三つある。
+
+* ホームのフォルダーが、ほかの利用者から読めない事を確かめる(Debian 13 では、初めからそうなっている)
+* その利用者には、sudo を渡さない
+* ログインし直して、別の画面で使う。同じ画面の中で、利用者だけを切り替えない
+
+大事なデータ(顧客の個人情報、ほかの機械に届く鍵)を持つ様になったら、別の機械に移す。スマートフォンでも、タブレットでも、画面の大きな PC でもよい。同じ機械の中で利用者を分けても、カーネルは一つだからである。
+
+ウイルス対策のソフトを入れたから安心、という考えも変える。
+
+* 侵入の入口で一番多いのは、盗んだログインの悪用である。2025 年の報告では 22% で、穴を突く攻撃(20%)が続く(link:https://www.verizon.com/about/news/2025-data-breach-investigations-report[Verizon「2025 Data Breach Investigations Report」])
 * マクロには、ウイルス対策のソフトが調べられる実行ファイルが無い、と Microsoft 自身が書いている(link:https://learn.microsoft.com/en-us/defender-endpoint/malware/fileless-threats[Microsoft Learn「Fileless threats」])
-* ウイルス対策のソフトの更新そのものが、Windows を止めたこともある。2024 年 7 月、CrowdStrike の更新で、850 万台の Windows が影響を受けた(link:https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/[Microsoft のブログ])
+* ウイルス対策のソフトの更新そのものが、Windows を止めた事もある。2024 年 7 月、CrowdStrike の更新で、850 万台の Windows が影響を受けた(link:https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/[Microsoft のブログ])
 
-OS に付いている守り(Debian の自動のセキュリティ更新、Windows の Defender)を切れ、という話ではない。守りの芯を、機械を分けること、ログインを固くすること(2-05)、更新を当てることに置く。
+OS に付いている守りを切れ、という話ではない。守りの芯を、物そのものを強くする事、ログインを固くする事(2-05)、更新を当てる事に置く。
 
-== 機械をまたいでデータを見るときは、データの側が本人を確かめる
+== AI は、その機械の上で動かす。sudo は渡さない
 
-入口の機械とデータの機械を分けても、入口のアプリはデータを見る必要がある。ここが
-一番難しい。
+AI のエージェントは、作業機だけでなく、立てた機械それぞれの上で動かす。その機械の設定とログを、その場で読み、直し方を書ける。管理を一つの機械に集めて、そこから各機械に入る形にすると、その一つが、全部に届く所になる。
 
-入口の機械が「この人の分を出して」と頼み、データの機械がそれを信じて出す形にすると、
-入口が破られたとき、全員の分が出る。全員の分を読める鍵が、入口に置いてあるのと同じ
-だからだ。鍵の範囲を「読むだけ」「書く」に分けても、「誰の分か」は分けられない。
+* AI のアカウントは、その機械の設定、ログ、鍵、利用者のデータを読める。変えるのは人である。*AI のアカウントには sudo を渡さない*。AI のアカウントは、人のアカウントと別にする。人は自分のアカウントで sudo を打ち、AI の端末では打たない
+* AI には、ほかの機械に届く鍵を持たせない。一つのアカウントで全部の機械に入れると、そこが全部に届く所になる
+* 出ていく通信は、機械まるごとでは止めない。止めると、その機械の上で AI が動けない。外へ出る用の無いサービスは、systemd の制限で出られなくする
+* 外から来たデータ(メールの本文、外の頁)を読ませる AI には、道具も秘密も持たせない。読ませた文の中に、AI への指示が紛れ込む事がある(2-17)
 
-だから、*データの機械は、利用者本人の証を自分で確かめる*。利用者が門番(2-05)から
-受け取った token を、入口はそのまま渡すだけにする。データの機械は、小さな API(2-12)で
-その署名を確かめ、その人の分だけを返す。入口が破られても、届くのは、破られている間に
-入ってきた人の分だけになる。
+仕事の単位はフォルダーである。課題ごとにフォルダーを一つ作り、AI の作業のディレクトリをそこにする。AI は文脈をそのフォルダーから読み、作った物をそこに書く。
 
-これが成り立つのは、門番の署名の鍵が入口に無いときだけだ。入口に門番があると、入口が
-破られたとき、誰の token でも作れてしまう。だから門番は、上の表のとおり認証とデータの
-機械に置く。署名の確かめに公開鍵の方式を使えば、確かめる側にも盗まれて困る鍵を置かずに
-済む。利用者の端末の鍵(パスキー)で署名させる形もある。
+AI は、会社の外の事業者が動かしている。その機械の上の AI が読んだ鍵や利用者のデータは、事業者にも届く。だから、データは、読まれても、ほかのデータと突き合わせて誰の物かを割り出せない様にしておく。ここは、私たちの考えである。学習に使わせない設定は、契約ごとにあるので、渡す前に確かめる。AI の道具のサービスに、AI の事業者の鍵は預けない。鍵を預かるサービスは、新しい委託先になる。
 
-決めは四つあり、上から順に重ねる。
+外の AI は、止まる事がある。事業者の都合でも、国の規制でも止まる(3-03)。業務で動いているのはコードに凍結した物で、AI が無くても動き続ける(2-17)。作る仕事は、2-16 で据える自前の LLM で続ける。
 
-. データの機械は、利用者本人の証を自分で確かめる。入口の言うことを信じない
-. 入口の機械には、盗られても困らない物だけを置く。門番の署名の鍵と、email のような個人情報は置かない
-. アカウントを分ける。人、AI、サービスの三つ。入口でも、データの機械でも同じ
-. 網を分け、届く相手を絞る。これは上の三つに重ねる物だ
+== 変えるのは人。確かめるのは、人だけではない
 
-データの機械の記録は、入口から足すことしかできないようにする。API に「消す」と
-「書き換える」を出さない。
+AI は、調べ、ログを読み、設定と直し方を書く。sudo の要る手を打つのは人である。次の操作は、AI が「やる前に言う」。一行ずつ意味を添え、人が読んでから打つ。
 
-== 小さな会社は、借りるところから
+* 取り消せない操作
+* 外でやる操作(DNS を替える、メールを送る、外のサービスのデータを消す)
+* 権限を渡す・取り消す操作と、外への口を開ける操作
+* 控えと記録の設定を変える操作
 
-小さな会社は、最初はサービスを借りてよい。四台を一度に揃えなくていい。
-借りる物は借りると書き、自分の機械に移す順番を決めておく。順番は 2-01 の順番に合わせる。
+ただし、人が全部を一行ずつ確かめる事は出来ない(link:/blog/people-cannot-check-everything/[ブログ 061])。確かめるのは、決まりをコードにした検査と、作った AI とは別の AI と、AI が書き換えられない記録である。別の AI は、別の会社の物にする。一社に頼らないのは、link:/ai-native-software/lockin/[3-05] で見るロックインを避けるのと同じ考えである。別の AI には、作った物と確かめる基準だけを渡し、作った側の説明は渡さない。同じ説明を読んだ相手は、同じ見落としをする。決まりを作るのは人である。
+
+外の人に保守を頼む時も、同じ扱いにする。
+
+* 外の人には、その人の名前のアカウントを作る。共有しない。多要素認証に例外を作らない
+* 入る道は、会社の側が用意した道だけにする。業者の遠隔管理の道具は入れない
+* 記録は会社の側に残し、外の人には消せない様にする
+* 契約が終わったら、その日に止める
 
 == Debian の上に、apt と systemd で立てる
 
-OS は、どの機械も Debian にする。Python と apt は最初から入っていて、要るなら
-git も apt の一行で入る。更新で勝手に再起動されることもない。
+OS は、どの機械も Debian にする。Python と apt は最初から入っていて、要るなら git も apt の一行で入る。更新で勝手に再起動される事も無い。
 
-以降の章で立てるサービスは、Debian の apt で入れ、systemd で動かす。apt に無い
-物は、公式が配る単体のファイルを置いて、systemd に登録する。Docker は使わない。
+以降の章で立てるサービスは、Debian の apt で入れ、systemd で動かす。apt に無い物は、公式が配る単体のファイルを置いて、systemd に登録する。Docker は使わない。
 
-*Docker は配るための道具で、作るための道具ではない*。作った物を、他人の環境で
-同じに動かしてもらうための箱だ。自分の機械で作って、そこで動かすなら、配る
-相手がいない。隔てるのは機械を分けることと、別の利用者と systemd の制限で足り、
-立て直しはフォルダーに置いた設定とデータの写しでやる。使わない理由は、具体的には
-三つある。
+*Docker は配るための道具で、作るための道具ではない*。作った物を、他人の環境で同じに動かしてもらうための箱である。自分の機械で作って、そこで動かすなら、配る相手がいない。使わない理由は、具体的には三つある。
 
 * *更新が一本になる* ── apt で入れた物は、Debian のセキュリティ更新に乗り、`apt upgrade` 一つでまとめて上がる。コンテナにすると、イメージごとに版を追う仕事が別に立つ
-* *AI が直接見られる* ── 設定は `/etc` に、ログは `journalctl` に、データは決まった場所にある。コンテナを挟むと、ボリューム・ネットワーク・口の対応・利用者 ID のずれという層が一つ増え、調べるのも直すのも、外と中の二か所になる。作っては直す開発では、この一層がそのまま手間になる
+* *AI が直接見られる* ── 設定は `/etc` に、ログは `journalctl` に、データは決まった場所にある。コンテナを挟むと、調べるのも直すのも、外と中の二か所になる
 * *ファイアウォールが効く* ── Docker は、公開したコンテナの口への通信を、ufw の規則より手前で振り分ける(Docker の公式文書、2026-10-05 に確認)。「外に開けるのは決めた口だけ」という決めが、コンテナの口には届かない
 
-例外も、配る側から決まる。公式がコンテナでしか配っていない物は、その
-コンテナを受け取って使う。使うのは公式のイメージだけで、自分でイメージは
-作らない。配る相手のいないイメージは、守る物と直す場所を増やすだけだ。
+例外は、公式がコンテナでしか配っていない物である。その時は、公式のイメージを受け取って使う。自分でイメージは作らない。
 
 == 作業機には画面を入れる
 
-AI の作業機には、デスクトップ環境(GNOME)も入れて、起動したままにする。AI に
-やらせたいことの中に、画面が要るものがあるからだ。
+作業機には、デスクトップ環境(GNOME)も入れて、起動したままにする。AI にやらせたい事の中に、画面が要る物があるからである。
 
 * 文書を画面で開いて、中の値を取る
 * ブラウザで、作った頁を実際に見る
 
-人が見るときは、手元の PC からその画面につなぐ。ほかの三台には画面を入れない。
-
-== 重要な仕事は人が確認する
-
-サーバーの設定の仕事は、AI と人で分けて持つ。AI は、調べる、ログを読む、設定を
-書く、直し方を書く。機械を変えるのは人だ。*AI が動くアカウントには sudo を渡さない*。
-どれも命令とファイルの仕事で、やった結果が機械で確かめられる。1-01 で
-見た *ルールが明確で、答え合わせができる領域* に、そのまま当てはまる。
-
-仕事の単位はフォルダーだ。*課題ごとにフォルダーを一つ作り、作業機の Claude Code
-の作業ディレクトリをそこにする。それだけでよい。* AI は文脈をそのフォルダーから
-読み、作った物をそこに書く。git は必須ではない。履歴が欲しくなったら、後から足す。
-
-ただし、root を持つ者は、その機械の秘密を全部読める。騙されることも、間違える
-こともある。これは AI でも人でも同じだ。だから、*重要な仕事は人が確認する*。
-時間がかかっても仕方がない。重要な仕事は、次の八つだ。
-
-. 秘密のある機械(外に向く口・メールと会議・認証とデータ)への反映
-. 鍵の作り直し
-. 外でやる操作(DNS を替える、メールを送る、外のサービスのデータを消す)
-. 取り消せない操作
-. 権限を渡す・取り消す(利用者を作る・消す・管理者にする、外の人に作業の権限を渡す)
-. 外への口を開ける(ファイアウォールの規則、ポート、出てよい相手を足す)
-. 新しいソフトや外のサービスを入れる(依存のパッケージを足す、外の AI に渡すデータの範囲を広げる)
-. 控えと記録の設定を変える(控えの取り方・行き先、ログを止める・消す)
-
-AI は、この八つを「やる前に言う」。AI が一行ずつ意味を添え、人が読んで確かめてから
-打つ。1 は、設定を変えて反映することを指す。セキュリティ更新は自動で当て、止まった
-サービスを起こすのは設定を変えないので、1 に入らない。
-
-外の人に保守を頼むときも、同じ扱いにする。作業のたびに権限を渡すのが理想だが、
-それでは日々の保守が回らない。だから、日々の作業と重要な仕事を分ける。
-
-* 外の人には、その人の名前のアカウントを作る。共有しない。多要素認証に例外を作らない
-* 入る道は、会社の側が用意した道だけにする。業者の遠隔管理の道具は入れない(2026 年 10 月、業者の側のバックアップの道具の資格情報で、数百の Microsoft 365 の環境に入られた。ConnectWise の件、Huntress の報告)
-* 日々の作業の権限は、受け持つ機械と役割の分だけ、続けて渡してよい
-* 八つの重要な仕事は、外の人がやるときも、会社の人が確認する
-* 記録は会社の側に残し、外の人には消せないようにする
-* 契約が終わったら、その日に止める。誰が何を持っているかを、定期的に見直す
-
-それ以外で sudo の要る手(更新を当てる、止まったサービスを起こす)も、打つのは人だ。
-一行ずつの説明は求めず、結果を検証する。検証のやり方は、各章の「確かめ方」に
-書いてある。
-
-外から来たデータ(メールの本文、外の頁)を AI に読ませるときは、その AI に道具も
-秘密も持たせない。読ませた文の中に、AI への指示が紛れ込むことがあるからだ
-(2-17)。
+人が見る時は、手元の PC から、ssh の中を通してその画面につなぐ。ほかの機械には画面を入れない。
 
 == 初期化で戻らない物だけ、人が持つ
 
-設定は、全部ファイルにして課題のフォルダーに置く。どの機械が壊れても、予備の
-機械に、そのフォルダーとデータの写しから立て直す。初期化で戻らない物だけを、
-人が持つ。
+設定は、全部ファイルにして課題のフォルダーに置く。どの機械が壊れても、別の機械に、そのフォルダーとデータの写しから立て直す。初期化で戻らない物だけを、人が持つ。
 
-* *鍵と認証* ── ドメインの登録と、契約・支払いの管理は、どの機械にも置かない。秘密は、それを使う機械にだけ置く。作業機に置くのは、AI のサービスの鍵と、コードを送る鍵だけだ
-* *データの写し* ── データベース・ファイル・メール・リポジトリを、毎日、機械の外へ写す。写しは外の側から取りに来させて、どの機械の root からも消せないようにする。取りに行く鍵は、向こうの機械で読むだけに縛る(`rrsync -ro`)(2-01 の「止めて、立て直せる様にする」)
+* *鍵と認証* ── ドメインの登録と、契約・支払いの管理は、どの機械にも置かない。秘密は、それを使う機械にだけ置く
+* *データの写し* ── データベース・ファイル・メール・リポジトリを、毎日、機械の外へ写す。写しは外の側から取りに来させて、どの機械の root からも消せない様にする。取りに行く鍵は、向こうの機械で読むだけに縛る(`rrsync -ro`)(2-01 の「止めて、立て直せる様にする」)
 * *鍵と秘密の一覧* ── どの秘密が、どの機械にあり、いつまで使い、どう作り直すかを一覧にする。値は書かない
-* *誰が何をしたかの記録* ── 人も AI も外の人も、やったことを記録に残す。追記だけにして、書き換えたら分かる形にする
-* *立て直しと鍵の作り直し* ── 予備の機械に一台を立て直すことと、DKIM の秘密鍵・署名の秘密・ssh の鍵・API の鍵を作り直すことを、年に何度か人が実際にやって確かめる
+* *誰が何をしたかの記録* ── 人も AI も外の人も、やった事を記録に残す。追記だけにして、書き換えたら分かる形にする
+* *立て直しと鍵の作り直し* ── 別の機械に一台を立て直す事と、DKIM の秘密鍵・署名の秘密・ssh の鍵・API の鍵を作り直す事を、年に何度か人が実際にやって確かめる
 
-== 外から届く口を絞る
+== 要る物と費用
 
-* 外から届くのは、外に向く口(80 と 443)と、メールと会議の機械(メールの口と会議の音声の口)だけにする。認証とデータの機械と、作業機には、外から届かない
-* 出ていく通信も、既定で止めて、出てよい相手だけを名指しで開ける
-* 網も分ける。外に向く口と、メールと会議の機械は、ルーターの LAN 分割で別の網に置き、網の間で通す物を決める。増える守りは三つある。機械の防火壁を誤ったときのもう一枚になる。同じ網の機械が別の機械の番地を名乗る手が効かなくなる(MITRE ATT&CK T1557.002)。防火壁を持たない機器も守られる(NIST SP 800-41 Rev.1)。箱を足す前に、今のルーターが LAN を分けられるかを見る
-* ルーターの管理の画面と ssh には、外に向く機械から届かないようにする。公開の機械が破られると、次に出口のルーターを試せるからだ
-* 画面への接続は外に開けない。手元の PC から ssh の中を通す
-* サービスは、それぞれ専用の利用者で動かし、systemd の制限を掛ける
-* ssh は鍵だけにし、パスワードと root でのログインを切る
-* セキュリティ更新は自動で当てる(`unattended-upgrades`)。版を上げるのは人の操作にする
-* ログイン・ワンタイム・受け口には試行回数の制限を掛ける(`fail2ban` か、アプリの側で)
-* 依存は固定した版で入れる(`uv.lock` をフォルダーに置く。2-10)
-
-2-05 で書く「中央は最小限、守りは各サーバーで多層に」は、機械を分けても変わらない。
-
-== AI を複数入れて、相互に見張らせる
-
-AI は一つにしない。別の会社の AI も入れる。一社に頼らないのは、
-link:/ai-native-software/lockin/[3-05] で見るロックインを避けるのと同じ考えだ。
-
-そのうえで、相互に見張らせる。別の会社の AI を組ませ、見張る側には *作った物と、確かめる基準だけ* を渡す。どう作ったかの経緯は渡さない。同じ経緯を
-共有した相手は、同じ見落としをする。
-
-== 外の AI に渡す物と、渡さない物
-
-外の AI は、会社の外の事業者が動かしている。渡す物と、渡さない物を決めておく。
-
-* *渡す* ── 課題のフォルダーの中身(仕様、計画、コード)と、作業に要るログ
-* *渡さない* ── 鍵、パスワード、トークン、顧客の個人情報。秘密は人が置き、AI には置き場所の名前だけを渡す
-* *AI の道具のサービスに、AI の事業者の鍵を預けない* ── 鍵は作業機に自分で置く。鍵を預かるサービスは、新しい委託先になる(2026 年 10 月、AI のコーディングの道具のサービスが預かっていた、利用者の AI 事業者の鍵が漏れた。OpenCode の発表、報道による)
-* *学習に使わせない設定を確かめる* ── 契約ごとに設定がある。渡す前に確かめる
-
-外の AI は、止まることがある。事業者の都合でも、国の規制でも止まる(3-03)。止まっても
-仕事が止まらないようにしておく。業務で動いているのはコードに凍結した物で、AI が無くても
-動き続ける(2-17)。作る仕事は、2-16 で据える自前の LLM で続ける。
-
-== 要る物
-
-* 機械が五台(四台と予備)。小型の PC で、1 台 5〜10 万円ほど。五台で 25〜50 万円ほどになる。電源は入れたままにする
-* 外から届く回線。固定 IP か DDNS で名前を向ける(2-11)。メールを扱うなら、固定 IP と逆引き(PTR)が要る(2-08)
+* 電源を入れたままの PC。数は、上の二つで決める。専用のサーバー機も、保守の契約も要らない。壊れたら取り替え、写しから立て直す
+* 外から届く回線(2-11)。メールを扱うなら、固定 IP と逆引き(PTR)が要る(2-08)
 * AI の利用料
 
-メモリやディスクの量は、ここでは決めない。この連載で立てる物を AI に伝えれば、
-どの機械に何が要るかは AI が決める。
+メモリやディスクの量は、ここでは決めない。立てる物を AI に伝えれば、どの機械に何が要るかは AI が決める。
 
-専用のサーバー機も、保守契約も要らない。壊れたら取り替え、予備の機械に立て直す。
-
-逆引き(PTR)は、IP アドレスから名前を引く記録だ。ふだんの DNS が名前から IP を
-引くのと、向きが逆になる。メールを受け取る側のサーバーは、送ってきた機械の IP を
-逆引きして、引けた名前がまた同じ IP に戻るかを確かめる。戻らなければ、迷惑メール
-として扱うか、受け取らない。Gmail は、送る機械のすべてにこれを求めている(Google
-の送信者ガイドライン、2026-10-05 に確認)。
-
-逆引きを設定するのは、IP アドレスの持ち主である回線の事業者だ。固定 IP の回線
-でも、最初は事業者の汎用の名前が入っていることが多い。メールのホスト名に合わせる
-には、事業者に設定を申し込む。
-
-== 費用
-
-機械は買い切りで、五台でおおよそ 25〜50 万円だ。
-
-AI は月払いになる。2026-10-05 時点の公開価格(税抜・月払い)で、Claude は Pro が
-月 20 ドル、Max が月 100 ドルからだ。別の会社の AI も、基本の契約は同じ価格帯にある
-(ChatGPT Plus は日本の公式頁で月 3,000 円)。二つ並ぶのは、相互に見張らせるために、
-別の会社と二契約するからである。
+AI は月払いになる。別の AI に確かめさせるので、二つの会社と契約する。公開価格で、Claude は Pro が月 20 ドル(年払いなら月 17 ドル)、Max が月 100 ドルである(link:https://claude.com/pricing[Claude の料金])。ChatGPT Plus は、月 3,000 円である(link:https://chatgpt.com/pricing[ChatGPT の料金])。どちらも 2026 年 12 月 16 日に確かめた。
 
 |===
-| 時期 | 契約 | 月額
-| 作るあいだ | Claude Max 100 ドル + 別の会社の基本の契約 約 20 ドル | 約 120 ドル
-| 運用に入ったら | Claude Pro 20 ドル + 別の会社の基本の契約 約 20 ドル | 約 40 ドル(税込みでも月 1 万円以内)
+| 時期 | 契約
+| 作るあいだ | Claude Max(月 100 ドル)と、別の会社の基本の契約
+| 運用に入ったら | Claude Pro(月 20 ドル)と、別の会社の基本の契約
 |===
 
-運用での AI の仕事は、動いているかを確かめることと、小さな直しになる。一日
-じゅう書かせるわけではないので、基本の契約で足りる。
+運用での AI の仕事は、動いているかを確かめる事と、小さな直しになる。一日じゅう書かせる訳ではないので、基本の契約で足りる。
 
-稟議も、サーバーの契約も、人数分のライセンスも要らない。AI と話すのは作る人
-(ビルダー)だけで、契約はその一人のものだ。個人の契約を他人に使わせることは、
-規約で禁じられている(Anthropic の利用規約)。グループの全員が使うのは、AI が
-作った道具のほうで、道具には人数分の契約が要らない。
+AI と話すのは作る人(ビルダー)で、契約はその人の物である。個人の契約を他人に使わせる事は、規約で禁じられている(link:https://www.anthropic.com/legal/consumer-terms[Anthropic の利用規約])。グループの全員が使うのは、AI が作った道具の方で、道具には人数分の契約が要らない。
 
 == 確かめ方
 
-この章は、次の六つができていれば済みだ。
+この章は、次の六つが出来ていれば済みである。
 
-. 手元の PC から、ssh で四台に入れる
-. 手元の PC から ssh の中を通して作業機の画面につなぎ、GNOME のデスクトップが見える
+. 手元の PC から、ssh の鍵で各機械に入れる。パスワードでは入れない
 . どの機械でも、`systemctl --failed` が、止まったサービスを一つも返さない
-. 外から見て、外に向く口は 80 と 443 だけ、メールと会議の機械はメールと会議の口だけが開いていて、残り二台はどの口も見えない
-. 設定が課題のフォルダーに入っていて、データの写しが機械の外に届いている。予備の機械に、一台を立て直せた
-. 各機械の状態(動いているサービス、開いている口、防火壁の向き、更新、控え)を、人が道具で一枚に出して読める
+. 開いている口が、その機械の役割の口だけである。機械の中で見て、外の回線からも一度見る
+. 各機械の上で、AI のアカウントが設定とログを読める。人のアカウントで見て、AI のアカウントは sudo を使えず、sudo や docker の組にも入っていない
+. 設定が課題のフォルダーに入っていて、データの写しが機械の外に届いている。別の機械に、一台を立て直せた
+. 自分で書いたコードを、作った AI とは別の AI が検査し、見つかった所を直した記録がある
 
 ```bash
-ssh builder@web.example.com     # 1 ── 四台それぞれに
-systemctl --failed              # 3
-sudo ss -tlnp                   # 4 ── 待ち受けている口を見る
+ssh builder@web.example.com     # 1 ── 各機械に
+systemctl --failed              # 2
+sudo ss -tulnp                  # 3 ── 待ち受けている口を見る(TCP と UDP)
+sudo -l -U ai; id ai            # 4 ── 人のアカウントで、AI のアカウント(ここでは ai)を見る
 ```
 
 == 人が持つ物
@@ -3399,41 +3262,33 @@ sudo ss -tlnp                   # 4 ── 待ち受けている口を見る
 * 最初の管理者の名前
 * データの写しを置く、機械の外の場所
 
-*AI が「やる前に言う」操作 ── 人が確認する八つ*
+*AI が「やる前に言う」操作*
 
-* 秘密のある機械への反映
-* 鍵の作り直し
-* 外でやる操作(DNS、メールの送信、外のサービスのデータの削除)
 * 取り消せない操作(OS の初期化、機械の外に置いたデータの写しの削除を含む)
-* 権限を渡す・取り消す
-* 外への口を開ける
-* 新しいソフトや外のサービスを入れる
-* 控えと記録の設定を変える
+* 外でやる操作(DNS、メールの送信、外のサービスのデータの削除)
+* 権限を渡す・取り消す操作と、外への口を開ける操作
+* 控えと記録の設定を変える操作
 
 == 確かめた版と日付
 
 * Debian 13(trixie)、GNOME 48
-* Claude と ChatGPT の料金は 2026-10-05 に確認した
-* 仮想マシンからホストを乗っ取れる不具合(CVE-2026-53359、CVE-2026-64561)は 2026-10-18 に確認した
-* 手順を書いたのは 2026-09-20、見直したのは 2026-10-05、機械を役割で分けたのは 2026-10-18
+* Claude と ChatGPT の料金は 2026-12-16 に確かめた
+* 手順を書いたのは 2026-09-20、全面的に書き直したのは 2026-12-16
 * 版が上がっていたら、AI に公式の手順を確かめさせてから進める
 
 == まとめ
 
-自立編を動かす機械を、最初に決める。
+自立編を動かす機械を、最初に立てる。
 
-* *機械は役割で分ける* ── 外に向く口、メールと会議、認証とデータ、AI の作業機の四台と予備。仮想化ではなく物理の機械で分ける。自前の LLM は別のサーバー
-* *規模ごとの入り口* ── 個人は三台(入口、資料、机の PC)から。重い形は守る物が増えてから
-* *機械をまたぐときは、データの側が本人を確かめる* ── 入口の言うことを信じない。入口には、盗られても困らない物だけを置く
-* *小さな会社は、借りるところから* ── 借りる物は借りると書き、移す順番を決める
-* *OS は Debian* ── Python と apt が最初からあり、更新で勝手に再起動しない
-* *Docker は使わない* ── 配るための道具で、作るための道具ではない。apt で入れ、systemd で動かす。例外は公式がコンテナでしか配らない物だけで、イメージは自分で作らない
-* *作業機には画面を入れる* ── 文書を開く、頁を見る
-* *重要な仕事は人が確認する* ── AI が動くアカウントには sudo を渡さない。八つの仕事は、AI が一行ずつ意味を添え、人が読んで確かめてから打つ。それ以外で sudo の要る手も人が打ち、結果を検証する
-* *初期化で戻らない物だけ、人が持つ* ── 鍵と認証、データの写し、立て直しと鍵の作り直し、鍵と秘密の一覧、誰が何をしたかの記録
-* *AI は複数* ── 別の会社の AI に、作った物と基準だけを渡して見張らせる
-* *外の AI に渡さない物* ── 鍵、パスワード、トークン、顧客の個人情報。止まっても、業務はコードで動き続け、作る仕事は自前の LLM で続ける
-* *費用* ── 機械は五台でおおよそ 25〜50 万円。AI は作るあいだ月約 120 ドル、運用は月約 40 ドル(2026-10-05 時点、税抜)
+* *一つずつを強くする* ── 要らない物を入れず、更新をすぐ当て、別の AI に検査させ、見つかった所はその物を直す。続けられない守りは足さない
+* *機械の数は決めない* ── 守っても問題が起きる所と、大事なデータのある所は分ける。自前の LLM は別のサーバー
+* *Web はすぐ戻せる様にする* ── 公開でないデータは溜めず、書き換えは手元の元と突き合わせて気付く
+* *機械をまたぐ時は、データの側が本人を確かめる* ── 外に向く機械の言う事を信じない
+* *ブラウザーとメールは、仕事の利用者と分ける* ── 初めは別の利用者で、大事なデータを持ったら別の機械で
+* *AI は、その機械の上で動かす* ── 設定とログを読ませ、sudo は渡さない。ほかの機械に届く鍵は持たせない
+* *確かめるのは、人だけではない* ── 検査と、別の会社の AI と、AI が書き換えられない記録
+* *Debian と apt と systemd* ── Docker は使わない
+* *初期化で戻らない物だけ、人が持つ* ── 鍵と認証、データの写し、鍵と秘密の一覧、記録、立て直しと鍵の作り直し
 
 次章では、認証とデータの機械の上に *土台(SQLite・PostgreSQL・DuckDB)* を据える。
 
@@ -3443,351 +3298,190 @@ sudo ss -tlnp                   # 4 ── 待ち受けている口を見る
 
 * link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 対応表と、作って守る順番]
 * link:/ai-native-software/foundation/[2-03: 土台を据える ── SQLite・PostgreSQL・pgvector・DuckDB・Polars]
+* link:/ai-native-software/ai-delegation/[2-17: AI に任せる範囲を決める ── 自律で動かさず、コードに凍結する]
 * link:/ai-native-software/lockin/[3-05: ロックイン問題]
-* link:/claude-debian/[Claudeと一緒に学ぶDebian ── Debian への移行を、対話しながら]
+* link:/blog/mythos-inspection-seed/[ブログ 057: Mythos で、検査が出来る]
+* link:/debian-server/[Claudeと一緒に育てるDebian サーバー]
 endif::[]
 ifdef::lang-en[]
-= Split the Machines by Role — Important Work Is Checked by a Person
+= Standing Up the Servers — Make Each One Strong, and Run the AI on That Server
 
-*Everything the Independence part stands up runs somewhere. Decide where, first.*
+*Everything the Independence part stands up runs on some machine. Decide how to stand those machines up, first.*
 
-2-01 drew the map for replacing the layers that Microsoft and Google bundle with
-tools you can see into. This chapter is about the machines those tools sit on. Two decisions. Split
-the machines by role. Important work is checked by a person.
+link:/en/ai-native-software/independence/[2-01] drew the map for replacing the layers that Microsoft and Google bundle with tools you can see into. This chapter is about the servers those tools sit on. A server here is a PC left powered on; below it is called a machine. Three decisions. Make each thing strong. Split only where needed. Run the AI on the machine itself.
 
-== An entry point for each scale — for an individual, start with three machines
+== Protection begins by making each thing strong
 
-This chapter's shape (four machines and a spare) assumes a company. It is heavy for an
-individual builder. While there is little to protect, start light, and move toward this
-chapter's shape as what you protect grows.
+Protection does not begin with a wall around the machines. It begins with making each thing strong. A web vulnerability arrives through the web port, which has to stay open. Adding walls does not stop it there.
 
-|===
-| Scale | Starting shape
-| Individual | Three machines: the entrance, the materials machine, the desk PC (example below)
-| Small company | Start by borrowing services, then move to this chapter's shape
-| Company | Four machines and a spare (this chapter's shape)
-|===
+* Install nothing you do not need. Stop and remove the features and services you do not use
+* Listen only on the ports of the machine's role. Do not listen on others, or close them with that machine's firewall. This is not a wall around the machines; it makes the thing itself strong
+* Apply security updates automatically (`unattended-upgrades`). Fix published vulnerabilities at once. Raising a version is a person's operation
+* Have code you wrote inspected by an AI other than the one that built it. Where a problem is found, fix the thing itself rather than adding protection around it (link:/en/blog/mythos-inspection-seed/[Blog 057])
+* ssh takes keys only; turn off password and root logins (link:/en/debian-server/04-ssh/[Server series, chapter 4])
+* Run each service as its own user, with systemd restrictions
+* Rate-limit login, one-time codes, and intake endpoints (`fail2ban`, or in the app)
+* Install dependencies at pinned versions (keep `uv.lock` in the folder; 2-10)
 
-As an individual's example, take running a farming app
-(link:https://github.com/aiseed-dev/seed[seed]) on your own machines.
+Do not add a protection or a procedure each time you find a risk. Before adding one, ask whether it can be kept up every day, and whether something can be removed instead. A protection that cannot be kept up does not work, even if it is written down. Where something is not done, write "this is not done here." This is our view.
 
-* *The entrance machine* — holds only what is published and what is received for publishing. List the secrets left here (outside API keys, the TLS key, the token ledger, the key that checks notices from the payment service), and decide in advance how to stop them if leaked (a daily cap, revocation). No copies of other machines, and no per-person records
-* *Handing over outside keys* — an outside API key sits in a file only root can read, and systemd hands it only to the service that uses it. The service starts even before the key is there; only the doors that need the key answer "not ready yet." You can put up the introduction page before placing the key (link:/en/debian-server/08-fastapi/[Server series, Chapter 8])
-* *Records to publish* — the AI drafts, and only what the person has read in full and said "publish" to is sent. What reaches the entrance machine is also read by the person who runs the machine before it goes up. Anything not yet read sits where the outside cannot see it
-* *The deployment document* — the steps for standing it up can be public. The machine's addresses and port table, and whatever else runs on the same machine, go in a separate place that is not published
-* *The materials machine* — holds the materials for analysis. Out of the entrance machine's reach. A person edits the originals; the AI writes its output into the task folder
-* *The desk PC* — keeps the materials machine's backup. The desk PC pulls it and keeps daily versions (restic). Decide first what to back up, by where it sits and who owns it. Actually restore once
-* *Money* — leave payment to an outside payment service. Card details never pass through your machines
-* *Email for promotion* — keep the list on the internal side. Take sign-ups through a window on the public site; the internal side pulls them and deletes them from the entrance. Send the confirmation mail from the internal side. Put a per-person number, not the email address, in the unsubscribe link. Sending needs the person's consent and a record of it (Japan's Act on Specified Electronic Mail)
+== The number of machines is not fixed. Split only where needed
 
-What comes first is closing. Start with who can get in.
+The number of machines changes with the situation, so this chapter does not fix it. Start with few. Split in two cases.
 
-. Look at the list of keys that can log in, and remove any key not on your list
-. Close the ssh password door (link:/en/debian-server/04-ssh/[Server series, Chapter 4])
-. Keep the router's admin ports out of the entrance machine's reach
-. Close ports that have no authentication
-. Close the outgoing direction (link:/en/debian-server/05-security-basics/[Server series, Chapter 5])
+* *Where problems persist despite protection* — where something can still stop even after you make it strong, add more of it. When one machine stops, the others keep running
+* *Where important data lives* — customers' personal data, signing keys, and databases go on machines apart from those reachable from outside. Put everything on one machine, and one breached port reaches all of it. Separate users on the same machine still share one kernel
 
-Giving the AI's account no sudo, and running services under their own users, is the same
-at every scale.
-
-The heavy shapes — a machine for personal information, the data side checking the person
-across machines — come in when what you protect grows: when you start selling, or start
-holding personal information.
-
-== Split the machines by role
-
-Use four machines and a spare. Each is a separate physical machine; a cheap small
-PC will do.
+The roles placed on machines are as follows. How many roles one machine carries is decided by the two cases above.
 
 |===
-| Machine | What runs on it | Ports reachable from outside | Secrets kept on it
-| Public face | Caddy, the public website, receivers for the API and IoT | 80 and 443 | Certificates
-| Mail and meetings | Postfix and Dovecot (2-08), Jitsi and Cal.com (2-09) | Mail ports, and the meeting audio port | The DKIM private key
-| Authentication and data | The gatekeeper (2-05), the foundation (2-03), Forgejo (2-06), the document store (2-07) | None; reachable only from inside | The signing secret, database passwords
-| AI workstation | The AI agent, task folders, the CI runner | None | The AI service's key, the key for pushing code
-| Spare | Nothing; kept ready | None | None
+| Role | What it carries | Ports reachable from outside | Secrets held
+| Public face | Caddy, the public web, API and IoT intake | 80 and 443 | Certificates
+| Mail and meetings | Postfix and Dovecot (2-08), Jitsi (2-09) | Mail ports and the meeting audio ports | DKIM private key
+| Authentication and data | The gatekeeper (2-05), the foundation (2-03), Forgejo (2-06), the document store (2-07) | None. Reachable only from inside | The signing secret, database passwords
+| Workstation | The AI agent, task folders, the CI runner | None | The AI service's key, the key for pushing code
 |===
 
-The self-hosted LLM set up in 2-16 goes on a separate server of its own. It needs a
-GPU and a lot of memory, and its needs differ from the other tools'.
+The self-hosted LLM set up in 2-16 goes on a separate server. It needs a GPU and a lot of memory, unlike the other tools.
 
-*Gather everything on one machine, and one defect or one breached port reaches all of
-it.* Separate users on the same machine still share one kernel. Separate virtual
-machines are no wall either: in 2026 alone, two defects were published that let a
-virtual machine take over its host (CVE-2026-53359 and CVE-2026-64561, both when
-nested virtualization is enabled). So split with physical machines, not
-virtualization.
+A public website is mostly data that may be public. Rather than adding protection in pursuit of never being breached, make it quick to restore. It is enough to rebuild it on another machine from the configuration and a copy of the data. Two things remain. Data that is not public (what forms receive, keys) is not piled up on the public machine; the inside side fetches it. A rewrite is noticed by comparing what is published with the original kept at hand.
 
-The lines follow two questions: is it reachable from outside, and which secrets does
-it hold. If the public face is breached, the authentication-and-data machine is still
-unreachable from outside. If the mail machine is breached, the signing secret and the
-database passwords are not there.
+A small company may borrow services at first. Say plainly what is borrowed, and decide the order in which it moves onto your own machines. Follow the order in 2-01.
 
-If you hold a lot of personal information, such as customers' names and contacts, split
-it off from the authentication-and-data machine onto one more machine. Encrypt the disks
-of the machines that hold data.
+Choose machines whose maker, and who issues their BIOS updates, can be seen. In 2024, cheap mini PCs were shipped with malware already on them (link:https://www.theregister.com/2024/02/29/acemagic_chinese_pc_malware_infection/[The Register]). Hundreds of models also shipped with test keys left in the BIOS (link:https://binarly.io/blog/pkfail-untrusted-platform-keys-undermine-secure-boot-on-uefi-ecosystem[Binarly, "PKfail"]).
 
-Do not put other people's data on the AI workstation. Give the AI only the task folders
-and your own things. Splitting machines means buying PCs and a router; there is no other
-way. Choose a router that can split the network.
+== When data is reached across machines, the data side checks who the user is
 
-When a small PC serves as the router, choose one whose maker, and whoever issues
-its BIOS updates, can be seen. In 2024, cheap small PCs were shipped with malware
-already inside (link:https://www.theregister.com/2024/02/29/acemagic_chinese_pc_malware_infection/[The Register]). Hundreds of models were also shipped
-with a test key left in the BIOS (link:https://binarly.io/blog/pkfail-untrusted-platform-keys-undermine-secure-boot-on-uefi-ecosystem[Binarly, "PKfail"]). The router is the
-exit of the network; if it is broken, the split networks lose their meaning.
+Even with the public machine and the data machine apart, the public app needs to see data.
 
-== Read the browser and mail on a machine with nothing to protect
+If the public machine asks "give me this person's records" and the data machine trusts it, then when the public machine is breached, everyone's records come out.
 
-What opens things that come from outside is mail and the browser. So *on work PCs, do not use the browser and do not read mail*. Read them on a separate machine with nothing to protect. A smartphone, a tablet, or a PC with a large screen will do. How large the text must be differs by person, so choose something you can read. Unless the work requires high security, personal smartphones may be used inside the company. The rule is strict, but more reliable than relying on "being careful."
+So *the data machine checks the user's own proof itself*. The public machine only passes on the token the user received from the gatekeeper (2-05). The data machine checks its signature with a small API (2-12) and returns only that person's records. This holds only while the gatekeeper's signing key is not on the public machine. So the gatekeeper goes on the authentication and data machine.
 
-Change the common sense that installing antivirus software makes you safe, too.
+The data machine's records can only be appended to from the public machine. The API offers no "delete" and no "rewrite."
 
-* The most common way in is the abuse of stolen logins: 22% in the 2025 report, followed by exploiting vulnerabilities (20%) (link:https://www.verizon.com/about/news/2025-data-breach-investigations-report[Verizon, "2025 Data Breach Investigations Report"]). Someone who comes in with a stolen login is not a virus
-* Microsoft itself writes that a macro has no binary executable that antivirus can inspect (link:https://learn.microsoft.com/en-us/defender-endpoint/malware/fileless-threats[Microsoft Learn, "Fileless threats"])
-* An antivirus update itself has stopped Windows. In July 2024, a CrowdStrike update affected 8.5 million Windows devices (link:https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/[Microsoft's blog])
+== Browse and read mail apart from the work user
 
-This is not a call to turn off the protection built into the OS (Debian's automatic security updates, Windows Defender). Put the core of protection in splitting machines, hardening logins (2-05), and applying updates.
+Mail and the browser are what open things that come from outside. So *the user that holds work keys and data does not browse and does not read mail*.
 
-== When data is read across machines, the data side checks the person
+At first, a separate user on the same PC is enough, on three conditions.
 
-Even with the entrance machine and the data machine split, the app on the entrance
-needs to read data. This is the hardest part.
+* Check that the home folder is unreadable to other users (on Debian 13 it is, from the start)
+* Do not give that user sudo
+* Log in again and use it in a separate session. Do not switch only the user inside the same session
 
-If the entrance asks "give me this person's records" and the data machine trusts it,
-then when the entrance is breached, everyone's records come out. It is the same as
-keeping a key to everyone's records on the entrance. Splitting the key's scope into
-"read only" and "write" does not split "whose records."
+Once you hold important data (customers' personal data, keys that reach other machines), move this to a separate machine. A smartphone, a tablet, or a PC with a large screen all work. Separate users on the same machine still share one kernel.
 
-So *the data machine checks the person's own proof itself.* The entrance only passes
-along the token the person received from the gate (2-05). The data machine, through a
-small API (2-12), checks its signature and returns only that person's records. If the
-entrance is breached, what can be reached is only the records of people who came in
-while it was breached.
+The idea that installing antivirus software makes you safe changes too.
 
-This holds only when the gate's signing key is not on the entrance. With the gate on the
-entrance, a breached entrance can forge anyone's token. So the gate sits on the
-authentication-and-data machine, as in the table above. Verifying signatures with a
-public-key scheme means the verifying side, too, holds no key worth stealing. Having the
-person's own device key (a passkey) sign is another way.
+* The most common way in is the abuse of stolen logins. A 2025 report puts it at 22%, followed by exploiting vulnerabilities (20%) (link:https://www.verizon.com/about/news/2025-data-breach-investigations-report[Verizon, "2025 Data Breach Investigations Report"])
+* Microsoft itself writes that macros have no executable file for antivirus software to examine (link:https://learn.microsoft.com/en-us/defender-endpoint/malware/fileless-threats[Microsoft Learn, "Fileless threats"])
+* An antivirus update itself has stopped Windows. In July 2024, a CrowdStrike update affected 8.5 million Windows machines (link:https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/[Microsoft's blog])
 
-There are four rules, layered from the top.
+This is not a call to turn off the protection that comes with the OS. The core of protection is making each thing strong, hardening logins (2-05), and applying updates.
 
-. The data machine checks the person's own proof itself. It does not trust the entrance
-. Keep only what can be stolen without harm on the entrance machine. Not the gate's signing key, and no personal information such as email
-. Split the accounts: people, the AI, and services. The same on the entrance and on the data machine
-. Split the network and narrow who can reach what. This sits on top of the three above
+== Run the AI on the machine itself, without sudo
 
-Records on the data machine can only be added to from the entrance. The API offers no
-"delete" and no "rewrite."
+The AI agent runs not only on the workstation but on each machine stood up. It reads that machine's configuration and logs on the spot and writes how to fix them. If management is gathered on one machine that reaches into all the others, that one machine reaches everything.
 
-== A small company can start by borrowing
+* The AI's account can read that machine's configuration, logs, keys, and user data. A person makes the changes. *The AI's account gets no sudo*. The AI's account is separate from the person's account. A person types sudo from their own account, never in the AI's terminal
+* The AI holds no key that reaches other machines. One account that can enter every machine becomes a point that reaches everything
+* Do not block outbound traffic for the whole machine. Block it, and the AI cannot work on that machine. Services with no need to go out are kept from going out by systemd restrictions
+* An AI that reads data from outside (mail bodies, outside pages) gets no tools and no secrets. Instructions to the AI can be slipped into the text it reads (2-17)
 
-A small company may borrow services at first. There is no need to have all four
-machines at once. Say plainly what is borrowed, and decide the order in which it moves
-onto your own machines. Follow the order in 2-01.
+The unit of work is a folder. Make one folder per task, and make it the AI's working directory. The AI reads its context from that folder and writes what it makes there.
+
+The AI is run by a provider outside the company. Keys and user data that the AI on a machine reads also reach the provider. So keep the data such that, even when read, it cannot be matched against other data to find out whose it is. This is our view. Each contract has a setting that keeps your data out of training; check it before handing anything over. Do not leave your AI provider's key with an AI tool service. A service that holds keys becomes a new outsourcing partner.
+
+An outside AI can stop. It can stop for the provider's reasons or under a country's regulation (3-03). What runs the business is what has been frozen into code, which keeps running without AI (2-17). Building continues on the self-hosted LLM set up in 2-16.
+
+== A person makes the changes. Checking is not by people alone
+
+The AI investigates, reads logs, and writes configuration and fixes. A person types anything that needs sudo. For the following operations, the AI "says before doing." It adds the meaning to each line, and a person reads it before typing.
+
+* Operations that cannot be undone
+* Operations done outside (changing DNS, sending mail, deleting data in an outside service)
+* Granting or revoking permissions, and opening a port to the outside
+* Changing how copies and records are kept
+
+But a person cannot check everything line by line (link:/en/blog/people-cannot-check-everything/[Blog 061]). Checking is done by inspections that turn the rules into code, by an AI other than the one that built the thing, and by records the AI cannot rewrite. The other AI comes from another company. Not relying on one company follows the same idea as avoiding the lock-in seen in link:/en/ai-native-software/lockin/[3-05]. Give the other AI only what was built and the standard to check it against, not the builder's explanation. Someone who read the same explanation misses the same things. People make the rules.
+
+When you ask an outside person to maintain the machines, treat them the same way.
+
+* Make an account in that person's name. Do not share it. Make no exception to multi-factor authentication
+* They come in only by the route the company has prepared. Do not install a vendor's remote-management tool
+* Records stay on the company's side, where the outside person cannot delete them
+* When the contract ends, stop their access that day
 
 == Build on Debian, with apt and systemd
 
-Every machine runs Debian. Python and apt are there from the start, and if you want git
-it is one apt line away. Updates never reboot the machine on someone else's schedule.
+Every machine runs Debian. Python and apt come installed, and git is one apt line away if needed. Updates do not restart the machine on their own.
 
-The services the following chapters stand up are installed with Debian's apt and
-run under systemd. Anything apt does not carry is installed as the single file its
-project publishes, and registered with systemd. No Docker.
+Services stood up in later chapters are installed with Debian's apt and run under systemd. Anything not in apt is placed as the single file the project officially distributes and registered with systemd. Docker is not used.
 
-*Docker is a tool for distributing, not for building.* It is a box that lets
-someone else run what you made, unchanged, in their environment. When you build on
-your own machines and run it there, there is no one to distribute to. Isolation is
-covered by separate machines, separate users, and systemd's restrictions; rebuilding,
-by the configuration kept in folders and copies of the data. Concretely, there are
-three reasons not to use it.
+*Docker is a tool for distributing, not for building*. It is a box for having others run what you made the same way in their environment. If you build on your own machine and run it there, there is no one to distribute to. There are three concrete reasons not to use it.
 
-* *One update stream* — what apt installs rides Debian's security updates, and one `apt upgrade` raises it all. Containers add a second job: tracking the version of every image
-* *The AI sees everything directly* — configuration in `/etc`, logs in `journalctl`, data in known places. A container adds a layer of volumes, networks, port mappings, and mismatched user IDs, so every diagnosis and every fix happens in two places, outside and inside. In development, where you build and fix over and over, that layer is the cost
-* *The firewall holds* — Docker diverts traffic to a published container port before it reaches ufw's rules (Docker's own documentation, checked 2026-10-05). The rule "open only the ports we decided" does not reach a container's ports
+* *Updates come in one stream* — what apt installs rides Debian's security updates and rises together with one `apt upgrade`. With containers, tracking each image's version becomes a separate job
+* *The AI can look directly* — configuration is in `/etc`, logs in `journalctl`, data in fixed places. Put containers in between, and both investigating and fixing happen in two places, outside and inside
+* *The firewall works* — Docker routes traffic to published container ports ahead of the ufw rules (Docker's official documentation, checked 2026-10-05). The decision "only the chosen ports are open to the outside" does not reach container ports
 
-The exception is set from the distributing side too. Something whose project
-ships it only as a container is received as that container and run. Use only the
-official image, and never build one of your own. An image with no one to
-distribute to only adds things to keep and places to fix.
+The exception is something the project distributes only as a container. Then take the official image and use it. Do not build images yourself.
 
-== Install a desktop on the workstation
+== Put a screen on the workstation
 
-Install the desktop environment (GNOME) on the AI workstation, and leave it running.
-Some of the work you want the AI to do requires a screen.
+The workstation also gets a desktop environment (GNOME), left running. Some of what you want the AI to do needs a screen.
 
-* Open a document on screen and read the values out of it
-* Look at a page you built, in a real browser
+* Open a document on screen and take values from it
+* Look at a page you built, in a browser
 
-When a person needs to look, they connect to that desktop from their own PC. The other
-three machines get no desktop.
+When a person looks, they connect to that screen from their own PC through ssh. The other machines get no screen.
 
-== Important work is checked by a person
+== A person holds only what a reinstall cannot bring back
 
-The work of configuring servers is split between the AI and a person. The AI
-investigates, reads logs, writes the configuration, writes the fix. Changing the machine
-is a person's job. *The account the AI runs under gets no sudo.* Every one of those is
-work in commands and files, and the result can be checked mechanically. It falls squarely inside what 1-01 described as
-*a domain where the rules are explicit and the answer can be checked.*
+All configuration is kept as files in the task folder. Whichever machine breaks, it is rebuilt on another machine from that folder and a copy of the data. A person holds only what a reinstall cannot bring back.
 
-The unit of work is a folder. *Make one folder per task and set the working directory
-of Claude Code on the workstation to it. That is all.* The AI reads its context from
-that folder and writes what it builds into it. Git is not required; add it later if
-you want the history.
-
-But whoever holds root can read every secret on that machine. They can be deceived,
-and they can make mistakes. That is true of an AI and of a person alike. So
-*important work is checked by a person*. If it takes time, so be it. Important work is
-these eight.
-
-. Applying changes to a machine that holds secrets (the public face, mail and meetings, authentication and data)
-. Regenerating keys
-. Actions taken outside (changing DNS, sending mail, deleting data in an external service)
-. Actions that cannot be undone
-. Granting or revoking rights (creating or deleting users, making someone an administrator, giving an outsider rights for a job)
-. Opening a way out or in (firewall rules, ports, adding a permitted destination)
-. Bringing in new software or an outside service (adding a dependency, widening what data goes to an outside AI)
-. Changing how copies and logs are kept (how and where copies go, stopping or deleting logs)
-
-The AI states these eight before doing them. The AI explains each line, and a person
-reads, checks, and types it. Item 1 means changing configuration and applying it.
-Security updates are applied automatically, and starting a stopped service changes no
-configuration, so neither falls under item 1.
-
-Treat an outside person you hire for maintenance the same way. Granting rights job by
-job would be ideal, but day-to-day maintenance would not keep moving. So separate the
-daily work from the important work.
-
-* Give the outside person an account in their own name. No shared accounts. No exceptions to multi-factor authentication
-* They come in only by a way the company provides. No vendor remote-management tool goes in (in October 2026, a vendor-side backup tool's credential was used to enter hundreds of Microsoft 365 environments — the ConnectWise case, reported by Huntress)
-* Rights for daily work may be held continuously, but only for the machines and roles they look after
-* The eight kinds of important work, even when an outside person does them, are checked by someone in the company
-* The logs stay on the company's side, where the outside person cannot delete them
-* When the contract ends, stop the access that day. Review who holds what, regularly
-
-Other steps that need sudo (applying updates, starting a stopped service) are also typed
-by a person. No line-by-line explanation is required; the result is verified. How to
-verify is in each chapter's "How to check you are done."
-
-When an AI reads data from outside (the body of a mail, an outside page), that AI gets
-no tools and no secrets. Instructions to the AI can hide inside what it reads (2-17).
-
-== The human keeps only what a reinstall cannot restore
-
-Every configuration is written to files in the task's folder. Whichever machine breaks,
-it is rebuilt on the spare from that folder and the copies of the data. The human keeps
-only what a reinstall cannot restore.
-
-* *Keys and accounts* — domain registration and the management of contracts and payment live on no machine. Each secret lives only on the machine that uses it. The workstation holds only the AI service's key and the key for pushing code
+* *Keys and accounts* — domain registration and the management of contracts and payment live on no machine. Each secret lives only on the machine that uses it
 * *Copies of the data* — databases, files, mail, and repositories are copied off the machines every day. The copy is pulled from outside, so root on no machine can delete it. The key used to pull is restricted to read-only on the other machine (`rrsync -ro`) (2-01: "make it possible to stop and rebuild")
 * *The list of keys and secrets* — which secret sits on which machine, until when it is used, and how it is regenerated. The values are not written down
 * *The record of who did what* — people, the AI, and outsiders alike leave what they did in a record. Append only, so that any rewrite shows
-* *Rebuilding and regenerating keys* — a few times a year, a person actually rebuilds a machine on the spare, and regenerates the DKIM private key, the signing secret, the ssh keys, and the API keys, to confirm it all works
+* *Rebuilding and regenerating keys* — a few times a year, a person actually rebuilds one machine on another machine, and actually regenerates the DKIM private key, the signing secret, the ssh keys, and the API keys
 
-== Narrow the ports reachable from outside
+== What you need, and the cost
 
-* Only the public face (80 and 443) and the mail-and-meetings machine (mail ports and the meeting audio port) are reachable from outside. The authentication-and-data machine and the workstation are not
-* Outgoing traffic is also stopped by default; only named destinations are opened
-* Split the network too. Put the public face and the mail-and-meetings machine on separate networks with the router's LAN division, and decide what may pass between networks. Three defenses are added. It is one more layer for when a machine's firewall is misconfigured. A machine on the same network can no longer claim another machine's address (MITRE ATT&CK T1557.002). Devices without a firewall of their own are covered (NIST SP 800-41 Rev.1). Before adding a box, check whether your current router can divide the LAN
-* Keep the router's admin page and ssh out of reach of the machines facing outside. A breached public machine could otherwise try the router at the exit next
-* The desktop connection is never opened to the outside. Reach it through ssh from your own PC
-* Each service runs under its own user, with systemd restrictions
-* ssh is key-only; password and root logins are turned off
-* Security updates are applied automatically (`unattended-upgrades`). Raising a version is a person's act
-* Logins, one-time codes, and receivers get attempt limits (`fail2ban`, or in the application)
-* Dependencies are installed at pinned versions (`uv.lock` in the folder; 2-10)
+* PCs left powered on. Their number is decided by the two cases above. No dedicated server hardware and no maintenance contract are needed. When one breaks, replace it and rebuild from the copy
+* A line reachable from outside (2-11). Handling mail needs a static IP and reverse DNS (PTR) (2-08)
+* AI subscriptions
 
-2-05's "keep the center minimal, defend in layers on every server" holds with the
-machines split, too.
+Memory and disk sizes are not decided here. Tell the AI what you will stand up, and it decides what each machine needs.
 
-== Run more than one AI, and have them watch each other
-
-Do not rely on a single AI. Add one from another company as well. Not depending on one
-vendor is the same idea as avoiding the lock-in examined in
-link:/en/ai-native-software/lockin/[3-05].
-
-Then have them watch each other. Pair AIs from different companies, and give the
-watching side *only the artifact and the criteria for checking it*. Do not hand over
-how it was made. A partner who shares the same history makes the same oversights.
-
-== What goes to an outside AI, and what does not
-
-An outside AI is run by a business outside the company. Decide what goes to it and
-what does not.
-
-* *What goes* — the contents of the task folder (spec, plan, code) and the logs the work needs
-* *What does not* — keys, passwords, tokens, customers' personal information. A person puts the secrets in place; the AI is given only the name of where they are
-* *Do not entrust an AI vendor's key to an AI tool service* — keep the key on the workstation yourself. A service that holds your keys becomes a new contractor (in October 2026, the AI-vendor keys that an AI coding-tool service held for its users leaked — OpenCode's announcement, per press reports)
-* *Confirm the setting that keeps your data out of training* — each plan has one. Check it before handing anything over
-
-An outside AI can stop — by the vendor's choice, or by a government's rules (3-03).
-Arrange things so the work does not stop with it. What runs the business is frozen into
-code and keeps running without the AI (2-17). Building work continues on the self-hosted
-LLM set up in 2-16.
-
-== What you need
-
-* Five machines (four and a spare). Small PCs, roughly ¥50,000–100,000 each, so roughly ¥250,000–500,000 for five. Leave them powered on
-* A connection reachable from outside. Point a name at it with a fixed IP or DDNS (2-11). Handling mail needs a fixed IP and reverse DNS (PTR) (2-08)
-* The AI subscription
-
-Memory and disk sizes are not decided here. Tell the AI what this series stands up,
-and the AI decides what each machine needs.
-
-No dedicated server hardware, no maintenance contract. When one breaks, replace it and
-rebuild on the spare.
-
-Reverse DNS (PTR) is the record that looks up a name from an IP address — the
-opposite direction from ordinary DNS. A receiving mail server reverse-looks-up the
-sending machine's IP and checks that the name it gets maps back to the same IP. If
-not, the mail is treated as spam or refused. Gmail requires this of every sending
-machine (Google's email sender guidelines, checked 2026-10-05).
-
-The reverse record is set by the owner of the IP address, the line provider. Even on a
-fixed-IP line it often starts as the provider's generic name. To match it to your
-mail host name, ask the provider to set it.
-
-== What it costs
-
-The machines are a one-time purchase, roughly ¥250,000–500,000 for five.
-
-The AI is paid monthly. At public prices as of 2026-10-05 (excluding tax, monthly),
-Claude Pro is $20 a month and Max starts at $100. Another company's basic plan sits in
-the same range (ChatGPT Plus is ¥3,000 a month on its Japanese page). There are two
-because watching each other needs two contracts with different companies.
+The AI is paid monthly. Because another AI does the checking, you contract with two companies. At list prices, Claude Pro is $20 a month ($17 a month billed annually) and Max is $100 a month (link:https://claude.com/pricing[Claude pricing]). ChatGPT Plus is ¥3,000 a month (link:https://chatgpt.com/pricing[ChatGPT pricing]). Both were checked on December 16, 2026.
 
 |===
-| Period | Plans | Monthly
-| While building | Claude Max $100 + another company's basic plan, about $20 | About $120
-| In operation | Claude Pro $20 + another company's basic plan, about $20 | About $40 (under ¥10,000 even with tax)
+| Period | Contracts
+| While building | Claude Max ($100 a month) and another company's basic plan
+| Once in operation | Claude Pro ($20 a month) and another company's basic plan
 |===
 
-In operation, the AI's work is checking that things run and making small fixes. It is
-not writing all day, so the basic plans suffice.
+In operation, the AI's work is checking that things run, and small fixes. It is not writing all day, so the basic plan is enough.
 
-No approval paperwork, no server contract, no per-head licenses. Only the person who
-builds (the builder) talks to the AI, and the contract is that one person's. Letting
-others use a personal plan is forbidden by the terms (Anthropic's terms of service).
-What everyone in the group uses is the tools the AI built, and tools need no per-head
-contract.
+The one who talks with the AI is the person who builds (the builder), and the contract is theirs. Letting others use a personal contract is forbidden by the terms (link:https://www.anthropic.com/legal/consumer-terms[Anthropic's terms]). What everyone in the group uses is the tools the AI built, and tools need no per-seat contract.
 
 == How to check you are done
 
 This chapter is done when these six hold.
 
-. You can ssh into each of the four machines from your own PC
-. You can connect to the workstation's desktop from your own PC through ssh and see GNOME
-. On every machine, `systemctl --failed` lists no failed service
-. Seen from outside, the public face shows only 80 and 443, the mail-and-meetings machine shows only its mail and meeting ports, and the other two show no ports at all
-. The configuration is in the task folders, the copy of the data has arrived off the machines, and you have rebuilt one machine on the spare
-. A person can put the state of each machine (running services, open ports, firewall directions, updates, backups) on one sheet with a tool, and read it
+. From your own PC, you can enter each machine over ssh with a key. Passwords do not get in
+. On every machine, `systemctl --failed` returns no failed service
+. The only open ports are those of that machine's role. Look from inside the machine, and once from an outside line too
+. On each machine, the AI's account can read the configuration and logs. Seen from a person's account, the AI's account cannot use sudo and is in neither the sudo nor the docker group
+. The configuration is in the task folder, and the copy of the data reaches a place off the machines. You rebuilt one machine on another machine
+. There is a record that an AI other than the one that built your code inspected it, and that what it found was fixed
 
 ```bash
-ssh builder@web.example.com     # 1 — for each of the four
-systemctl --failed              # 3
-sudo ss -tlnp                   # 4 — list the listening ports
+ssh builder@web.example.com     # 1 — to each machine
+systemctl --failed              # 2
+sudo ss -tulnp                  # 3 — see the listening ports (TCP and UDP)
+sudo -l -U ai; id ai            # 4 — from a person's account, look at the AI's account (here, ai)
 ```
 
 == What the human holds
@@ -3798,46 +3492,37 @@ sudo ss -tlnp                   # 4 — list the listening ports
 * The server's domain name
 * The ssh public key of your own PC
 * The name of the first administrator
-* The off-machine location for the copies of the data
+* The place off the machines where copies of the data go
 
-*Operations the AI states before doing — the eight a person checks*
+*Operations the AI "says before doing"*
 
-* Applying changes to a machine that holds secrets
-* Regenerating keys
-* Actions taken outside (DNS, sending mail, deleting data in an external service)
-* Actions that cannot be undone (including reinstalling an OS and deleting the off-machine copies)
-* Granting or revoking rights
-* Opening a way out or in
-* Bringing in new software or an outside service
-* Changing how copies and logs are kept
+* Operations that cannot be undone (including reinstalling the OS and deleting copies of the data kept off the machines)
+* Operations done outside (DNS, sending mail, deleting data in an outside service)
+* Granting or revoking permissions, and opening a port to the outside
+* Changing how copies and records are kept
 
 == Versions checked, and when
 
 * Debian 13 (trixie), GNOME 48
-* Claude and ChatGPT prices checked on 2026-10-05
-* The defects that let a virtual machine take over its host (CVE-2026-53359, CVE-2026-64561) checked on 2026-10-18
-* This procedure was written on 2026-09-20, reviewed on 2026-10-05, and split by role on 2026-10-18
+* Claude and ChatGPT prices checked 2026-12-16
+* Procedure written 2026-09-20; rewritten in full 2026-12-16
 * If a version has moved, have the AI confirm the official procedure before proceeding
 
 == Summary
 
-Decide the machines the Independence part runs on, first.
+Stand up the machines that run the Independence part, first.
 
-* *Split the machines by role* — the public face, mail and meetings, authentication and data, the AI workstation, and a spare. Split with physical machines, not virtualization. The self-hosted LLM gets a separate server
-* *An entry point for each scale* — an individual starts with three machines (entrance, materials, desk PC); the heavy shapes come when there is more to protect
-* *Across machines, the data side checks the person* — it does not trust the entrance. The entrance holds only what can be stolen without harm
-* *A small company can start by borrowing* — say what is borrowed, and decide the order of moving it in
-* *Debian as the OS* — Python and apt from the start, no reboots on someone else's schedule
-* *No Docker* — a tool for distributing, not for building. Install with apt, run under systemd. The only exception is software shipped only as a container, and you never build an image yourself
-* *A desktop on the workstation* — open documents, look at pages
-* *Important work is checked by a person* — the AI's account gets no sudo. For the eight, the AI explains each line and a person reads, checks, and types it. Other steps that need sudo are typed by a person too, and their results are verified
-* *The human keeps only what a reinstall cannot restore* — keys and accounts, copies of the data, rebuilding and regenerating keys, the list of keys and secrets, the record of who did what
-* *More than one AI* — pair vendors and pass only the artifact and the criteria
-* *What an outside AI never gets* — keys, passwords, tokens, customers' personal information. If it stops, the business keeps running on code, and building continues on the self-hosted LLM
-* *Cost* — roughly ¥250,000–500,000 for five machines; the AI about $120 a month while building, about $40 in operation (as of 2026-10-05, excluding tax)
+* *Make each thing strong* — install nothing you do not need, apply updates at once, have another AI inspect, and fix the thing itself. Do not add protection that cannot be kept up
+* *The number of machines is not fixed* — split only where problems persist despite protection, and where important data lives. The self-hosted LLM goes on a separate server
+* *Make the website quick to restore* — do not pile up non-public data, and notice rewrites by comparing with the original at hand
+* *Across machines, the data side checks who the user is* — do not trust what the public machine says
+* *Browse and read mail apart from the work user* — a separate user at first, a separate machine once you hold important data
+* *Run the AI on the machine itself* — let it read configuration and logs, without sudo. It holds no key that reaches other machines
+* *Checking is not by people alone* — inspections, another company's AI, and records the AI cannot rewrite
+* *Debian, apt, and systemd* — no Docker
+* *A person holds only what a reinstall cannot bring back* — keys and accounts, copies of the data, the list of keys and secrets, the record, rebuilding and regenerating keys
 
-The next chapter lays the *foundation (SQLite, PostgreSQL, DuckDB)* on the
-authentication-and-data machine.
+The next chapter lays *the foundation (SQLite, PostgreSQL, DuckDB)* on the authentication and data machine.
 
 '''
 
@@ -3845,8 +3530,10 @@ authentication-and-data machine.
 
 * link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Map, and the Order to Build and Protect]
 * link:/en/ai-native-software/foundation/[2-03: Lay the Foundation — SQLite, PostgreSQL, pgvector, DuckDB, Polars]
+* link:/en/ai-native-software/ai-delegation/[2-17: Decide How Far the AI Goes — No Autonomous Runs, Freeze It into Code]
 * link:/en/ai-native-software/lockin/[3-05: The Lock-In Problem]
-* link:/en/claude-debian/[Learning Debian with Claude — migrating to Debian, in dialogue]
+* link:/en/blog/mythos-inspection-seed/[Blog 057: Mythos Makes Inspection Possible]
+* link:/en/debian-server/[Growing a Debian Server with Claude]
 endif::[]
 // ===== article: 08-foundation =====
 ---
@@ -3872,7 +3559,7 @@ ifdef::lang-ja[]
 
 link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 対応表と、作って守る順番]
 で地図を引いた。この編では、その地図にある OSS を一つずつ実際に立てていく。立てる先は、
-link:/ai-native-software/ai-pc/[2-02: 機械を役割で分ける]の認証とデータの機械だ。
+link:/ai-native-software/ai-pc/[2-02: サーバーを立てる]の認証とデータの機械だ。
 
 ビルダーの仕事は、コードを書くことから始まらない。実績ある OSS を立てることから始まる(1-05)。
 汎用的な機能は、もう世界で共有されている。だから「書く」のではなく「立てる」。
@@ -4075,7 +3762,7 @@ uv run python -c "import duckdb, polars; print('ok')"
 
 == 関連記事
 
-* link:/ai-native-software/ai-pc/[2-02: 機械を役割で分ける ── 重要な仕事は人が確認する]
+* link:/ai-native-software/ai-pc/[2-02: サーバーを立てる ── 一台ずつ強くし、そのサーバーで AI を動かす]
 * link:/ai-native-software/auth/[2-05: 門番を立てる ── PocketBase で認証を一つに]
 * link:/ai-native-software/customer-codev/[1-05: 発注してきた組織が、自分で作り、守る]
 * link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 対応表と、作って守る順番]
@@ -4091,7 +3778,7 @@ on top of this.
 link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Map, and the Order to Build and Protect]
 drew the map. From here, this part stands up the OSS on that map, one by one. It
 all goes on the authentication-and-data machine of
-link:/en/ai-native-software/ai-pc/[2-02: Split the Machines by Role].
+link:/en/ai-native-software/ai-pc/[2-02: Standing Up the Servers].
 
 A builder's work does not begin with writing code. It begins with standing up
 proven OSS (1-05). Generic functionality is already shared with the world, so you
@@ -4308,7 +3995,7 @@ putting a Flet screen on where one is needed.
 
 == Related articles
 
-* link:/en/ai-native-software/ai-pc/[2-02: Split the Machines by Role — Important Work Is Checked by a Person]
+* link:/en/ai-native-software/ai-pc/[2-02: Standing Up the Servers — Make Each One Strong, and Run the AI on That Server]
 * link:/en/ai-native-software/auth/[2-05: Stand Up the Gate — One Login with PocketBase]
 * link:/en/ai-native-software/customer-codev/[1-05: The Organization That Used to Commission Now Builds and Protects]
 * link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Map, and the Order to Build and Protect]
@@ -11496,7 +11183,7 @@ MicroPython は Python のサブセットなので、ほぼそのまま動く。
 記録する。
 
 *第三段階(母屋の一台に集約)*。B さんの母屋に一台を置く
-(小さな農家なら一台でよい。受け口を外に開けるなら、link:/ai-native-software/ai-pc/[2-02: 機械を役割で分ける ── 重要な仕事は人が確認する]の
+(小さな農家なら一台でよい。受け口を外に開けるなら、link:/ai-native-software/ai-pc/[2-02: サーバーを立てる ── 一台ずつ強くし、そのサーバーで AI を動かす]の
 外に向く機械に分ける)。ESP32 が 10 分ごとに JSON を送り、その一台の FastAPI が受けて、
 SQLite に入れ、貯まった分を Parquet に落とす。日別グラフは Altair、異常検出の履歴は SQLite。
 
@@ -11964,7 +11651,7 @@ is MicroPython, the PC code runs almost as is. Record JSON to an SD card every
 minute.
 
 *Stage 3 (aggregate on the farmhouse machine)*. Put one machine in the farmhouse; for a small farm one is enough. If the receiver is opened to the outside, split it onto the public-face machine of
-link:/en/ai-native-software/ai-pc/[2-02: Split the Machines by Role — Important Work Is Checked by a Person]. The ESP32s send JSON every ten minutes, FastAPI on that machine receives it, SQLite holds
+link:/en/ai-native-software/ai-pc/[2-02: Standing Up the Servers — Make Each One Strong, and Run the AI on That Server]. The ESP32s send JSON every ten minutes, FastAPI on that machine receives it, SQLite holds
 it, and accumulated data drops to Parquet. Daily charts in Altair, anomaly history in SQLite.
 
 *Stage 4 (design the irrigation actuator)*. Design the housing for the solenoid valve in 2-13's
@@ -12853,7 +12540,7 @@ link:/ai-native-software/ai/[2-16: 自前の AI を据える ── LLM と RAG]
 通じた AI を自分の側に置いた。道具が揃えば、次に決まるのは運用だ。ここで、その AI に
 どこまでやらせるかの線を引く。
 
-線の引き方は、link:/ai-native-software/ai-pc/[2-02: 機械を役割で分ける ── 重要な仕事は人が確認する]
+線の引き方は、link:/ai-native-software/ai-pc/[2-02: サーバーを立てる ── 一台ずつ強くし、そのサーバーで AI を動かす]
 で一度出ている。「AI が『やる前に言う』操作」を決めた、あれだ。この章は、その考えの
 もとにある原則を、そのまま書く。
 
@@ -12917,7 +12604,7 @@ Web 頁、メール、ファイル名、PDF の中身 ── AI が外のデー�
 * 通した分だけ、実行する。機械を変える手は、人が打つ(AI が動くアカウントには sudo を渡さない。2-02)
 * 結果を見て、次の提案を求める
 
-このループを回す。2-02 の八つの重要な仕事は一行ずつ読んで確かめ、それ以外は結果を
+このループを回す。2-02 の「やる前に言う」操作は一行ずつ読んで確かめ、それ以外は結果を
 検証する。どちらも、機械を変えるのは人だ。
 
 これは遅くない。実際の作業では、提案を読む時間より、AI が考える時間のほうが長い。
@@ -13303,7 +12990,7 @@ sudo grep -r "<外の API のホスト名>" /var/log/ | tail   # 外へ出した
 
 == 関連記事
 
-* link:/ai-native-software/ai-pc/[2-02: 機械を役割で分ける ── 重要な仕事は人が確認する]
+* link:/ai-native-software/ai-pc/[2-02: サーバーを立てる ── 一台ずつ強くし、そのサーバーで AI を動かす]
 * link:/ai-native-software/ai/[2-16: 自前の AI を据える ── LLM と RAG]
 * link:/ai-native-software/lockin/[3-05: ロックイン問題]
 * link:/insights/security-design/[構造分析03: Mythos時代のセキュリティ設計]
@@ -13319,7 +13006,7 @@ knows your own data on your own side. Once the tools are standing, the next thin
 is how they run. This chapter draws the line for how far that AI goes.
 
 The line has appeared once already, in
-link:/en/ai-native-software/ai-pc/[2-02: Split the Machines by Role — Important Work Is Checked by a Person],
+link:/en/ai-native-software/ai-pc/[2-02: Standing Up the Servers — Make Each One Strong, and Run the AI on That Server],
 as the list of "actions the AI states before performing." This chapter writes down the
 principle underneath it.
 
@@ -13386,7 +13073,7 @@ The right way to use it is dialogue.
 * Only what was approved is executed. Steps that change a machine are typed by a person (the AI's account gets no sudo; 2-02)
 * Look at the result, and ask for the next proposal
 
-Run that loop. The eight kinds of important work in 2-02 are read and checked line by
+Run that loop. The operations the AI "says before doing" in 2-02 are read and checked line by
 line; for everything else, the result is verified. Either way, a person changes the
 machine.
 
@@ -13795,7 +13482,7 @@ worlds, office work and core systems, stand side by side.
 
 == Related articles
 
-* link:/en/ai-native-software/ai-pc/[2-02: Split the Machines by Role — Important Work Is Checked by a Person]
+* link:/en/ai-native-software/ai-pc/[2-02: Standing Up the Servers — Make Each One Strong, and Run the AI on That Server]
 * link:/en/ai-native-software/ai/[2-16: Stand Up Your Own AI — LLM and RAG]
 * link:/en/ai-native-software/lockin/[3-05: The Lock-In Problem]
 * link:/en/insights/security-design/[Structural analysis 03: Security Design for the Mythos Era]
@@ -14474,7 +14161,7 @@ ____
 通常の支援 3 年と LTS 2 年で、約 5 年になる(Debian の公式頁)。版を上げる計画も、
 20 年の中に入れておく。
 
-link:/ai-native-software/ai-pc/[2-02: 機械を役割で分ける]が、機械を
+link:/ai-native-software/ai-pc/[2-02: サーバーを立てる]が、機械を
 Debian にすると決めているのは、この検証の結果である。土台は
 長く同じ形で残るほうがよい。だから、長く同じ形で残る構造を持つものを選ぶ。
 「使いやすい」という理由ではなく、確かめた結果としてそこに置いてある。
@@ -14597,7 +14284,7 @@ AI に「この記事の引用元はどこか」と頼めば、原典に早く�
 == 関連記事
 
 * link:/ai-native-software/two-worlds/[3-01: 企業は自分でコードを書かない ── 事務と基幹、二つの世界の並立]
-* link:/ai-native-software/ai-pc/[2-02: 機械を役割で分ける ── 重要な仕事は人が確認する]
+* link:/ai-native-software/ai-pc/[2-02: サーバーを立てる ── 一台ずつ強くし、そのサーバーで AI を動かす]
 * link:/ai-native-software/sovereignty/[3-03: デジタル主権 ── Microsoft 問題と Trump 問題]
 endif::[]
 ifdef::lang-en[]
@@ -14822,7 +14509,7 @@ That said, the project lasting for decades is one thing; how long each release r
 updates is another. Each release gets about five years: three of regular support and two
 of LTS (Debian's official pages). Plan the release upgrades into the twenty years too.
 
-link:/en/ai-native-software/ai-pc/[2-02: Split the Machines by Role] decides to
+link:/en/ai-native-software/ai-pc/[2-02: Standing Up the Servers] decides to
 run the machines on Debian, and this check is why. A
 foundation is better when it keeps the same shape for a long time. So you pick
 the one whose structure keeps the same shape for a long time. It sits there as
@@ -14959,7 +14646,7 @@ the premise on the office side inverted.
 == Related articles
 
 * link:/en/ai-native-software/two-worlds/[3-01: Companies Don't Write Their Own Code — Office and Core, Two Parallel Worlds]
-* link:/en/ai-native-software/ai-pc/[2-02: Split the Machines by Role — Important Work Is Checked by a Person]
+* link:/en/ai-native-software/ai-pc/[2-02: Standing Up the Servers — Make Each One Strong, and Run the AI on That Server]
 * link:/en/ai-native-software/sovereignty/[3-03: Digital Sovereignty — The Microsoft Problem and the Trump Problem]
 endif::[]
 
@@ -16639,7 +16326,7 @@ ____
 社内ビルダー (1 人 + AI) でやる場合はこうなる。
 
 * ビルダーの工数は、内容による
-* AI の契約は 2-02 のとおり(作るあいだ月 100 ドル台、運用は月 40 ドルほど)
+* AI の契約は 2-02 のとおり(作るあいだは月 100 ドルの契約と別の会社の基本の契約、運用は基本の契約を二つ)
 * ホスティングは自分の機械か Cloudflare Pages(2-11)で、追加の費用はほぼ無い
 * 改修はビルダーが直接、その日のうちに入れる
 * 同じ社内ビルダーが他業務にも使える
@@ -17040,7 +16727,7 @@ Commissioning a corporate website the old way looks like this.
 Doing it with an in-house builder (one person plus AI) looks like this.
 
 * Builder labor: depends on scope.
-* AI subscriptions: as 2-02 sets out (a hundred-odd dollars a month while building, about $40 in operation).
+* AI subscriptions: as 2-02 sets out (while building, a $100-a-month plan plus another company's basic plan; in operation, two basic plans).
 * Hosting: your own machine or Cloudflare Pages (2-11), at almost no extra cost.
 * Revisions: the builder ships them the same day.
 * The same in-house builder serves other business areas too.
@@ -17988,7 +17675,7 @@ IT 企業は「AI を入れて人を減らす」と言う。この言い方を�
 
 要る物は二つしかない。*インターネットの回線と、月 100 ドル台の利用料*(2-02)だ。稟議も、
 サーバーの予算も、人数分のライセンスも要らない。運用に入れば、2-02 に書いた
-とおり月 40 ドルで足りる。
+とおり基本の契約で足りる。
 
 だから、相手ははっきりしている。*これを稟議なしでできる所*だ。
 
@@ -18108,7 +17795,7 @@ AI が革命を起こすのは、上からの決定でも、大きな予算で�
 * link:/ai-native-software/japan-transition/[3-07: 日本の SIer 業界の転換と雇用流動性]
 * link:/ai-native-software/sier-uneconomic/[3-04: SIer委託モデルの構造的不経済]
 * link:/ai-native-software/sovereignty/[3-03: デジタル主権 ── Microsoft 問題と Trump 問題]
-* link:/ai-native-software/ai-pc/[2-02: 機械を役割で分ける ── 重要な仕事は人が確認する]
+* link:/ai-native-software/ai-pc/[2-02: サーバーを立てる ── 一台ずつ強くし、そのサーバーで AI を動かす]
 * link:/ai-native-software/ai/[2-16: 自前の AI を据える ── LLM と RAG]
 endif::[]
 ifdef::lang-en[]
@@ -18220,7 +17907,7 @@ outside AI, though. Keys and customers' personal information do not (2-02).
 
 Two things are needed. *An internet line, and a hundred-odd dollars a month in subscription fees* (2-02).
 No approval process, no server budget, no per-seat licenses. Once it is in steady
-operation, $40 a month is enough, as 2-02 sets out.
+operation, the basic plans are enough, as 2-02 sets out.
 
 So the audience is clear. *Anywhere this can be done without an approval process.*
 
@@ -18356,7 +18043,7 @@ chapter looks at why this transition does not reverse, as a structure.
 * link:/en/ai-native-software/japan-transition/[3-07: Japan's SIer Industry Transition and Labor Mobility]
 * link:/en/ai-native-software/sier-uneconomic/[3-04: The Structural Uneconomy of the SIer Model]
 * link:/en/ai-native-software/sovereignty/[3-03: Digital Sovereignty — The Microsoft Problem and the Trump Problem]
-* link:/en/ai-native-software/ai-pc/[2-02: Split the Machines by Role — Important Work Is Checked by a Person]
+* link:/en/ai-native-software/ai-pc/[2-02: Standing Up the Servers — Make Each One Strong, and Run the AI on That Server]
 * link:/en/ai-native-software/ai/[2-16: Stand Up Your Own AI — LLM and RAG]
 endif::[]
 // ===== article: 31-five-years =====

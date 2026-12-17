@@ -3108,7 +3108,7 @@ link:/ai-native-software/independence/[2-01] で、Microsoft と Google に束�
 | 役割 | 載せる物 | 外から届く口 | 置く秘密
 | 外に向く口 | Caddy、公開の Web、API と IoT の受け口 | 80 と 443 | 証明書
 | メールと会議 | Postfix と Dovecot(2-08)、Jitsi(2-09) | メールの口と、会議の音声の口 | DKIM の秘密鍵
-| 認証とデータ | 門番(2-05)、土台(2-03)、Forgejo(2-06)、文書の置き場(2-07) | 無い。社内からだけ届く | 署名の秘密、DB のパスワード
+| 認証とデータ | 門番(2-05)、土台(2-03)、Forgejo(2-06)、文書の置き場(2-07) | 無い。社内からだけ届く | 署名の秘密(DB はパスワードを作らない。2-03)
 | 作業機 | AI のエージェント、課題のフォルダー、CI のランナー | 無い | AI のサービスの鍵、コードを送る鍵
 |===
 
@@ -3156,7 +3156,7 @@ AI のエージェントは、作業機だけでなく、立てた機械それ�
 
 * AI のアカウントは、人のアカウントと別にする。*AI のアカウントには sudo を渡さない*。変えるのは人である。人は自分のアカウントで sudo を打ち、AI の端末では打たない
 * AI のアカウントが読むのは、その機械の設定とログである。*鍵と秘密の値は読ませない*。鍵のファイルを、それを使うサービスだけが読める様にしておけば、sudo の無い AI のアカウントからは読めない。鍵について AI が確かめる事(ある事、権限、期限)は、値を読まずに確かめられる
-* 利用者のデータは、名前や連絡先を外した、読むだけの見え方か写しで読ませる。データベースをそのまま読ませると、AI にデータベースのパスワードを渡す事になる
+* 利用者のデータは、名前や連絡先を外した、読むだけの見え方か写しで読ませる。データベースをそのまま読ませると、名前や連絡先の入った表まで読める(作り方は 2-03)
 * AI には、ほかの機械に届く鍵を持たせない。一つのアカウントで全部の機械に入れると、そこが全部に届く所になる
 * 出ていく通信は、機械まるごとでは止めない。止めると、その機械の上で AI が動けない。外へ出る用の無いサービスは、systemd の制限で出られなくする
 * 外から来たデータ(メールの本文、外の頁)を読ませる AI には、道具も秘密も持たせない。読ませた文の中に、AI への指示が紛れ込む事がある(2-17)。外に向く機械のログにも、外から来た文が入る。各機械の AI はログを読むので、その AI の道具は、読む操作だけを自動で動かし、ほかは人が一回ずつ許す設定にする。鍵を読めないので、文に騙されても、持ち出せる物に鍵と、誰の物か分かるデータは無い
@@ -3344,7 +3344,7 @@ The roles placed on machines are as follows. How many roles one machine carries 
 | Role | What it carries | Ports reachable from outside | Secrets held
 | Public face | Caddy, the public web, API and IoT intake | 80 and 443 | Certificates
 | Mail and meetings | Postfix and Dovecot (2-08), Jitsi (2-09) | Mail ports and the meeting audio ports | DKIM private key
-| Authentication and data | The gatekeeper (2-05), the foundation (2-03), Forgejo (2-06), the document store (2-07) | None. Reachable only from inside | The signing secret, database passwords
+| Authentication and data | The gatekeeper (2-05), the foundation (2-03), Forgejo (2-06), the document store (2-07) | None. Reachable only from inside | The signing secret (the database gets no passwords; 2-03)
 | Workstation | The AI agent, task folders, the CI runner | None | The AI service's key, the key for pushing code
 |===
 
@@ -3392,7 +3392,7 @@ The AI agent runs not only on the workstation but on each machine stood up. It r
 
 * The AI's account is separate from the person's account. *The AI's account gets no sudo*. A person makes the changes. A person types sudo from their own account, never in the AI's terminal
 * What the AI's account reads is that machine's configuration and logs. *It does not read the values of keys and secrets*. Make each key file readable only by the service that uses it, and the AI's account, which has no sudo, cannot read it. What the AI checks about keys (that they exist, their permissions, their expiry) can be checked without reading the values
-* User data is read through a read-only view, or a copy, with names and contact details removed. Let the AI read the database directly, and you hand it the database password
+* User data is read through a read-only view, or a copy, with names and contact details removed. Let the AI read the database directly, and it can read the tables with names and contact details too (how to set this up: 2-03)
 * The AI holds no key that reaches other machines. One account that can enter every machine becomes a point that reaches everything
 * Do not block outbound traffic for the whole machine. Block it, and the AI cannot work on that machine. Services with no need to go out are kept from going out by systemd restrictions
 * An AI that reads data from outside (mail bodies, outside pages) gets no tools and no secrets. Instructions to the AI can be slipped into the text it reads (2-17). The logs of a public machine also contain text from outside. Because the AI on each machine reads logs, set its tools to run only read operations on their own, with a person allowing anything else each time. It cannot read keys, so even if text deceives it, what it could carry out contains no keys and no data that shows whose it is
@@ -3550,10 +3550,10 @@ number: 03
 part: 2
 title.ja: 土台を据える ── SQLite・PostgreSQL・pgvector・DuckDB・Polars
 title.en: Lay the Foundation — SQLite, PostgreSQL, pgvector, DuckDB, Polars
-subtitle.ja: すべてが乗るデータ基盤を、最初に自分の側に立てる
-subtitle.en: Stand up the data layer everything sits on, first, on your own side
-description.ja: 自立編で最初に立てるのは、すべてが乗るデータ基盤。普通は SQLite で十分 ── サーバ不要の単一ファイルだ。共有して複数人で書くときだけ PostgreSQL に上げる。pgvector で意味検索、DuckDB と Polars で列指向分析 ── Excel は人の入出力に残し、その裏のデータは機械が捌く。Power BI の人数課金から離れる。立て方は apt と systemd。汎用は OSS で共有されている ── 書くのではなく、立てる。立てる先は、2-02 の認証とデータの機械だ。
-description.en: The Independence part starts with the data layer everything sits on. SQLite is usually enough — a single file, no server, already built into Python. Step up to PostgreSQL only when you share and several people write at once. Enable pgvector for semantic search; analyze with columnar DuckDB and Polars — Excel stays the human's I/O while machines crunch the data behind it; step off Power BI's per-seat billing. Installed with apt, run under systemd. The generic is already shared as OSS — you don't write it, you stand it up. It all goes on the authentication-and-data machine of 2-02.
+subtitle.ja: ほかの物が乗るデータの土台を、最初に自分の側に立てる
+subtitle.en: Stand up the data layer everything else sits on, first, on your own side
+description.ja: 自立編で最初に据えるのは、ほかの物が乗るデータの土台である。普通は SQLite で足りる。サーバーの要らない一つのファイルである。共有して複数の人が同時に書く時だけ、PostgreSQL に上げる。pgvector で意味の近さで探し、DuckDB と Polars で集計する。Excel は人が入れて読む道具に残し、集計は機械の側でする。Power BI の使う人ごとの料金から離れる。apt で入れて systemd で動かし、パスワードは作らず、同じ機械の中で OS の利用者の名前でつなぐ。AI には、名前や連絡先を外した見え方だけを読ませる。置く先は、2-02 の認証とデータの機械である。
+description.en: The Independence part starts with the data layer everything else sits on. SQLite is usually enough: one file, no server. Step up to PostgreSQL only when you share and several people write at once. Search by closeness of meaning with pgvector, and aggregate with DuckDB and Polars. Excel stays the tool people enter and read numbers in; the aggregation happens on the machine side. Step off Power BI's per-user pricing. Install with apt, run under systemd, create no passwords, and connect within the machine by the OS user's name. The AI reads only a view with names and contact details removed. It all goes on the authentication-and-data machine of 2-02.
 date: 2026.07.01
 label: Independence 3
 title_html.ja: まず<span class="accent">データ基盤</span>を、<br>自分の手元に立てる。
@@ -3562,83 +3562,88 @@ title_html.en: Stand up the <span class="accent">data layer</span><br>first, on 
 ifdef::lang-ja[]
 = 土台を据える ── SQLite・PostgreSQL・pgvector・DuckDB・Polars
 
-*自立編で最初に据えるのは、すべてが乗るデータ基盤である*。分析も、AI の RAG も、
-講座の予約も、基幹システムも、データはこの上に乗る。
+*自立編で最初に据えるのは、ほかの物が乗るデータの土台である*。分析も、AI の RAG も、講座の予約も、基幹システムも、データはこの上に置く。
 
 link:/ai-native-software/independence/[2-01: Microsoft と Google から自立する ── 対応表と、作って守る順番]
-で地図を引いた。この編では、その地図にある OSS を一つずつ実際に立てていく。立てる先は、
-link:/ai-native-software/ai-pc/[2-02: サーバーを立てる]の認証とデータの機械だ。
+で地図を引いた。この編では、その地図にある OSS を一つずつ立てる。置く先は、
+link:/ai-native-software/ai-pc/[2-02: サーバーを立てる]の認証とデータの機械である。
 
-ビルダーの仕事は、コードを書くことから始まらない。実績ある OSS を立てることから始まる(1-05)。
-汎用的な機能は、もう世界で共有されている。だから「書く」のではなく「立てる」。
+ビルダーは、作る物を計画する時、まず実績のある OSS で足りないかを見る(1-05)。データベースの様に、どの組織にも要る機能は、もう OSS として在る。だから、書かずに立てる。
 
 == データから先に据える
 
-順番には理由がある。後の章で立てるものの多くが、データベースに依存する。
+順番には理由がある。後の章で立てる物の多くが、データベースを使う。
 
-* 分析(DuckDB)は、ここのテーブルと Parquet を読む
-* AI の RAG(2-16)は、`pgvector` で類似検索する
+* 分析(DuckDB)は、ここの表と Parquet のファイルを読む
+* AI の RAG(2-16)は、`pgvector` で意味の近い物を探す
 * 予約の受付(2-12)と基幹システムは、ここに読み書きする
 
-土台が先にあれば、上に立つものは、すでにある DB に乗せるだけになる。先に据えるほど、
-後が軽い。
+土台が先にあれば、後の章では、在るデータベースにつなぐだけになる。
 
-そして、その土台は最初から重くしなくてよい。
+土台は、初めから大きくしなくてよい。
 
 ____
-*普通は SQLite で十分だ。共有して複数人で書くときだけ、PostgreSQL に上げる*。
+*普通は SQLite で足りる。共有して複数の人が同時に書く時だけ、PostgreSQL に上げる*。
 ____
 
-一人で、一つのアプリで、たいていの用途なら、まず SQLite から始める。据える順番も
-これに従う。
+== 一つのファイルで持つ
 
-== 単一ファイルで持つ
-
-データベースの既定は SQLite だ。サーバを立てず、一つのファイルに収まる。Python に
-最初から入っていて、追加のインストールも要らない。スマホにもブラウザにも入って
-いて、世界で最も多く配られているデータベースだと SQLite 自身が述べている
-(sqlite.org「Most Widely Deployed」)。
+データベースの既定は SQLite である。サーバーを動かさず、一つのファイルに収まる。Python の標準のライブラリに入っていて、Python から使うのに足して入れる物は無い。SQLite の頁は、Android と iPhone の全部と、主なブラウザーに入っていて、ほかの全部のデータベースを合わせたより多く使われているだろう、と書いている(link:https://www.sqlite.org/mostdeployed.html[sqlite.org「Most Widely Deployed」])。
 
 ```bash
-# ライブラリも不要 ── 標準で入っている
+# コマンドの sqlite3 は apt で入れる(sudo apt install sqlite3)
 sqlite3 app.db 'CREATE TABLE memo(id integer primary key, body text)'
 ```
 
-一人で持つ設定も、端末の手元の小さなデータも、これで足りる。2-05 で立てる門番
-(PocketBase)も、この SQLite の上で動く。一つのアプリが手元で持つだけなら、まず
-SQLite だ。標準 SQL なので、AI がそのまま書く。
+一人で持つ設定も、手元の小さなデータも、これで足りる。2-05 で立てる門番(PocketBase)も、SQLite の上で動く(link:https://pocketbase.io/docs/[PocketBase の文書])。標準の SQL なので、AI がそのまま書ける。
 
-足りなくなるのは、共有して複数人が同時に書くときだ。そのときだけ、倉庫を一段上げる。
+利用者のデータを入れた SQLite のファイルは、それを使うサービスの利用者だけが読める様にする。AI には、名前や連絡先を外した写しを渡す(2-02)。
 
-== 共有して複数人で書くなら PostgreSQL に上げる
+足りなくなるのは、共有して、複数の人が同時に書く時である。その時だけ、PostgreSQL に上げる。
 
-複数のアプリや人が同時に読み書きする共有の倉庫が要るなら、PostgreSQL に上げる。
-オープンソースで、無料で、商用に使える。SQLite と同じ標準 SQL だから、上げても
-書き方は変わらない。手帳(SQLite)から倉庫(PostgreSQL)へ、用途で持ち替える。
+== 共有して複数の人が書くなら、PostgreSQL に上げる
 
-立て方の決めは四つだ。
+複数のアプリや人が同時に読み書きするなら、PostgreSQL に上げる。どんな目的にも、料金無しで使ってよいライセンスである(link:https://www.postgresql.org/about/licence/[PostgreSQL のライセンス])。SQLite と同じ標準の SQL なので、上げても書き方はほとんど変わらない。
 
-* Debian 13 の apt で入れ、systemd で動かす(2-02)。PostgreSQL 17 と pgvector が公式のパッケージにある
-* データの置き場は、Debian の既定のまま(`/var/lib/postgresql`)
-* 待ち受けは localhost だけ。外の口は開けない
-* アプリ用の利用者を一つ作る。管理者(`postgres`)ではアプリを動かさない
-* 写しは `pg_dump` で毎日取り、機械の外へ写す(2-02)。戻せるかは、予備の機械で人が確かめる
+立て方は、次のとおりである。
+
+* Debian 13 の apt で入れ、systemd で動かす(2-02)。PostgreSQL 17 と pgvector は、Debian のパッケージにある(link:https://packages.debian.org/trixie/postgresql-17-pgvector[packages.debian.org])
+* データの置き場は、Debian の既定のまま(`/var/lib/postgresql`)にする
+* 待ち受けは localhost だけにする。外への口は開けない
+* *パスワードは作らない*。同じ機械の中からは、OS の利用者の名前でつなぐ(peer)。Debian は、初めからこの設定で作る(link:https://manpages.debian.org/trixie/postgresql-common/pg_createcluster.1.en.html[pg_createcluster の説明])。アプリは、同じ名前のサービスの利用者で動かす。パスワードが無ければ、作る事も、渡す事も、作り直す事も要らない
+* アプリ用の利用者を一つ作る。管理者(`postgres`)では、アプリを動かさない
+* 写しは `pg_dump` で毎日取り、外の側から取りに来させる(2-02)。戻せるかは、別の機械に戻して人が確かめる
 
 ```bash
-sudo apt install postgresql postgresql-17-pgvector   # 入れる。systemd で起動する
-sudo -u postgres createdb app                        # データベースを作る
-sudo -u postgres psql -d app -c 'CREATE EXTENSION vector'   # 拡張を有効にする
+# 人が、自分のアカウントで打つ(AI には sudo を渡さない。2-02)
+sudo apt install postgresql postgresql-17-pgvector         # 入れる。systemd で動き始める
+sudo adduser --system --group app                          # アプリを動かす OS の利用者
+sudo -u postgres createuser app                            # 同じ名前の、データベースの利用者。パスワードは付けない
+sudo -u postgres createdb -O app app                       # データベースを作り、持ち主を app にする
+sudo -u postgres psql -d app -c 'CREATE EXTENSION vector'  # pgvector を有効にする
 ```
 
-アプリ用の利用者の名前とパスワードは、人が決める。
+アプリ用の利用者の名前は、人が決める。
 
-== pgvector をいま有効にする
+== AI には、名前や連絡先を外した見え方だけを読ませる
 
-AI の RAG(2-16)で使うベクトル検索を、いま有効にしておく。前節の三行目が、その
-一行だ。
+AI は、データの様子を調べ、集計の SQL を書く。その時も、名前や連絡先の入った表は読ませない(2-02)。AI 用の利用者を作り、名前や連絡先の列を外した見え方(VIEW)を読む権限だけを渡す。AI の OS の利用者(2-02 の例では `ai`)から、パスワード無しでつながる。
 
 ```sql
--- 埋め込みを持つテーブルの例。次元数は 2-16 で選ぶ埋め込みモデルで決まる
+-- 人が、管理者で打つ
+CREATE ROLE ai LOGIN;                                      -- パスワードは付けない
+CREATE VIEW 売上_分析 AS SELECT 日付, 部門, 売上 FROM 売上;  -- 名前や連絡先の列を入れない
+GRANT SELECT ON 売上_分析 TO ai;                             -- 元の表(売上)の権限は渡さない
+```
+
+この見え方は、外の AI の事業者に届く。だから、ほかのデータと突き合わせても誰の物かを割り出せない様に、列を選ぶ。どの列を見せるかは、人が決める。
+
+== pgvector を今、有効にする
+
+AI の RAG(2-16)で使う、意味の近さで探す検索を、今有効にしておく。前の前の節の最後の一行が、それである。
+
+```sql
+-- 埋め込みを持つ表の例。次元数は 2-16 で選ぶ埋め込みのモデルで決まる
 CREATE TABLE docs (
   id    bigserial PRIMARY KEY,
   body  text,
@@ -3646,125 +3651,118 @@ CREATE TABLE docs (
 );
 ```
 
-これで、文書を「意味」で検索する土台ができた。`embedding` に埋め込みを入れ、
-`ORDER BY embedding <=> :query` で近いものを引く。実際の RAG パイプラインは 2-16 で
-組む。いまは器だけ用意しておく。
+`embedding` に埋め込みを入れ、`ORDER BY embedding <=> :query` で近い物から引く。RAG の作りは 2-16 で組む。ここでは表だけを用意する。
 
 == Azure SQL から移す
 
-既存の Azure SQL / SQL Server がある場合は、`pgloader` がスキーマもデータも一括で運ぶ。
+既存の Azure SQL か SQL Server がある時は、`pgloader` が表の定義とデータを一度に移す。
 
 ```bash
-pgloader mssql://user:pass@azure-host/db \
-         postgresql://app:pass@localhost/app
+# 人が、自分のアカウントで打つ。旧 DB のパスワードは AI に渡さない
+sudo -u app pgloader mssql://user:pass@azure-host/db \
+                     postgresql://app@unix:/var/run/postgresql:5432/app
 ```
 
-標準 SQL(`SELECT`・`JOIN`・ウィンドウ関数)はそのまま動く。捨てるのはベンダー方言の
-T-SQL だけだ。ストアドに埋まった業務ロジックは、AI が抽出して Python に翻訳する
-(1-05)。あとは旧 DB と並行稼働で出力を突き合わせ、差分が消えたら旧を止める
-(2-12)。
+コマンドの行に書いたパスワードは、シェルの履歴に残る。移し終えたら、旧 DB のそのパスワードを替える。
+
+標準の SQL(`SELECT`・`JOIN`・ウィンドウ関数)は、そのまま動く。捨てるのは、ベンダー独自の書き方の T-SQL だけである。ストアドプロシージャに入った業務の処理は、AI が取り出して Python に書き直す(1-05)。その後、旧 DB と並べて動かして出力を突き合わせ、差が無くなったら旧を止める(2-12)。
 
 ____
-移行は「全部を書き直す」ことではない。
-*標準に乗せ替え、方言だけ捨てる* ことだ。
+移す事は、全部を書き直す事ではない。
+*標準の SQL に移し、ベンダー独自の書き方だけを捨てる* 事である。
 ____
 
-== DuckDB で分析する ── 手元の一台で、追加料金なしに
+== DuckDB で分析する ── 手元の機械で、料金を足さずに
 
-集計・分析は、PostgreSQL の上に DuckDB を重ねる。列指向(カラムナ)の分析エンジンで、
-1 ファイル、サーバー不要だ。Excel の 1,048,576 行という上限(Microsoft の仕様)が
-無く、*手元の一台で、ファイルの大きさまで集計する*。
+集計と分析は、DuckDB でする。データを列ごとにまとめて処理する分析用のデータベースで、サーバーを動かさない(link:https://duckdb.org/why_duckdb[DuckDB「Why DuckDB」])。Excel の一枚の行数には、1,048,576 行の上限がある(link:https://support.microsoft.com/en-us/office/excel-specifications-and-limits-1672b34d-7043-467e-8e27-269d656771c3[Microsoft「Excel specifications and limits」])。DuckDB は、ファイルや PostgreSQL の表を、Excel に移さずに直接読んで集計する。
 
 ```bash
-uv add duckdb polars            # 2-04 で作る Python の環境に入れる
+uv add duckdb polars fastexcel xlsxwriter   # 2-04 で作る Python の環境に入れる。Excel の読み書きに後の二つが要る
 ```
 
 ```python
 import duckdb
-# Parquet も PostgreSQL も CSV も、その場で SQL で串刺し集計
+# AI の利用者で動かす。パスワード無しでつなぎ、読むだけにする
 duckdb.sql("INSTALL postgres; LOAD postgres;")
-duckdb.sql("ATTACH 'dbname=app user=app host=localhost' AS pg (TYPE postgres)")
-duckdb.sql("SELECT 部門, sum(売上) FROM pg.sales GROUP BY 部門 ORDER BY 2 DESC")
+duckdb.sql("ATTACH 'dbname=app host=/var/run/postgresql' AS pg (TYPE postgres, READ_ONLY)")
+duckdb.sql("SELECT 部門, sum(売上) FROM pg.売上_分析 GROUP BY 部門 ORDER BY 2 DESC")
 ```
 
-データを移し替えず、置いた場所のまま分析できる。SQL は AI が書く。「先月比で
-異常な部門は」を、手元の実データに対して、追加料金なしに何度でも問える。Power BI の
-人数課金から、ここで離れる。
+データを写さず、置いた場所のまま集計できる。Parquet や CSV のファイルも、同じ SQL で読む。SQL は AI が書く。「先月と比べて、大きく変わった部門は」を、手元のデータに、料金を足さずに何度でも問える。Power BI は、使う人ごとの月の料金である(link:https://www.microsoft.com/en-us/power-platform/products/power-bi/pricing[Power BI の料金])。ここで、その料金から離れる。
 
-=== Excel のデータは Polars で捌く
+=== Excel のデータは Polars で読む
 
-Excel は、人が数字を入れ、人が結果を読む入出力の道具だ。その役割は変わらない。
-格子は 2-07 のとおり、そのまま使う。変わるのは、その裏でデータを捌く側だ。
+Excel は、人が数字を入れ、人が結果を読む道具である。その役は変わらない。表の格子は、2-07 のとおり、そのまま使う。変わるのは、その後ろでデータを集計する側である。
 
-手元に積み上がった `.xlsx` は、Polars がそのまま読む。Rust 製の高速データフレームで、
-Excel が固まる行数でも瞬時に処理し、結果を Excel・PostgreSQL・Parquet のどれにでも
-書き戻す。
+手元にたまった `.xlsx` は、Polars がそのまま読む。Rust で書かれたデータフレームのライブラリで(link:https://github.com/pola-rs/polars[Polars])、結果を Excel・PostgreSQL・Parquet のどれにも書き出せる。
 
 ```python
 import polars as pl
 df  = pl.read_excel("売上_2025.xlsx")                # 人が作った Excel を読む
-agg = df.group_by("部門").agg(pl.col("売上").sum())  # 重い集計は一行
-agg.write_excel("部門集計.xlsx")                      # 人が読む Excel に書き戻す
+agg = df.group_by("部門").agg(pl.col("売上").sum())  # 部門ごとに合計する
+agg.write_excel("部門集計.xlsx")                      # 人が読む Excel に書き出す
 ```
 
-人は Excel で入れて読み、機械は Polars と DuckDB で捌く。*人の道具と機械の道具を、
-役割で分ける*。SQL で書きたい処理は DuckDB、データフレームで捏ねたい処理は Polars だ。
-同じデータを、好きな道具で触れる。
-
-巨大データを常時集計するなら、列指向 DB サーバーの ClickHouse に載せ替える。だが
-大半の社内分析は、DuckDB と Polars で足りる。
+人は Excel で入れて読み、機械は Polars と DuckDB で集計する。*人の道具と機械の道具を、役で分ける*。SQL で書きたい処理は DuckDB、データフレームで書きたい処理は Polars にする。同じデータを、どちらからも読める。
 
 == 確かめ方
 
-この章は、次の五つができていれば済みだ。
+この章は、次の七つが出来ていれば済みである。
 
-. `sqlite3 app.db` で作った表が、`.tables` に出る
-. `systemctl status postgresql` が動いていて、psql でつないでデータベースの一覧が返る
+. `sqlite3 app.db '.tables'` で、作った表が出る
+. `systemctl status postgresql` で動いていて、サービスの利用者 `app` から psql でつなげる
+. PostgreSQL が、localhost だけで待ち受けている
 . psql で `\dx` を打つと、一覧に `vector` が出る
-. Python から DuckDB で PostgreSQL の表を集計し、部門ごとの合計が画面に出る
-. 人が作った `.xlsx` を Polars が読み、集計を `.xlsx` に書き戻し、そのファイルが表計算ソフトで開ける
+. AI の利用者 `ai` で、`売上_分析` は読め、元の表 `売上` は読めない
+. Python から DuckDB で `売上_分析` を集計し、部門ごとの合計が出る
+. 人が作った `.xlsx` を Polars が読み、集計を `.xlsx` に書き出し、そのファイルが表計算ソフトで開ける
 
 ```bash
 sqlite3 app.db '.tables'
-sudo -u postgres psql -d app -c '\dx'
-uv run python -c "import duckdb, polars; print('ok')"
+sudo -u app psql -d app -c '\dx'               # 人が打つ。vector が出る
+ss -tln | grep 5432                            # 127.0.0.1 と ::1 だけが出る
+psql -d app -c 'SELECT count(*) FROM 売上_分析'  # AI の利用者で。数が返る
+psql -d app -c 'SELECT count(*) FROM 売上'       # AI の利用者で。permission denied になる
 ```
 
 == 人が持つ物
 
 *人が渡す値*
 
-* アプリ用の利用者の名前とパスワード
+* アプリ用の利用者の名前
 * データベースの名前(例 `app`)
+* AI に見せる列(名前や連絡先を外した見え方の中身)
 * 埋め込みの次元数(2-16 で選ぶモデルで決まる)
-* Azure SQL から移す場合は、その接続先・利用者名・パスワード
+* Azure SQL から移す時は、その接続先と利用者の名前。パスワードは、人が打つ
 
 *AI が「やる前に言う」操作*
 
 * 旧 DB(Azure SQL / SQL Server)を止める
-* PostgreSQL のデータディレクトリを消す、または作り直す
-* 本番のデータに対して `DROP` や `DELETE` を実行する
+* PostgreSQL のデータのディレクトリを消す、または作り直す
+* 本番のデータに `DROP` や `DELETE` を打つ
+* AI の利用者に渡す権限と、見せる列を変える
 * 人が作った `.xlsx` に上書きする
 
 == 確かめた版と日付
 
-* Debian 13(trixie)の PostgreSQL 17、postgresql-17-pgvector(pgvector 0.8)、pgloader 3.6
-* SQLite(Python 同梱)、DuckDB、Polars ── 版は指定していない
-* 手順を書いたのは 2026-07-01、見直したのは 2026-10-05
+* Debian 13(trixie)の PostgreSQL 17、postgresql-17-pgvector 0.8.0、pgloader 3.6.10
+* SQLite(Python に入っている物)、DuckDB、Polars ── 版は決めていない
+* 手順を書いたのは 2026-07-01、見直したのは 2026-10-05 と 2026-12-17
 * 版が上がっていたら、AI に公式の手順を確かめさせてから進める
 
 == まとめ
 
-データ基盤を、最初に自分の側へ。
+データの土台を、最初に自分の側に立てる。
 
-* *SQLite* ── 既定。サーバ不要の単一ファイル、Python に同梱。一人・一アプリ・たいていの用途はこれで十分(門番もこの上)
-* *PostgreSQL*(+ pgvector)── 共有して複数人で書くときだけ上げる、予約・基幹・RAG が乗る倉庫
-* *pgvector* ── 意味検索の土台(RAG は AI の章で)
-* *pgloader* ── Azure SQL からの一括移行、方言だけ捨てる
-* *DuckDB / Polars* ── 列指向分析と高速データフレーム。Excel は人の入出力に残し、重い集計は機械側で。Power BI の人数課金から離れる
+* *SQLite* ── 既定。サーバーの要らない一つのファイルで、Python に入っている。一人、一つのアプリ、たいていの用途はこれで足りる(門番もこの上で動く)
+* *PostgreSQL*(と pgvector)── 共有して複数の人が書く時だけ上げる。予約、基幹、RAG がこの上に乗る。パスワードは作らず、OS の利用者の名前でつなぐ
+* *AI には見え方だけ* ── 名前や連絡先を外した見え方を、読むだけで渡す
+* *pgvector* ── 意味の近さで探す土台。RAG は 2-16 で組む
+* *pgloader* ── Azure SQL から一度に移し、ベンダー独自の書き方だけを捨てる
+* *DuckDB と Polars* ── 集計とデータフレーム。Excel は人が入れて読む道具に残し、集計は機械の側でする。Power BI の使う人ごとの料金から離れる
 
-書いたコードは、ほとんど無い。汎用は、すでに OSS として在る。ビルダーは、それを立てる。
-次章では、この土台の上で処理を書く ── Excel と Word に埋まったマクロとグラフを Python に出し、画面が要るところには Flet を被せる。
+書いたコードは、ほとんど無い。どの組織にも要る機能は、もう OSS として在る。ビルダーは、それを立てる。
+次章では、この土台の上で処理を書く。Excel と Word に入ったマクロとグラフを Python に移し、画面が要る所は Flet で作る。
 
 '''
 
@@ -3779,88 +3777,86 @@ endif::[]
 ifdef::lang-en[]
 = Lay the Foundation — SQLite, PostgreSQL, pgvector, DuckDB, Polars
 
-*The first thing the Independence part lays is the data layer everything sits on.*
-Analysis, the AI's RAG, course booking, the core systems — all of the data sits
-on top of this.
+*The first thing the Independence part lays is the data layer everything else sits on.* Analysis, the AI's RAG, course booking, the core systems — the data for all of them sits on top of this.
 
 link:/en/ai-native-software/independence/[2-01: Becoming Independent from Microsoft and Google — The Map, and the Order to Build and Protect]
 drew the map. From here, this part stands up the OSS on that map, one by one. It
 all goes on the authentication-and-data machine of
 link:/en/ai-native-software/ai-pc/[2-02: Standing Up the Servers].
 
-A builder's work does not begin with writing code. It begins with standing up
-proven OSS (1-05). Generic functionality is already shared with the world, so you
-don't "write" it, you "stand it up."
+When a builder plans what to make, they first check whether proven OSS is enough (1-05). Functions every organization needs, such as a database, already exist as OSS. So you stand them up rather than write them.
 
 == Lay the data first
 
-The order has a reason. Much of what later chapters stand up depends on the
-database.
+The order has a reason. Much of what later chapters stand up uses the database.
 
-* Analysis (DuckDB) reads the tables and Parquet here
-* The AI's RAG (2-16) does similarity search with `pgvector`
+* Analysis (DuckDB) reads the tables and Parquet files here
+* The AI's RAG (2-16) finds things close in meaning with `pgvector`
 * Booking (2-12) and the core systems read and write here
 
-With the foundation in place first, everything above is just "put it on the DB
-that already exists." The earlier you lay it, the lighter everything after.
+With the foundation in place first, later chapters only connect to a database that already exists.
 
-And that foundation does not have to be heavy from the start.
+The foundation does not have to be large from the start.
 
 ____
 *SQLite is usually enough. Step up to PostgreSQL only when you share and several people write at once.*
 ____
 
-For one person, one app, most uses — start with SQLite. The order in which you
-lay things follows from that.
-
 == Hold it in a single file
 
-The default database is SQLite. There is no server to run; it fits in one file.
-It is built into Python from the start, so there is nothing extra to install. It
-ships inside every phone and browser, and SQLite itself says it is the most
-widely deployed database in the world (sqlite.org, "Most Widely Deployed").
+The default database is SQLite. There is no server to run; it fits in one file. It is in Python's standard library, so there is nothing extra to install to use it from Python. SQLite's own page says it is in every Android device, every iPhone, and the major browsers, and is likely used more than all other databases combined (link:https://www.sqlite.org/mostdeployed.html[sqlite.org, "Most Widely Deployed"]).
 
 ```bash
-# no library needed — it's in the standard install
+# the sqlite3 command is installed with apt (sudo apt install sqlite3)
 sqlite3 app.db 'CREATE TABLE memo(id integer primary key, body text)'
 ```
 
-Settings one person keeps, and small data sitting on the device, are both covered
-by this. The gate (PocketBase) stood up in 2-05 also runs on this SQLite. If a
-single app just keeps data locally, start with SQLite. It is standard SQL, so the
-AI writes it as-is.
+Settings one person keeps, and small data at hand, are both covered by this. The gate (PocketBase) stood up in 2-05 also runs on SQLite (link:https://pocketbase.io/docs/[PocketBase documentation]). It is standard SQL, so the AI can write it as is.
 
-What runs out is the moment you share and several people write at the same time.
-Only then do you step the warehouse up a level.
+An SQLite file that holds user data is readable only by the service user that uses it. The AI gets a copy with names and contact details removed (2-02).
 
-== Step up to PostgreSQL when you share
+What runs out is the point where you share and several people write at the same time. Only then, step up to PostgreSQL.
 
-When you need a shared warehouse that several apps or people read and write at
-once, step up to PostgreSQL. It is open source, free, and fine for commercial
-use. It is the same standard SQL as SQLite, so stepping up does not change how
-you write. Trade the notebook (SQLite) for the warehouse (PostgreSQL) by what
-each is for.
+== Step up to PostgreSQL when you share and several people write
 
-Four decisions set it up.
+When several apps or people read and write at once, step up to PostgreSQL. Its licence lets you use it for any purpose, without fee (link:https://www.postgresql.org/about/licence/[PostgreSQL licence]). It is the same standard SQL as SQLite, so stepping up changes little in how you write.
 
-* Install with Debian 13's apt and run under systemd (2-02). PostgreSQL 17 and pgvector are both official packages
+It is set up as follows.
+
+* Install with Debian 13's apt and run under systemd (2-02). PostgreSQL 17 and pgvector are Debian packages (link:https://packages.debian.org/trixie/postgresql-17-pgvector[packages.debian.org])
 * Keep the data where Debian puts it (`/var/lib/postgresql`)
-* Listen on localhost only. No port is opened to the outside
+* Listen on localhost only. Open no port to the outside
+* *Create no passwords*. From inside the same machine, connect by the OS user's name (peer). Debian sets it up this way from the start (link:https://manpages.debian.org/trixie/postgresql-common/pg_createcluster.1.en.html[pg_createcluster manual]). The app runs as a service user with the same name. With no password, there is nothing to create, hand over, or regenerate
 * Create one role for the application. The application never runs as the administrator (`postgres`)
-* Take a copy with `pg_dump` every day and send it off the machine (2-02). A person confirms on the spare machine that it restores
+* Take a copy with `pg_dump` every day, and have it pulled from outside (2-02). A person confirms it restores by restoring it on another machine
 
 ```bash
-sudo apt install postgresql postgresql-17-pgvector   # install; systemd starts it
-sudo -u postgres createdb app                        # create the database
-sudo -u postgres psql -d app -c 'CREATE EXTENSION vector'   # enable the extension
+# a person types these from their own account (the AI gets no sudo; 2-02)
+sudo apt install postgresql postgresql-17-pgvector         # install; systemd starts it
+sudo adduser --system --group app                          # the OS user that runs the app
+sudo -u postgres createuser app                            # the database role of the same name; no password
+sudo -u postgres createdb -O app app                       # create the database, owned by app
+sudo -u postgres psql -d app -c 'CREATE EXTENSION vector'  # enable pgvector
 ```
 
-The application role's name and password are the human's to decide.
+The application role's name is the human's to decide.
+
+== The AI reads only a view with names and contact details removed
+
+The AI looks into the data and writes aggregation SQL. Even then, it does not read tables that hold names or contact details (2-02). Create a role for the AI, and give it only the right to read a view with the name and contact columns removed. It connects without a password from the AI's OS user (`ai` in 2-02's example).
+
+```sql
+-- a person types these as the administrator
+CREATE ROLE ai LOGIN;                                              -- no password
+CREATE VIEW sales_analysis AS SELECT date, dept, amount FROM sales; -- leave out name and contact columns
+GRANT SELECT ON sales_analysis TO ai;                              -- no rights on the underlying table (sales)
+```
+
+This view reaches the outside AI provider. So choose the columns such that matching them against other data cannot show whose they are. A person decides which columns to show.
 
 == Enable pgvector now
 
-Enable now the vector search that the AI's RAG (2-16) will use. The third line
-of the previous section is that one line.
+Enable now the search by closeness of meaning that the AI's RAG (2-16) will use. The last line two sections back is that step.
 
 ```sql
 -- example table holding embeddings; the dimension is set by the embedding model chosen in 2-16
@@ -3871,133 +3867,118 @@ CREATE TABLE docs (
 );
 ```
 
-Now you have the foundation for searching documents by meaning. Put embeddings in
-`embedding` and pull the nearest with `ORDER BY embedding <=> :query`. The real
-RAG pipeline gets built in 2-16. For now, just have the vessel ready.
+Put embeddings in `embedding` and pull the nearest first with `ORDER BY embedding <=> :query`. The RAG itself is built in 2-16. Here, only the table is prepared.
 
 == Migrate from Azure SQL
 
-If you have an existing Azure SQL / SQL Server, `pgloader` carries schema and
-data in one pass.
+If you have an existing Azure SQL or SQL Server, `pgloader` moves the table definitions and data in one pass.
 
 ```bash
-pgloader mssql://user:pass@azure-host/db \
-         postgresql://app:pass@localhost/app
+# a person types this from their own account; the old DB's password is not given to the AI
+sudo -u app pgloader mssql://user:pass@azure-host/db \
+                     postgresql://app@unix:/var/run/postgresql:5432/app
 ```
 
-Standard SQL (`SELECT`, `JOIN`, window functions) runs as-is. You drop only the
-vendor dialect, T-SQL. Business logic buried in stored procedures gets extracted
-by the AI and translated into Python (1-05). Then run in parallel with the
-old DB, reconcile the output, and stop the old one when the difference is gone
-(2-12).
+A password written on the command line stays in the shell history. Once the move is done, change that password on the old DB.
+
+Standard SQL (`SELECT`, `JOIN`, window functions) runs as is. What you drop is only T-SQL, the vendor's own dialect. Business logic in stored procedures is taken out by the AI and rewritten in Python (1-05). Then run it side by side with the old DB, compare the output, and stop the old one once there is no difference (2-12).
 
 ____
-Migration is not "rewrite everything."
-It is *move onto the standard and drop only the dialect.*
+Migration is not rewriting everything.
+It is *moving onto standard SQL and dropping only the vendor's own dialect.*
 ____
 
 == Analyze with DuckDB — on your own machine, at no extra charge
 
-For aggregation and analysis, layer DuckDB on top of PostgreSQL. It is a columnar
-analytics engine: one file, no server. Excel's ceiling of 1,048,576 rows
-(Microsoft's specification) is gone; *your own machine aggregates up to the size
-of the file.*
+Do aggregation and analysis with DuckDB. It is an analytical database that processes data column by column, with no server to run (link:https://duckdb.org/why_duckdb[DuckDB, "Why DuckDB"]). An Excel worksheet has a limit of 1,048,576 rows (link:https://support.microsoft.com/en-us/office/excel-specifications-and-limits-1672b34d-7043-467e-8e27-269d656771c3[Microsoft, "Excel specifications and limits"]). DuckDB reads files and PostgreSQL tables directly and aggregates them, without moving them into Excel.
 
 ```bash
-uv add duckdb polars            # into the Python environment built in 2-04
+uv add duckdb polars fastexcel xlsxwriter   # into the Python environment built in 2-04; the last two are for reading and writing Excel
 ```
 
 ```python
 import duckdb
-# Aggregate across Parquet, PostgreSQL, and CSV in place, with SQL
+# run as the AI's user; connect without a password, read only
 duckdb.sql("INSTALL postgres; LOAD postgres;")
-duckdb.sql("ATTACH 'dbname=app user=app host=localhost' AS pg (TYPE postgres)")
-duckdb.sql("SELECT dept, sum(sales) FROM pg.sales GROUP BY dept ORDER BY 2 DESC")
+duckdb.sql("ATTACH 'dbname=app host=/var/run/postgresql' AS pg (TYPE postgres, READ_ONLY)")
+duckdb.sql("SELECT dept, sum(amount) FROM pg.sales_analysis GROUP BY dept ORDER BY 2 DESC")
 ```
 
-You analyze where the data already sits, without copying it. The AI writes the
-SQL. "Which department is anomalous versus last month?" can be asked against your
-own real data, any number of times, at no extra charge. This is where you step
-off Power BI's per-seat billing.
+You aggregate where the data sits, without copying it. Parquet and CSV files are read with the same SQL. The AI writes the SQL. "Which department changed most since last month?" can be asked of your own data, any number of times, at no extra charge. Power BI is priced per user per month (link:https://www.microsoft.com/en-us/power-platform/products/power-bi/pricing[Power BI pricing]). This is where you step off that pricing.
 
-=== Crunch Excel data with Polars
+=== Read Excel data with Polars
 
-Excel is the input/output tool where people enter numbers and read results. That
-role does not change; the grid stays, as 2-07 says. What changes is the side that
-crunches the data behind it.
+Excel is the tool where people enter numbers and read results. That role does not change; the grid stays, as 2-07 says. What changes is the side that aggregates the data behind it.
 
-The `.xlsx` files piled up on disk are read directly by Polars, a fast dataframe
-built in Rust. It handles row counts that freeze Excel in an instant, and writes
-the result back to Excel, PostgreSQL, or Parquet alike.
+The `.xlsx` files piled up at hand are read directly by Polars, a dataframe library written in Rust (link:https://github.com/pola-rs/polars[Polars]). It writes results to Excel, PostgreSQL, or Parquet alike.
 
 ```python
 import polars as pl
-df  = pl.read_excel("sales_2025.xlsx")               # read the Excel people made
-agg = df.group_by("dept").agg(pl.col("sales").sum()) # heavy aggregation in one line
-agg.write_excel("dept_summary.xlsx")                 # write back to Excel people read
+df  = pl.read_excel("sales_2025.xlsx")                 # read the Excel people made
+agg = df.group_by("dept").agg(pl.col("amount").sum())  # total by department
+agg.write_excel("dept_summary.xlsx")                   # write to an Excel people read
 ```
 
-People enter and read in Excel; machines crunch with Polars and DuckDB. *Split the
-human's tool from the machine's tool by role.* SQL-shaped work goes to DuckDB,
-dataframe-shaped work to Polars. The same data can be touched with whichever tool
-you like.
-
-For huge, always-on aggregation, move it onto the columnar DB server ClickHouse.
-But most in-house analysis needs only DuckDB and Polars.
+People enter and read in Excel; machines aggregate with Polars and DuckDB. *Split the human's tool from the machine's tool by role.* Work you want to write in SQL goes to DuckDB, work you want to write as a dataframe goes to Polars. The same data can be read from either.
 
 == How to check you are done
 
-This chapter is done when these five hold.
+This chapter is done when these seven hold.
 
-. The table you created with `sqlite3 app.db` shows up under `.tables`
-. `systemctl status postgresql` shows it running, and psql connects and lists the databases
+. `sqlite3 app.db '.tables'` shows the table you created
+. `systemctl status postgresql` shows it running, and psql connects from the service user `app`
+. PostgreSQL listens on localhost only
 . Typing `\dx` in psql lists `vector`
-. From Python, DuckDB aggregates a PostgreSQL table and the per-department totals print
-. Polars reads an `.xlsx` a person made, writes the aggregate back to an `.xlsx`, and that file opens in a spreadsheet application
+. As the AI's user `ai`, `sales_analysis` can be read and the underlying table `sales` cannot
+. From Python, DuckDB aggregates `sales_analysis` and the per-department totals print
+. Polars reads an `.xlsx` a person made, writes the aggregate to an `.xlsx`, and that file opens in a spreadsheet application
 
 ```bash
 sqlite3 app.db '.tables'
-sudo -u postgres psql -d app -c '\dx'
-uv run python -c "import duckdb, polars; print('ok')"
+sudo -u app psql -d app -c '\dx'                     # a person types this; vector is listed
+ss -tln | grep 5432                                  # only 127.0.0.1 and ::1 appear
+psql -d app -c 'SELECT count(*) FROM sales_analysis' # as the AI's user; a count comes back
+psql -d app -c 'SELECT count(*) FROM sales'          # as the AI's user; permission denied
 ```
 
 == What the human holds
 
 *Values the human supplies*
 
-* The application role's name and password
+* The application role's name
 * The database name (e.g. `app`)
+* The columns shown to the AI (what goes in the view without names and contact details)
 * The embedding dimension (set by the model chosen in 2-16)
-* If migrating from Azure SQL: that server's host, user, and password
+* If migrating from Azure SQL: that server's host and user name. The password is typed by a person
 
-*Actions the AI states before performing*
+*Operations the AI "says before doing"*
 
 * Stopping the old DB (Azure SQL / SQL Server)
 * Deleting or recreating PostgreSQL's data directory
 * Running `DROP` or `DELETE` against production data
+* Changing the rights given to the AI's role, and the columns shown to it
 * Overwriting an `.xlsx` a person made
 
 == Versions checked, and when
 
-* Debian 13 (trixie): PostgreSQL 17, postgresql-17-pgvector (pgvector 0.8), pgloader 3.6
-* SQLite (bundled with Python), DuckDB, Polars — no version pinned
-* The procedure was written on 2026-07-01 and reviewed on 2026-10-05
+* Debian 13 (trixie): PostgreSQL 17, postgresql-17-pgvector 0.8.0, pgloader 3.6.10
+* SQLite (the one in Python), DuckDB, Polars — no version pinned
+* The procedure was written on 2026-07-01 and reviewed on 2026-10-05 and 2026-12-17
 * If a version has moved, have the AI confirm the official procedure before proceeding
 
 == Summary
 
-The data layer, onto your own side, first.
+Lay the data layer first, on your own side.
 
-* *SQLite* — the default: a serverless single file, built into Python; enough for one person, one app, most uses (the gate runs on it too)
-* *PostgreSQL* (+ pgvector) — step up only when you share and several people write; the warehouse booking, the core, and RAG sit on
-* *pgvector* — the foundation for semantic search (RAG comes in the AI chapter)
-* *pgloader* — one-pass migration from Azure SQL, dropping only the dialect
-* *DuckDB / Polars* — columnar analysis and a fast dataframe; Excel stays the human's I/O, heavy crunching moves machine-side, stepping off Power BI's per-seat billing
+* *SQLite* — the default: one file needing no server, in Python. Enough for one person, one app, most uses (the gate runs on it too)
+* *PostgreSQL* (with pgvector) — step up only when you share and several people write. Booking, the core systems, and RAG sit on it. Create no passwords; connect by the OS user's name
+* *The AI sees only a view* — a read-only view with names and contact details removed
+* *pgvector* — the foundation for searching by closeness of meaning; RAG is built in 2-16
+* *pgloader* — move from Azure SQL in one pass, dropping only the vendor's own dialect
+* *DuckDB and Polars* — aggregation and dataframes. Excel stays the tool people enter and read in; aggregation happens on the machine side. Step off Power BI's per-user pricing
 
-Almost no code was written. The generic is already there, as OSS. The builder
-stands it up. The next chapter writes the logic on top of this foundation —
-moving the macros and charts buried in Excel and Word out into Python, and
-putting a Flet screen on where one is needed.
+Almost no code was written. Functions every organization needs already exist as OSS. The builder stands them up.
+The next chapter writes the logic on top of this foundation: it moves the macros and charts in Excel and Word into Python, and builds the screens that are needed with Flet.
 
 '''
 

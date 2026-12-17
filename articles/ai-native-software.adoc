@@ -3064,8 +3064,8 @@ title.ja: サーバーを立てる ── 一台ずつ強くし、そのサー�
 title.en: Standing Up the Servers — Make Each One Strong, and Run the AI on That Server
 subtitle.ja: 物そのものを強くする。守っても問題が起きる所と、大事なデータのある所は分ける。AI のエージェントはそのサーバーの上で動かし、sudo は渡さない
 subtitle.en: Make each thing strong. Split where problems persist despite protection, and where important data lives. Run the AI agent on the server itself, without sudo
-description.ja: 自立編で立てる物は、全部どこかの機械で動く。その立て方をここで決める。守りの初めは、壁で囲む事ではなく、一つずつを強くする事である。要らない物を入れず、更新をすぐ当て、作った AI とは別の AI に検査させ、見つかった所はその物を直す。機械の数は決めない。守っても問題が起きる所と、大事なデータのある所だけ分ける。AI は各機械の上で動かして設定とログを読ませ、sudo は渡さない。OS は Debian、サービスは Docker を使わず apt で入れて systemd で動かす。ブラウザーとメールは、仕事の利用者とは分けて見る
-description.en: Everything the Independence part stands up runs on some machine. This chapter decides how to stand those machines up. Protection begins not with a wall around them but with making each thing strong: install nothing you do not need, apply updates at once, have an AI other than the one that built the code inspect it, and fix the thing itself where a problem is found. The number of machines is not fixed. Split only where problems persist despite protection, and where important data lives. Run the AI on each machine to read its configuration and logs, and do not give it sudo. Debian as the OS; services installed with apt and run under systemd, without Docker. Browse and read mail apart from the work user
+description.ja: 自立編で立てる物は、全部どこかの機械で動く。その立て方をここで決める。守りの初めは、壁で囲む事ではなく、一つずつを強くする事である。要らない物を入れず、更新をすぐ当て、作った AI とは別の AI に検査させ、見つかった所はその物を直す。機械の数は決めない。守っても問題が起きる所と、大事なデータのある所だけ分ける。AI は各機械の上で動かして設定とログを読ませ、鍵は読ませず、sudo は渡さない。OS は Debian、サービスは Docker を使わず apt で入れて systemd で動かす。ブラウザーとメールは、仕事の利用者とは分けて見る
+description.en: Everything the Independence part stands up runs on some machine. This chapter decides how to stand those machines up. Protection begins not with a wall around them but with making each thing strong: install nothing you do not need, apply updates at once, have an AI other than the one that built the code inspect it, and fix the thing itself where a problem is found. The number of machines is not fixed. Split only where problems persist despite protection, and where important data lives. Run the AI on each machine to read its configuration and logs, without letting it read keys, and do not give it sudo. Debian as the OS; services installed with apt and run under systemd, without Docker. Browse and read mail apart from the work user
 date: 2026.09.20
 label: Independence 2
 title_html.ja: サーバーを、<span class="accent">一台ずつ強く</span>する。
@@ -3084,7 +3084,7 @@ link:/ai-native-software/independence/[2-01] で、Microsoft と Google に束�
 
 * 要らない物は入れない。使わない機能とサービスは、止めて外す
 * 待ち受ける口は、役割の口だけにする。ほかは待ち受けさせないか、その機械のファイアウォールで閉じる。これは囲む壁ではなく、その物を強くする事である
-* セキュリティの更新は、自動で当てる(`unattended-upgrades`)。公表された脆弱性は、すぐ直す。版を上げるのは、人の操作にする
+* セキュリティの更新は、自動で当てる(`unattended-upgrades`)。再起動が要る更新(カーネルなど)は、再起動するまで効かないので、人が時刻を決めて再起動する。公表された脆弱性は、すぐ直す。apt の外で入れた物は一覧にし、その機械の AI に公式の告知と突き合わせさせる。版を上げるのは、人の操作にする
 * 自分で書いたコードは、作った AI とは別の AI に検査させる。見つかった所は、周りに守りを足さず、その物を直す(link:/blog/mythos-inspection-seed/[ブログ 057])
 * ssh は鍵だけにし、パスワードと root でのログインを切る(link:/debian-server/04-ssh/[サーバー編 第4章])
 * サービスは、それぞれ専用の利用者で動かし、systemd の制限を掛ける
@@ -3092,6 +3092,8 @@ link:/ai-native-software/independence/[2-01] で、Microsoft と Google に束�
 * 依存は、固定した版で入れる(`uv.lock` をフォルダーに置く。2-10)
 
 危険を一つ見つけるたびに、守りや手順を足さない。足す前に、それを毎日続けられるか、減らせないかを見る。続けられない守りは、書いても動かない。出来ない所は、「ここは、やっていない」と書いておく。ここは、私たちの考えである。
+
+ディスクの暗号化を例にとる。持ち歩く PC は暗号化する。電源を入れたままのサーバーを暗号化すると、再起動のたびに人が鍵を打つ事になる。だから、盗まれる心配のある所だけ暗号化し、ほかは「ここは、やっていない」と書く。
 
 == 機械の数は決めない。要る所だけ分ける
 
@@ -3112,7 +3114,7 @@ link:/ai-native-software/independence/[2-01] で、Microsoft と Google に束�
 
 2-16 で据える自前の LLM は、別のサーバーに置く。GPU と大きなメモリが要り、ほかの道具と要る物が違うからである。
 
-公開の Web は、ほとんどが公開してよいデータである。破られない事を求めて守りを足すより、すぐ元に戻せる様にしておく。設定とデータの写しから、別の機械に立て直せればよい。残るのは二つである。公開でないデータ(フォームで受けた物、鍵)は、外に向く機械に溜めず、社内の側が取りに行く。書き換えられた事には、公開している物と、手元の元を突き合わせて気付く。
+公開の Web は、ほとんどが公開してよいデータである。破られない事を求めて守りを足すより、すぐ元に戻せる様にしておく。設定とデータの写しから、別の機械に立て直せればよい。戻す前に、入られた口を直し、その機械の秘密(証明書の鍵、API の鍵)を作り直す。直さずに戻すと、同じ口からまた入られる。残るのは二つである。公開でないデータ(フォームで受けた物、鍵)は、外に向く機械に溜めず、社内の側が取りに行く。書き換えられた事には、公開している物と、手元の元を突き合わせて気付く。
 
 小さな会社は、初めはサービスを借りてよい。借りる物は借りると書き、自分の機械に移す順番を決めておく。順番は 2-01 に合わせる。
 
@@ -3130,7 +3132,7 @@ link:/ai-native-software/independence/[2-01] で、Microsoft と Google に束�
 
 == ブラウザーとメールは、仕事の利用者とは分けて見る
 
-外から来た物を開くのは、メールとブラウザーである。だから、*仕事の鍵とデータのある利用者では、ブラウザーを使わず、メールを見ない*。
+外から来た物を開くのは、メールとブラウザーである。だから、*仕事の鍵とデータのある利用者では、ブラウザーは自分のサービスと決めた相手の頁にだけ使い、外の頁とメールは見ない*。
 
 初めは、同じ PC の別の利用者でよい。条件は三つある。
 
@@ -3152,14 +3154,16 @@ OS に付いている守りを切れ、という話ではない。守りの芯�
 
 AI のエージェントは、作業機だけでなく、立てた機械それぞれの上で動かす。その機械の設定とログを、その場で読み、直し方を書ける。管理を一つの機械に集めて、そこから各機械に入る形にすると、その一つが、全部に届く所になる。
 
-* AI のアカウントは、その機械の設定、ログ、鍵、利用者のデータを読める。変えるのは人である。*AI のアカウントには sudo を渡さない*。AI のアカウントは、人のアカウントと別にする。人は自分のアカウントで sudo を打ち、AI の端末では打たない
+* AI のアカウントは、人のアカウントと別にする。*AI のアカウントには sudo を渡さない*。変えるのは人である。人は自分のアカウントで sudo を打ち、AI の端末では打たない
+* AI のアカウントが読むのは、その機械の設定とログである。*鍵と秘密の値は読ませない*。鍵のファイルを、それを使うサービスだけが読める様にしておけば、sudo の無い AI のアカウントからは読めない。鍵について AI が確かめる事(ある事、権限、期限)は、値を読まずに確かめられる
+* 利用者のデータは、名前や連絡先を外した、読むだけの見え方か写しで読ませる。データベースをそのまま読ませると、AI にデータベースのパスワードを渡す事になる
 * AI には、ほかの機械に届く鍵を持たせない。一つのアカウントで全部の機械に入れると、そこが全部に届く所になる
 * 出ていく通信は、機械まるごとでは止めない。止めると、その機械の上で AI が動けない。外へ出る用の無いサービスは、systemd の制限で出られなくする
-* 外から来たデータ(メールの本文、外の頁)を読ませる AI には、道具も秘密も持たせない。読ませた文の中に、AI への指示が紛れ込む事がある(2-17)
+* 外から来たデータ(メールの本文、外の頁)を読ませる AI には、道具も秘密も持たせない。読ませた文の中に、AI への指示が紛れ込む事がある(2-17)。外に向く機械のログにも、外から来た文が入る。各機械の AI はログを読むので、その AI の道具は、読む操作だけを自動で動かし、ほかは人が一回ずつ許す設定にする。鍵を読めないので、文に騙されても、持ち出せる物に鍵と、誰の物か分かるデータは無い
 
 仕事の単位はフォルダーである。課題ごとにフォルダーを一つ作り、AI の作業のディレクトリをそこにする。AI は文脈をそのフォルダーから読み、作った物をそこに書く。
 
-AI は、会社の外の事業者が動かしている。その機械の上の AI が読んだ鍵や利用者のデータは、事業者にも届く。だから、データは、読まれても、ほかのデータと突き合わせて誰の物かを割り出せない様にしておく。ここは、私たちの考えである。学習に使わせない設定は、契約ごとにあるので、渡す前に確かめる。AI の道具のサービスに、AI の事業者の鍵は預けない。鍵を預かるサービスは、新しい委託先になる。
+AI は、会社の外の事業者が動かしている。その機械の上の AI が読んだ物は、事業者にも届く。鍵を読ませず、利用者のデータを、ほかのデータと突き合わせても誰の物かを割り出せない形で読ませるのは、このためでもある。ここは、私たちの考えである。学習に使わせない設定は、契約ごとにあるので、渡す前に確かめる。AI の道具のサービスに、AI の事業者の鍵は預けない。鍵を預かるサービスは、新しい委託先になる。
 
 外の AI は、止まる事がある。事業者の都合でも、国の規制でも止まる(3-03)。業務で動いているのはコードに凍結した物で、AI が無くても動き続ける(2-17)。作る仕事は、2-16 で据える自前の LLM で続ける。
 
@@ -3209,9 +3213,9 @@ OS は、どの機械も Debian にする。Python と apt は最初から入っ
 設定は、全部ファイルにして課題のフォルダーに置く。どの機械が壊れても、別の機械に、そのフォルダーとデータの写しから立て直す。初期化で戻らない物だけを、人が持つ。
 
 * *鍵と認証* ── ドメインの登録と、契約・支払いの管理は、どの機械にも置かない。秘密は、それを使う機械にだけ置く
-* *データの写し* ── データベース・ファイル・メール・リポジトリを、毎日、機械の外へ写す。写しは外の側から取りに来させて、どの機械の root からも消せない様にする。取りに行く鍵は、向こうの機械で読むだけに縛る(`rrsync -ro`)(2-01 の「止めて、立て直せる様にする」)
+* *データの写し* ── データベース・ファイル・メール・リポジトリを、毎日、機械の外へ写す。写しは外の側から取りに来させて、どの機械の root からも消せない様にする。取りに行く鍵は、向こうの機械で読むだけに縛る(`rrsync -ro`)。取った写しは、何日か分を残す(取りに来た側で `restic` に入れれば、日ごとに残る)。書き換えや暗号化を、次の日の写しが上書きすると、立て直せない。写しを取る機械には、外から届く口を持たせず、ほかの用に使わない。全部のデータが集まる所だからである(2-01 の「止めて、立て直せる様にする」)
 * *鍵と秘密の一覧* ── どの秘密が、どの機械にあり、いつまで使い、どう作り直すかを一覧にする。値は書かない
-* *誰が何をしたかの記録* ── 人も AI も外の人も、やった事を記録に残す。追記だけにして、書き換えたら分かる形にする
+* *誰が何をしたかの記録* ── 人も AI も外の人も、やった事を記録に残す。追記だけにして、書き換えたら分かる形にする。記録も、データの写しと一緒に外から取りに来させる。その機械の root が後で書き換えても、取った分は残る
 * *立て直しと鍵の作り直し* ── 別の機械に一台を立て直す事と、DKIM の秘密鍵・署名の秘密・ssh の鍵・API の鍵を作り直す事を、年に何度か人が実際にやって確かめる
 
 == 要る物と費用
@@ -3241,7 +3245,7 @@ AI と話すのは作る人(ビルダー)で、契約はその人の物である
 . 手元の PC から、ssh の鍵で各機械に入れる。パスワードでは入れない
 . どの機械でも、`systemctl --failed` が、止まったサービスを一つも返さない
 . 開いている口が、その機械の役割の口だけである。機械の中で見て、外の回線からも一度見る
-. 各機械の上で、AI のアカウントが設定とログを読める。人のアカウントで見て、AI のアカウントは sudo を使えず、sudo や docker の組にも入っていない
+. 各機械の上で、AI のアカウントが設定とログを読め、鍵のファイルは読めない。人のアカウントで見て、AI のアカウントは sudo を使えず、sudo や docker の組にも入っていない
 . 設定が課題のフォルダーに入っていて、データの写しが機械の外に届いている。別の機械に、一台を立て直せた
 . 自分で書いたコードを、作った AI とは別の AI が検査し、見つかった所を直した記録がある
 
@@ -3285,7 +3289,7 @@ sudo -l -U ai; id ai            # 4 ── 人のアカウントで、AI のア�
 * *Web はすぐ戻せる様にする* ── 公開でないデータは溜めず、書き換えは手元の元と突き合わせて気付く
 * *機械をまたぐ時は、データの側が本人を確かめる* ── 外に向く機械の言う事を信じない
 * *ブラウザーとメールは、仕事の利用者と分ける* ── 初めは別の利用者で、大事なデータを持ったら別の機械で
-* *AI は、その機械の上で動かす* ── 設定とログを読ませ、sudo は渡さない。ほかの機械に届く鍵は持たせない
+* *AI は、その機械の上で動かす* ── 設定とログを読ませ、鍵は読ませず、sudo は渡さない。利用者のデータは誰の物か分からない形で読ませる。ほかの機械に届く鍵は持たせない
 * *確かめるのは、人だけではない* ── 検査と、別の会社の AI と、AI が書き換えられない記録
 * *Debian と apt と systemd* ── Docker は使わない
 * *初期化で戻らない物だけ、人が持つ* ── 鍵と認証、データの写し、鍵と秘密の一覧、記録、立て直しと鍵の作り直し
@@ -3316,7 +3320,7 @@ Protection does not begin with a wall around the machines. It begins with making
 
 * Install nothing you do not need. Stop and remove the features and services you do not use
 * Listen only on the ports of the machine's role. Do not listen on others, or close them with that machine's firewall. This is not a wall around the machines; it makes the thing itself strong
-* Apply security updates automatically (`unattended-upgrades`). Fix published vulnerabilities at once. Raising a version is a person's operation
+* Apply security updates automatically (`unattended-upgrades`). An update that needs a restart (the kernel, for example) does not take effect until the restart, so a person picks a time and restarts. Fix published vulnerabilities at once. Keep a list of what was installed outside apt, and have the AI on that machine check it against the official notices. Raising a version is a person's operation
 * Have code you wrote inspected by an AI other than the one that built it. Where a problem is found, fix the thing itself rather than adding protection around it (link:/en/blog/mythos-inspection-seed/[Blog 057])
 * ssh takes keys only; turn off password and root logins (link:/en/debian-server/04-ssh/[Server series, chapter 4])
 * Run each service as its own user, with systemd restrictions
@@ -3324,6 +3328,8 @@ Protection does not begin with a wall around the machines. It begins with making
 * Install dependencies at pinned versions (keep `uv.lock` in the folder; 2-10)
 
 Do not add a protection or a procedure each time you find a risk. Before adding one, ask whether it can be kept up every day, and whether something can be removed instead. A protection that cannot be kept up does not work, even if it is written down. Where something is not done, write "this is not done here." This is our view.
+
+Take disk encryption as an example. Encrypt PCs that are carried around. Encrypt a server that stays powered on, and a person has to type the key at every restart. So encrypt only where theft is a concern, and elsewhere write "this is not done here."
 
 == The number of machines is not fixed. Split only where needed
 
@@ -3344,7 +3350,7 @@ The roles placed on machines are as follows. How many roles one machine carries 
 
 The self-hosted LLM set up in 2-16 goes on a separate server. It needs a GPU and a lot of memory, unlike the other tools.
 
-A public website is mostly data that may be public. Rather than adding protection in pursuit of never being breached, make it quick to restore. It is enough to rebuild it on another machine from the configuration and a copy of the data. Two things remain. Data that is not public (what forms receive, keys) is not piled up on the public machine; the inside side fetches it. A rewrite is noticed by comparing what is published with the original kept at hand.
+A public website is mostly data that may be public. Rather than adding protection in pursuit of never being breached, make it quick to restore. It is enough to rebuild it on another machine from the configuration and a copy of the data. Before restoring, fix the port that was used to get in, and regenerate that machine's secrets (the certificate key, the API keys). Restore without fixing it, and they come in the same way again. Two things remain. Data that is not public (what forms receive, keys) is not piled up on the public machine; the inside side fetches it. A rewrite is noticed by comparing what is published with the original kept at hand.
 
 A small company may borrow services at first. Say plainly what is borrowed, and decide the order in which it moves onto your own machines. Follow the order in 2-01.
 
@@ -3362,7 +3368,7 @@ The data machine's records can only be appended to from the public machine. The 
 
 == Browse and read mail apart from the work user
 
-Mail and the browser are what open things that come from outside. So *the user that holds work keys and data does not browse and does not read mail*.
+Mail and the browser are what open things that come from outside. So *the user that holds work keys and data uses the browser only for its own services and chosen parties' pages, and does not open outside pages or read mail*.
 
 At first, a separate user on the same PC is enough, on three conditions.
 
@@ -3384,14 +3390,16 @@ This is not a call to turn off the protection that comes with the OS. The core o
 
 The AI agent runs not only on the workstation but on each machine stood up. It reads that machine's configuration and logs on the spot and writes how to fix them. If management is gathered on one machine that reaches into all the others, that one machine reaches everything.
 
-* The AI's account can read that machine's configuration, logs, keys, and user data. A person makes the changes. *The AI's account gets no sudo*. The AI's account is separate from the person's account. A person types sudo from their own account, never in the AI's terminal
+* The AI's account is separate from the person's account. *The AI's account gets no sudo*. A person makes the changes. A person types sudo from their own account, never in the AI's terminal
+* What the AI's account reads is that machine's configuration and logs. *It does not read the values of keys and secrets*. Make each key file readable only by the service that uses it, and the AI's account, which has no sudo, cannot read it. What the AI checks about keys (that they exist, their permissions, their expiry) can be checked without reading the values
+* User data is read through a read-only view, or a copy, with names and contact details removed. Let the AI read the database directly, and you hand it the database password
 * The AI holds no key that reaches other machines. One account that can enter every machine becomes a point that reaches everything
 * Do not block outbound traffic for the whole machine. Block it, and the AI cannot work on that machine. Services with no need to go out are kept from going out by systemd restrictions
-* An AI that reads data from outside (mail bodies, outside pages) gets no tools and no secrets. Instructions to the AI can be slipped into the text it reads (2-17)
+* An AI that reads data from outside (mail bodies, outside pages) gets no tools and no secrets. Instructions to the AI can be slipped into the text it reads (2-17). The logs of a public machine also contain text from outside. Because the AI on each machine reads logs, set its tools to run only read operations on their own, with a person allowing anything else each time. It cannot read keys, so even if text deceives it, what it could carry out contains no keys and no data that shows whose it is
 
 The unit of work is a folder. Make one folder per task, and make it the AI's working directory. The AI reads its context from that folder and writes what it makes there.
 
-The AI is run by a provider outside the company. Keys and user data that the AI on a machine reads also reach the provider. So keep the data such that, even when read, it cannot be matched against other data to find out whose it is. This is our view. Each contract has a setting that keeps your data out of training; check it before handing anything over. Do not leave your AI provider's key with an AI tool service. A service that holds keys becomes a new outsourcing partner.
+The AI is run by a provider outside the company. What the AI on a machine reads also reaches the provider. This is another reason not to let it read keys, and to let it read user data only in a form that cannot be matched against other data to find out whose it is. This is our view. Each contract has a setting that keeps your data out of training; check it before handing anything over. Do not leave your AI provider's key with an AI tool service. A service that holds keys becomes a new outsourcing partner.
 
 An outside AI can stop. It can stop for the provider's reasons or under a country's regulation (3-03). What runs the business is what has been frozen into code, which keeps running without AI (2-17). Building continues on the self-hosted LLM set up in 2-16.
 
@@ -3441,9 +3449,9 @@ When a person looks, they connect to that screen from their own PC through ssh. 
 All configuration is kept as files in the task folder. Whichever machine breaks, it is rebuilt on another machine from that folder and a copy of the data. A person holds only what a reinstall cannot bring back.
 
 * *Keys and accounts* — domain registration and the management of contracts and payment live on no machine. Each secret lives only on the machine that uses it
-* *Copies of the data* — databases, files, mail, and repositories are copied off the machines every day. The copy is pulled from outside, so root on no machine can delete it. The key used to pull is restricted to read-only on the other machine (`rrsync -ro`) (2-01: "make it possible to stop and rebuild")
+* *Copies of the data* — databases, files, mail, and repositories are copied off the machines every day. The copy is pulled from outside, so root on no machine can delete it. The key used to pull is restricted to read-only on the other machine (`rrsync -ro`). Keep several days of the pulled copies (put them into `restic` on the pulling side, and one is kept for each day). If the next day's copy overwrites a rewrite or an encryption, you cannot rebuild. The machine that pulls the copies has no port reachable from outside and is used for nothing else, because all the data gathers there (2-01: "make it possible to stop and rebuild")
 * *The list of keys and secrets* — which secret sits on which machine, until when it is used, and how it is regenerated. The values are not written down
-* *The record of who did what* — people, the AI, and outsiders alike leave what they did in a record. Append only, so that any rewrite shows
+* *The record of who did what* — people, the AI, and outsiders alike leave what they did in a record. Append only, so that any rewrite shows. The record, too, is pulled from outside along with the copies of the data. Even if root on that machine rewrites it later, what was pulled remains
 * *Rebuilding and regenerating keys* — a few times a year, a person actually rebuilds one machine on another machine, and actually regenerates the DKIM private key, the signing secret, the ssh keys, and the API keys
 
 == What you need, and the cost
@@ -3473,7 +3481,7 @@ This chapter is done when these six hold.
 . From your own PC, you can enter each machine over ssh with a key. Passwords do not get in
 . On every machine, `systemctl --failed` returns no failed service
 . The only open ports are those of that machine's role. Look from inside the machine, and once from an outside line too
-. On each machine, the AI's account can read the configuration and logs. Seen from a person's account, the AI's account cannot use sudo and is in neither the sudo nor the docker group
+. On each machine, the AI's account can read the configuration and logs, and cannot read the key files. Seen from a person's account, the AI's account cannot use sudo and is in neither the sudo nor the docker group
 . The configuration is in the task folder, and the copy of the data reaches a place off the machines. You rebuilt one machine on another machine
 . There is a record that an AI other than the one that built your code inspected it, and that what it found was fixed
 
@@ -3517,7 +3525,7 @@ Stand up the machines that run the Independence part, first.
 * *Make the website quick to restore* — do not pile up non-public data, and notice rewrites by comparing with the original at hand
 * *Across machines, the data side checks who the user is* — do not trust what the public machine says
 * *Browse and read mail apart from the work user* — a separate user at first, a separate machine once you hold important data
-* *Run the AI on the machine itself* — let it read configuration and logs, without sudo. It holds no key that reaches other machines
+* *Run the AI on the machine itself* — let it read configuration and logs, but not keys, and give it no sudo. It reads user data only in a form that does not show whose it is. It holds no key that reaches other machines
 * *Checking is not by people alone* — inspections, another company's AI, and records the AI cannot rewrite
 * *Debian, apt, and systemd* — no Docker
 * *A person holds only what a reinstall cannot bring back* — keys and accounts, copies of the data, the list of keys and secrets, the record, rebuilding and regenerating keys

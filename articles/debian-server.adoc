@@ -1316,6 +1316,28 @@ Are you sure you want to continue connecting (yes/no)?
 
 これは「*この相手は本当に目的のサーバーか*」の確認だ。一度 `yes` と答えると、その指紋（フィンガープリント）が手元の `~/.ssh/known_hosts` に記録され、次回から無言で繋がる。`yes` と答える前に、サーバーの画面で `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` を打ち、出た指紋と同じかを比べる。家庭内LANの自分のサーバーでも、比べてから `yes` にする。後日「指紋が変わった」と警告が出たら、それは経路上の改ざんかサーバー再構築のどちらかを意味する。意味を知らずに通すべきではない。
 
+=== 管理する人が別にいる場合
+
+ここまでは、自分のサーバーに自分で入る場合の手順である。サーバーを管理する人が別にいる場合は、二か所で手順が変わる。
+
+*公開鍵は、管理する人に送る。* 管理する人がいるサーバーは、初めからパスワードで入れない事が多い。その時は `ssh-copy-id` が使えない。公開鍵の中身を表示して、管理する人に送る。管理する人が、それをサーバーの `~/.ssh/authorized_keys` に置く。
+
+```bash
+cat ~/.ssh/id_ed25519.pub
+```
+
+公開鍵は、メールで送ってよい。秘密鍵(`.pub` の付かない `id_ed25519`)は送らない。
+
+送った後で、途中ですり替えられていないかを確かめる。次のコマンドで出る `SHA256:` の値を、メールとは別の方法(電話、LINE など)で管理する人に伝える。管理する人は、受け取った鍵で同じコマンドを打ち、値が同じかを比べる。
+
+```bash
+ssh-keygen -lf ~/.ssh/id_ed25519.pub
+```
+
+*サーバーの指紋は、管理する人から聞く。* 遠くにいる人は、サーバーの画面を見られない。管理する人がサーバーで `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` を打ち、出た値を電話や LINE で伝える。初めて接続した時に出る値と同じかを比べてから、`yes` にする。
+
+Windows の PowerShell でも、`ssh-keygen` と `ssh` はこのページのとおりに動く。ファイルの場所は `~` ではなく `$HOME` で書く(`type $HOME\.ssh\id_ed25519.pub`、`ssh-keygen -lf $HOME\.ssh\id_ed25519.pub`)。
+
 === Claudeに聞いてみよう①：接続できないときの診断
 
 ____
@@ -1411,6 +1433,13 @@ Host home
     IdentityFile ~/.ssh/id_ed25519
 ```
 
+Windows の PowerShell には `nano` が無い。メモ帳で開く。ファイルが無いままメモ帳で開くと、名前に `.txt` が付く事があるので、無ければ先に空のファイルを作る。
+
+```powershell
+if (-not (Test-Path $HOME\.ssh\config)) { New-Item -ItemType File $HOME\.ssh\config }
+notepad $HOME\.ssh\config
+```
+
 これで `ssh home` だけで繋がる。`scp` も `rsync` もこの `home` という名前を使える。サーバーが複数台、鍵が複数本になっても、ここに並べておけば取り違えない。
 
 === ファイルを送り受けする
@@ -1448,7 +1477,7 @@ ____
 この章でやったこと：
 
 . 手元のPCで `ssh-keygen -t ed25519` によりSSH鍵を作った
-. `ssh-copy-id` で公開鍵をサーバーに登録し、鍵でログインできるようにした
+. `ssh-copy-id` で公開鍵をサーバーに登録し、鍵でログインできるようにした(管理する人が別にいる時は、公開鍵を送って置いてもらい、鍵とサーバーの指紋をメールとは別の方法で確かめた)
 . `sshd_config.d/` にファイルを置き、パスワード認証とroot直接ログインを禁止した
 . 別セッション・`sshd -t`・`reload` の三点で、締め出されずに反映した
 . `~/.ssh/config` でエイリアスを作り、`scp`/`rsync` でのファイル転送を覚えた
@@ -1524,6 +1553,28 @@ Are you sure you want to continue connecting (yes/no)?
 ```
 
 This is the check of "*is this really the server I meant?*" Answer `yes` once and that fingerprint is recorded in your local `~/.ssh/known_hosts`, and next time it connects silently. Before answering `yes`, type `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on the server's own screen and compare the fingerprint it prints. Even for your own server on a home LAN, compare first, then say `yes`. And if a "the fingerprint has changed" warning later appears, that means either tampering on the path or a rebuild of the server. You should not wave it through without knowing which.
+
+=== When Someone Else Manages the Server
+
+So far the steps assume you enter your own server yourself. When someone else manages the server, the steps change in two places.
+
+*Send the public key to the person who manages the server.* A server that someone else manages often does not accept password logins from the start. Then `ssh-copy-id` cannot be used. Print the contents of the public key and send it to the manager. The manager places it in `~/.ssh/authorized_keys` on the server.
+
+```bash
+cat ~/.ssh/id_ed25519.pub
+```
+
+The public key may be sent by email. Never send the private key (`id_ed25519`, without `.pub`).
+
+After sending it, check that it was not swapped on the way. Tell the manager the `SHA256:` value printed by the next command, by a channel other than email (a phone call, a messaging app, and so on). The manager runs the same command on the key they received and compares the values.
+
+```bash
+ssh-keygen -lf ~/.ssh/id_ed25519.pub
+```
+
+*Get the server's fingerprint from the manager.* Someone far away cannot see the server's screen. The manager types `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on the server and tells you the value by phone or a messaging app. Compare it with the value shown on your first connection, and only then answer `yes`.
+
+In Windows PowerShell, too, `ssh-keygen` and `ssh` work as this page shows. Write file locations with `$HOME` instead of `~` (`type $HOME\.ssh\id_ed25519.pub`, `ssh-keygen -lf $HOME\.ssh\id_ed25519.pub`).
 
 === Ask Claude ①: Diagnose When You Cannot Connect
 
@@ -1620,6 +1671,13 @@ Host home
     IdentityFile ~/.ssh/id_ed25519
 ```
 
+Windows PowerShell has no `nano`. Open it in Notepad. If the file does not exist, Notepad may add `.txt` to its name, so create an empty file first when there is none.
+
+```powershell
+if (-not (Test-Path $HOME\.ssh\config)) { New-Item -ItemType File $HOME\.ssh\config }
+notepad $HOME\.ssh\config
+```
+
 Now `ssh home` alone connects. `scp` and `rsync` can use this `home` name too. Even when you have several servers and several keys, list them here and you will not mix them up.
 
 === Send and Receive Files
@@ -1657,7 +1715,7 @@ Once you have several machines and several keys, hand-writing `config` is error-
 What you did in this chapter:
 
 . Made an SSH key on your own PC with `ssh-keygen -t ed25519`.
-. Registered the public key on the server with `ssh-copy-id`, so you can log in with the key.
+. Registered the public key on the server with `ssh-copy-id`, so you can log in with the key (when someone else manages the server, you sent the public key for them to place, and checked the key's and the server's fingerprints by a channel other than email).
 . Placed a file in `sshd_config.d/` and forbade password authentication and direct root login.
 . Applied it without locking yourself out, via the three points of a second session, `sshd -t`, and `reload`.
 . Made an alias with `~/.ssh/config` and learned file transfer with `scp` / `rsync`.

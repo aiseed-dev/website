@@ -8103,10 +8103,12 @@ git config --global pull.rebase false
 
 GitHubやGitLabに安全に接続するため、SSH鍵を作る。
 
+鍵の方式は、ECDSA の P-384 にする。GitHub の手順も、この方式で鍵を作る(link:https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent[GitHub「Generating a new SSH key」])。GitLab も受け付ける(link:https://docs.gitlab.com/user/ssh/[GitLab「Use SSH keys」])。理由は、link:/debian-server/04-ssh/[サーバー編 第4章]に書いた。
+
 ```bash
-ssh-keygen -t ed25519 -C "you@example.com"
+ssh-keygen -t ecdsa -b 384 -C "you@example.com"
 # パスフレーズを設定
-cat ~/.ssh/id_ed25519.pub
+cat ~/.ssh/id_ecdsa.pub
 # 出力をコピーして、GitHub → Settings → SSH and GPG keys に貼る
 ```
 
@@ -8456,10 +8458,12 @@ git config --global pull.rebase false
 
 For secure connections to GitHub or GitLab, make an SSH key.
 
+Use ECDSA with the P-384 curve. GitHub's own steps make the key this way (link:https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent[GitHub, "Generating a new SSH key"]). GitLab accepts it too (link:https://docs.gitlab.com/user/ssh/[GitLab, "Use SSH keys"]). The reasons are in link:/en/debian-server/04-ssh/[Chapter 4 of the server edition].
+
 ```bash
-ssh-keygen -t ed25519 -C "you@example.com"
+ssh-keygen -t ecdsa -b 384 -C "you@example.com"
 # set a passphrase
-cat ~/.ssh/id_ed25519.pub
+cat ~/.ssh/id_ecdsa.pub
 # copy the output and paste it into GitHub → Settings → SSH and GPG keys
 ```
 

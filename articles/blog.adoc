@@ -19815,3 +19815,123 @@ What takes time is the organization's rules. The rule "shadow IT is banned" belo
 * Flet manual https://github.com/aiseed-dev/officework/blob/main/docs/en/flet-manual.adoc
 * Microsoft Learn, "Macros from the internet are blocked by default in Office" https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked
 endif::[]
+// ===== article: 063-ssh-key-p384 =====
+---
+slug: ssh-key-p384
+title.ja: SSH の鍵を、Ed25519 から ECDSA の P-384 に替えた ── 破られたからではなく、SSH を作る人たちが初めの値を替えたから
+title.en: We Switched Our SSH Keys from Ed25519 to ECDSA P-384 — Not Because It Was Broken, but Because the People Who Make SSH Changed the Default
+subtitle.ja: OpenAI と Anthropic は、暗号の一部に弱さを見つけたと声明を出した。NSA は、暗号を使っている所を調べる様に求めた。OpenSSH は開発中の版で、初めに作る鍵を P-384 に替えた。aiseed.dev の Debian の手引きも、2026 年 12 月 20 日に揃えた
+subtitle.en: OpenAI and Anthropic said they had found weaknesses in some cryptography. The NSA asked organizations to inventory where they use cryptography. OpenSSH's development version switched the default key it makes to P-384. aiseed.dev's Debian guides followed on December 20, 2026
+date: 2026.12.20
+description.ja: 2026 年 12 月 20 日、aiseed.dev の Debian の手引きで、SSH の鍵の作り方を ssh-keygen -t ed25519 から ssh-keygen -t ecdsa -b 384 に替えた。元は四つの事実である。OpenAI と Anthropic の共同声明、NSA の勧告、OpenSSH の開発中の版での初めの値の変更、GitHub の手順。Ed25519 が破られたという公開の事実は無く、P-384 なら安全とも言えない。それでも、手間が小さいので、結果を待たずに今出ている事実で替えた。通信の中身を隠す鍵交換は、Debian 13 どうしなら、初めから耐量子の方式との組み合わせになっている。
+description.en: On December 20, 2026, aiseed.dev's Debian guides changed how they make SSH keys, from ssh-keygen -t ed25519 to ssh-keygen -t ecdsa -b 384. The change rests on four facts: a joint statement by OpenAI and Anthropic, an NSA advisory, a change of default in OpenSSH's development version, and GitHub's own steps. There is no public fact that Ed25519 has been broken, and P-384 cannot be called safe either. Still, the change costs little, so we made it on the facts available now rather than waiting. The key exchange, which hides what is sent, already combines a post-quantum method by default between Debian 13 machines.
+label: Blog
+category.ja: 構造分析ノート
+category.en: Structural Analysis Notes
+---
+ifdef::lang-ja[]
+= SSH の鍵を、Ed25519 から ECDSA の P-384 に替えた
+
+2026 年 12 月 20 日、aiseed.dev の Debian の手引きで、SSH の鍵の作り方を替えた。`ssh-keygen -t ed25519` を、`ssh-keygen -t ecdsa -b 384` にした。直したのは、link:/debian-server/04-ssh/[サーバー編 第4章]と、link:/claude-debian/14-dev-tools/[本編 第14章]の GitHub 用の鍵である。
+
+== 替えた元は、四つの事実である
+
+どれも、2026 年 12 月 20 日に確かめた。
+
+* 2026 年 12 月 5 日、OpenAI と Anthropic が共同の声明を出した。両社の研究者が、それぞれ、インターネットを守る暗号の一部に弱さを見つけた。弱さは元になる数学に在り、前から在った。どの方式かは書いていない。今すぐ一般の人への脅威ではなく、NIST の耐量子の標準には影響しない、とも書いている(link:https://openai.com/index/joint-statement-recent-advances-cryptography/[共同声明])
+* 2026 年 12 月、米国の NSA が勧告を出した。暗号を使っている所を調べる様に求めていて、調べる所に SSH が入っている。NSA の基準(CNSA)で認めていない方式の例に、ECDH と ECDSA で P-384 と P-521 以外の楕円曲線を使う物と、EdDSA が挙がっている。Ed25519 は、EdDSA の一つである(link:https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF[NSA「Immediate Actions to Push Toward Post-Quantum」])
+* 2026 年 12 月 3 日、OpenSSH は開発中の版で、`ssh-keygen` が初めに作る鍵を、Ed25519 から ECDSA の P-384 に替えた。理由は書いていない(link:https://github.com/openssh/openssh-portable/commit/5b63da2[OpenSSH のコミット])。配られている一番新しい版(10.6p2、2026 年 11 月 5 日)には、まだ入っていない(link:https://www.openssh.org/releasenotes.html[OpenSSH のリリースノート])
+* GitHub の、SSH の鍵を作る手順は、`ssh-keygen -t ecdsa -b 384` で鍵を作る形になっている(link:https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent[GitHub「Generating a new SSH key」])。GitLab も、P-384 の鍵を受け付ける(link:https://docs.gitlab.com/user/ssh/[GitLab「Use SSH keys」])
+
+== 分かっていない事
+
+Ed25519 が破られた、という公開の事実は無い。声明は、どの方式に弱さが在るかを書いていない。だから、P-384 なら安全とも言えない。
+
+OpenSSH の開発中の版で、初めの値の一覧の一番前に在るのは、量子コンピューターでも破れない様に作った方式(耐量子の方式)と、今の方式を組み合わせた署名である(link:https://github.com/openssh/openssh-portable/blob/master/myproposal.h[OpenSSH の初めの値の一覧])。Debian 13 の OpenSSH(10.0)では、まだ使えない(link:https://packages.debian.org/trixie/openssh-client[packages.debian.org])。使える様になったら、手引きをまた直す。
+
+== それでも、今替える
+
+替えた理由は、三つある。
+
+* SSH を作っている人たちと GitHub が、初めの値を替えた。手引きが古いままだと、読んだ人がこれから作る鍵が、これからの初めの値と違う物になる
+* 替える手間は小さい。打つ文字が少し変わるだけで、Debian 13 の OpenSSH でそのまま動く
+* どの方式が弱いかが公開されるのを待たず、今出ている事実で判断する
+
+ここは、私たちの考えである。
+
+== 鍵と、鍵交換は別の物である
+
+SSH の鍵は、つないで来たのが誰かを確かめる物である。通信の中身を隠すのは、鍵交換という別の仕組みである。
+
+鍵交換は、OpenSSH 10.0 から、耐量子の方式と今の方式を組み合わせた物(`mlkem768x25519-sha256`)が初めから使われる(link:https://www.openssh.org/txt/release-10.0[OpenSSH 10.0 のリリースノート])。Debian 13 どうしなら、何もしなくてもこの方式でつながる。確かめ方は、サーバー編 第4章に書いた。
+
+== すでに Ed25519 の鍵で入っている人
+
+急がなくてよい。Ed25519 の鍵は、今も使える。入れ替える時は、新しい鍵を作ってサーバーと GitHub に置き、新しい鍵だけで入れる事を確かめてから、古い鍵を外す。手順は、サーバー編 第4章に書いた。
+
+== 関連
+
+* link:/debian-server/04-ssh/[サーバー編 第4章 SSHという玄関]
+* link:/claude-debian/14-dev-tools/[本編 第14章 開発ツールの構築]
+
+== 参考
+
+* OpenAI と Anthropic の共同声明 https://openai.com/index/joint-statement-recent-advances-cryptography/
+* NSA「Immediate Actions to Push Toward Post-Quantum」 https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF
+* OpenSSH のコミット(初めに作る鍵を P-384 に) https://github.com/openssh/openssh-portable/commit/5b63da2
+* OpenSSH のリリースノート https://www.openssh.org/releasenotes.html
+* GitHub「Generating a new SSH key」 https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
+endif::[]
+ifdef::lang-en[]
+= We Switched Our SSH Keys from Ed25519 to ECDSA P-384
+
+On December 20, 2026, aiseed.dev's Debian guides changed how they make SSH keys. `ssh-keygen -t ed25519` became `ssh-keygen -t ecdsa -b 384`. The pages changed were link:/en/debian-server/04-ssh/[Chapter 4 of the server edition] and the GitHub key in link:/en/claude-debian/14-dev-tools/[Chapter 14 of the main series].
+
+== The change rests on four facts
+
+All were checked on December 20, 2026.
+
+* On December 5, 2026, OpenAI and Anthropic issued a joint statement. Researchers at each company separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. The statement does not say which methods. It also says they are not an immediate threat to the public and do not affect NIST's post-quantum standards (link:https://openai.com/index/joint-statement-recent-advances-cryptography/[joint statement])
+* In December 2026, the US NSA issued an advisory. It asks organizations to inventory where they use cryptography, and SSH is among the places to check. Its examples of methods not approved under the NSA's standards (CNSA) include elliptic curves other than P-384 and P-521 for ECDH and ECDSA, and EdDSA. Ed25519 is a form of EdDSA (link:https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF[NSA, "Immediate Actions to Push Toward Post-Quantum"])
+* On December 3, 2026, OpenSSH's development version switched the key `ssh-keygen` makes by default from Ed25519 to ECDSA P-384. No reason is given (link:https://github.com/openssh/openssh-portable/commit/5b63da2[OpenSSH commit]). The latest released version (10.6p2, November 5, 2026) does not include it yet (link:https://www.openssh.org/releasenotes.html[OpenSSH release notes])
+* GitHub's steps for making an SSH key make it with `ssh-keygen -t ecdsa -b 384` (link:https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent[GitHub, "Generating a new SSH key"]). GitLab also accepts P-384 keys (link:https://docs.gitlab.com/user/ssh/[GitLab, "Use SSH keys"])
+
+== What is not known
+
+There is no public fact that Ed25519 has been broken. The statement does not say which methods have the weaknesses. So P-384 cannot be called safe either.
+
+At the front of the default list in OpenSSH's development version is a signature that combines a method built to resist quantum computers (a post-quantum method) with a current one (link:https://github.com/openssh/openssh-portable/blob/master/myproposal.h[OpenSSH's default list]). Debian 13's OpenSSH (10.0) cannot use it yet (link:https://packages.debian.org/trixie/openssh-client[packages.debian.org]). When it can, the guides will change again.
+
+== We changed now anyway
+
+There are three reasons.
+
+* The people who make SSH, and GitHub, changed the default. If the guides stayed as they were, the keys readers make from now on would differ from the default from now on
+* The change costs little. Only a few typed characters change, and it works as is with Debian 13's OpenSSH
+* We judge on the facts available now, rather than waiting until it is published which methods are weak
+
+This is our view.
+
+== The key and the key exchange are different things
+
+The SSH key confirms who is connecting. What hides the contents of the connection is a separate mechanism, the key exchange.
+
+Since OpenSSH 10.0, the key exchange by default combines a post-quantum method with a current one (`mlkem768x25519-sha256`) (link:https://www.openssh.org/txt/release-10.0[OpenSSH 10.0 release notes]). Between Debian 13 machines, connections use it with nothing to set. How to check is in Chapter 4 of the server edition.
+
+== If you already log in with an Ed25519 key
+
+There is no rush. Ed25519 keys still work. When you replace one, make a new key, place it on the server and on GitHub, confirm you can log in with the new key alone, and then remove the old one. The steps are in Chapter 4 of the server edition.
+
+== Related
+
+* link:/en/debian-server/04-ssh/[Server edition, Chapter 4 — SSH, the Front Door]
+* link:/en/claude-debian/14-dev-tools/[Main series, Chapter 14 — Building the Development Tools]
+
+== References
+
+* Joint statement by OpenAI and Anthropic https://openai.com/index/joint-statement-recent-advances-cryptography/
+* NSA, "Immediate Actions to Push Toward Post-Quantum" https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF
+* OpenSSH commit (default key switched to P-384) https://github.com/openssh/openssh-portable/commit/5b63da2
+* OpenSSH release notes https://www.openssh.org/releasenotes.html
+* GitHub, "Generating a new SSH key" https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
+endif::[]

@@ -1282,17 +1282,36 @@ ifdef::lang-ja[]
 手元のPC（サーバーではなく、操作する側のPC）で、次を実行する。
 
 ```bash
-ssh-keygen -t ed25519 -C "taro@home-server"
+ssh-keygen -t ecdsa -b 384 -C "taro@home-server"
 ```
 
-`-t ed25519` は鍵の方式。今のDebianで標準的に推奨される、短くて強い方式だ。`-C` の後ろはコメントで、「どの鍵か」を後で見分けるための覚え書きにすぎない（メールアドレスや用途を入れる人が多い）。
+`-t ecdsa -b 384` は鍵の方式と長さで、ECDSA の P-384 という方式を選んでいる。*`-t` と `-b` は必ず書く。* 書かないと、OpenSSH の版によって、出来る鍵の方式が変わる。`-C` の後ろはコメントで、「どの鍵か」を後で見分けるための覚え書きにすぎない（メールアドレスや用途を入れる人が多い）。
 
-保存先を聞かれたらEnterで標準（`~/.ssh/id_ed25519`）でよい。パスフレーズを聞かれる。*ここでは空にせず、必ずパスフレーズを設定する。* これは秘密鍵そのものを暗号化する錠で、万一秘密鍵ファイルを盗まれても、パスフレーズが分からなければ使えない。
+保存先を聞かれたらEnterで標準（`~/.ssh/id_ecdsa`）でよい。パスフレーズを聞かれる。*ここでは空にせず、必ずパスフレーズを設定する。* これは秘密鍵そのものを暗号化する錠で、万一秘密鍵ファイルを盗まれても、パスフレーズが分からなければ使えない。
 
 できあがるのは二つのファイルだ。
 
-* `~/.ssh/id_ed25519` ——*秘密鍵。絶対に誰にも渡さない。* サーバーにもアップロードしない
-* `~/.ssh/id_ed25519.pub` —— 公開鍵。これはサーバーに置く。人に見せても問題ない
+* `~/.ssh/id_ecdsa` ——*秘密鍵。絶対に誰にも渡さない。* サーバーにもアップロードしない
+* `~/.ssh/id_ecdsa.pub` —— 公開鍵。これはサーバーに置く。人に見せても問題ない
+
+=== なぜ P-384 か
+
+この章は、2026 年 12 月まで、`-t ed25519`(Ed25519 という方式)で鍵を作っていた。替えた元は、次の三つの事実である。2026 年 12 月 20 日に確かめた。
+
+* 2026 年 12 月 5 日、OpenAI と Anthropic が共同の声明を出した。両社の研究者が、インターネットを守る暗号の一部に弱さを見つけた。弱さは、元になる数学に在る。どの方式かは書いていない。今すぐの脅威ではない、とも書いている(link:https://openai.com/index/joint-statement-recent-advances-cryptography/[共同声明])
+* 米国の NSA は、2026 年 12 月に、国の安全保障のシステム向けの勧告を出した。暗号を使っている所を調べ、NSA が認めていない方式を探す様に求めている。SSH も調べる所に入っている。認めていない方式の例に、P-384 と P-521 以外の楕円曲線と、EdDSA(Ed25519 はこの仲間)が在る(link:https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF[NSA「Immediate Actions to Push Toward Post-Quantum」])
+* OpenSSH は、2026 年 12 月 3 日、開発中の版で、`ssh-keygen` が初めに作る鍵を、Ed25519 から ECDSA の P-384 に替えた。理由は書いていない。配られている版には、まだ入っていない(link:https://github.com/openssh/openssh-portable/commit/5b63da2[OpenSSH のコミット])
+
+Ed25519 が破られた、という公開の事実は無い。Ed25519 の鍵は、今も使える。それでも、SSH を作っている人たちが初めの値を替えたので、この章もそれに合わせる。打つ文字が少し変わるだけで、Debian 13 の OpenSSH でそのまま動くからである。ここは、私たちの考えである。
+
+P-384 なら安全、とも言えない。見つかった弱さがどの方式の物かは、公開されていない。OpenSSH の開発中の版が一番に置いているのは、量子コンピューターでも破れない様に作った方式(耐量子の方式)と、今の方式を組み合わせた鍵である(link:https://github.com/openssh/openssh-portable/blob/master/myproposal.h[OpenSSH の初めの値の一覧])。Debian 13 の OpenSSH では、この鍵はまだ使えない。使える様になったら、この章を直す。
+
+鍵は、つないで来たのが誰かを確かめる物である。通信の中身を隠すのは、鍵交換という別の仕組みである。こちらは、Debian 13 どうしなら、耐量子の方式と今の方式の組み合わせが、初めから選ばれる。サーバーにつなげる様になったら、確かめられる。
+
+```bash
+ssh -v taro@192.168.1.50 exit 2>&1 | grep "kex: algorithm"
+# debug1: kex: algorithm: mlkem768x25519-sha256 と出れば、組み合わせの方式でつながっている
+```
 
 === 公開鍵をサーバーに置く
 
@@ -1316,6 +1335,8 @@ Are you sure you want to continue connecting (yes/no)?
 
 これは「*この相手は本当に目的のサーバーか*」の確認だ。一度 `yes` と答えると、その指紋（フィンガープリント）が手元の `~/.ssh/known_hosts` に記録され、次回から無言で繋がる。`yes` と答える前に、サーバーの画面で `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` を打ち、出た指紋と同じかを比べる。家庭内LANの自分のサーバーでも、比べてから `yes` にする。後日「指紋が変わった」と警告が出たら、それは経路上の改ざんかサーバー再構築のどちらかを意味する。意味を知らずに通すべきではない。
 
+ここに `ED25519` と出るのは、サーバーの鍵の方式である。自分で作った鍵(P-384)とは別の物で、Debian がサーバーを入れた時に作っている。サーバーの鍵を入れ替えると、つないだ事のある全部の PC で、指紋の確かめをやり直す事になる。この章では、サーバーの鍵は入れ替えていない。
+
 === 管理する人が別にいる場合
 
 ここまでは、自分のサーバーに自分で入る場合の手順である。サーバーを管理する人が別にいる場合は、二か所で手順が変わる。
@@ -1323,20 +1344,20 @@ Are you sure you want to continue connecting (yes/no)?
 *公開鍵は、管理する人に送る。* 管理する人がいるサーバーは、初めからパスワードで入れない事が多い。その時は `ssh-copy-id` が使えない。公開鍵の中身を表示して、管理する人に送る。管理する人が、それをサーバーの `~/.ssh/authorized_keys` に置く。
 
 ```bash
-cat ~/.ssh/id_ed25519.pub
+cat ~/.ssh/id_ecdsa.pub
 ```
 
-公開鍵は、メールで送ってよい。秘密鍵(`.pub` の付かない `id_ed25519`)は送らない。
+公開鍵は、メールで送ってよい。秘密鍵(`.pub` の付かない `id_ecdsa`)は送らない。
 
 送った後で、途中ですり替えられていないかを確かめる。次のコマンドで出る `SHA256:` の値を、メールとは別の方法(電話、LINE など)で管理する人に伝える。管理する人は、受け取った鍵で同じコマンドを打ち、値が同じかを比べる。
 
 ```bash
-ssh-keygen -lf ~/.ssh/id_ed25519.pub
+ssh-keygen -lf ~/.ssh/id_ecdsa.pub
 ```
 
 *サーバーの指紋は、管理する人から聞く。* 遠くにいる人は、サーバーの画面を見られない。管理する人がサーバーで `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` を打ち、出た値を電話や LINE で伝える。初めて接続した時に出る値と同じかを比べてから、`yes` にする。
 
-Windows の PowerShell でも、`ssh-keygen` と `ssh` はこのページのとおりに動く。ファイルの場所は `~` ではなく `$HOME` で書く(`type $HOME\.ssh\id_ed25519.pub`、`ssh-keygen -lf $HOME\.ssh\id_ed25519.pub`)。
+Windows の PowerShell でも、`ssh-keygen` と `ssh` はこのページのとおりに動く。ファイルの場所は `~` ではなく `$HOME` で書く(`type $HOME\.ssh\id_ecdsa.pub`、`ssh-keygen -lf $HOME\.ssh\id_ecdsa.pub`)。
 
 === Claudeに聞いてみよう①：接続できないときの診断
 
@@ -1414,6 +1435,28 @@ ____
 
 設定変更を*反映する前に*Claudeにレビューさせるのが、この章の肝だ。「締め出しリスクは無いか」を具体的に聞く。自宅かVPSかを伝えると、退路の作り方まで自分の環境に即した答えが返る。
 
+=== すでに Ed25519 の鍵で入っている場合
+
+前にこの章を読んで、`id_ed25519` の鍵で入れる様にした人は、鍵を入れ替える。急がなくてよい。Ed25519 の鍵は、今も使える。入れ替える時は、今つながっているセッションを開いたままにして、次の順でやる。
+
+*一、手元のPCで、新しい鍵を作る。* 第一節のコマンドを使う。古い鍵は、まだ消さない。
+
+*二、新しい公開鍵をサーバーに置く。* パスワードでの出入りを閉じていても、今の鍵でつながるので、`ssh-copy-id` が使える。
+
+```bash
+ssh-copy-id -i ~/.ssh/id_ecdsa.pub taro@192.168.1.50
+```
+
+*三、別のウィンドウから、新しい鍵だけで入れる事を確かめる。* `-o IdentitiesOnly=yes` を付けると、指定した鍵だけを試す。付けないと、古い鍵で入れてしまい、確かめにならない。
+
+```bash
+ssh -i ~/.ssh/id_ecdsa -o IdentitiesOnly=yes taro@192.168.1.50
+```
+
+*四、入れたら、古い鍵を外す。* サーバーの `~/.ssh/authorized_keys` を開き、`ssh-ed25519` で始まる行を消す。手元の `~/.ssh/config` の `IdentityFile` も、`~/.ssh/id_ecdsa` に替える。
+
+古い行を残すと、鍵を替えた意味が無い。サーバーは、`authorized_keys` に在る鍵のどれか一つが合えば通すからである。
+
 == 第三節 日々の出入りを快適にする
 
 玄関は堅くなった。次は、毎日の出入りを楽にする。
@@ -1430,7 +1473,7 @@ nano ~/.ssh/config
 Host home
     HostName 192.168.1.50
     User taro
-    IdentityFile ~/.ssh/id_ed25519
+    IdentityFile ~/.ssh/id_ecdsa
 ```
 
 Windows の PowerShell には `nano` が無い。メモ帳で開く。ファイルが無いままメモ帳で開くと、名前に `.txt` が付く事があるので、無ければ先に空のファイルを作る。
@@ -1464,7 +1507,7 @@ rsync -av ./website/ home:~/website/
 
 ____
 私の環境を伝えます。SSHで繋ぐサーバーは次の通りです：
-* 自宅サーバー：192.168.1.50、ユーザー taro、鍵 ~/.ssh/id_ed25519
+* 自宅サーバー：192.168.1.50、ユーザー taro、鍵 ~/.ssh/id_ecdsa
 * 借りているVPS：〔IP〕、ユーザー〔名〕、鍵〔別の鍵ファイル〕
 
 この構成に合った `~/.ssh/config` を書いてください。それぞれに短い別名を付け、どの鍵を使うか明示してください。VPSはポートを〔22以外なら番号〕にしています。
@@ -1476,7 +1519,7 @@ ____
 
 この章でやったこと：
 
-. 手元のPCで `ssh-keygen -t ed25519` によりSSH鍵を作った
+. 手元のPCで `ssh-keygen -t ecdsa -b 384` によりSSH鍵を作った
 . `ssh-copy-id` で公開鍵をサーバーに登録し、鍵でログインできるようにした(管理する人が別にいる時は、公開鍵を送って置いてもらい、鍵とサーバーの指紋をメールとは別の方法で確かめた)
 . `sshd_config.d/` にファイルを置き、パスワード認証とroot直接ログインを禁止した
 . 別セッション・`sshd -t`・`reload` の三点で、締め出されずに反映した
@@ -1520,17 +1563,36 @@ A key is "a possession." An SSH key is a pair of files — the *private key* you
 On your own PC (not the server — the side you operate from), run:
 
 ```bash
-ssh-keygen -t ed25519 -C "taro@home-server"
+ssh-keygen -t ecdsa -b 384 -C "taro@home-server"
 ```
 
-`-t ed25519` is the key type — the short, strong type that current Debian recommends as standard. What follows `-C` is a comment, merely a note to tell later "which key this is" (many people put an email address or a purpose). 
+`-t ecdsa -b 384` is the key type and size: it selects the type called ECDSA P-384. *Always write `-t` and `-b`.* Without them, the type of key you get depends on the OpenSSH version. What follows `-C` is a comment, merely a note to tell later "which key this is" (many people put an email address or a purpose).
 
-When asked for a save location, press Enter for the default (`~/.ssh/id_ed25519`). You are asked for a passphrase. *Do not leave it blank here; always set a passphrase.* This is the lock that encrypts the private key itself, so that even if the private-key file is stolen, it is useless without the passphrase.
+When asked for a save location, press Enter for the default (`~/.ssh/id_ecdsa`). You are asked for a passphrase. *Do not leave it blank here; always set a passphrase.* This is the lock that encrypts the private key itself, so that even if the private-key file is stolen, it is useless without the passphrase.
 
 You end up with two files.
 
-* `~/.ssh/id_ed25519` — *the private key. Never hand it to anyone.* Do not upload it to the server either.
-* `~/.ssh/id_ed25519.pub` — the public key. This goes on the server. No harm in showing it to others.
+* `~/.ssh/id_ecdsa` — *the private key. Never hand it to anyone.* Do not upload it to the server either.
+* `~/.ssh/id_ecdsa.pub` — the public key. This goes on the server. No harm in showing it to others.
+
+=== Why P-384
+
+Until December 2026, this chapter made the key with `-t ed25519` (the type called Ed25519). The change rests on three facts, checked on December 20, 2026.
+
+* On December 5, 2026, OpenAI and Anthropic issued a joint statement. Researchers at both companies found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics. The statement does not say which algorithms. It also says they are not an immediate threat (link:https://openai.com/index/joint-statement-recent-advances-cryptography/[the joint statement])
+* In December 2026, the US NSA issued an advisory for national security systems. It asks organizations to find where cryptography is used and to look for algorithms the NSA has not approved. SSH is among the places to check. Its examples of unapproved algorithms include elliptic curves other than P-384 and P-521, and EdDSA (Ed25519 belongs to this family) (link:https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF[NSA, "Immediate Actions to Push Toward Post-Quantum"])
+* On December 3, 2026, OpenSSH changed, in its development version, the key that `ssh-keygen` makes by default from Ed25519 to ECDSA P-384. It gives no reason. The change is not yet in a released version (link:https://github.com/openssh/openssh-portable/commit/5b63da2[the OpenSSH commit])
+
+There is no public fact that Ed25519 has been broken. Ed25519 keys still work. Even so, the people who make SSH changed their default, so this chapter follows them. Only a few typed characters change, and it runs as is on Debian 13's OpenSSH. This is our view.
+
+Nor can we say that P-384 is safe. Which algorithms the weaknesses affect has not been made public. What OpenSSH's development version puts first is a key that combines an algorithm built to resist even a quantum computer (a post-quantum algorithm) with a current one (link:https://github.com/openssh/openssh-portable/blob/master/myproposal.h[OpenSSH's list of defaults]). Debian 13's OpenSSH cannot use that key yet. When it can, this chapter will be revised.
+
+A key checks who is connecting. Hiding the contents of the traffic is the job of a separate mechanism, the key exchange. Between two Debian 13 machines, a combination of a post-quantum algorithm and a current one is chosen for it by default. Once you can connect to the server, you can check.
+
+```bash
+ssh -v taro@192.168.1.50 exit 2>&1 | grep "kex: algorithm"
+# if you see debug1: kex: algorithm: mlkem768x25519-sha256, the connection uses the combined method
+```
 
 === Place the Public Key on the Server
 
@@ -1554,6 +1616,8 @@ Are you sure you want to continue connecting (yes/no)?
 
 This is the check of "*is this really the server I meant?*" Answer `yes` once and that fingerprint is recorded in your local `~/.ssh/known_hosts`, and next time it connects silently. Before answering `yes`, type `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on the server's own screen and compare the fingerprint it prints. Even for your own server on a home LAN, compare first, then say `yes`. And if a "the fingerprint has changed" warning later appears, that means either tampering on the path or a rebuild of the server. You should not wave it through without knowing which.
 
+The `ED25519` shown here is the type of the server's key. It is a different thing from the key you made (P-384); Debian made it when the server was installed. Replacing the server's key means redoing the fingerprint check on every PC that has connected before. This chapter does not replace the server's key.
+
 === When Someone Else Manages the Server
 
 So far the steps assume you enter your own server yourself. When someone else manages the server, the steps change in two places.
@@ -1561,20 +1625,20 @@ So far the steps assume you enter your own server yourself. When someone else ma
 *Send the public key to the person who manages the server.* A server that someone else manages often does not accept password logins from the start. Then `ssh-copy-id` cannot be used. Print the contents of the public key and send it to the manager. The manager places it in `~/.ssh/authorized_keys` on the server.
 
 ```bash
-cat ~/.ssh/id_ed25519.pub
+cat ~/.ssh/id_ecdsa.pub
 ```
 
-The public key may be sent by email. Never send the private key (`id_ed25519`, without `.pub`).
+The public key may be sent by email. Never send the private key (`id_ecdsa`, without `.pub`).
 
 After sending it, check that it was not swapped on the way. Tell the manager the `SHA256:` value printed by the next command, by a channel other than email (a phone call, a messaging app, and so on). The manager runs the same command on the key they received and compares the values.
 
 ```bash
-ssh-keygen -lf ~/.ssh/id_ed25519.pub
+ssh-keygen -lf ~/.ssh/id_ecdsa.pub
 ```
 
 *Get the server's fingerprint from the manager.* Someone far away cannot see the server's screen. The manager types `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on the server and tells you the value by phone or a messaging app. Compare it with the value shown on your first connection, and only then answer `yes`.
 
-In Windows PowerShell, too, `ssh-keygen` and `ssh` work as this page shows. Write file locations with `$HOME` instead of `~` (`type $HOME\.ssh\id_ed25519.pub`, `ssh-keygen -lf $HOME\.ssh\id_ed25519.pub`).
+In Windows PowerShell, too, `ssh-keygen` and `ssh` work as this page shows. Write file locations with `$HOME` instead of `~` (`type $HOME\.ssh\id_ecdsa.pub`, `ssh-keygen -lf $HOME\.ssh\id_ecdsa.pub`).
 
 === Ask Claude ①: Diagnose When You Cannot Connect
 
@@ -1652,6 +1716,28 @@ ____
 
 Having Claude review the change *before applying* is the crux of this chapter. Ask specifically "is there a lockout risk?" Tell it whether you are on a home server or a VPS, and the answer reaches even to how to build your way back, fitted to your environment.
 
+=== If You Already Get In with an Ed25519 Key
+
+If you read this chapter earlier and set up login with an `id_ed25519` key, replace the key. There is no rush. Ed25519 keys still work. When you replace it, keep your current session open and go in this order.
+
+*One: make a new key on your own PC.* Use the command from Section 1. Do not delete the old key yet.
+
+*Two: place the new public key on the server.* Even with password access closed, you connect with your current key, so `ssh-copy-id` works.
+
+```bash
+ssh-copy-id -i ~/.ssh/id_ecdsa.pub taro@192.168.1.50
+```
+
+*Three: from another window, confirm that you get in with the new key alone.* With `-o IdentitiesOnly=yes`, only the key you name is tried. Without it, the old key gets you in, and nothing is confirmed.
+
+```bash
+ssh -i ~/.ssh/id_ecdsa -o IdentitiesOnly=yes taro@192.168.1.50
+```
+
+*Four: once you are in, remove the old key.* Open `~/.ssh/authorized_keys` on the server and delete the line that begins with `ssh-ed25519`. Also change `IdentityFile` in your local `~/.ssh/config` to `~/.ssh/id_ecdsa`.
+
+If the old line stays, replacing the key achieves nothing. The server lets in anyone who matches any one key in `authorized_keys`.
+
 == Section 3 — Making Daily Access Pleasant
 
 The door is sturdy now. Next, make the daily coming and going easy.
@@ -1668,7 +1754,7 @@ nano ~/.ssh/config
 Host home
     HostName 192.168.1.50
     User taro
-    IdentityFile ~/.ssh/id_ed25519
+    IdentityFile ~/.ssh/id_ecdsa
 ```
 
 Windows PowerShell has no `nano`. Open it in Notepad. If the file does not exist, Notepad may add `.txt` to its name, so create an empty file first when there is none.
@@ -1702,7 +1788,7 @@ The connection drops, it is absurdly slow, you are rejected with `Permission den
 
 ____
 Let me describe my environment. The servers I connect to over SSH are:
-* Home server: 192.168.1.50, user taro, key ~/.ssh/id_ed25519
+* Home server: 192.168.1.50, user taro, key ~/.ssh/id_ecdsa
 * A rented VPS: [IP], user [name], key [a different key file]
 
 Please write a `~/.ssh/config` that fits this setup. Give each a short alias and make explicit which key to use. The VPS uses port [number, if not 22].
@@ -1714,7 +1800,7 @@ Once you have several machines and several keys, hand-writing `config` is error-
 
 What you did in this chapter:
 
-. Made an SSH key on your own PC with `ssh-keygen -t ed25519`.
+. Made an SSH key on your own PC with `ssh-keygen -t ecdsa -b 384`.
 . Registered the public key on the server with `ssh-copy-id`, so you can log in with the key (when someone else manages the server, you sent the public key for them to place, and checked the key's and the server's fingerprints by a channel other than email).
 . Placed a file in `sshd_config.d/` and forbade password authentication and direct root login.
 . Applied it without locking yourself out, via the three points of a second session, `sshd -t`, and `reload`.

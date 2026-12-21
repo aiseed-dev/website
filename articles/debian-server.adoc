@@ -5187,7 +5187,7 @@ ____
 サーバーに、写しの機械が入るための利用者 `pull` を作る。Debian には `backup` という名の利用者が初めからあるので、別の名前にする。
 
 ```bash
-sudo apt install rsync acl
+sudo apt install rsync acl python3
 
 # 取りに来るための利用者を作る(シェルは sh。出来る事は、次の鍵の設定で絞る)
 sudo adduser --system --group --home /var/lib/pull --shell /bin/sh pull
@@ -5197,18 +5197,22 @@ sudo setfacl -R -m u:pull:rX /srv
 sudo setfacl -R -d -m u:pull:rX /srv
 ```
 
+既定の ACL を置いた後に作られるファイルは、作られた時の権限の範囲でしか `pull` に読ませない。600 で作られたファイルや、後で `chmod 600` したファイルは、`pull` から読めない(link:https://manpages.debian.org/trixie/acl/acl.5.en.html[acl の説明書])。読めるかは、`sudo -u pull test -r ファイル && echo 読める` で確かめる。
+
 写しの機械の公開鍵(次の項で作る)を、`pull` の `authorized_keys` に、出来る事を絞って置く。ファイルは root の持ち物にして、`pull` からは書き換えられない様にする。
 
 ```bash
 sudo install -d -o pull -g pull -m 700 /var/lib/pull/.ssh
 sudo tee /var/lib/pull/.ssh/authorized_keys > /dev/null <<'EOF'
-restrict,command="rrsync -ro /srv" ecdsa-sha2-nistp384 AAAA...(写しの機械の公開鍵) pull
+restrict,command="/usr/bin/rrsync -ro /srv" ecdsa-sha2-nistp384 AAAA...(写しの機械の公開鍵) pull
 EOF
 sudo chown root:root /var/lib/pull/.ssh/authorized_keys
 sudo chmod 644 /var/lib/pull/.ssh/authorized_keys
 ```
 
-`restrict` は、ポートの転送や端末を全部止める。`command="rrsync -ro /srv"` は、この鍵で出来る事を、`/srv` の下を rsync で読む事だけにする。`rrsync` は Debian 13 の rsync のパッケージに入っている。`-ro` は読むだけで、写す側で消す指定(`--delete`)も受け付けない(link:https://manpages.debian.org/trixie/rsync/rrsync.1.en.html[rrsync の説明書])。
+`restrict` は、ポートの転送や端末を全部止める。`command="/usr/bin/rrsync -ro /srv"` は、この鍵で出来る事を、`/srv` の下を rsync で読む事だけにする。`rrsync` は Debian 13 の rsync のパッケージに入っている。rrsync は Python 3 で書かれていて、rsync のパッケージは python3 を勧めるだけで入れないので、python3 も入れる。`-ro` は読むだけで、写しの機械からサーバーへ書こうとすると断る。同じ鍵で ssh で入ろうとしても、端末は開かず、rrsync が rsync 以外の命令を断る(link:https://manpages.debian.org/trixie/rsync/rrsync.1.en.html[rrsync の説明書])。
+
+シェルを `/bin/sh` にしたのは、sshd が、絞ったコマンドを利用者のログインシェルで動かすからである(link:https://manpages.debian.org/trixie/openssh-server/sshd.8.en.html[sshd の説明書])。`adduser --system` の既定のシェル(`/usr/sbin/nologin`)のままだと、コマンドが動かない。
 
 === データベースは、サーバーの上で先に書き出しておく
 
@@ -5254,6 +5258,7 @@ sudo systemctl enable --now backup-dump.timer
 sudo apt install restic rsync
 
 # 取りに行く鍵を作る(鍵の方式は第4章と同じ P-384)
+sudo install -d -m 700 /root/.ssh
 sudo ssh-keygen -t ecdsa -b 384 -N "" -f /root/.ssh/pull-myserver -C pull
 sudo cat /root/.ssh/pull-myserver.pub
 ```
@@ -5262,12 +5267,16 @@ sudo cat /root/.ssh/pull-myserver.pub
 
 ```bash
 sudo mkdir -p /var/lib/pull/myserver
-sudo rsync -a -e "ssh -i /root/.ssh/pull-myserver" pull@myserver:./ /var/lib/pull/myserver/
+sudo rsync -a --delete -e "ssh -i /root/.ssh/pull-myserver" pull@myserver:/ /var/lib/pull/myserver/
 ```
 
-`/var/lib/pull/myserver` に、サーバーの `/srv` の中身が並べば、取りに行く道が出来た。同じ鍵でサーバーに入ろうとしても、端末は開かない。
+rrsync は、絞ったフォルダー(`/srv`)を `/` として扱う。だから `pull@myserver:/` で、サーバーの `/srv` の中身が取れる。
 
-`-ro` なので、サーバーで消した物も、写しの機械の `/var/lib/pull/myserver` には残る。要らなくなった物は、人が写しの機械で消す。
+初めてつなぐ時は、サーバーの鍵の指紋を聞かれる。第4章と同じく、サーバーの側で確かめてから `yes` と打つ。ここで一度通しておかないと、自動で動かした時に、知らない鍵として断られる。
+
+`/var/lib/pull/myserver` に、サーバーの `/srv` の中身が並べば、取りに行く道が出来た。
+
+`--delete` を付けているので、サーバーで消した物は、写しの機械の `/var/lib/pull/myserver` からも消える。取りに行く向きでは、`--delete` は手元を消すだけで、サーバーには送られない(link:https://github.com/RsyncProject/rsync/blob/v3.5.0/options.c[rsync の options.c])。だから `-ro` でも断られない。
 
 === Claudeに聞いてみよう②：取りに行く形を自分の構成に合わせて書かせる
 
@@ -5277,7 +5286,7 @@ ____
 守るデータ：〔第一節の表のデータの部分を貼る〕
 写しの機械：〔例：ほかの用に使わない小さな PC。外から届かない所に置く〕
 
-各サーバーに、読むだけの利用者(pull)と、`restrict,command="rrsync -ro /srv"` を付けた鍵を置く手順を書いてください。/srv の外にある物を /srv に移す手順と、ACL で pull に読ませる手順も書いてください。各コマンドが何をしているか、一行ずつ説明を添えてください。
+各サーバーに、読むだけの利用者(pull)と、`restrict,command="/usr/bin/rrsync -ro /srv"` を付けた鍵を置く手順を書いてください。/srv の外にある物を /srv に移す手順と、ACL で pull に読ませる手順も書いてください。各コマンドが何をしているか、一行ずつ説明を添えてください。
 ____
 
 台数が増えても、サーバーごとに鍵を一つ作り、その鍵で出来る事を、そのサーバーの `/srv` を読む事だけにする。
@@ -5322,7 +5331,7 @@ sudo restic snapshots -r /mnt/backup/repo --password-file /etc/restic/password
 
 日付と ID の並んだ一覧が出れば、取れている。二回目からは、変わった所だけが足される。
 
-`/var/lib/pull/myserver` には、サーバーで消した物も残る(第二節)。だが、日ごとの姿は restic のスナップショットに残るので、ある日の姿に戻せる。サーバーで誰かがデータを消したり書き換えたりしても、前の日の写しは残る。
+`/var/lib/pull/myserver` は、サーバーの今の姿に合わせて変わる(第二節)。日ごとの姿は restic のスナップショットに残るので、ある日の姿に戻せる。サーバーで誰かがデータを消したり書き換えたりしても、前の日の写しは残る。
 
 === 鍵を失くした写しは、戻せない
 
@@ -5371,7 +5380,7 @@ Type=oneshot
 Environment=RESTIC_REPOSITORY=/mnt/backup/repo
 Environment=RESTIC_PASSWORD_FILE=/etc/restic/password
 # 取りに行く(サーバーの backup-dump が 03:30 に書き出した後)
-ExecStartPre=/usr/bin/rsync -a -e "ssh -i /root/.ssh/pull-myserver" pull@myserver:./ /var/lib/pull/myserver/
+ExecStartPre=/usr/bin/rsync -a --delete -e "ssh -i /root/.ssh/pull-myserver" pull@myserver:/ /var/lib/pull/myserver/
 ExecStart=/usr/bin/restic backup /var/lib/pull/myserver
 # 古いスナップショットを整理する(直近7日 + 4週間 + 6ヶ月分を残す)
 ExecStartPost=/usr/bin/restic forget --prune --keep-daily 7 --keep-weekly 4 --keep-monthly 6
@@ -5569,7 +5578,7 @@ This book uses *the form where the copy machine fetches*. The servers hold neith
 On the server, create a user `pull` for the copy machine to come in as. Debian already has a user named `backup`, so use a different name.
 
 ```bash
-sudo apt install rsync acl
+sudo apt install rsync acl python3
 
 # create the user that comes to fetch (shell is sh; what it can do is limited by the key setting next)
 sudo adduser --system --group --home /var/lib/pull --shell /bin/sh pull
@@ -5579,18 +5588,22 @@ sudo setfacl -R -m u:pull:rX /srv
 sudo setfacl -R -d -m u:pull:rX /srv
 ```
 
+Files created after the default ACL is in place are readable by `pull` only within the permissions they were created with. A file created as 600, or changed later with `chmod 600`, cannot be read by `pull` (link:https://manpages.debian.org/trixie/acl/acl.5.en.html[acl manual]). Check with `sudo -u pull test -r FILE && echo readable`.
+
 Place the copy machine's public key (made in the next part) in `pull`'s `authorized_keys`, limiting what it can do. Make the file owned by root, so `pull` cannot rewrite it.
 
 ```bash
 sudo install -d -o pull -g pull -m 700 /var/lib/pull/.ssh
 sudo tee /var/lib/pull/.ssh/authorized_keys > /dev/null <<'EOF'
-restrict,command="rrsync -ro /srv" ecdsa-sha2-nistp384 AAAA...(the copy machine's public key) pull
+restrict,command="/usr/bin/rrsync -ro /srv" ecdsa-sha2-nistp384 AAAA...(the copy machine's public key) pull
 EOF
 sudo chown root:root /var/lib/pull/.ssh/authorized_keys
 sudo chmod 644 /var/lib/pull/.ssh/authorized_keys
 ```
 
-`restrict` turns off port forwarding, terminals, and the rest. `command="rrsync -ro /srv"` limits what this key can do to reading under `/srv` with rsync. `rrsync` comes in Debian 13's rsync package. `-ro` means read only, and it also refuses the option to delete on the copying side (`--delete`) (link:https://manpages.debian.org/trixie/rsync/rrsync.1.en.html[rrsync manual]).
+`restrict` turns off port forwarding, terminals, and the rest. `command="/usr/bin/rrsync -ro /srv"` limits what this key can do to reading under `/srv` with rsync. `rrsync` comes in Debian 13's rsync package. rrsync is written in Python 3, and the rsync package only suggests python3 without installing it, so install python3 too. `-ro` means read only: an attempt to write from the copy machine to the server is refused. Try to log in over ssh with the same key, and no terminal opens; rrsync refuses any command other than rsync (link:https://manpages.debian.org/trixie/rsync/rrsync.1.en.html[rrsync manual]).
+
+The shell is set to `/bin/sh` because sshd runs the restricted command with the user's login shell (link:https://manpages.debian.org/trixie/openssh-server/sshd.8.en.html[sshd manual]). With the default shell of `adduser --system` (`/usr/sbin/nologin`), the command would not run.
 
 === Write the databases out on the server first
 
@@ -5636,6 +5649,7 @@ On the copy machine, make the key that fetches. It is used automatically, so giv
 sudo apt install restic rsync
 
 # make the key that fetches (same key type as Chapter 4, P-384)
+sudo install -d -m 700 /root/.ssh
 sudo ssh-keygen -t ecdsa -b 384 -N "" -f /root/.ssh/pull-myserver -C pull
 sudo cat /root/.ssh/pull-myserver.pub
 ```
@@ -5644,12 +5658,16 @@ Put the public key that appears where `AAAA...` is in the server's `authorized_k
 
 ```bash
 sudo mkdir -p /var/lib/pull/myserver
-sudo rsync -a -e "ssh -i /root/.ssh/pull-myserver" pull@myserver:./ /var/lib/pull/myserver/
+sudo rsync -a --delete -e "ssh -i /root/.ssh/pull-myserver" pull@myserver:/ /var/lib/pull/myserver/
 ```
 
-If the contents of the server's `/srv` appear in `/var/lib/pull/myserver`, the fetching path is in place. Try to log in to the server with the same key and no terminal opens.
+rrsync treats the restricted folder (`/srv`) as `/`. So `pull@myserver:/` fetches the contents of the server's `/srv`.
 
-Because of `-ro`, things deleted on the server remain in the copy machine's `/var/lib/pull/myserver`. A person deletes what is no longer needed, on the copy machine.
+The first time you connect, you are asked about the server's key fingerprint. As in Chapter 4, check it on the server side before typing `yes`. If you do not go through this once, the automatic run will refuse the server as an unknown key.
+
+If the contents of the server's `/srv` appear in `/var/lib/pull/myserver`, the fetching path is in place.
+
+Because `--delete` is given, things deleted on the server are deleted from the copy machine's `/var/lib/pull/myserver` too. In the fetching direction, `--delete` only deletes on the local side and is not sent to the server (link:https://github.com/RsyncProject/rsync/blob/v3.5.0/options.c[rsync's options.c]). So `-ro` does not refuse it.
 
 === Ask Claude #2: Have it write the fetching form for your setup
 
@@ -5659,7 +5677,7 @@ Servers: [how many and their roles. e.g., one public server, one server holding 
 Data to protect: [paste the data part of the Section 1 table]
 Copy machine: [e.g., a small PC used for nothing else, placed where the outside cannot reach it]
 
-Write the steps that put, on each server, a read-only user (pull) and a key with `restrict,command="rrsync -ro /srv"`. Also write the steps to move things outside /srv into /srv, and to let pull read with ACLs. Add a one-line explanation of what each command does.
+Write the steps that put, on each server, a read-only user (pull) and a key with `restrict,command="/usr/bin/rrsync -ro /srv"`. Also write the steps to move things outside /srv into /srv, and to let pull read with ACLs. Add a one-line explanation of what each command does.
 ____
 
 As servers increase, make one key per server, and limit what that key can do to reading that server's `/srv`.
@@ -5704,7 +5722,7 @@ sudo restic snapshots -r /mnt/backup/repo --password-file /etc/restic/password
 
 If a list of dates and IDs appears, the copy is taken. From the second time on, only what changed is added.
 
-Things deleted on the server remain in `/var/lib/pull/myserver` (Section 2). But each day's state stays in restic's snapshots, so you can go back to a given day's state. Even if someone deletes or rewrites data on the server, the previous day's copy remains.
+`/var/lib/pull/myserver` follows the server's current state (Section 2). Each day's state stays in restic's snapshots, so you can go back to a given day's state. Even if someone deletes or rewrites data on the server, the previous day's copy remains.
 
 === Copies whose key is lost cannot be restored
 
@@ -5753,7 +5771,7 @@ Type=oneshot
 Environment=RESTIC_REPOSITORY=/mnt/backup/repo
 Environment=RESTIC_PASSWORD_FILE=/etc/restic/password
 # fetch (after the server's backup-dump wrote things out at 03:30)
-ExecStartPre=/usr/bin/rsync -a -e "ssh -i /root/.ssh/pull-myserver" pull@myserver:./ /var/lib/pull/myserver/
+ExecStartPre=/usr/bin/rsync -a --delete -e "ssh -i /root/.ssh/pull-myserver" pull@myserver:/ /var/lib/pull/myserver/
 ExecStart=/usr/bin/restic backup /var/lib/pull/myserver
 # tidy old snapshots (keep the last 7 days + 4 weeks + 6 months)
 ExecStartPost=/usr/bin/restic forget --prune --keep-daily 7 --keep-weekly 4 --keep-monthly 6

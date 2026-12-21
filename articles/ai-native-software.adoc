@@ -8228,29 +8228,13 @@ link:/ai-native-software/web-build/[2-10: Web を作る ── HTML と CSS と 
 
 == 置き場は、二つから選ぶ
 
-[cols="1,2,2"]
 |===
 | | 自分の機械(2-02 + Caddy) | Cloudflare Pages
-
-| 機械
-| 自分で持つ(2-02 の外に向く機械)
-| 借りる。機械の面倒は無い
-
-| 証明書
-| Caddy が Let's Encrypt から自動で取って更新する
-| Cloudflare が自動で付ける
-
-| 配信
-| 自分の回線の太さで決まる
-| 世界中の CDN から出る
-
-| 動く部分
-| 同じ機械の FastAPI に、そのまま繋ぐ
-| 自分の機械の門番の内側の API に、外から繋ぐ
-
-| 向く場面
-| 社内向け、規模の見える公開、IoT の受け口も自分の外に向く機械に置きたいとき
-| 閲覧が多い、回線と機械のことを考えたくないとき
+| 機械 | 自分で持つ(2-02 の外に向く機械) | 借りる。機械の面倒は無い
+| 証明書 | Caddy が Let's Encrypt から自動で取って更新する | Cloudflare が自動で付ける
+| 配信 | 自分の回線の太さで決まる | 世界中の CDN から出る
+| 動く部分 | 同じ機械の FastAPI に、そのまま繋ぐ | 自分の機械の門番の内側の API に、外から繋ぐ
+| 向く場面 | 社内向け、規模の見える公開、IoT の受け口も自分の外に向く機械に置きたいとき | 閲覧が多い、回線と機械のことを考えたくないとき
 |===
 
 迷うなら、*自分の機械から始める*。2-02 で外に向く機械はもう立っていて、足すのは Caddy
@@ -8446,29 +8430,13 @@ decisions are what you are handing over — not code.
 
 == Choose between two homes
 
-[cols="1,2,2"]
 |===
 | | Your own machine (2-02 + Caddy) | Cloudflare Pages
-
-| The machine
-| Yours, the public-face machine from 2-02
-| Borrowed; no machine to look after
-
-| Certificate
-| Caddy takes it from Let's Encrypt and renews it
-| Cloudflare adds it automatically
-
-| Delivery
-| As wide as your own line
-| From a global CDN
-
-| Moving parts
-| Straight to FastAPI on the same machine
-| To the API behind the gate on your own machine, from outside
-
-| Suits
-| Internal use, publishing at a size you can see, and keeping the IoT intake on the same box
-| Heavy traffic, and not wanting to think about the line or the machine
+| The machine | Yours, the public-face machine from 2-02 | Borrowed; no machine to look after
+| Certificate | Caddy takes it from Let's Encrypt and renews it | Cloudflare adds it automatically
+| Delivery | As wide as your own line | From a global CDN
+| Moving parts | Straight to FastAPI on the same machine | To the API behind the gate on your own machine, from outside
+| Suits | Internal use, publishing at a size you can see, and keeping the IoT intake on the same box | Heavy traffic, and not wanting to think about the line or the machine
 |===
 
 If you are unsure, *start on your own machine*. The public-face machine from 2-02 is already

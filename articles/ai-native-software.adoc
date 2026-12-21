@@ -3997,10 +3997,10 @@ number: 04
 part: 2
 title.ja: 処理を書く ── Python と Flet で、自分の道具を持つ
 title.en: Write the Logic — Own Your Tools with Python and Flet
-subtitle.ja: マクロ・グラフ・ピボットを Python に出し、画面は Flet で被せる
-subtitle.en: Move macros, charts, and pivots into Python, and put the screen on with Flet
-description.ja: Excel と Word に埋まったマクロ・VBA・グラフ・ピボットを、Python に外部化する。要るのは書く能力ではなく、使う能力だ。JupyterLab をブラウザで開き、Polars でピボットと VLOOKUP をコードにし、matplotlib と Altair でグラフを描く。そして人のための入出力 ── 帳票・ダッシュボード・請求書 ── を基幹から剥がして手元に降ろす。月末の帳票実行で営業システムが固まる事故は、この分離で消える。画面が要るところには Flet を被せる。同じ Python のコードが Mac・Windows・Linux・Web・モバイルで動き、flet-mcp が入っている版の書き方を AI に渡す。
-description.en: Externalize into Python the macros, VBA, charts, and pivots embedded in Excel and Word. The skill you need is not writing but using. Open JupyterLab in a browser, turn pivots and VLOOKUP into Polars code, draw charts with matplotlib and Altair. Then peel the human-facing I/O — reports, dashboards, invoices — off the core system and bring it down to your own machine; the month-end report run that freezes the sales system goes away with that split. Where a screen is needed, put Flet on top: the same Python runs on Mac, Windows, Linux, the web, and mobile, and flet-mcp hands the AI the API of the version actually installed.
+subtitle.ja: マクロ・グラフ・ピボットを Python に移し、画面が要る所は Flet で作る
+subtitle.en: Move macros, charts, and pivots into Python, and build the screens you need with Flet
+description.ja: Excel と Word に入ったマクロ・VBA・グラフ・ピボットを、Python に移す。AI がコードを書き、人は何を処理したいかを言葉にする。確かめるのは、先月の結果との突き合わせ、テスト、別の会社の AI である。JupyterLab で Polars と Altair を使い、帳票・集計・請求書は基幹から出したデータで手元で作る。AI には名前や連絡先を外した写しだけを見せ、本物のデータには人が走らせる。画面が要る所は Flet で作り、flet-mcp が、入れた版の API を AI に渡す。
+description.en: Move the macros, VBA, charts, and pivots inside Excel and Word into Python. The AI writes the code, and the person puts into words what is to be processed. What checks it is comparison with last month's results, tests, and an AI from another company. Use Polars and Altair in JupyterLab, and build forms, aggregates, and invoices locally from data exported from the core system. Show the AI only a copy with names and contact details removed, and a person runs the code on the real data. Build the screens you need with Flet, and flet-mcp hands the AI the API of the installed version.
 date: 2026.09.21
 label: Independence 4
 title_html.ja: 処理は Excel の外、<br><span class="accent">Python と Flet</span> の側に。
@@ -4012,69 +4012,78 @@ ifdef::lang-ja[]
 *処理は、Excel の中ではなく Python の側に置く*。
 
 link:/ai-native-software/foundation/[2-03: 土台を据える ── SQLite・PostgreSQL・pgvector・DuckDB・Polars]
-でデータの置き場を据えた。この章では、その上のデータを実際に動かす。Excel と Word に
-埋まったマクロ・VBA・グラフ・ピボットを Python に出し、人が触る画面が要るところには
-Flet を被せる。
+でデータの置き場を作った。この章では、そのデータを使う処理を書く。Excel と Word に
+入ったマクロ・VBA・グラフ・ピボットを Python に移し、人が触る画面が要る所は Flet で作る。
 
-== 要るのは、書く能力ではなく使う能力だ
+== コードは AI が書き、人は何を処理したいかを言葉にする
 
-これまでの常識では、プログラミングを学ぶとは、文法を覚え、アルゴリズムを設計し、
-コードを書けるようになることだった。
+これまで、プログラミングを学ぶとは、文法を覚え、コードを書ける様になる事だった。
 
-いまは違う。何を処理したいかを言葉にし、AI にコードを書いてもらい、実行し、
-結果を確かめる。要るのは *使う能力* だ。
-
-Excel の関数を覚える時間と、Python を AI に書いてもらえるようになる時間を比べれば、
-後者のほうがはるかに短い。そして Excel の関数は Excel の中で効くが、Python はあらゆる
-データに効く。
+今は、何を処理したいかを言葉にし、AI にコードを書かせ、走らせ、結果を確かめる。
+エラーが出たら、そのエラー文をそのまま AI に渡せば、原因と直した版が返る。
 
 ____
-書く能力ではなく、使う能力。これが新しいリテラシーである。
+文法を覚える代わりに、何を処理したいかを言葉にする。
 ____
 
-コードを書く能力は要らない。読める能力で足りる。読めれば、返ってきたコードが正しそうか
-どうかは判断できる。エラーが出たら、そのエラー文をそのまま貼って渡せば、原因と修正版が
-返る。エラーは終わりではなく、次の指示の入力だ。
+結果を確かめるのは、人がコードを読む事だけではない。人が全部を読んで確かめる事は出来ない。
+確かめ方は三つある。
+
+* 先月まで Excel で出していた結果と、同じ入力で突き合わせる。並行して動かし、合ってから
+  切り替える(link:/ai-native-software/maintenance-shift/[1-02: 保守の単位は、コードから、書かれた仕様に移る])
+* 合っているべき値をテストに書き、直すたびに走らせる
+* 書いた AI とは別の会社の AI に、コードを見させる(link:/ai-native-software/ai-pc/[2-02: サーバーを立てる ── 一台ずつ強くし、そのサーバーで AI を動かす])
 
 ```mermaid
 flowchart LR
-  Want["やりたい処理<br/>(日本語で説明)"]
+  Want["やりたい処理<br/>(言葉で説明)"]
   AI(("AI"))
   Code["Python コード"]
   Run["実行"]
-  Out["結果<br/>確認"]
+  Check["突き合わせ・テスト<br/>別の AI"]
   Err["エラー文"]
 
   Want -->|頼む| AI
   AI -->|書く| Code
   Code --> Run
-  Run -->|成功| Out
+  Run -->|成功| Check
   Run -->|失敗| Err
-  Err -->|貼り付け| AI
+  Err -->|渡す| AI
 
   classDef good fill:#e8f5e9,stroke:#7a9a6d,color:#3a4d34
   classDef bad  fill:#fef3e7,stroke:#c89559,color:#5a3f1a
-  class Want,Out good
+  class Want,Check good
   class AI,Code,Err bad
 ```
 
-頼むときのこつは三つだ。入力と出力を明示する。一つずつ頼む。結果を見て直す。
-「`orders.xlsx` を読んで、商品ごとの売上合計を `summary.json` に書き出して」と、
+頼む時の要点は三つある。入力と出力を書く。一つずつ頼む。結果を見て直す。
+「`orders.xlsx` を読んで、商品ごとの売上の合計を `summary.json` に書き出して」と、
 入口と出口の形が決まっていれば、AI は迷わない。
 
-== Excel と Word に埋まった処理を、Python に出す
+== AI には、名前や連絡先を外した写しを見せる
 
-自立編で Office から離れるとき、最後まで残る問題が、*Excel と Word の中に
-埋まった業務ロジック* だ。マクロ、VBA、グラフ、ピボット ── この四つを Python に
-外部化する。ここが最初の一手になる。
+2-02 で、AI のアカウントは人と分け、利用者のデータは名前や連絡先を外した形でだけ読ませると
+決めた。この章の処理も、同じ形で作る。
+
+* AI には、列の名前と、名前や連絡先を外した写し(数十行の見本でよい)を渡して、コードを書かせる
+* 本物のデータに対してコードを走らせるのは、人の利用者である。AI のアカウントからは、本物のデータのファイルを読めない様にしておく
+* データベースから読む時は、2-03 で作った、名前や連絡先の列を入れない見え方を使う
+
+名前や連絡先の入ったデータを手元の PC やタブレットに置くなら、そのディスクは暗号化する
+(2-02)。
+
+== Excel と Word に入った処理を、Python に移す
+
+Office から離れる時、最後まで残る問題は、*Excel と Word の中に入った業務の処理* である。
+マクロ、VBA、グラフ、ピボットの四つを Python に移す。ここから始める。
 
 VBA の中身は、たいてい「セルからデータを読む → 何か計算する → 別のセルに書く」の
-組み合わせだ。これは Polars で素直に書き換えられる。
+組み合わせである。これは Polars で書き換えられる。
 
 . Excel の VBA エディタ(Alt + F11)を開く
-. モジュールのコードをコピーして AI に渡す
-. 「これを Polars + Python に書き換えて」と頼む
-. 返ってきたコードを JupyterLab のセルに貼って Shift+Enter
+. モジュールのコードを写す。つなぐ先の文字列やパスワードが書かれていたら、消してから渡す(2-02 で、鍵は AI に読ませないと決めた)
+. 「これを Polars と Python に書き換えて」と頼む
+. 返ってきたコードを、名前や連絡先を外した写しで走らせ、元の Excel の結果と突き合わせる
 
 ```python
 import polars as pl
@@ -4089,91 +4098,103 @@ result = (
 result.write_excel("monthly_summary.xlsx")
 ```
 
-Excel はやめなくてよい。Polars は `.xlsx` を直接読み書きし、書式を保ったまま編集したい
-ときは openpyxl を使う。原則は一つだけある ── `.xlsx` のまま扱うことだ。CSV に落とすと、
-書式も数式も体裁も一緒に落ちる。
+Excel はやめなくてよい。Polars は `.xlsx` を読み書きする。ただし、読むのはセルの値だけで、
+書くのは新しいファイルである。だから、人が作った `.xlsx` には上書きしない。値を読み、
+結果は別のファイルに書く。人が作った表は格子のまま残り、データと処理は格子の外に出る
+(link:/ai-native-software/documents/[2-07: 文書を取り戻す ── 読む物は adoc、触る表は格子、刷る紙はテンプレート])。
+書式を保ったまま元のファイルを直す時は、openpyxl を使う。
 
-=== Word と PowerPoint にも VBA はいる
+=== Word と PowerPoint にも VBA はある
 
-VBA は Excel だけの話ではない。Word にも同じように埋まっている。差し込み印刷の自動化、
-テンプレートからの文書生成、書式の一括変換、配ったフォームの回収と集計 ── どれも
-Python に出せる。
+VBA は Excel だけの話ではない。Word にも同じ様に入っている。差し込み印刷、
+テンプレートからの文書作り、書式の一括変換、配ったフォームの回収と集計。どれも
+Python に移せる。
 
-* 差し込み印刷・テンプレート文書生成 → `python-docx` + Jinja2(宛先は Polars で読む顧客マスタ)
-* 書式の一括変換 → `python-docx` で全文を走査して置換する
-* 配布フォームの集計 → 各 Word を `python-docx` で読み、Polars に集約する
+* 差し込み印刷・テンプレートからの文書 → `python-docx` と Jinja2(宛先は Polars で読む顧客の一覧)
+* 書式の一括変換 → `python-docx` で全文を読み、置き換える
+* 配ったフォームの集計 → 各 Word を `python-docx` で読み、Polars で集める
 
-PowerPoint のマクロも同じだ。`python-pptx` で外に出せる。
+PowerPoint のマクロも同じで、`python-pptx` で移せる。
 
-=== 先に出すほど、後が軽い
+=== 先に移すほど、後が軽い
 
 VBA は、Excel 互換の表計算ソフトではそのまま動かない。Office からの乗り換えで一番
-大きな問題は、ここにある。処理を Python に出してしまえば、ファイルの側は
-「データ + レイアウト」だけになり、link:/ai-native-software/documents/[2-07: 文書を取り戻す ── 読む物は adoc、触る表は格子、刷る紙はテンプレート]
-の持ち方にそのまま乗る。
+大きな問題は、ここにある。処理を Python に移せば、ファイルの側は「データとレイアウト」
+だけになり、2-07 の持ち方にそのまま乗る。
 
-外に出す理由は、乗り換えだけではない。
+移す理由は、乗り換えだけではない。
 
-* Python のコードはテキストなので、Git で履歴を持ち、テストし、レビューできる
-* Office の版が上がってもコードはそのまま動く。Python 3 のコードは、この先も長く読める
+* Python のコードはテキストなので、Git で履歴を持ち、テストし、見直せる
+* Office の版と関係なく動く
 
-そして、守りの理由がある。*VBA は、2022 年までメール添付によるマルウェアの主な入口
-だった*。日本で最も広がった Emotet は、マクロ付きの Excel や Word を添付し、
-「コンテンツの有効化」を押させて感染した(JPCERT/CC、2022 年 2 月の注意喚起)。
-Microsoft は 2022 年 7 月から、インターネットから届いたファイルのマクロを Windows の
-Office で既定で止め、添付のマクロを使う攻撃は約 66% 減った(Proofpoint、2022 年
-7 月)。だが止まるのは、外から届いたファイルだけだ。業務ロジックを VBA に置いている
-限り、社内ではマクロを有効にし続け、「有効化」を押す習慣が残る。処理を Python に
-出せば、マクロを有効にする理由そのものが無くなる。
-
-「VBA を Python に書き換えるのは大変では」と思うかもしれない。渡し方はコピーと貼り付け
-だけだ。
+そして、守りの理由がある。*VBA は、2022 年までメールの添付によるマルウェアの主な入口
+だった*。日本で広がった Emotet は、主にマクロ付きの Excel や Word のファイルを添付し、
+マクロを有効にする操作をさせて感染した
+(link:https://www.jpcert.or.jp/at/2022/at220006.html[JPCERT/CC「マルウェアEmotetの感染再拡大に関する注意喚起」、2022 年 2 月])。
+Microsoft は、インターネットから届いたファイルのマクロを、Windows の Office で既定で止める
+と決め、2022 年 7 月から配った
+(link:https://learn.microsoft.com/ja-jp/microsoft-365-apps/security/internet-macros-blocked[Microsoft Learn])。
+この決めが告げられた後、2021 年 10 月から 2022 年 6 月までに、マクロ付きの添付を使う攻撃は
+約 66% 減った
+(link:https://www.proofpoint.com/us/blog/threat-insight/how-threat-actors-are-adapting-post-macro-world[Proofpoint、2022 年 7 月])。
+だが止まるのは、外から届いたファイルだけである。業務の処理を VBA に置いている限り、社内では
+マクロを有効にし続け、「有効にする」を押す習慣が残る。処理を Python に移せば、マクロを
+有効にする理由が無くなる。
 
 == JupyterLab を入れる ── 標準は uv、科学計算は Miniforge
 
-Python を使うには実行環境が要る。事務の仕事に最も合う入口は *JupyterLab* だ。
-ブラウザで動く「Python のスプレッドシート」で、セルに Python を書いて Shift+Enter、
-その場で結果が出る。Excel のセルに `=SUM(A1:A100)` と書いて Enter を押すのと同じ感覚だ。
+Python を使うには、動かす環境が要る。事務の仕事に合う入口は *JupyterLab* である。
+ブラウザで開き、セルに Python を書いて Shift+Enter を押すと、その場で結果が出る。
+Excel のセルに `=SUM(A1:A100)` と書いて Enter を押すのと同じ手順である。
 
-Excel のピボットテーブルとの違いは、残るものにある。
+Excel のピボットテーブルとの違いは、残る物にある。
 
-* 実行手順がコード数行として残る ── 翌月は再実行するだけで済む
-* 「なぜこの計算をしたか」を Markdown セルで隣に書ける ── 業務知識がノートに残る
+* 手順がコードとして残る。翌月は、走らせ直すだけで済む
+* 「なぜこの計算をしたか」を、隣の Markdown のセルに書ける。業務の知識がノートに残る
 * グラフもセルの中に描ける(matplotlib / Altair)
 * Excel の行数の上限(2-03)が無い
 * ノートブック(`.ipynb`)として保存し、Git で履歴を持てる
 * 担当者が替わっても、ノートブックを開けば続きから作業できる
 
-Python 本体とライブラリの入れ方は、用途で二択だ。
+Python のライブラリの入れ方は、用途で二つに分ける。
 
 |===
-| 入れ方 | 適している用途 | 特徴
-| `uv`(標準) | 日常の Python、CLI ツール、Web、業務スクリプト、Polars / FastAPI / 文書まわり | 圧倒的に速い。Rust 製で、PyPI を素直に扱う。`uv tool install` で配れる
-| Miniforge(DS/科学計算) | データ分析、機械学習、画像処理、科学計算、GPU(`numpy` / `scipy` / `scikit-learn` / `pytorch` / `tensorflow` / `gdal` など) | conda-forge を既定で使う FLOSS 版 conda。複雑な C/C++/Fortran 依存をコンパイル済みバイナリで配る
+| 入れ方 | 合う用途 | 特徴
+| `uv`(標準) | 日常の Python、CLI の道具、Web、業務のスクリプト、Polars / FastAPI / 文書まわり | pip より 10〜100 倍速いと、uv の文書は書いている(link:https://docs.astral.sh/uv/[uv])。PyPI の物を入れる。`uv tool install` で道具を配れる
+| Miniforge(科学計算) | データ分析、機械学習、画像処理、科学計算、GPU(`numpy` / `scipy` / `scikit-learn` / `pytorch` / `tensorflow` / `gdal` など) | conda-forge だけを既定のチャンネルにした conda(link:https://github.com/conda-forge/miniforge[Miniforge])。C/C++/Fortran に頼るライブラリを、組み上がった形で配る
 |===
 
-まず `uv` から入れる。ほとんどの場面はこれで足りる。
+まず `uv` を入れる。ほとんどの場面は、これで足りる。uv は Debian の apt に無いので、公式の
+導入スクリプトで入れ、2-02 の「apt の外で入れた物」の一覧に足す。
 
 ```bash
-# Mac / Linux:公式インストーラ(Windows は PowerShell の一行)
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
 uv init tools && cd tools          # 仕事用の Python の環境を一つ作る
-uv add jupyterlab polars altair    # 入れる。以降の章の道具も、ここに足す
+uv add jupyterlab polars fastexcel xlsxwriter altair vl-convert-python matplotlib flet flet-mcp
 uv run jupyter lab                 # 開く
 ```
 
-ブラウザが開き、新しいノートブックを作って、セルに書いて Shift+Enter。ここまでだ。
-この環境が、この連載の Python の置き場になる。2-03 の DuckDB も、ここに足す。
+Polars が Excel を読むには fastexcel、書くには xlsxwriter が要る
+(link:https://docs.pola.rs/api/python/stable/reference/api/polars.read_excel.html[Polars の文書])。
+Altair の図を PNG や SVG で保存するには vl-convert-python が要る
+(link:https://altair-viz.github.io/user_guide/saving_charts.html[Altair の文書])。
+flet と flet-mcp は、後の節で使う。この環境が、この連載の Python の置き場になる。2-03 の
+DuckDB も、ここに足す。
+
+JupyterLab は、初めはその機械の中(localhost)だけで待ち受ける
+(link:https://jupyter-server.readthedocs.io/en/latest/other/full-config.html[Jupyter Server の設定])。
+ほかの機械から開ける様にはしない。
 
 `uv` で行き詰まるのは、科学計算まわりが多い。`numpy` / `scipy` / `pytorch` /
-`tensorflow` のビルドが手元で失敗する(BLAS / LAPACK / CUDA との結合)、GIS 系
-(`gdal`、`rasterio`)や生物系で C/C++ 依存が膨大になる、GPU の深層学習で CUDA の版を
-揃える必要がある ── このときは Miniforge に切り替える。Anaconda の商用条項に縛られず、
-conda の依存解決の強さだけを使える。
+`tensorflow` の組み上げが手元で失敗する(BLAS / LAPACK / CUDA との結合)、GIS
+(`gdal`、`rasterio`)や生物の分野で C/C++ に頼る部分が大きい、GPU の深層学習で CUDA の版を
+揃える必要がある。この時は Miniforge に切り替える。Anaconda が配る物は、200 人を超える組織では
+有料の契約が要る
+(link:https://www.anaconda.com/pricing/terms-of-service-faqs[Anaconda の利用規約])。
+Miniforge は既定で conda-forge から入れる。
 
 ```bash
-# Miniforge(完全 FLOSS)
 curl -L -O https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh
 bash Miniforge3-*.sh
 
@@ -4184,36 +4205,36 @@ conda activate ds
 
 ____
 迷ったら uv。`uv` のエラーが続いたら Miniforge。
-どちらも AI が同じように扱える ── 「`uv` で入れて」「`conda` で入れて」と頼めば、
-それぞれの作法でコマンドが返る。
+どちらも、「`uv` で入れて」「`conda` で入れて」と頼めば、AI がそれぞれの書き方でコマンドを返す。
 ____
 
 == ピボットと VLOOKUP を、Polars のコードにする
 
-JupyterLab に Polars を組み合わせると、Excel でピボットテーブル・VLOOKUP・IF・
-フィルタでやっていた操作が、そのままコードになる。
+JupyterLab で Polars を使うと、Excel でピボットテーブル・VLOOKUP・IF・
+フィルタでしていた操作が、そのままコードになる。
 
 |===
 | Excel で | Polars で
 | ピボットテーブル(行・列・値) | `df.pivot(...)` または `df.group_by(...).agg(...)`
 | VLOOKUP / XLOOKUP | `df.join(other, on="...")`
-| IF / IFS(計算列) | `df.with_columns(...)` + `pl.when().then().otherwise()`
+| IF / IFS(計算列) | `df.with_columns(...)` と `pl.when().then().otherwise()`
 | フィルタ | `df.filter(...)`
-| ソート | `df.sort(...)`
-| 重複削除 | `df.unique(...)`
-| 累積合計・前月比 | ウィンドウ関数(`cum_sum`、`shift`、`pct_change`)
+| 並べ替え | `df.sort(...)`
+| 重複の削除 | `df.unique(...)`
+| 累計・前月比 | ウィンドウ関数(`cum_sum`、`shift`、`pct_change`)
 |===
 
-月別商品別のクロス集計は、Excel なら行に「商品」、列に「月」、値に「売上」を
-マウスでドラッグして数分。翌月はもう一度同じマウスを動かす。Polars なら二行だ。
+月別・商品別の売上のクロス集計は、Excel なら行に「商品」、列に「月」、値に「売上」を
+マウスで並べる。翌月は、同じ操作をもう一度する。Polars なら、次の様に書く。
 
 ```python
 df = pl.read_excel("orders.xlsx")
-df.pivot(values="price", index="item", on="month", aggregate_function="sum")
+df = df.with_columns(sales=pl.col("qty") * pl.col("price"))
+df.pivot(on="month", index="item", values="sales", aggregate_function="sum")
 ```
 
-セルで Shift+Enter、下にクロス集計表が出る。翌月は再実行するだけだ。
-VLOOKUP の置き換えも同じ形になる。
+セルで Shift+Enter を押すと、下にクロス集計の表が出る。翌月は走らせ直すだけである。
+VLOOKUP の置き換えも、同じ形になる。
 
 ```python
 orders   = pl.read_excel("orders.xlsx")
@@ -4222,135 +4243,132 @@ products = pl.read_excel("products.xlsx")
 orders.join(products, on="item_id", how="left")
 ```
 
-複数の列で結合するときも `on=["item_id", "date"]` と並べるだけだ。条件で計算列を足す
-のも、上から順に `when().then()` を足していく形になる。ネストした IF を数えながら書く
-必要は無くなる。
+複数の列で結合する時も、`on=["item_id", "date"]` と並べるだけである。条件で計算列を足す
+時は、上から順に `when().then()` を足していく。入れ子の IF を数えながら書く必要は無くなる。
 
-文法は覚えなくてよい。「orders.xlsx を読んで、商品ごとの月別売上を集計、上位 10 商品
-だけを取り出して、前月比のパーセントも付けて」と日本語で頼めば、Polars のコードが返る。
+文法は覚えなくてよい。「orders.xlsx を読んで、商品ごとの月別の売上を集計し、上位 10 商品
+だけを取り出して、前月比のパーセントも付けて」と頼めば、Polars のコードが返る。
 
 == グラフは matplotlib と Altair で描く
 
-可視化に使うライブラリは二つある。
+図を描くライブラリは二つある。
 
-*matplotlib* は、何でも描ける事実上の標準だ。折れ線・棒・散布・ヒストグラム・
-ヒートマップ・3D・地図・出版品質の図まで、二十年を超える蓄積がある(初版は
-2003 年)。機能は最大で、書き方は長い。
+*matplotlib* は、Python で長く使われてきた標準のライブラリである。折れ線・棒・散布・
+ヒストグラム・ヒートマップ・3D・地図・論文に載せる図まで描ける。出来る事は一番多く、
+書く量も多い。
 
-*Altair* は、「この列を X 軸、この列を Y 軸、この列で色分け」と宣言的に書く。
-Vega-Lite が土台で、出力はそのままインタラクティブな HTML になる。ズーム、ホバー、
-選択が標準で付いてくる。
+*Altair* は、「この列を X 軸、この列を Y 軸、この列で色分け」と書く。土台は Vega-Lite で、
+出力はそのまま操作できる HTML になる。拡大、値の表示、選択が初めから付いている。
 
 ```python
 import altair as alt
 import polars as pl
 
 df = pl.read_excel("orders.xlsx")
+df = df.with_columns(sales=pl.col("qty") * pl.col("price"))
 alt.Chart(df).mark_bar().encode(
-    x="item",
-    y="qty:Q",
-    color="month",
+    x="month",
+    y="sum(sales):Q",
+    color="item",
 )
 ```
 
-JupyterLab のセルで Shift+Enter、下に積み上げ棒グラフが出る。Excel で同じ図を作るなら、
-ピボット、グラフ、凡例の調整で数分かかる。ここでは六行だ。
+JupyterLab のセルで Shift+Enter を押すと、月別の売上を商品ごとに色分けした積み上げ棒グラフが、
+下に出る。
 
-どちらのライブラリも、人が文法を覚えるのは骨が折れる。だから覚えない。
-「orders.xlsx の月別売上を、商品ごとに色分けした積み上げ棒グラフで。凡例は右上、
-Y 軸は 100 万単位で」と頼み、返ってきた図を見て「色をもっと落ち着いた色に」と返す。
-これで済む。
+どちらのライブラリも、文法は覚えない。「orders.xlsx の月別の売上を、商品ごとに色分けした
+積み上げ棒グラフで。凡例は右上、Y 軸は 100 万単位で」と頼み、返ってきた図を見て
+「色を落ち着いた色に」と返す。
 
-Excel のグラフ機能との違いは、毎月の再生成と再現性に出る。マウス操作は記録が残らず、
-翌月もう一度同じ手を動かすことになる。コードは記録として残り、Git に入り、
-`python report.py` で PNG も SVG も HTML も出る。
+Excel のグラフとの違いは、毎月作り直す時に出る。マウスの操作は記録が残らず、翌月も同じ
+操作をする事になる。コードは記録として残り、Git に入り、`python report.py` で PNG も
+SVG も HTML も出る。
 
-== 人のための入出力を、基幹から剥がす
-
-ここからが、この章の要になる。
+== 人のための入出力は、基幹から出したデータで手元で作る
 
 基幹システム(ERP、業務システム、データウェアハウス)は、組織で共有するデータの
-*記録元* として残す。そこは触らない。しかし、次の四つは記録元の役目ではない。
+*記録元* として残す。記録元のデータは、基幹の中で書き換える。しかし、次の四つは
+記録元の役目ではない。
 
-* データを入力するための画面
-* レポートとダッシュボードを生成する仕組み
+* データを入れるための画面
+* レポートとダッシュボードを作る仕組み
 * 集計を作る仕組み
 * 帳票・請求書・通知メールを出す仕組み
 
-これらは *人にとっての入出力* だ。基幹から剥がして、手元の JupyterLab と Python と
-SQLite に降ろす。基幹とは、API か JSON / Parquet のエクスポートで読み書きするだけの
+これらは *人のための入出力* である。基幹から分けて、手元の JupyterLab と Python と
+SQLite で作る。基幹とは、API か、JSON / Parquet への書き出しで読み書きするだけの
 関係になる。
 
-=== 負荷の面からも、分けたほうが速い
+=== 負荷の面からも、分けた方が速い
 
-基幹システムは記録元として最適化されている。小さく速いトランザクション、インデックスで
-一行を引く処理が中心だ(*OLTP*)。一方、帳票・グラフ・集計は真逆の性質を持つ。
-数百万行をスキャンして集約し、複数のテーブルを結合する、長く重いクエリだ(*OLAP*)。
+基幹システムは、記録元として作られている。小さく速いトランザクションと、インデックスで
+一行を引く処理が中心である(*OLTP*)。一方、帳票・グラフ・集計は、多くの行を読んで集め、
+複数の表を結合する、長く重い問い合わせである(*OLAP*)。
 
-この二つを同じシステムの上で動かすと、こうなる。
+この二つを同じシステムの上で動かすと、次の事が起きる。
 
-* 通常の業務処理と CPU・メモリを取り合う
-* ロック競合でトランザクションが遅くなる
-* *月末の帳票実行で営業システムが固まる* ── こういう事故が起きる
+* 通常の業務の処理と、CPU・メモリを取り合う
+* ロックの競合で、トランザクションが遅くなる
+* *月末の帳票作りの間、営業のシステムが遅くなる*
 
-必要なデータを基幹から定期的に SQLite / Parquet にエクスポートし(または API で読み出し)、
-手元で集計と帳票化をすれば、基幹には読み出しだけの軽い負荷しか掛からない。集計は手元で
-何度でも回せる。集計は Polars と DuckDB の仕事だ(2-03)。
+要るデータを基幹から決まった時刻に SQLite / Parquet に書き出し(または API で読み出し)、
+手元で集計と帳票作りをすれば、基幹に掛かるのは読み出しの負荷だけになる。集計は、手元で
+何度でも走らせられる。集計は Polars と DuckDB の仕事である(2-03)。
 
-*人のための入出力を手元に降ろすことは、生産性の話であると同時に、基幹を守る負荷分離
-でもある。* この分離があるから、link:/ai-native-software/fastapi/[2-12: API を作る ── FastAPI で基幹のロジックを出す]
-の基幹書き換えは、記録元だけを相手にする小さな仕事になる。
+*人のための入出力を手元で作る事は、仕事を速くするだけでなく、基幹の負荷を分ける事でも
+ある。* 月末の帳票作りで基幹が遅くなる事は、起きにくくなる。この分け方があるから、
+link:/ai-native-software/fastapi/[2-12: API を作る ── FastAPI で基幹のロジックを出す]
+の基幹の書き換えは、記録元だけを相手にする小さな仕事になる。
 
-=== 手元に降りてくるもの
+=== 手元で作る物
 
-剥がすと、組織が抱えていた複雑さの一部が要らなくなる。
+分けると、組織が抱えていた仕組みの一部が要らなくなる。
 
-* 「営業データを月別商品別に見たい」→ IT 部門に依頼 → BI ツールでレポート → 数日後にメール、だった作業が、JupyterLab の一つのセルになる
-* 顧客マスタを更新するための ERP 画面と権限管理が、SQLite + Python に降りる
-* ダッシュボードのための BI ツールのライセンスと専門家の代わりに、Altair が立つ。自分で書けて、HTML で配れる
-* 月次レポート用のレポーティングサーバーが、cron + Python スクリプトに降りる
-* BI 用のデータマートが、SQLite / Parquet のファイルに降りる
+* 「営業のデータを月別・商品別に見たい」と IT 部門に頼み、BI ツールでレポートを作ってもらい、何日か後にメールで届いていた作業が、JupyterLab の一つのセルになる
+* 顧客の一覧を直す画面は、手元の Flet で作り、書き込みは基幹の API に送る(2-12)。誰が使えるかは、門番で決める(2-05)
+* ダッシュボードは、BI ツールのライセンスの代わりに Altair で作る。自分で書けて、HTML で配れる
+* 月次レポート用のレポートのサーバーは、cron と Python のスクリプトになる
+* BI 用のデータマートは、SQLite / Parquet のファイルになる
 
-=== 請求書の発行も、同じ形で降りる
+=== 請求書の発行も、同じ形で手元で作る
 
 会計ソフトや ERP の画面で出していた請求書も、同じ形をしている。会計そのもの
-(仕訳・税務)は会計ソフトに残し、降ろすのは発行の側だ。
+(仕訳・税務)は会計ソフトに残し、手元で作るのは発行の側である。
 
-* 顧客マスタ・取引データ → SQLite(2-03)
+* 顧客の一覧・取引のデータ → SQLite(2-03)
 * 請求書の様式 → adoc / HTML(2-07)
-* 生成スクリプト → Python + AI(本章)、PDF 化は pandoc / weasyprint
+* 作るスクリプト → Python と AI(この章)、PDF にするのは pandoc / weasyprint
 
-百通の請求書 PDF を月末に一括生成し、メール送信まで Python で書ける。cron で日時を
-決めて回す。データは手元に残る。見積書、契約書、月次レポート、商品カタログ、納品書 ──
-同じ構造で書けるものは、すべて基幹から手元へ降りる。
+月末に、全部の請求書の PDF をまとめて作り、メールで送るまでを Python で書ける。cron で日時を
+決めて走らせる。データは手元に残る。見積書、契約書、月次レポート、商品の一覧、納品書も、
+同じ形で書ける。
 
 ____
-個人の生産性向上は、組織の単純化に直結する。
-一人 + AI が、これまで基幹システムと専門部門で支えていた仕事を、順に引き取っていく。
+人のための入出力は、基幹から出したデータで、手元で作る。基幹は記録元だけを持つ。
 ____
 
-== 道具は CLI から始め、Flet へ伸ばす
+== 道具は CLI から始め、画面が要る時に Flet で作る
 
-手元に降ろした処理を、人が使う道具の形にする。ここで最初から Flutter や React Native や
-Swift を選ばない。三つの層を、下から順に登る。
+手元で作った処理を、人が使う道具の形にする。初めから Flutter や React Native や
+Swift を選ばない。三つの層を、下から順に上がる。
 
 |===
 | 層 | 道具 | 役目
-| 第一層 | CLI ツール(Python) | 処理本体を書いて、動かして、確かめる
-| 第二層 | Flet アプリ(Python) | 画面が要るときに、Python のまま GUI を載せる
-| 第三層 | Flutter アプリ(Dart) | Flet の部品で足りないときだけ
+| 第一層 | CLI の道具(Python) | 処理の本体を書いて、動かして、確かめる
+| 第二層 | Flet のアプリ(Python) | 画面が要る時に、Python のまま画面を作る
+| 第三層 | Flutter のアプリ(Dart) | Flet の部品で足りない時だけ
 |===
 
 ```mermaid
 flowchart TB
   Start(["新しい道具を作る"])
-  L1["第一層: CLI ツール(Python)<br/>処理本体・確認"]
+  L1["第一層: CLI の道具(Python)<br/>処理の本体・確認"]
   Q1{"画面が要るか"}
   Done1(["uv tool install で配る"])
-  L2["第二層: Flet アプリ(Python)<br/>Mac / Win / Linux / Web / iOS / Android"]
+  L2["第二層: Flet のアプリ(Python)<br/>Mac / Win / Linux / Web / iOS / Android"]
   Q2{"Flet で足りるか"}
   Done2(["各 OS の実行ファイルか<br/>ストアで配る"])
-  L3["第三層: Flutter アプリ(Dart)<br/>Flet の部品で足りないとき"]
+  L3["第三層: Flutter のアプリ(Dart)<br/>Flet の部品で足りない時"]
 
   Start --> L1 --> Q1
   Q1 -->|不要| Done1
@@ -4364,19 +4382,19 @@ flowchart TB
   class L3 bad
 ```
 
-アプリの本体は、入力を取って、処理して、出力することだ。だから最初に書くのは
-コマンドラインツールになる。テストしやすく、直しやすく、AI が書きやすい。動くように
-なったら、それで配れる ── `uv tool install <ツール名>` で、Python が入っている
-すべての OS に届く。データを処理する、ファイルを変換する、API を叩く。この種の道具は、
-第一層で完結する。
+アプリの本体は、入力を取って、処理して、出力する事である。だから、初めに書くのは
+コマンドラインの道具になる。テストしやすく、直しやすく、AI が書きやすい。動く様に
+なったら、それで配れる。`uv tool install <道具の名前>` で、Python が入っている
+OS に届く。データを処理する、ファイルを変換する、API を呼ぶ。この種の道具は、
+第一層で済む。
 
-第二層に上がるのは、操作する人が技術者ではないとき、視覚的な手応えが要るとき、
-入力欄が複数あるときだ。
+第二層に上がるのは、操作する人が技術者ではない時、見て分かる画面が要る時、
+入力欄が複数ある時である。
 
-== Flet を選ぶ理由は、同じ Python が全部の画面で動くことだ
+== Flet を選ぶ理由は、同じ Python が全部の画面で動く事である
 
-Flet は、Python で書く GUI フレームワークだ。内側で Flutter のレンダリングエンジンを
-使うが、書くのは Python だけになる。第一層で書いた CLI の処理を、ほぼそのまま画面に
+Flet は、Python で書く画面のフレームワークである。中では Flutter の描画の仕組みを
+使うが、書くのは Python だけである。第一層で書いた CLI の処理を、ほぼそのまま画面に
 載せられる。
 
 ```python
@@ -4393,73 +4411,78 @@ def Greeting():
 ft.run(lambda page: page.render(Greeting))
 ```
 
-テキスト欄と表示領域のある GUI が、これで動く。*同じコードが、Mac でも Windows でも
-Linux でも、Web ブラウザでも、iOS / Android でも動く*。この連載で作る道具の画面は、
-Flet を既定にする。
+入力欄と表示のある画面が、これで動く。*同じコードが、Web と、Windows・macOS・Linux と、
+iOS・Android で動く*(link:https://flet.dev/docs/[Flet の文書])。この連載で作る道具の
+画面は、Flet を既定にする。
 
-道具立ての軽さも効く。Flutter の開発環境(Android Studio・SDK・Xcode)が要らず、
-Flet は Python の環境だけで足りる(Flutter の側は、配る形に組むときだけ展開される)。
-CLI で動く処理に Flet の画面を足す追加の手間は、ライブラリの導入と数十行のコードだ。
+動かして試すだけなら、Python の環境で足りる。配る形に組む時は、`flet build` が Flutter の
+SDK を自分で取ってくる。iOS と macOS 向けは Mac の上で組み、Windows 向けは Windows の上で
+組む(link:https://flet.dev/docs/publish/[Flet の文書「Publish」])。
 
 === 現場で動く道具の形
 
-第一層・第二層で完結する道具を、いくつか挙げる。
+第一層・第二層で済む道具を、いくつか挙げる。
 
-*CLI で足りるもの*
+*CLI で足りる物*
 
-* `invoice` ── 月末の請求書一括生成。顧客マスタ(SQLite、2-03)+ 様式 → pandoc で PDF を百通
-* `minutes` ── 議事録の整形。録音 `.m4a` を Whisper でテキスト化 → AI が Markdown に整え、要点を抜く
-* `fieldlog` ── 農作業の日報。写真と一言メモを受け取り日記にし、SQLite に貯めて月別の作業時間を集計する
+* `invoice` ── 月末の請求書をまとめて作る。顧客の一覧(SQLite、2-03)と様式 → pandoc で PDF
+* `minutes` ── 議事録を整える。録音の `.m4a` を Whisper で文字にする → AI が adoc に整え、要点を抜く
+* `fieldlog` ── 農作業の日報。写真と一言のメモを受け取って日記にし、SQLite に貯めて月別の作業時間を集計する
 
-*Flet で画面を被せるもの*
+*Flet で画面を作る物*
 
-* 介護記録の入力 ── 介護士のタブレットで動く。入居者を選んで一言入力、写真を撮る → 手元の SQLite に保存 → 夜間に自分のサーバへ同期(2-02)
-* 畑の管理マップ ── 地図の上で区画をタップし、その区画の作付け履歴を見て入力する
+* 介護記録の入力 ── 介護士のタブレットで動く。入居者を選んで一言入れ、写真を撮る → タブレットの SQLite に保存 → 夜に自分のサーバーへ同期する(2-02)。タブレットのディスクは暗号化する
+* 畑の管理の地図 ── 地図の上で区画を押し、その区画の作付けの履歴を見て入れる
 * 小売店の棚卸し ── 商品の QR を撮って数量を入れる → SQLite で集計 → `.xlsx` で出す(2-07)
 
-Flet は、Mac・Windows・Linux の実行ファイルも、App Store と Play Store に出す形も
-作れる(`flet build`)。第三層の Flutter に上がるのは、Flet の部品で足りない画面が
-要るときだけだ。社内や自分のための道具なら、第一層か第二層で足りる。
+Flet は、各 OS の実行ファイルも、App Store と Play Store に出す形も作れる(`flet build`)。
+第三層の Flutter に上がるのは、Flet の部品で足りない画面が要る時だけである。社内や自分の
+ための道具なら、第一層か第二層で足りる。
 
 どれも、この章の Python と 2-03 の SQLite をそのまま使う。新しい枠組みを覚え直す必要は
 無い。
 
-== flet-mcp が、いまの版の書き方を渡す
+== flet-mcp が、入れた版の API を AI に渡す
 
-Flet には MCP サーバ(`flet-mcp`)がある。AI の MCP 設定にこれを足すと、AI は
-*手元に入っている版* のドキュメントをその場で引ける。
+Flet には MCP のサーバー(`flet-mcp`)がある。`flet-mcp` は Flet と同じ版番号で出ていて、
+その版の API の一覧と例を AI に渡す
+(link:https://pypi.org/project/flet-mcp/[PyPI の flet-mcp])。上の `uv add` で、Flet と同じ
+版が入る。
 
-これが効くのは、GUI のフレームワークが最も版で変わる場所だからだ。学習データの中にある
-古い書き方をそのまま出してしまうと、動かないコードから始めることになる。`flet-mcp` が
-あると、AI は書く前にいまの書き方を確かめる。古い書き方が出にくくなる。
+画面のフレームワークは、版で書き方が変わる所が多い。AI が学んだデータの中にある古い書き方を
+そのまま出すと、動かないコードから始める事になる。`flet-mcp` があると、AI は書く前に、
+入れた版の書き方を確かめる。
 
-やることは、MCP の設定に `flet-mcp` を足して、AI に「Flet の書き方は MCP で確かめてから
-書いて」と伝えることだけだ。この一手間が、Flet を連載の既定の画面にできる理由でもある。
+やる事は、AI の MCP の設定に `flet mcp`(`uv run flet mcp`)を足し、「Flet の書き方は MCP で
+確かめてから書いて」と伝える事だけである。これが、Flet を連載の既定の画面に出来る理由の
+一つである。
 
 == 確かめ方
 
-この章は、次の五つができていれば済みだ。
+この章は、次の六つが出来ていれば済みである。
 
-. ブラウザで JupyterLab が開き、セルに `import polars` と書いて Shift+Enter が通る
-. 手元の `.xlsx` を Polars が読み、商品別・月別のクロス集計が画面に表で出る
+. ブラウザで JupyterLab が開き、セルに `import polars` と書いて Shift+Enter が通る。JupyterLab は localhost だけで待ち受けている
+. 手元の `.xlsx` を Polars が読み、商品別・月別のクロス集計が表で出る。結果は別のファイルに書き、元の `.xlsx` は変わっていない
 . 同じノートブックで Altair の図が描かれ、マウスを乗せると値が出る
-. 基幹から出したデータだけで月次の帳票が作れて、基幹に触らずに何度でも作り直せる
+. 基幹から出したデータだけで月次の帳票が作れて、基幹に触らずに何度でも作り直せる。先月までの結果と突き合わせて合っている
+. AI のアカウントから、名前や連絡先の入ったデータのファイルが読めない
 . Flet のアプリが手元の画面で立ち上がり、同じコードが Web ブラウザでも開く
 
 ```bash
 uv run jupyter lab
-uv run python -c "import polars, altair, flet; print('ok')"
+uv run python -c "import polars, fastexcel, xlsxwriter, altair, flet; print('ok')"
 ```
 
 == 人が持つ物
 
 *人が渡す値*
 
-* 集計の対象にするファイルと期間、部門や商品の区分
+* 集計するファイルと期間、部門や商品の区分
 * 人が決める区切りの値(例 大口 10 万円 / 中口 5 万円)
-* 基幹から取り出してよいデータの範囲と、取り出す間隔
+* 基幹から出してよいデータの範囲と、出す間隔
+* AI に見せてよい列(名前や連絡先の列は外す)
 * 請求書の様式、送り先、締め日
-* Flet アプリを配る相手と、動かす機械(タブレット、PC、Web)
+* Flet のアプリを配る相手と、動かす機械(タブレット、PC、Web)
 
 *AI が「やる前に言う」操作*
 
@@ -4470,24 +4493,26 @@ uv run python -c "import polars, altair, flet; print('ok')"
 
 == 確かめた版と日付
 
-* JupyterLab、uv、Miniforge、Polars、matplotlib、Altair ── 版は指定していない
-* Flet ── 版は指定していない。書き方は `flet-mcp` に、入っている版を確かめさせる
-* 手順を書いたのは 2026-09-21、見直したのは 2026-10-05
+* uv 0.14、JupyterLab 4.7、Polars 2.2、fastexcel 0.22、xlsxwriter 3.3、Altair 6.4、vl-convert-python 1.9、matplotlib 3.11(PyPI、2026-12-20)
+* Flet と flet-mcp 1.1.4(PyPI、2026-12-20)。書き方は `flet-mcp` で、入れた版を確かめさせる
+* この章の Polars の例は、Polars 2.2 で走らせて確かめた(2026-12-20)
+* 手順を書いたのは 2026-09-21、見直したのは 2026-10-05 と 2026-12-20
 * 版が上がっていたら、AI に公式の手順を確かめさせてから進める
 
 == まとめ
 
 処理を、Excel の中から Python の側へ。
 
-* *使う能力* ── 文法を覚える代わりに、何を処理したいかを言葉にする。エラー文は次の指示の入力になる
-* *外部化* ── マクロ・VBA・グラフ・ピボットを Python に出す。Excel は人の入出力として残り、`.xlsx` のまま扱う
-* *JupyterLab + Polars* ── ピボットと VLOOKUP がコードになり、翌月は再実行だけで済む
-* *matplotlib / Altair* ── 図がコードとして残り、Git に入り、毎月そのまま再生成される
-* *OLTP と OLAP の分離* ── 帳票・ダッシュボード・請求書を基幹から剥がす。月末の帳票実行で営業システムが固まる事故が消える
-* *CLI → Flet* ── 処理を書いてから画面を被せる。同じ Python が Mac・Windows・Linux・Web・モバイルで動き、`flet-mcp` が入っている版の書き方を渡す
+* *言葉にする* ── 文法を覚える代わりに、何を処理したいかを言葉にする。確かめるのは、先月の結果との突き合わせ、テスト、別の会社の AI である
+* *名前や連絡先を外した写し* ── AI には写しを見せ、本物のデータには人が走らせる
+* *Python に移す* ── マクロ・VBA・グラフ・ピボットを Python に移す。人が作った `.xlsx` には上書きせず、結果は別のファイルに書く
+* *JupyterLab と Polars* ── ピボットと VLOOKUP がコードになり、翌月は走らせ直すだけで済む
+* *matplotlib / Altair* ── 図がコードとして残り、Git に入り、毎月そのまま作り直せる
+* *OLTP と OLAP を分ける* ── 帳票・ダッシュボード・請求書は、基幹から出したデータで手元で作る。月末に基幹が遅くなる事は起きにくくなる
+* *CLI から Flet へ* ── 処理を書いてから、画面が要る所を Flet で作る。同じ Python が Web・デスクトップ・モバイルで動き、`flet-mcp` が入れた版の API を渡す
 
-ここで身につけた Python は、この先の章でそのまま使う。次章では、その道具とアプリの
-前に門番を置く。PocketBase で認証を一つにまとめ、どのアプリも同じ入口を通るようにする。
+ここで作った Python の環境は、この先の章でそのまま使う。次章では、その道具とアプリの
+前に門番を置く。PocketBase で認証を一つにまとめ、どのアプリも同じ入口を通る様にする。
 
 '''
 
@@ -4505,72 +4530,85 @@ ifdef::lang-en[]
 *Put the logic outside Excel, on the Python side.*
 
 link:/en/ai-native-software/foundation/[2-03: Lay the Foundation — SQLite, PostgreSQL, pgvector, DuckDB, Polars]
-laid down where the data sits. This chapter moves that data. The macros, VBA,
-charts, and pivots embedded in Excel and Word go out into Python, and where a
-person needs a screen, Flet goes on top.
+set up where the data sits. This chapter writes the logic that uses that data. The
+macros, VBA, charts, and pivots inside Excel and Word move into Python, and where a
+person needs a screen, it is built with Flet.
 
-== The skill you need is using, not writing
+== The AI writes the code; the person puts into words what is to be processed
 
-Under the old common sense, learning to program meant memorizing syntax,
-designing algorithms, and becoming able to write code.
+Until now, learning to program meant memorizing syntax and becoming able to write
+code.
 
-It works differently now. You put into words what you want processed, have the AI
-write the code, run it, and check the result. The skill you need is the *skill of
-using*.
-
-Compare the time it takes to memorize Excel functions with the time it takes to
-start having the AI write Python for you. The second is far shorter. And Excel
-functions work inside Excel, while Python works on any data at all.
+Now you put into words what you want processed, have the AI write the code, run it,
+and check the result. When an error appears, hand the error text to the AI as it
+is, and the cause and a corrected version come back.
 
 ____
-The skill is not writing. The skill is using. This is the new literacy.
+Instead of memorizing syntax, put into words what is to be processed.
 ____
 
-The ability to write code is not required. The ability to read it is enough. If
-you can read it, you can judge whether what came back looks right. When an error
-appears, paste the error text as it is, and the cause and a corrected version come
-back. An error is not the end; it is input for the next instruction.
+Checking the result is not only a matter of a person reading the code. A person
+cannot read and check all of it. There are three ways to check.
+
+* Compare with the results you produced in Excel until last month, on the same
+  input. Run both side by side, and switch once they agree
+  (link:/en/ai-native-software/maintenance-shift/[1-02: The Unit of Maintenance Moves from Code to the Written Spec])
+* Write the values that must come out into tests, and run them after every change
+* Have an AI from a different company from the one that wrote the code look it over (link:/en/ai-native-software/ai-pc/[2-02: Standing Up the Servers — Make Each One Strong, and Run the AI on That Server])
 
 ```mermaid
 flowchart LR
-  Want["what you want done<br/>(said in your own words)"]
+  Want["what you want done<br/>(said in words)"]
   AI(("AI"))
   Code["Python code"]
   Run["run"]
-  Out["check<br/>the result"]
+  Check["compare, test<br/>another AI"]
   Err["error text"]
 
   Want -->|ask| AI
   AI -->|writes| Code
   Code --> Run
-  Run -->|works| Out
+  Run -->|works| Check
   Run -->|fails| Err
-  Err -->|paste| AI
+  Err -->|hand over| AI
 
   classDef good fill:#e8f5e9,stroke:#7a9a6d,color:#3a4d34
   classDef bad  fill:#fef3e7,stroke:#c89559,color:#5a3f1a
-  class Want,Out good
+  class Want,Check good
   class AI,Code,Err bad
 ```
 
-There are three tricks to asking. State the input and the output. Ask one thing at
+There are three points to asking. Write the input and the output. Ask one thing at
 a time. Look at the result and correct it. "Read `orders.xlsx`, total sales per
 product, and write it to `summary.json`" — with the entrance and the exit fixed,
 the AI does not get lost.
 
-== Move the logic embedded in Excel and Word out into Python
+== Show the AI a copy with names and contact details removed
 
-When you step away from Office in this part, the last thing that catches is the
-*business logic embedded inside Excel and Word*: macros, VBA, charts, pivots.
-Those four go out into Python. That is the first move.
+In 2-02 we separated the AI's account from the people's, and decided that the AI
+reads users' data only in a form with names and contact details removed. The logic
+in this chapter is built the same way.
 
-What sits inside VBA is usually some combination of "read data from cells,
-calculate something, write to other cells." Polars rewrites that directly.
+* Give the AI the column names and a copy with names and contact details removed (a sample of a few dozen rows is enough), and have it write the code
+* A person's account runs the code on the real data. Make the real data files unreadable from the AI's account
+* When reading from the database, use the view from 2-03 that leaves out the name and contact columns
+
+If you keep data with names and contact details on a local PC or tablet, encrypt
+that disk (2-02).
+
+== Move the logic inside Excel and Word into Python
+
+When you step away from Office, the problem that remains to the end is the
+*business logic inside Excel and Word*. Move the four — macros, VBA, charts,
+pivots — into Python. Start here.
+
+What sits inside VBA is usually some combination of "read data from cells →
+calculate something → write to other cells." Polars can rewrite that.
 
 . Open Excel's VBA editor (Alt + F11)
-. Copy the module's code and hand it to the AI
-. Ask, "rewrite this in Polars + Python"
-. Paste what comes back into a JupyterLab cell and hit Shift+Enter
+. Copy the module's code. If a connection string or a password is written in it, delete it before handing it over (in 2-02 we decided the AI does not read keys)
+. Ask, "rewrite this in Polars and Python"
+. Run what comes back on a copy with names and contact details removed, and compare it with the original Excel's results
 
 ```python
 import polars as pl
@@ -4585,94 +4623,108 @@ result = (
 result.write_excel("monthly_summary.xlsx")
 ```
 
-Excel itself stays. Polars reads and writes `.xlsx` directly, and openpyxl handles
-edits that must preserve formatting. There is one rule: keep it as `.xlsx`. Drop
-it to CSV and the formatting, the formulas, and the layout go with it.
+Excel itself can stay. Polars reads and writes `.xlsx`. But it reads only the cell
+values, and it writes a new file. So do not overwrite an `.xlsx` a person made.
+Read the values, and write the results to a separate file. The table a person made
+stays as a grid, and the data and the logic move outside the grid
+(link:/en/ai-native-software/documents/[2-07: Take Documents Back — Prose in AsciiDoc, Working Tables in a Grid, Printed Pages from Templates]).
+To change the original file while keeping its formatting, use openpyxl.
 
-=== VBA sits in Word and PowerPoint too
+=== Word and PowerPoint have VBA too
 
-VBA is not only an Excel matter. It is embedded in Word the same way: automated
-mail merge, documents generated from templates, bulk reformatting, collecting and
-totaling forms you handed out. Every one of those goes out into Python.
+VBA is not only an Excel matter. It sits in Word the same way: mail merge,
+documents made from templates, bulk reformatting, collecting and totaling forms you
+handed out. Every one of those can move into Python.
 
-* Mail merge and template documents → `python-docx` + Jinja2 (recipients read from the customer master with Polars)
-* Bulk reformatting → walk the whole text with `python-docx` and replace
-* Totaling distributed forms → read each Word file with `python-docx`, aggregate in Polars
+* Mail merge and template documents → `python-docx` and Jinja2 (recipients read from the customer list with Polars)
+* Bulk reformatting → read the whole text with `python-docx` and replace
+* Totaling forms you handed out → read each Word file with `python-docx`, and gather them in Polars
 
-PowerPoint macros are the same. `python-pptx` takes them out.
+PowerPoint macros are the same; `python-pptx` moves them.
 
 === The earlier you move it, the lighter everything after
 
 VBA does not run as-is in an Excel-compatible spreadsheet. That is the biggest
-catch in moving off Office. Once the logic is out in Python, the file side holds
-only data and layout, and it sits straight on the way of holding content in
-link:/en/ai-native-software/documents/[2-07: Take Documents Back — Prose in AsciiDoc, Working Tables in a Grid, Printed Pages from Templates].
+problem in moving off Office. Once the logic is in Python, the file side holds only
+"data and layout," and it fits 2-07's way of holding content as it is.
 
-Moving off Office is not the only reason to externalize.
+Moving off Office is not the only reason to move the logic.
 
 * Python code is text, so it keeps history in Git, and it can be tested and reviewed
-* The code keeps running when the Office version moves. Python 3 code stays readable for a long time to come
+* It runs regardless of the Office version
 
 And there is a security reason. *Until 2022, VBA was the main door for malware
-arriving as mail attachments.* Emotet, the most widespread case in Japan, attached
-macro-bearing Excel or Word files and infected the machine when the reader clicked
-"Enable Content" (JPCERT/CC alert, February 2022). From July 2022 Microsoft blocked
-macros in files from the internet by default in Office on Windows, and attacks
-using macro attachments fell by about 66% (Proofpoint, July 2022). But the block
-covers only files that arrived from outside. As long as business logic lives in
-VBA, the company keeps macros enabled internally, and the habit of clicking
+arriving as mail attachments.* Emotet, which spread in Japan, mostly attached Excel
+or Word files with macros and infected the machine by getting the reader to enable
+the macros
+(link:https://www.jpcert.or.jp/at/2022/at220006.html[JPCERT/CC, alert on the renewed spread of Emotet, February 2022]).
+Microsoft decided that Office on Windows would block macros in files from the
+internet by default, and rolled it out from July 2022
+(link:https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked[Microsoft Learn]).
+After that decision was announced, attacks using macro attachments fell by about 66%
+between October 2021 and June 2022
+(link:https://www.proofpoint.com/us/blog/threat-insight/how-threat-actors-are-adapting-post-macro-world[Proofpoint, July 2022]).
+But the block covers only files that arrived from outside. As long as business logic
+lives in VBA, the company keeps macros enabled internally, and the habit of clicking
 "Enable" stays. Move the logic to Python, and the reason to enable macros is gone.
-
-"Isn't rewriting VBA into Python a big job?" The handoff is copy and paste.
 
 == Install JupyterLab — uv by default, Miniforge for scientific computing
 
-To use Python you need a runtime. The entrance that fits office work best is
-*JupyterLab*, a "spreadsheet for Python" that runs in the browser: write Python in
-a cell, hit Shift+Enter, and the result appears right there. It feels like typing
+To use Python you need an environment to run it. The entrance that fits office work
+is *JupyterLab*. Open it in the browser, write Python in a cell, press Shift+Enter,
+and the result appears right there. It is the same steps as typing
 `=SUM(A1:A100)` into an Excel cell and pressing Enter.
 
-The difference from an Excel pivot table is in what remains afterward.
+The difference from an Excel pivot table is in what remains.
 
-* The procedure remains as a few lines of code — next month is a re-run
-* "Why we compute it this way" can sit beside it in a Markdown cell — the business knowledge stays in the notebook
+* The steps remain as code. Next month, you only run it again
+* "Why we computed it this way" can go in a Markdown cell beside it. The business knowledge stays in the notebook
 * Charts draw inside the cell too (matplotlib / Altair)
-* Excel's row limit (2-03) is gone
+* There is no Excel row limit (2-03)
 * Saved as a notebook (`.ipynb`), it keeps history in Git
 * When the person in charge changes, opening the notebook is enough to carry on
 
-How to install Python itself and its libraries is a choice between two, by purpose.
+How to install Python libraries splits in two, by purpose.
 
 |===
 | Installer | Suited to | Character
-| `uv` (default) | Everyday Python, CLI tools, web, business scripts, Polars / FastAPI / documents | Overwhelmingly fast. Built in Rust, handles PyPI straightforwardly, ships tools with `uv tool install`
-| Miniforge (DS / scientific computing) | Data analysis, machine learning, image processing, scientific computing, GPU (`numpy` / `scipy` / `scikit-learn` / `pytorch` / `tensorflow` / `gdal`) | The FLOSS conda that uses conda-forge by default. Ships complex C/C++/Fortran dependencies as compiled binaries
+| `uv` (default) | Everyday Python, CLI tools, web, business scripts, Polars / FastAPI / documents | uv's documentation says it is 10–100 times faster than pip (link:https://docs.astral.sh/uv/[uv]). Installs from PyPI. Ships tools with `uv tool install`
+| Miniforge (scientific computing) | Data analysis, machine learning, image processing, scientific computing, GPU (`numpy` / `scipy` / `scikit-learn` / `pytorch` / `tensorflow` / `gdal`, and so on) | conda with conda-forge as its only default channel (link:https://github.com/conda-forge/miniforge[Miniforge]). Ships libraries that depend on C/C++/Fortran in built form
 |===
 
-Start with `uv`. It covers almost every situation.
+Install `uv` first. It covers almost every situation. uv is not in Debian's apt, so
+install it with the official script, and add it to 2-02's list of "things installed
+outside apt."
 
 ```bash
-# Mac / Linux: official installer (Windows has a one-line PowerShell version)
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
 uv init tools && cd tools          # one Python environment for the work
-uv add jupyterlab polars altair    # install; later chapters' tools go here too
+uv add jupyterlab polars fastexcel xlsxwriter altair vl-convert-python matplotlib flet flet-mcp
 uv run jupyter lab                 # open
 ```
 
-The browser opens, you make a new notebook, write in a cell, hit Shift+Enter. That
-is the whole of it. This environment is where this series' Python lives; 2-03's
-DuckDB goes in here as well.
+Polars needs fastexcel to read Excel and xlsxwriter to write it
+(link:https://docs.pola.rs/api/python/stable/reference/api/polars.read_excel.html[Polars documentation]).
+Saving Altair charts as PNG or SVG needs vl-convert-python
+(link:https://altair-viz.github.io/user_guide/saving_charts.html[Altair documentation]).
+flet and flet-mcp are used in later sections. This environment is where this
+series' Python lives; 2-03's DuckDB goes in here as well.
+
+JupyterLab starts out listening only inside that machine (localhost)
+(link:https://jupyter-server.readthedocs.io/en/latest/other/full-config.html[Jupyter Server configuration]).
+Do not make it reachable from other machines.
 
 Where `uv` runs into walls is mostly scientific computing: builds of `numpy` /
 `scipy` / `pytorch` / `tensorflow` failing locally (linking against BLAS / LAPACK /
-CUDA), GIS (`gdal`, `rasterio`) or bioinformatics libraries with enormous C/C++
-dependencies, deep learning on GPUs where CUDA versions must line up. Switch to
-Miniforge there. It gives you conda's dependency resolution without Anaconda's
-commercial terms.
+CUDA), GIS (`gdal`, `rasterio`) or biology libraries that depend heavily on C/C++,
+deep learning on GPUs where CUDA versions must line up. Switch to Miniforge there.
+What Anaconda distributes requires a paid plan for organizations of more than 200
+people
+(link:https://www.anaconda.com/pricing/terms-of-service-faqs[Anaconda Terms of Service]).
+Miniforge installs from conda-forge by default.
 
 ```bash
-# Miniforge (fully FLOSS)
 curl -L -O https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh
 bash Miniforge3-*.sh
 
@@ -4683,37 +4735,37 @@ conda activate ds
 
 ____
 When in doubt, uv. When `uv` keeps erroring, Miniforge.
-The AI handles both the same way — ask it to "install with `uv`" or "install with
-`conda`" and the commands come back in each one's idiom.
+For either, ask "install with `uv`" or "install with `conda`," and the AI returns the commands in each one's form.
 ____
 
 == Turn pivots and VLOOKUP into Polars code
 
-Combine Polars with JupyterLab and what you did in Excel with pivot tables,
-VLOOKUP, IF, and filters becomes code directly.
+Use Polars in JupyterLab, and what you did in Excel with pivot tables, VLOOKUP, IF,
+and filters becomes code as it is.
 
 |===
 | In Excel | In Polars
 | Pivot table (rows, columns, values) | `df.pivot(...)` or `df.group_by(...).agg(...)`
 | VLOOKUP / XLOOKUP | `df.join(other, on="...")`
-| IF / IFS (computed column) | `df.with_columns(...)` + `pl.when().then().otherwise()`
+| IF / IFS (computed column) | `df.with_columns(...)` and `pl.when().then().otherwise()`
 | Filter | `df.filter(...)`
 | Sort | `df.sort(...)`
 | Remove duplicates | `df.unique(...)`
 | Running total, month-on-month | Window functions (`cum_sum`, `shift`, `pct_change`)
 |===
 
-A product-by-month cross tab in Excel means dragging "product" to rows, "month" to
-columns, and "sales" to values with the mouse: a few minutes. Next month you move
-the same mouse again. In Polars it is two lines.
+A cross tab of sales by month and product, in Excel, means placing "product" in
+rows, "month" in columns, and "sales" in values with the mouse. Next month you do
+the same again. In Polars you write this.
 
 ```python
 df = pl.read_excel("orders.xlsx")
-df.pivot(values="price", index="item", on="month", aggregate_function="sum")
+df = df.with_columns(sales=pl.col("qty") * pl.col("price"))
+df.pivot(on="month", index="item", values="sales", aggregate_function="sum")
 ```
 
-Shift+Enter in the cell and the cross tab appears below. Next month is a re-run.
-Replacing VLOOKUP takes the same shape.
+Press Shift+Enter in the cell and the cross tab appears below. Next month you only
+run it again. Replacing VLOOKUP takes the same shape.
 
 ```python
 orders   = pl.read_excel("orders.xlsx")
@@ -4723,146 +4775,138 @@ orders.join(products, on="item_id", how="left")
 ```
 
 Joining on several columns is just `on=["item_id", "date"]`. Adding a computed
-column by condition is a stack of `when().then()` from the top down, so you stop
-counting nested IFs as you write.
+column by condition means adding `when().then()` from the top down. You no longer
+count nested IFs as you write.
 
-The syntax is something you can leave unlearned. Ask in your own words — "read
-orders.xlsx, total monthly sales per product, take the top 10 products, and add
-the month-on-month percentage" — and the Polars code comes back.
+The syntax can stay unlearned. Ask "read orders.xlsx, total monthly sales per
+product, take only the top 10 products, and add the month-on-month percentage,"
+and the Polars code comes back.
 
 == Draw charts with matplotlib and Altair
 
-Two libraries cover visualization.
+Two libraries draw charts.
 
-*matplotlib* is the de facto standard that draws anything: line, bar, scatter,
-histogram, heatmap, 3D, maps, publication-quality figures, on more than twenty
-years of accumulation (first released in 2003). The capability is the largest and
-the writing is the longest.
+*matplotlib* is the standard library long used in Python. It draws line, bar,
+scatter, histogram, heatmap, 3D, maps, and figures for papers. It does the most,
+and it takes the most writing.
 
-*Altair* is declarative: "this column on X, this column on Y, color by this
-column." Vega-Lite is underneath, and the output is interactive HTML as it stands.
-Zoom, hover, and selection come with it.
+*Altair* is written as "this column on X, this column on Y, color by this column."
+Vega-Lite is underneath, and the output is HTML you can interact with as it stands.
+Zoom, value display, and selection come with it from the start.
 
 ```python
 import altair as alt
 import polars as pl
 
 df = pl.read_excel("orders.xlsx")
+df = df.with_columns(sales=pl.col("qty") * pl.col("price"))
 alt.Chart(df).mark_bar().encode(
-    x="item",
-    y="qty:Q",
-    color="month",
+    x="month",
+    y="sum(sales):Q",
+    color="item",
 )
 ```
 
-Shift+Enter in a JupyterLab cell and a stacked bar chart appears below. The same
-figure in Excel takes a few minutes of pivot, chart, and legend adjustment. Here it
-is six lines.
+Press Shift+Enter in a JupyterLab cell, and a stacked bar chart of monthly sales,
+colored by product, appears below.
 
-Memorizing the syntax of either library is hard work for a person, so don't. Ask
-for "monthly sales from orders.xlsx as a stacked bar chart colored per product,
-legend top right, Y axis in millions," look at what comes back, and reply "make the
-colors calmer." That is the whole loop.
+For either library, the syntax is not memorized. Ask for "monthly sales from
+orders.xlsx as a stacked bar chart colored by product, legend top right, Y axis in
+millions," look at the chart that comes back, and reply "make the colors calmer."
 
-The difference from Excel's chart menu shows up in monthly regeneration and in
-reproducibility. Mouse work leaves no record, so next month you move the same hand
-again. Code stays as the record, goes into Git, and `python report.py` emits PNG,
-SVG, or HTML.
+The difference from Excel charts shows when you remake them every month. Mouse work
+leaves no record, so next month you do the same again. Code stays as the record,
+goes into Git, and `python report.py` emits PNG, SVG, or HTML.
 
-== Peel the human-facing I/O off the core system
-
-This is the pivot of the chapter.
+== Build the human-facing input and output locally, from data exported from the core
 
 The core systems (ERP, business systems, the data warehouse) stay as the *system of
-record* for data the organization shares. Leave that alone. But these four are not
-the record's job.
+record* for data the organization shares. The record's data is changed inside the
+core. But these four are not the record's job.
 
 * The screens for entering data
-* The machinery that generates reports and dashboards
+* The machinery that makes reports and dashboards
 * The machinery that builds aggregates
 * The machinery that emits forms, invoices, and notification mail
 
-These are *input and output for people*. Peel them off the core and bring them down
-to JupyterLab, Python, and SQLite on your own machine. The relationship with the
-core becomes reading and writing through an API or a JSON / Parquet export.
+These are *input and output for people*. Separate them from the core, and build them
+locally with JupyterLab, Python, and SQLite. The relationship with the core becomes
+reading and writing through an API or an export to JSON / Parquet.
 
-=== Load is the other reason to split them
+=== Load is the other reason to separate them
 
-A core system is optimized as the system of record: small fast transactions,
-pulling one row through an index (*OLTP*). Forms, charts, and aggregates have the
-opposite character — scan millions of rows, aggregate, join several tables: long,
-heavy queries (*OLAP*).
+A core system is built as the system of record: small fast transactions, and pulling
+one row through an index (*OLTP*). Forms, charts, and aggregates are long, heavy
+queries that read and gather many rows and join several tables (*OLAP*).
 
-Run both on the same system and this follows.
+Run both on the same system and the following happens.
 
 * They compete for CPU and memory with ordinary business processing
 * Lock contention slows the transactions down
-* *The month-end report run freezes the sales system* — that is the accident that happens
+* *While the month-end forms are being made, the sales system slows down*
 
-Export the data you need from the core to SQLite / Parquet on a schedule (or read it
-through an API), then aggregate and produce the forms locally, and the core carries
-only a light read-only load. The aggregation runs as many times as you like on your
-own machine. Aggregation is the job of Polars and DuckDB (2-03).
+Export the data you need from the core to SQLite / Parquet at set times (or read it
+through an API), then aggregate and make the forms locally, and the only load on the
+core is the read. The aggregation runs as many times as you like locally.
+Aggregation is the job of Polars and DuckDB (2-03).
 
-*Bringing human-facing I/O down to your own machine is a productivity move and, at
-the same time, a load split that protects the core.* Because of that split, the
-core rewrite in link:/en/ai-native-software/fastapi/[2-12: Build an API — Expose Core Logic with FastAPI]
+*Building human-facing input and output locally not only makes the work faster; it
+also separates the load from the core.* The core slowing down during the month-end
+forms becomes less likely. Because of this separation, the core rewrite in
+link:/en/ai-native-software/fastapi/[2-12: Build an API — Expose Core Logic with FastAPI]
 becomes a small job that deals only with the system of record.
 
-=== What comes down to your own machine
+=== What you build locally
 
-Peel those off and part of the complexity the organization was carrying is no longer
+Separate them, and part of the machinery the organization was carrying is no longer
 needed.
 
-* "I want to see sales data by month and product" — ask the IT department, report from the BI tool, email a few days later — becomes one cell in JupyterLab
-* The ERP screen and permission scheme for updating the customer master comes down to SQLite + Python
-* In place of BI licenses and a specialist for dashboards, Altair stands: you write it yourself and hand it out as HTML
-* The reporting server for monthly reports comes down to cron + a Python script
-* The data mart for BI comes down to SQLite / Parquet files
+* "I want to see sales data by month and product" — ask the IT department, have a report made in the BI tool, get it by mail some days later — becomes one cell in JupyterLab
+* The screen for changing the customer list is built locally with Flet, and writes go to the core's API (2-12). Who may use it is decided at the gate (2-05)
+* Dashboards are built with Altair instead of BI tool licenses. You can write them yourself and hand them out as HTML
+* The reporting server for monthly reports becomes cron and a Python script
+* The data mart for BI becomes SQLite / Parquet files
 
-=== Invoicing comes down the same way
+=== Invoicing is built locally the same way
 
 The invoices that came out of accounting software or an ERP screen have the same
-shape. Accounting itself (journals, tax) stays in the accounting software; what
-comes down is the issuing side.
+shape. Accounting itself (journals, tax) stays in the accounting software; what you
+build locally is the issuing side.
 
-* Customer master and transactions → SQLite (2-03)
+* Customer list and transaction data → SQLite (2-03)
 * The invoice form → AsciiDoc / HTML (2-07)
-* The generation script → Python + the AI (this chapter), PDF via pandoc / weasyprint
+* The script that makes them → Python and the AI (this chapter), PDF via pandoc / weasyprint
 
-A hundred invoice PDFs generated at month end in one pass, mail delivery included,
-all written in Python, scheduled with cron. The data stays on your side. Quotes,
-contracts, monthly reports, product catalogs, delivery notes — everything with the
-same structure comes down from the core to your own machine.
+Making all the invoice PDFs at month end in one pass, and sending them by mail, can
+be written in Python. Set the date and time with cron. The data stays on your side.
+Quotes, contracts, monthly reports, product lists, and delivery notes can be written
+the same way.
 
 ____
-An individual's productivity gain connects directly to the organization's
-simplification. One person plus AI takes over, step by step, work that used to need
-a core system and a specialist department.
+Build human-facing input and output locally, from data exported from the core. The core holds only the record.
 ____
 
-== Start tools at the CLI and extend to Flet
+== Start tools at the CLI, and build screens with Flet when they are needed
 
-The logic you brought down now takes the shape of a tool people use. Do not reach
-for Flutter, React Native, or Swift at the start. Climb three layers from the
-bottom.
+The logic you built locally now takes the shape of a tool people use. Do not choose
+Flutter, React Native, or Swift at the start. Go up three layers from the bottom.
 
 |===
 | Layer | Tool | Role
-| Layer 1 | CLI tool (Python) | Write the core processing, run it, verify it
-| Layer 2 | Flet app (Python) | When a screen is needed, put a GUI on, still in Python
+| Layer 1 | CLI tool (Python) | Write the core processing, run it, check it
+| Layer 2 | Flet app (Python) | When a screen is needed, build it, still in Python
 | Layer 3 | Flutter app (Dart) | Only when Flet's controls are not enough
 |===
 
 ```mermaid
 flowchart TB
   Start(["build a new tool"])
-  L1["Layer 1: CLI tool (Python)<br/>core processing, verification"]
+  L1["Layer 1: CLI tool (Python)<br/>core processing, checking"]
   Q1{"is a screen needed"}
   Done1(["ship with uv tool install"])
   L2["Layer 2: Flet app (Python)<br/>Mac / Win / Linux / Web / iOS / Android"]
   Q2{"is Flet enough"}
-  Done2(["ship per-OS executables"])
+  Done2(["ship per-OS executables<br/>or through the stores"])
   L3["Layer 3: Flutter app (Dart)<br/>when Flet's controls are not enough"]
 
   Start --> L1 --> Q1
@@ -4877,19 +4921,19 @@ flowchart TB
   class L3 bad
 ```
 
-What an app is, at bottom, is: take input, process, produce output. So the first
-thing to write is a command-line tool. It is easy to test, easy to fix, and easy for
-the AI to write. Once it runs, you can ship it — `uv tool install <your-tool>`
-reaches every OS that has Python. Processing data, converting files, calling APIs:
-tools of this kind finish at Layer 1.
+What an app is, at bottom, is taking input, processing it, and producing output. So
+the first thing to write is a command-line tool. It is easy to test, easy to fix,
+and easy for the AI to write. Once it runs, you can ship it: `uv tool install
+<tool-name>` reaches any OS that has Python. Processing data, converting files,
+calling APIs: tools of this kind are done at Layer 1.
 
-You go up to Layer 2 when the operator is not an engineer, when visual feedback
-matters, or when there are several input fields.
+You go up to Layer 2 when the operator is not an engineer, when a screen you can
+understand by looking is needed, or when there are several input fields.
 
 == Flet is the choice because the same Python runs on every screen
 
-Flet is a GUI framework you write in Python. It uses Flutter's rendering engine
-inside, but what you write stays Python. The CLI logic from Layer 1 rides onto the
+Flet is a screen framework you write in Python. It uses Flutter's drawing machinery
+inside, but what you write is only Python. The CLI logic from Layer 1 goes onto the
 screen almost unchanged.
 
 ```python
@@ -4906,67 +4950,70 @@ def Greeting():
 ft.run(lambda page: page.render(Greeting))
 ```
 
-That gives a GUI with an input field and an output area. *The same code runs on Mac,
-on Windows, on Linux, in the web browser, and on iOS and Android.* Screens for the
-tools built in this series default to Flet.
+That gives a screen with an input field and a display. *The same code runs on the
+web, on Windows, macOS, and Linux, and on iOS and Android*
+(link:https://flet.dev/docs/[Flet documentation]). Screens for the tools in this
+series default to Flet.
 
-The lightness of the setup counts too. No Flutter development environment (Android
-Studio, the SDK, Xcode) is needed; Flet needs only the Python environment (the
-Flutter side is unpacked only when you build for distribution). Adding a Flet screen to logic that already runs at the CLI costs the
-library install and a few tens of lines.
+To run and try it, the Python environment is enough. When you build it for
+distribution, `flet build` fetches the Flutter SDK by itself. iOS and macOS builds
+are made on a Mac, and Windows builds on Windows
+(link:https://flet.dev/docs/publish/[Flet documentation, "Publish"]).
 
 === The shape of tools that run in the field
 
-Some tools that finish at Layer 1 or Layer 2.
+Some tools that are done at Layer 1 or Layer 2.
 
 *CLI is enough*
 
-* `invoice` — month-end invoice batch. Customer master (SQLite, 2-03) plus a form template → a hundred PDFs through pandoc
-* `minutes` — meeting-minutes formatting. A `.m4a` recording transcribed by Whisper → the AI shapes the Markdown and pulls out the key points
-* `fieldlog` — farm daily log. Photos and one-line notes become a journal, accumulate in SQLite, and total up monthly working hours
+* `invoice` — make the month-end invoices in one pass. Customer list (SQLite, 2-03) and a form → PDF through pandoc
+* `minutes` — tidy meeting minutes. A `.m4a` recording turned into text by Whisper → the AI shapes it into AsciiDoc and pulls out the key points
+* `fieldlog` — farm daily log. Take photos and one-line notes, make a journal, store it in SQLite, and total monthly working hours
 
-*Flet puts a screen on*
+*Flet builds the screen*
 
-* Care-record entry — runs on a care worker's tablet. Pick a resident, type a note, take a photo → save to local SQLite → sync to your own server overnight (2-02)
+* Care-record entry — runs on a care worker's tablet. Pick a resident, enter a note, take a photo → save to the tablet's SQLite → sync to your own server at night (2-02). Encrypt the tablet's disk
 * Field-management map — tap a plot on the map to view and enter its planting history
 * Small-shop stocktake — photograph a product QR, enter the quantity → aggregate in SQLite → output as `.xlsx` (2-07)
 
-Flet builds executables for Mac, Windows, and Linux, and the packages the App Store
-and Play Store take (`flet build`). You go up to Layer 3, Flutter, only when the
-screen needs something Flet's controls do not have. For internal or personal tools,
-Layer 1 or Layer 2 is enough.
+Flet builds executables for each OS, and the packages the App Store and Play Store
+take (`flet build`). You go up to Layer 3, Flutter, only when a screen needs
+something Flet's controls do not have. For internal or personal tools, Layer 1 or
+Layer 2 is enough.
 
 All of them use this chapter's Python and 2-03's SQLite as they are. There is no new
 framework to learn from scratch.
 
-== flet-mcp hands over the API of the installed version
+== flet-mcp hands the AI the API of the installed version
 
-Flet has an MCP server, `flet-mcp`. Add it to the AI's MCP configuration and the AI
-can look up, on the spot, the documentation for *the version installed on your
-machine*.
+Flet has an MCP server, `flet-mcp`. `flet-mcp` is released with the same version
+numbers as Flet, and hands the AI that version's API list and examples
+(link:https://pypi.org/project/flet-mcp/[flet-mcp on PyPI]). The `uv add` above
+installs the same version as Flet.
 
-This matters because a GUI framework is where the API moves most between versions.
-If the AI emits an older idiom that happens to sit in its training data, you start
-from code that does not run. With `flet-mcp` in place, the AI checks the current way
-of writing before it writes. The old idioms stop coming out.
+Screen frameworks change their way of writing a lot between versions. If the AI
+emits an old way of writing from the data it learned from, you start from code that
+does not run. With `flet-mcp` in place, the AI checks the installed version's way of
+writing before it writes.
 
-The work is only this: add `flet-mcp` to the MCP configuration, and tell the AI to
-"check the Flet API through MCP before writing." That small step is also why Flet
-can be the default screen for this series.
+The work is only this: add `flet mcp` (`uv run flet mcp`) to the AI's MCP
+configuration, and tell the AI to "check the Flet way of writing through MCP before
+writing." This is one of the reasons Flet can be the default screen for this series.
 
 == How to check you are done
 
-This chapter is done when these five hold.
+This chapter is done when these six hold.
 
-. JupyterLab opens in the browser, and `import polars` in a cell passes on Shift+Enter
-. Polars reads an `.xlsx` from your disk and a product-by-month cross tab prints as a table
-. An Altair figure draws in the same notebook and shows values when the mouse hovers
-. The monthly report can be built from exported data alone, and rebuilt any number of times without touching the core
+. JupyterLab opens in the browser, and `import polars` in a cell passes on Shift+Enter. JupyterLab listens only on localhost
+. Polars reads an `.xlsx` from your disk and a product-by-month cross tab appears as a table. The results are written to a separate file, and the original `.xlsx` is unchanged
+. An Altair chart draws in the same notebook and shows values when the mouse hovers
+. The monthly report can be built from exported data alone, and rebuilt any number of times without touching the core. It agrees with the results up to last month
+. The data files with names and contact details cannot be read from the AI's account
 . A Flet app starts on your own screen, and the same code opens in a web browser
 
 ```bash
 uv run jupyter lab
-uv run python -c "import polars, altair, flet; print('ok')"
+uv run python -c "import polars, fastexcel, xlsxwriter, altair, flet; print('ok')"
 ```
 
 == What the human holds
@@ -4976,6 +5023,7 @@ uv run python -c "import polars, altair, flet; print('ok')"
 * The files and the period to aggregate, and the department or product breakdown
 * The cut-off values a person decides (e.g. large accounts at 100,000 yen, mid at 50,000)
 * Which data may be exported from the core, and how often
+* The columns the AI may see (leave out the name and contact columns)
 * The invoice form, the recipients, and the closing date
 * Who the Flet app goes to, and what it runs on (tablet, PC, web)
 
@@ -4988,25 +5036,27 @@ uv run python -c "import polars, altair, flet; print('ok')"
 
 == Versions checked, and when
 
-* JupyterLab, uv, Miniforge, Polars, matplotlib, Altair — no version pinned
-* Flet — no version pinned. Have `flet-mcp` confirm the API of the version installed
-* The procedure was written on 2026-09-21 and reviewed on 2026-10-05
+* uv 0.14, JupyterLab 4.7, Polars 2.2, fastexcel 0.22, xlsxwriter 3.3, Altair 6.4, vl-convert-python 1.9, matplotlib 3.11 (PyPI, 2026-12-20)
+* Flet and flet-mcp 1.1.4 (PyPI, 2026-12-20). Have `flet-mcp` confirm the way of writing for the installed version
+* This chapter's Polars examples were run and checked on Polars 2.2 (2026-12-20)
+* The procedure was written on 2026-09-21 and reviewed on 2026-10-05 and 2026-12-20
 * If a version has moved, have the AI confirm the official procedure before proceeding
 
 == Summary
 
 Logic, from inside Excel to the Python side.
 
-* *The skill of using* — instead of memorizing syntax, put into words what you want processed. Error text becomes input for the next instruction
-* *Externalization* — macros, VBA, charts, and pivots go out into Python. Excel stays as the human's I/O, handled as `.xlsx`
-* *JupyterLab + Polars* — pivots and VLOOKUP become code, and next month is a re-run
-* *matplotlib / Altair* — figures stay as code, go into Git, and regenerate every month as they are
-* *Splitting OLTP from OLAP* — peel forms, dashboards, and invoices off the core. The month-end report run that freezes the sales system goes away
-* *CLI → Flet* — write the logic, then put the screen on. The same Python runs on Mac, Windows, Linux, the web, and mobile, and `flet-mcp` hands over the API of the installed version
+* *Put it into words* — instead of memorizing syntax, put into words what is to be processed. What checks it is comparison with last month's results, tests, and an AI from another company
+* *A copy with names and contact details removed* — show the AI the copy, and a person runs the code on the real data
+* *Move it into Python* — macros, VBA, charts, and pivots move into Python. Do not overwrite an `.xlsx` a person made; write results to a separate file
+* *JupyterLab and Polars* — pivots and VLOOKUP become code, and next month you only run it again
+* *matplotlib / Altair* — charts stay as code, go into Git, and can be remade every month as they are
+* *Separating OLTP from OLAP* — forms, dashboards, and invoices are built locally from data exported from the core. The core slowing down at month end becomes less likely
+* *From CLI to Flet* — write the logic, then build the screens you need with Flet. The same Python runs on the web, desktop, and mobile, and `flet-mcp` hands over the API of the installed version
 
-The Python picked up here gets used as-is in the chapters ahead. The next chapter
-puts a gate in front of those tools and apps: PocketBase gathers authentication into
-one place, so every app comes through the same entrance.
+The Python environment built here gets used as-is in the chapters ahead. The next
+chapter puts a gate in front of those tools and apps: PocketBase gathers
+authentication into one place, so every app comes through the same entrance.
 
 '''
 

@@ -56,7 +56,7 @@ ifdef::lang-ja[]
 その入口で、この本の*前提*を最初に宣言しておく。
 
 . *サーバーは自宅かVPSに置く。* 使わなくなった古いPCやミニPCを家で動かすか、月数百円のVPSを借りる。どちらでも、OSの中身——root権限——はあなたのものだ。どちらで始めるかは第2章で決める。ただし、続けるなら役ごとに機械を分けることになり、そのときは自宅に揃える方が向く。要るPCとルーターは買う（第2章）。
-. *データは自分で管理する。* 他社のクラウドサービスに預けず、自分のサーバーの上のデータベース（第7章）に置き、自分の手でバックアップする（第10章）。
+. *データは自分で管理する。* 他社のクラウドサービスに預けず、自分のサーバーの上の、形に合った所（第7章）に置き、自分の手でバックアップする（第10章）。
 . *コンテナは使わない。* アプリは「ディレクトリ + venv + systemd」で動かし、権限とsystemdの砂場で隔離する（第8章）。
 . *機械は役割で分ける。重要な仕事は人が確認する。* この本は練習として一台から始めるが、公開を続けるなら、外に向く機械と、データを持つ機械を分ける（第9章、第11章）。鍵の作り直しや、外への口を開けるといった重要な操作は、Claudeに手順を聞いても、確かめて実行するのは自分だ。Claudeを機械の上で動かすなら、そのアカウントに sudo は渡さない。機械を変えるのは自分だ。
 
@@ -234,7 +234,7 @@ This server edition is open both to readers who have finished the main edition a
 Right at that entrance, let me declare this book's *premises*.
 
 . *The server lives in your home or on a VPS.* An old PC or mini PC running in your house, or a VPS rented for a few hundred yen a month. Either way, the inside of the OS — root — is yours. Which one to start with is decided in Chapter 2. But if you keep going, you will split the machines by role, and then gathering them at home suits better. Buy the PCs and the router you need (Chapter 2).
-. *You manage your own data.* It is not entrusted to someone else's cloud service — it lives in the databases on your own server (Chapter 7), and you back it up with your own hands (Chapter 10).
+. *You manage your own data.* It is not entrusted to someone else's cloud service — it lives on your own server, each kind where its shape fits (Chapter 7), and you back it up with your own hands (Chapter 10).
 . *No containers.* Apps run as "directory + venv + systemd," isolated by permissions and systemd's sandbox (Chapter 8).
 . *Split the machines by role. A person checks important work.* This book starts with one machine for practice, but if you keep publishing, separate the machine that faces outside from the machine that holds the data (Chapters 9 and 11). For important operations such as regenerating keys or opening a way out or in, you may ask Claude for the steps, but you check them and run them yourself. If you run Claude on the machine, its account gets no sudo. Changing the machine is your job.
 
@@ -2779,7 +2779,7 @@ systemctl list-timers
 * 「設定（unit file）と結果（ログ）を両方Claudeに渡して切り分ける」対話の型
 * 未知のソフトも「これもサービスだろう」と同じ動詞で扱える手つき
 
-「サービス」という単位を手に入れた。だが、サービスが動くだけでは半分だ。サービスが読み書きする*データ*を、どこに・どんな形で置くか。次のlink:/debian-server/07-database/[第7章「データベースという土台」]では、SQLiteとPostgreSQLの使い分けを整理し、PostgreSQLを実際にインストールして、データの置き場所という土台を作る。
+「サービス」という単位を手に入れた。だが、サービスが動くだけでは半分だ。サービスが読み書きする*データ*を、どこに・どんな形で置くか。次のlink:/debian-server/07-database/[第7章「データの置き場所」]では、データの形で置き場所を選び、帳票を adoc で作り、SQLite と PostgreSQL を入れる。
 
 '''
 
@@ -3038,7 +3038,7 @@ What you hold now:
 * A dialogue shape of "hand both the config (unit file) and the result (log) to Claude to narrow it down."
 * The touch to handle unfamiliar software with the same verbs by guessing "this is probably a service too."
 
-You have the "service" as a unit. But a running service is only half the story. Where, and in what form, does the *data* it reads and writes live? In link:/en/debian-server/07-database/[Chapter 7, "The Database as a Foundation,"] we sort out when to use SQLite and when PostgreSQL, install PostgreSQL for real, and lay the foundation of where your data lives.
+You have the "service" as a unit. But a running service is only half the story. Where, and in what form, does the *data* it reads and writes live? In link:/en/debian-server/07-database/[Chapter 7, "Where the Data Lives,"] we choose the place by the shape of the data, make forms in AsciiDoc, and install SQLite and PostgreSQL.
 
 '''
 
@@ -3049,21 +3049,21 @@ endif::[]
 ////
 slug: 07-database
 number: 07
-title.ja: 第7章 データベースという土台
-title.en: Chapter 7 — The Database as a Foundation
-subtitle.ja: SQLiteとPostgreSQLの使い分け、PostgreSQLを入れる
-subtitle.en: When to use SQLite and PostgreSQL, and installing PostgreSQL
-description.ja: サーバー本体は作り直せる。作り直せないのはデータだけだ。だからデータの置き場所こそ、最初に設計すべき土台になる。ファイルの山とデータベースの違いを押さえ、SQLiteとPostgreSQLの守備範囲を分け、Debian 13にPostgreSQL 17を入れて自分のデータベースを持つ——その土台をこの章で据える。
-description.en: The server itself can be rebuilt. The only thing that cannot be rebuilt is the data. So the place where your data lives is the foundation you should design first. Grasp the difference between a pile of files and a database, split the territory between SQLite and PostgreSQL, and put PostgreSQL 17 on your Debian 13 box so you own your own database — this chapter lays that foundation.
+title.ja: 第7章 データの置き場所
+title.en: Chapter 7 — Where the Data Lives
+subtitle.ja: 帳票は adoc、写真はファイル、数える記録は SQLite と PostgreSQL
+subtitle.en: Forms in AsciiDoc, photos as files, records to count in SQLite and PostgreSQL
+description.ja: サーバー本体は作り直せる。作り直せないのはデータである。だから置き場所を先に決める。全部を一つのデータベースに集めない。原本を一つに決め、暮らしと仕事の記録は帳票(adoc のテキスト)を原本にし、データベースは原本から作り直せる索引にする。写真はファイルのまま置く。SQLite と PostgreSQL は、数えて探す記録に使う。PostgreSQL はパスワードを作らず、同じ機械の中で OS の利用者の名前でつなぐ。
+description.en: The server itself can be rebuilt. What cannot be rebuilt is the data. So decide first where it lives. Do not gather everything into one database. Decide on one original: for the records of daily life and work, the original is a form, an AsciiDoc text file, and a database is an index you can rebuild from it. Photos stay as files. SQLite and PostgreSQL are for records you count and search. PostgreSQL gets no password; inside the same machine, it connects by the operating-system user name.
 date: 2026.06.10
 label.ja: Claude × Debian サーバー 07
 label.en: Claude × Debian Server 07
 cta_label.ja: Claudeと学ぶ
 cta_label.en: Learn with Claude
-cta_title.ja: 作り直せないのは、データだけだ。
+cta_title.ja: 作り直せないのは、データだけである。
 cta_title.en: The data is the only thing you cannot rebuild.
-cta_text.ja: サーバーは何度でも入れ直せる。だが、あなたの記録・写真・帳簿は一度きりだ。それを他社のクラウドに散らすのではなく、自分の機械の上の自分のデータベースに集める。土台を据える章だ。
-cta_text.en: A server can be reinstalled as many times as you like. But your records, photos, and ledgers happen only once. Rather than scattering them across someone else's cloud, you gather them into your own database on your own machine. This is the chapter where you lay the foundation.
+cta_text.ja: サーバーは何度でも入れ直せる。だが、記録・写真・帳簿は一度きりである。一か所に集めず、形に合った所に置き、原本を一つに決める。
+cta_text.en: A server can be reinstalled as many times as you like. But records, photos, and ledgers happen only once. Do not gather them in one place: put each where its shape fits, and decide on one original.
 cta_btn1_text.ja: 第8章へ進む
 cta_btn1_text.en: Continue to Chapter 8
 cta_btn1_link.ja: /debian-server/08-fastapi/
@@ -3074,56 +3074,125 @@ cta_btn2_link.ja: /debian-server/06-systemd-services/
 cta_btn2_link.en: /en/debian-server/06-systemd-services/
 ////
 ifdef::env-github[]
-= 第7章 データベースという土台
+= 第7章 データの置き場所
 endif::[]
 ifdef::lang-ja[]
-== なぜデータベースの章か
+== なぜデータの置き場所の章か
 
-このサーバー編の根底に、一つの思想が流れている。*サーバー本体は作り直せる。作り直せないのは、データだけだ。* OSが壊れても入れ直せる。設定ファイルは書き直せる。アプリは再インストールできる。だが、あなたが三年かけて貯めた家計の記録、家族の写真、仕事のメモ——それは一度失えば戻らない。この思想はlink:/debian-server/10-backup/[第10章]で全面的に展開するが、その前にどうしても済ませておくべきことがある。*データの置き場所を、土台として設計することだ。*
+*サーバー本体は作り直せる。作り直せないのは、データである。* OS は入れ直せる。設定は書き直せる。アプリは入れ直せる。だが、三年かけて貯めた家計の記録、家族の写真、仕事のメモは、一度失えば戻らない。だから、データの置き場所を先に決める。写しの取り方はlink:/debian-server/10-backup/[第10章]で扱う。
 
-そしてもう一つ。写真はあのクラウド、家計簿は別のアプリ、メモはまた別のサービス——気づけば自分の暮らしのデータは、いくつもの他社のサーバーにバラバラに預けられている。*データを他社のクラウドサービスに散らばせたままでは、主導権は戻らない。自分の機械の上の、自分のデータベースに集める。* これが、第1章で確認した「データ主権」を、具体的な形にする一歩だ。
+この章の芯は一つである。*原本を一つに決める。暮らしと仕事の記録は、帳票(adoc のテキスト)を原本にする。データベースは、原本から作り直せる索引にする。* データベースが壊れても、原本から読み込み直せば済む。第8章のアプリが受け付けるデータの様に、データベースにしか無い物は、データベースが原本になる。その時は、データベースの写しを取る。
 
-では、ファイルの山とデータベースは何が違うのか。CSV、スプレッドシート、あちこちのテキストファイル——それらでもデータは持てる。だが、量が増え、複数の場所から触り始めると壁にぶつかる。「先月の食費の合計は？」を一発で出せるか（検索）。同じ品目を二重に登録していないか（整合性）。二つのアプリが同時に書き込んで壊れないか（同時アクセス）。データベースは、これらを最初から面倒見るために作られた、*「構造を持ったデータ」の置き場*だ。
+全部を一つのデータベースに集める事はしない。理由は二つある。
 
-この土台は、この先ずっと効く。第8章でFastAPIを使って建てる自作アプリも、第9章で外の世界に公開するサービスも、突き詰めればこのデータベースの上で動く。だから今、土台を据える。
+* 形の合わない物を入れると、手間が増える。写真や文書をデータベースに入れると、見るにも直すにも、データベースを通す事になる
+* 一か所に集めると、そこが破られた時に全部に届く。分けておけば、一つが破られても、そのアプリのデータで止まる
 
-== 第一節 SQLiteとPostgreSQLの使い分け
+二つ目は、中央を持たない作りの考えである。大きな一つに頼る形は、それを失うと全部を失う。数の多い小さな物は、半分を失っても、残りが動く(link:/insights/drone-defense/[構造分析「ドローン＋AIと中堅国防衛」])。データの置き場所も、同じ考えで決める。
 
-データベースと聞いてまず名前が挙がる二つが、SQLiteとPostgreSQLだ。だがこの二つは競合ではない。*守備範囲が違う道具*だ。どちらが上ということはなく、向き不向きがある。
+== 第一節 データの形で、置き場所を選ぶ
 
-*SQLite* は、データベース全体が*一枚のファイル*になる。`notes.db` というファイルが一つ、それがデータベースのすべてだ。サーバープロセスは要らない。設定もゼロ。`apt install sqlite3` だけで使える。アプリの中に組み込んで動かすのが基本で、単一の書き込み主体・小規模・個人用のアプリに最適だ。地味に見えるが、実は世界で最も使われているデータベースでもある——あなたのスマホの中にも、ブラウザの中にも、無数のSQLiteが動いている。
-
-*PostgreSQL* は、*サービスとして常駐する*本格的なデータベースだ。第6章で学んだ `systemctl` の世界の住人で、起動しっぱなしで接続を待ち受ける。複数のアプリ・複数のユーザーが同時に接続でき、誰が何をできるかの権限管理があり、ネットワーク越しにも繋げる。トランザクション（一連の操作を「全部やるか、全部やらないか」にまとめる仕組み）の堅牢さも本物だ。
-
-どちらを選ぶか。判断の軸を表にする。
+データには形がある。置き場所は、形で選ぶ。
 
 |===
-| 軸 | SQLite向き | PostgreSQL向き
-| 書き込むのは誰か | 自分のアプリ一つ | 複数のアプリ・人
-| 同時アクセス | ほぼ単独 | 同時に多数
-| データ量 | 小〜中規模 | 中〜大規模
-| 権限を分けたいか | 不要 | 利用者ごとに分けたい
-| ネットワーク越しの接続 | 基本しない | する
-| 運用の手間 | ほぼゼロ | サービスとして管理
+| データの形 | 置き場所 | 写し
+| 文、メモ、記録の文章 | adoc のテキスト。git に置く | git と restic
+| 帳票(人が読む物、刷る物) | adoc の様式と記録。git に置く | git と restic
+| 写真、音声、PDF | ファイルのまま。フォルダーと名前で分ける | restic
+| 数える・探す行の記録(少ない) | CSV。git に置く | git と restic
+| 数える・探す行の記録(集計や検索が要る) | SQLite | `.backup` してから restic
+| いくつもの機械からつなぐ物、利用者ごとに見える物を分ける物 | PostgreSQL | `pg_dump` してから restic
 |===
 
-方針はこうだ。*まずSQLite、育ったらPostgreSQL——これが自然な道だ。* 小さく始めて、手に余ってきたら引っ越せばいい。ただし、このサーバー編では別の事情がある。*サーバーには最初からPostgreSQLを入れて、触って慣れておく。* 本番で必要になってから慌てて学ぶより、実験機のうちに手を動かしておくほうが断然いい。それをこの章の後半でやる。
+テキスト(adoc と CSV)は、git に置くと、誰がいつ何を変えたかが残る。Claude も、そのまま読んで書ける。
 
-まずはSQLiteを最小例で触ってみよう。土台を体で掴むためだ。
+SQLite は、データベース全体が一つのファイルになる。サーバーのプロセスは要らない。WAL という書き方にすると、読む人と書く人が同時に動ける。ただし、書くのは一度に一人で、使う物は全部同じ機械の上に無ければならない(link:https://www.sqlite.org/wal.html[SQLite「Write-Ahead Logging」])。家族の数人が同じ機械の上のアプリで使う程度なら、SQLite で足りる。
+
+PostgreSQL は、サービスとして動き続けるデータベースである。いくつもの機械からつなぐ時と、利用者ごとに見える物を分ける時に使う。第8章のアプリは、PostgreSQL を使う。後で別の機械からつなぐ時や、利用者ごとに見える物を分ける時に、同じ形のまま使えるからである。
+
+=== Claudeに聞いてみよう①：自分のデータの置き場所を決めさせる
+
+____
+私はDebian 13サーバーに、次のデータを置きたいと考えています：
+〔例：家計の記録、家族の写真、仕事のメモ、請求書、蔵書の一覧、在庫……など、思いつくまま〕
+
+それぞれについて、置き場所を次から選び、理由を付けてください：adoc のテキスト(git)、ファイルのまま、CSV(git)、SQLite、PostgreSQL。原本はどれか、データベースに入れる物は原本から作り直せるか、も書いてください。全部を一つのデータベースに集めないでください。
+____
+
+初めに置き場所を言葉にしておくと、この先の設計が楽になる。
+
+== 第二節 帳票は adoc で作る
+
+帳票は、人が読む物、刷る物である。月の家計の記録、請求書、在庫の一覧がそうである。帳票は adoc で作る。
+
+adoc(AsciiDoc)は、見出しと表を書けるテキストである。テキストなので、git で違いが見え、Claude が読んで書ける。同じファイルから、HTML も PDF も作れる。このサイトも adoc で書いている。
+
+家計の記録を、一月に一つの帳票にする例である。
+
+```
+= 家計の記録 2026年6月
+:author: 作った人の名前
+:reviewer: 確かめた人の名前
+:revdate: 2026-07-01
+
+|===
+| 日付 | 品目 | 金額
+| 2026-06-01 | 米 | 2800
+| 2026-06-02 | 野菜 | 650
+| 2026-06-03 | 本 | 1980
+|===
+```
+
+帳票の扱いは、四つを決めておく。
+
+* 様式(ひな形の adoc)を一つ決め、項目の名前は様式の名前をそのまま使う。Claude に書かせても、名前がぶれない
+* 締めた帳票は書き換えない。直す時は、訂正の帳票を足す。git に、誰がいつ何を足したかが残る
+* 作った人と確かめた人の欄を付ける(上の `:author:` と `:reviewer:`)。Claude が書いた下書きを人が確かめた事も残る
+* 表計算の形が要る時は、帳票から xlsx を作る。xlsx を原本にして直さない
+
+HTML と PDF を作る道具は、Debian 13 の apt にある(link:https://packages.debian.org/trixie/asciidoctor[asciidoctor]、link:https://packages.debian.org/trixie/ruby-asciidoctor-pdf[ruby-asciidoctor-pdf])。
 
 ```bash
-# SQLite を入れる（コマンドラインツール）
+sudo apt install asciidoctor ruby-asciidoctor-pdf
+
+# HTML を作る
+asciidoctor kakei-2026-06.adoc
+
+# PDF を作る。日本語は、字の入ったテーマと、字の間で行を折る指定を付ける
+asciidoctor-pdf -a scripts=cjk --theme default-with-font-fallbacks kakei-2026-06.adoc
+```
+
+日本語の PDF の指定は、asciidoctor-pdf の文書にある(link:https://docs.asciidoctor.org/pdf-converter/latest/theme/font-support/[Asciidoctor PDF「Font support」])。
+
+=== Claudeに聞いてみよう②：帳票の様式を作らせる
+
+____
+次の帳票の様式を、adoc で作ってください：
+〔例：請求書、月の家計の記録、在庫の一覧〕
+
+項目は〔例：日付・品目・数量・金額〕です。作った人と確かめた人の欄(`:author:` と `:reviewer:`)を付けてください。締めた後に直す時の、訂正の帳票の形も作ってください。asciidoctor で HTML に、asciidoctor-pdf で日本語の PDF にするコマンドも書いてください。
+____
+
+様式を一度決めれば、毎月の帳票は Claude に書かせ、人が確かめるだけで済む。
+
+== 第三節 SQLite と PostgreSQL を入れる
+
+=== SQLite
+
+SQLite は、コマンドの道具を apt で入れる。
+
+```bash
 sudo apt install sqlite3
 
-# ~/data/notes.db というデータベース（＝一枚のファイル）を開く
+# ~/data/notes.db というデータベース(一つのファイル)を開く
 mkdir -p ~/data
 sqlite3 ~/data/notes.db
 ```
 
-`sqlite3` のプロンプトに入ったら、数行だけ打ってみる。
+`sqlite3` のプロンプトで、数行打ってみる。
 
 ```sql
--- メモを入れるテーブルを作る
+-- メモを入れる表を作る
 CREATE TABLE notes (id INTEGER PRIMARY KEY, body TEXT, created TEXT);
 
 -- 一行入れる
@@ -3132,93 +3201,71 @@ INSERT INTO notes (body, created) VALUES ('最初のメモ', '2026-06-10');
 -- 取り出す
 SELECT * FROM notes;
 
--- テーブル一覧を見て、抜ける
+-- 表の一覧を見て、抜ける
 .tables
 .quit
 ```
 
-`.tables` や `.quit` のようにドットで始まるのはSQLite独自の命令で、それ以外はSQLという共通言語だ。たったこれだけで、`~/data/notes.db` という一枚のファイルが立派なデータベースになっている。バックアップもコピーも、このファイル一つを扱えばいい——これがSQLiteの軽さだ。
+`.tables` や `.quit` の様にドットで始まるのは SQLite の命令で、ほかは SQL という共通の言葉である。これで、`~/data/notes.db` という一つのファイルがデータベースになった。
 
-=== Claudeに聞いてみよう①：SQLiteとPostgreSQLのどちらが向くか判定させる
+=== PostgreSQL
 
-____
-私はDebian 13サーバーで、次のものを動かしたい・作りたいと考えています：
-〔例：自分用の家計簿アプリ、家族で共有する蔵書リスト、勉強で作るWebアプリ、在庫管理……など、思いつくまま一覧で〕
-
-それぞれについて、データの置き場所としてSQLiteとPostgreSQLのどちらが向くか、理由つきで判定してください。判断に使った軸（書き込む人の数・同時アクセス・権限分けの要否など）も明示してください。「最初はSQLite、育ったらPostgreSQL」が妥当なものがあれば、その移行の目安も添えてください。
-____
-
-最初に「自分の用途ではどちらか」を言葉にしておくと、この先の設計が楽になる。Claudeに判定させると、自分では迷っていたものに理由つきの線が引ける。
-
-== 第二節 PostgreSQLを入れる
-
-方針どおり、実験機にPostgreSQLを入れる。Debian 13（trixie）では、入るのは *PostgreSQL 17* だ。
+Debian 13(trixie)で入る PostgreSQL は、17 である。
 
 ```bash
 sudo apt install postgresql
-```
-
-ここで第6章が効いてくる。*PostgreSQLは入れた瞬間からサービスとして動き出す。* だから確認は第6章の作法そのままだ。
-
-```bash
 systemctl status postgresql
 ```
 
-`Active: active` と出ていれば、もう動いている。Debianでは、PostgreSQLは「クラスタ」という単位で管理される（複数バージョンを並べて持てる仕組みだ、とだけ掴んでおけばいい）。設定ファイルは `/etc/postgresql/17/main/` の下にある。
+PostgreSQL は、入れるとすぐにサービスとして動き出す。確かめ方は第6章と同じである。`Active: active` と出ていれば、動いている。設定のファイルは `/etc/postgresql/17/main/` にある。
+
+=== パスワードを作らない ── OS の利用者の名前でつなぐ
+
+Debian の PostgreSQL は、初めから、同じ機械の中の接続を *peer* という方式で受ける。peer は、つないで来た OS の利用者の名前をカーネルから受け取り、同じ名前のデータベースの利用者として入れる。同じ機械の中の接続だけで使える(link:https://www.postgresql.org/docs/17/auth-peer.html[PostgreSQL「Peer Authentication」])。だから、管理の利用者 `postgres` には、OS の `postgres` の利用者になって入る。
 
 ```bash
-# 設定ファイルの置き場所を覗く
-ls /etc/postgresql/17/main/
-```
-
-=== 最初の関門「peer認証」
-
-入れた直後、`psql` といきなり打つと弾かれる。最初の関門が *peer認証* だ。Debianの初期設定では、PostgreSQLの管理ユーザー `postgres` には、*OSの `postgres` ユーザーになっているときだけ*入れる。OS側のユーザー名とDB側のユーザー名を突き合わせて認証する仕組みで、これを peer認証と呼ぶ。だから最初の入口はこうなる。
-
-```bash
-# OSのpostgresユーザーとしてpsqlを起動する
 sudo -u postgres psql
 ```
 
-これで `postgres=#` というプロンプトに入れる。`\q` で抜けられる。
+`postgres=#` のプロンプトに入れる。`\q` で抜ける。
 
-=== 自分用のロールとDBを作る
+この本では、データベースの利用者にパスワードを作らない。人が作るパスワードは弱くなりがちで、書いておく所が増えれば、守る秘密も増える。peer なら、秘密の値はどこにも無い。
 
-`postgres` ユーザーで何でもやるのは行儀が悪い。第5章の「必要最小限の権限」の発想どおり、アプリ用のロール（ユーザー）と、専用のデータベースを作る。
+アプリの利用者を、OS とデータベースに同じ名前で作る。第5章の「要る権限だけを渡す」の考えで、アプリ専用の利用者とデータベースにする。
 
 ```bash
-# myapp というロールを作る（パスワードを対話的に設定）
-sudo -u postgres createuser --pwprompt myapp
+# アプリの利用者を OS に作る(ログインさせない・/srv/myapp を家とする)
+sudo adduser --system --group --home /srv/myapp myapp
 
-# myapp が所有する myappdb というデータベースを作る
+# 同じ名前の利用者をデータベースに作る(パスワードは作らない)
+sudo -u postgres createuser myapp
+
+# myapp が持つ myappdb というデータベースを作る
 sudo -u postgres createdb -O myapp myappdb
+
+# myapp としてつなぐ
+sudo -u myapp psql -d myappdb
 ```
 
-作ったら、`myapp` として接続できるか試す。
+パスワードが無いので、`-h localhost` の様に網を通るつなぎ方では入れない。入れるのは、同じ機械の中の OS の `myapp` だけである。第8章のアプリも、この形でつなぐ。
 
-```bash
-psql -h localhost -U myapp -d myappdb
-```
+=== どこで待ち受けているか
 
-`-h localhost` を付けると、peer認証ではなくパスワード認証になり、さっき設定したパスワードを聞かれる。これで自分専用のロールとDBの入口ができた。
-
-=== 守りの確認——どこに耳を開いているか
-
-第5章で「攻撃面（公開している入口）を自分の目で確かめる」作法をやった。データベースでもそれをやる。PostgreSQLが*どこからの接続を待ち受けているか*を、自分の目で見る。
+PostgreSQL がどこからの接続を待ち受けているかを、自分の目で見る。
 
 ```bash
 ss -tlnp | grep 5432
 ```
 
-PostgreSQLのポートは 5432 だ。出力のアドレス欄が *`127.0.0.1:5432`* になっていれば、それは「同じ機械の中からしか繋げない」という意味だ。外の世界には耳を開いていない。
+アドレスの欄が `127.0.0.1:5432` なら、同じ機械の中からしかつなげない。これが Debian の PostgreSQL の初めの状態である。
 
 ```
 LISTEN 0  244  127.0.0.1:5432  0.0.0.0:*  ...
 ```
 
-これがDebianのPostgreSQLの初期状態で、*外部公開はデフォルトでは閉じている*。これは安全側の初期値だ。いつか別の機械から繋ぎたくなったら、`/etc/postgresql/17/main/postgresql.conf` の `listen_addresses` と `pg_hba.conf` をいじることになるが——*開ける前に、まずClaudeと脅威モデルを相談する。* 第5章で叩き込んだとおり、データベースを外に開けるのは重い決断だ。`127.0.0.1` に閉じている限り、攻撃面はほぼゼロに保てる。
+別の機械からつなぎたくなった時も、パスワードは作らない。TLS の証明書でつなぐ。PostgreSQL の `cert` という方式で、パスワードは聞かれない(link:https://www.postgresql.org/docs/17/auth-cert.html[PostgreSQL「Certificate Authentication」])。開ける前に、Claude と、何を守るかを相談する。データベースを外に開けるのは、重い決めである。
 
-=== Claudeに聞いてみよう②：いまのPostgreSQLの状態を解説させる
+=== Claudeに聞いてみよう③：いまのPostgreSQLの状態を解説させる
 
 ____
 私のDebian 13サーバーにPostgreSQL 17を入れたところです。状態を確認したら次の出力でした：
@@ -3229,269 +3276,316 @@ ____
 ```
 〔ss -tlnp | grep 5432 の出力を貼る〕
 ```
-いま私のPostgreSQLがどういう状態か、一つずつ解説してください。特に、どこからの接続を待ち受けているか（外部に開いているか・閉じているか）を、出力のどの部分から読み取れるか教えてください。この状態はセキュリティ上どう評価できますか。
+いまの PostgreSQL の状態を、一つずつ説明してください。どこからの接続を待ち受けているかを、出力のどの部分から読み取れるかも教えてください。データベースの利用者にパスワードを作らず、peer でつなぐ形が、この状態で守られているかも見てください。
 ____
 
-`status` と `ss` の出力を*両方*貼るのがコツだ。「動いているか（status）」と「どこに開いているか（ss）」は別の問いで、Claudeは二つを突き合わせて、いまの守りの姿勢を読み取ってくれる。
+`status` と `ss` の出力を両方貼る。動いているか(status)と、どこに開いているか(ss)は、別の問いである。
 
-== 第三節 最初のテーブルとSQLの入口
+== 第四節 帳票から、数える表を作る
 
-データベースの土台ができた。中に小さな実例を一つ作って、SQLの入口を覗く。題材は家計簿にしよう。
+第二節の帳票を原本にし、数えるための表をデータベースに作る。
 
 ```bash
-psql -h localhost -U myapp -d myappdb
+sudo -u myapp psql -d myappdb
 ```
 
-`myappdb=>` のプロンプトに入ったら、テーブルを一つ作る。
+`myappdb=>` のプロンプトで、表を一つ作る。
 
 ```sql
--- 家計簿テーブル：日付・品目・金額
+-- 家計の表:日付・品目・金額
 CREATE TABLE kakeibo (
-    id     SERIAL PRIMARY KEY,
-    hizuke DATE        NOT NULL,
-    himmoku TEXT       NOT NULL,
-    kingaku INTEGER    NOT NULL
+    id      SERIAL PRIMARY KEY,
+    hizuke  DATE    NOT NULL,
+    himmoku TEXT    NOT NULL,
+    kingaku INTEGER NOT NULL
 );
 
--- 何行か入れてみる
+-- 帳票の表の行を入れる
 INSERT INTO kakeibo (hizuke, himmoku, kingaku) VALUES
     ('2026-06-01', '米', 2800),
     ('2026-06-02', '野菜', 650),
     ('2026-06-03', '本', 1980);
 
--- 取り出す
-SELECT * FROM kakeibo;
+-- 月ごとの合計
+SELECT date_trunc('month', hizuke) AS tsuki, sum(kingaku) FROM kakeibo GROUP BY tsuki;
 ```
 
-PostgreSQL独自の便利な命令も覚えておく。
+PostgreSQL の命令も覚えておく。
 
 ```sql
-\d kakeibo   -- このテーブルの構造（スキーマ）を見る
-\dt          -- テーブルの一覧
+\d kakeibo   -- この表の作り(スキーマ)を見る
+\dt          -- 表の一覧
 \q           -- 抜ける
 ```
 
-`SERIAL` は「自動で連番を振る」型、`DATE` は日付、`INTEGER` は整数だ。`NOT NULL` は「空を許さない」という制約で、これがあるおかげで「金額の入っていない記録」が混ざらない——これが整合性の一例だ。
+`SERIAL` は自動で番号を振る型、`DATE` は日付、`INTEGER` は整数である。`NOT NULL` は空を許さない決まりで、金額の無い記録が混ざらない。
 
-=== SQLは暗記する時代ではなく、Claudeに書かせて読む時代
+毎月の帳票から表に入れる小さなスクリプトは、Claude に書かせる。表が壊れても、帳票から入れ直せばよい。表は、原本から作り直せる索引である。
 
-ここで肝心なことを言う。*SQLは暗記する時代ではなく、Claudeに書かせて読む時代だ。* 「月ごとの合計」「品目別の集計」といった問い合わせは、SQLの文法を諳んじていなくても書ける。やり方は、テーブルの構造をClaudeに見せて、やりたいことを日本語で伝えるだけだ。
+SQL の書き方も、覚えなくてよい。`\d kakeibo` の出力を Claude に貼り、「品目ごとの月の合計を出す SQL を書いて、各句の意味も説明して」と頼む。返ってきた SQL は、各句の意味を一度は読む。エラーが出たら、エラーの文をそのまま貼る(本編link:/claude-debian/08-first-troubleshooting/[第8章])。
 
-```sql
--- まず構造を見せるために、この出力を取る
-\d kakeibo
-```
-
-その `\d kakeibo` の出力を貼って、「月ごとの合計を出すSQLを書いて、各句の意味も説明して」と頼む。返ってきたSQLは丸呑みせず、各句の意味を一度は読む——第6章の unit file と同じ、「書かせてレビューする」流儀だ。エラーが出たら、エラーメッセージをそのまま貼る。本編link:/claude-debian/08-first-troubleshooting/[第8章のトラブルシュート]で身につけた「ログをそのまま渡す」作法が、ここでも効く。
-
-=== Claudeに聞いてみよう③：自分のデータのテーブルを設計させる
+=== Claudeに聞いてみよう④：自分のデータの表を設計させる
 
 ____
-私はDebian 13サーバーのPostgreSQL 17で、次のデータを管理したいです：
-〔例：読書記録（本のタイトル・著者・読了日・評価）、在庫（品名・数量・仕入れ日）、顧客メモ……など、自分が貯めたいデータ〕
+私はDebian 13サーバーで、次のデータを数えたり探したりしたいです：
+〔例：読書の記録(題・著者・読み終えた日・評価)、在庫(品名・数量・仕入れの日)……など〕
 
-このデータを入れるテーブルを設計してください。`CREATE TABLE` 文を書き、各カラムについて「なぜその型（TEXT / INTEGER / DATE / SERIAL など）を選んだか」を一つずつ説明してください。空を許さないほうがよいカラム（NOT NULL）があれば、その理由も添えてください。
+原本は adoc の帳票で、データベースの表は帳票から作り直せる索引にします。表を設計し、`CREATE TABLE` 文を書いてください。各列の型を選んだ理由と、空を許さない方がよい列(NOT NULL)の理由も書いてください。データが少なく、CSV か SQLite で足りるなら、そう言ってください。
 ____
 
-テーブル設計は、データベースで最初にして最も効く判断だ。型の選び方をClaudeに説明させることで、「なぜこの形なのか」を自分で読めるようになる。一度やれば、次のテーブルは自分で当たりをつけられる。
+== 第五節 写しを取る入口
 
-== 第四節 データを守る入口
-
-第10章への伏線を、ここで一つ張っておく。せっかくデータベースにデータを集めても、その守り方を間違えると、いざというとき*壊れたバックアップ*しか手元にない、という最悪が起きる。
-
-やってはいけないのは、*稼働中のデータベースのファイルを直接コピーすること*だ。PostgreSQLやSQLiteが書き込んでいる最中のファイルを `cp` で複製すると、書きかけの中途半端な状態が固定され、復元しようとしても壊れている——という危険な方法だ。正しい入口は、データベース自身に「バックアップ用の形」で吐き出させることだ。
+写しの取り方は、置き場所で違う。
 
 ```bash
-# PostgreSQL：myappdb をテキスト（SQL文の集まり）として書き出す
-pg_dump -h localhost -U myapp myappdb > ~/data/myappdb-backup.sql
+# adoc と CSV:git に記録する
+cd ~/data/kakei && git add . && git commit -m "2026年6月の記録"
 
-# SQLite：稼働中でも安全な専用コマンドでコピーする
+# PostgreSQL:SQL のテキストに書き出す(peer で、postgres の利用者として)
+sudo -u postgres pg_dump myappdb > ~/data/myappdb-backup.sql
+
+# SQLite:動いている間でも壊れない専用の命令で写す
 sqlite3 ~/data/notes.db ".backup ~/data/notes-backup.db"
 ```
 
-`pg_dump` が吐くのは*テキスト*だ。中身は `CREATE TABLE` や `INSERT` の並んだSQL文で、人が読めるし、gitで差分が取れるし、Claudeに貼って中身を確認することもできる。これがバイナリのコピーにはない強みだ。SQLiteの `.backup` は、ファイルを直接コピーする代わりに、書き込み中でも安全な状態でコピーを取ってくれる専用命令だ。
+動いているデータベースのファイルを、`cp` でそのまま写してはいけない。書いている途中の形が写り、戻そうとしても壊れている事がある。データベースには、写し用の形で書き出させる。`pg_dump` が書き出すのは SQL のテキストで、人も Claude も読める。
 
-ここでは「正しい入口はこれだ」と手を動かすところまで。*自動化（毎晩決まった時刻に・確実に取る）と、何より大事な「復元の演習」は、第10章で本格的にやる。* バックアップは取るだけでは半分で、戻せて初めて完成する——その話は次の次の章だ。
+中央に集めないと、写しを取る所と、更新する所が増える。次の事を決めておく。
 
-=== Claudeに聞いてみよう④：自分のDB構成のバックアップ手順を書かせる
+* 写しは、写しの機械が各機械に取りに行く形にする。取りに行く鍵は、読むだけにする。各機械から写し先へ送る形だと、一台を破られた時に、写しも消される。送る形をとるなら、写し先を追記だけにする(restic の rest-server の `--append-only`。link:https://github.com/restic/rest-server[rest-server])
+* 時々、写しから実際に戻して確かめる
+* どの機械に何があり、どの鍵がどこにあるかを、台帳(adoc)に書く
+* 機械どうしは SSH の鍵でつなぎ、鍵ごとに出来る事を絞る(読むだけ、決まった所に置くだけ)
+* うまくいった日も、毎朝知らせを出す。何も来ないと、動いているのか止まっているのかが分からない
+* 個人の情報は、要る所にだけ置く。集めない事が、そのまま守りになる
+
+自動にする事と、戻す練習は、第10章で扱う。
+
+=== Claudeに聞いてみよう⑤：自分の写しの取り方を書かせる
 
 ____
-私のDebian 13サーバーには、次のデータベースがあります：
-〔例：PostgreSQL 17 の myappdb、SQLite の ~/data/notes.db〕
+私のDebian 13サーバーには、次のデータがあります：
+〔例：adoc の帳票(~/data/kakei)、写真(~/data/photos)、SQLite の ~/data/notes.db、PostgreSQL 17 の myappdb〕
 
-それぞれについて、壊れていない正しいバックアップを取る最小の手順を書いてください。稼働中のファイルを直接コピーしてはいけない理由も、初心者に分かるように一言添えてください。バックアップファイルの置き場所と命名の付け方も提案してください（日付を入れるなど）。
+それぞれについて、壊れていない写しを取る一番小さな手順を書いてください。動いているデータベースのファイルをそのまま写してはいけない理由も、一言添えてください。写しの機械が取りに行く形にする時の、鍵の絞り方も書いてください。
 ____
-
-この④は任意だ。だが自分の構成を一度Claudeに渡しておくと、第10章で自動化に進むときの土台になる。
 
 == まとめ
 
-この章でやったこと：
+この章でした事:
 
-. 「作り直せないのはデータだけ」という思想から、データの置き場所を土台として設計する意味を確認した
-. ファイルの山とデータベースの違い（検索・整合性・同時アクセス・構造を持ったデータ）を整理した
-. SQLiteとPostgreSQLの守備範囲を表で分け、「まずSQLite、育ったらPostgreSQL」の方針を立てた
-. SQLiteを一枚のファイルで触り、Debian 13にPostgreSQL 17を入れた
-. peer認証を越え、自分用のロールとDBを作り、`ss` で 127.0.0.1 にしか開いていないことを自分の目で確認した
-. 家計簿テーブルでSQLの入口を覗き、「Claudeに書かせて読む」型を身につけた
-. 壊れないバックアップの正しい入口（`pg_dump` / `.backup`）を手を動かして確認した
+. 原本を一つに決め、暮らしと仕事の記録は帳票(adoc)を原本、データベースは作り直せる索引にした
+. 全部を一つのデータベースに集めない理由(形が合わない、一か所が破られると全部に届く)を確かめた
+. データの形で置き場所を選ぶ表を作った(adoc、ファイル、CSV、SQLite、PostgreSQL)
+. 帳票を adoc で作り、asciidoctor で HTML と PDF にした
+. SQLite と PostgreSQL 17 を入れ、PostgreSQL はパスワードを作らず peer でつないだ
+. 帳票から数える表を作り、SQL は Claude に書かせて読む形にした
+. 写しの入口(git、`pg_dump`、`.backup`)と、中央に集めない時の決め事を確かめた
 
-手元に残ったもの：
-* 一枚のファイルになったSQLiteのデータベース（`~/data/notes.db`）
-* サービスとして動くPostgreSQL 17と、自分専用のロール・データベース（`myapp` / `myappdb`）
-* 「構造を持ったデータ」を扱う最初のテーブル（`kakeibo`）
-* `\d` の出力を渡してSQLを書かせる対話の型
-* 壊れないバックアップの取り方（第10章への入口）
+手元に残った物:
 
-データの土台ができた。OSもアプリも作り直せるが、いまこの土台に載せ始めたデータだけは作り直せない——その重みを抱えたまま、次に進む。次のlink:/debian-server/08-fastapi/[第8章「自作アプリを動かす」]では、この土台の上に、PythonとFastAPIで*自分のアプリ*を建てる。ディレクトリ構成を決め、systemdのサービスとして動かすところまで、Claudeと一緒に進む。
+* adoc の帳票の様式と、一月分の帳票
+* 一つのファイルの SQLite のデータベース(`~/data/notes.db`)
+* サービスとして動く PostgreSQL 17 と、パスワードの無い利用者とデータベース(`myapp` / `myappdb`)
+* 帳票から作った、数える表(`kakeibo`)
+* 写しの取り方(第10章への入口)
+
+データの置き場所が決まった。次のlink:/debian-server/08-fastapi/[第8章「自作アプリを動かす」]では、この上に、Python と FastAPI で自分のアプリを建てる。アプリは、この章の `myapp` として、パスワード無しで `myappdb` につなぐ。
 
 '''
 
 シリーズ全体はlink:/debian-server/[Claudeと一緒に学ぶDebian サーバー編 一覧]から辿れる。本編（デスクトップ編）はlink:/claude-debian/[全章一覧]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
 endif::[]
 ifdef::lang-en[]
-== Why a Chapter on Databases
+== Why a Chapter on Where the Data Lives
 
-One idea runs underneath this whole server sub-series. *The server itself can be rebuilt. The only thing that cannot be rebuilt is the data.* If the OS breaks, you reinstall it. If a config file is wrong, you rewrite it. An app can be reinstalled. But the household records you built up over three years, your family's photos, your work notes — once those are lost, they do not come back. This idea gets its full treatment in link:/en/debian-server/10-backup/[Chapter 10], but there is one thing that absolutely must come first: *designing where your data lives, as a foundation.*
+*The server itself can be rebuilt. What cannot be rebuilt is the data.* The OS can be reinstalled. Configuration can be rewritten. Apps can be reinstalled. But three years of household records, family photos, and work notes do not come back once lost. So decide first where the data lives. How to take copies is covered in link:/en/debian-server/10-backup/[Chapter 10].
 
-And one more thing. Photos in that cloud, the budget in another app, notes in yet another service — before you know it, the data of your daily life is scattered across the servers of several different companies. *As long as your data stays scattered across other companies' cloud services, you never get the initiative back. You gather it into your own database, on your own machine.* This is the step that gives concrete form to the "data sovereignty" we confirmed in Chapter 1.
+This chapter has one core rule. *Decide on one original. For the records of daily life and work, the original is a form, an AsciiDoc (adoc) text file. A database is an index you can rebuild from the original.* If the database breaks, you load it again from the original. When data exists only in a database, like the data the app in Chapter 8 accepts, the database is the original. Then you take copies of the database.
 
-So what is the difference between a pile of files and a database? CSVs, spreadsheets, text files here and there — you can hold data in those too. But as the volume grows and you start touching it from several places, you hit walls. Can you produce "total food spending last month" in one shot (searching)? Have you registered the same item twice (consistency)? Will two apps writing at the same time corrupt it (concurrent access)? A database is a place for *"data that has structure,"* built from the ground up to handle exactly these things.
+Do not gather everything into one database. There are two reasons.
 
-This foundation pays off from here on out. The app you build with FastAPI in Chapter 8, and the service you publish to the outside world in Chapter 9 — boiled down, both run on top of this database. So now, we lay the foundation.
+* Putting in things whose shape does not fit adds work. Put photos and documents into a database, and you must go through the database to view or change them
+* Gather everything in one place, and breaking into that place reaches all of it. Keep things apart, and a break-in stops at that app's data
 
-== Section 1 — When to Use SQLite and PostgreSQL
+The second is the idea of a build with no center. A form that depends on one large thing loses everything when it loses that thing. Many small things keep working even after losing half of them (link:/en/insights/drone-defense/[Structural Analysis, "Drones, AI, and Middle Power Defense"]). Decide where data lives by the same idea.
 
-When you hear "database," the first two names that come up are SQLite and PostgreSQL. But these two are not competitors. They are *tools with different territory.* Neither is superior; each is suited to different things.
+== Section 1 — Choose the place by the shape of the data
 
-*SQLite* turns an entire database into *a single file.* One file called `notes.db` is the whole database. No server process is needed. Zero configuration. `apt install sqlite3` and you are done. The basic way to use it is embedded inside an application, and it is ideal for a single writer, small scale, and personal apps. It looks humble, but it is in fact the most widely deployed database in the world — countless copies of SQLite run inside your phone and inside your browser.
-
-*PostgreSQL* is a full-blown database that *runs resident as a service.* It is a resident of the `systemctl` world you learned in Chapter 6: it stays up and waits for connections. Multiple apps and multiple users can connect at the same time, there is permission management for who can do what, and you can connect over the network. Its transactions — the mechanism that bundles a set of operations into "do all of it or none of it" — are the real thing.
-
-Which to choose? Here are the axes for the decision.
+Data has shapes. Choose the place by the shape.
 
 |===
-| Axis | Leans SQLite | Leans PostgreSQL
-| Who writes | A single app of yours | Multiple apps / people
-| Concurrent access | Mostly solo | Many at once
-| Data volume | Small to medium | Medium to large
-| Want separate permissions? | No | Yes, per user
-| Connecting over the network | Mostly no | Yes
-| Operational effort | Near zero | Managed as a service
+| Shape of the data | Where it lives | Copies
+| Text, notes, written records | adoc text files, in git | git and restic
+| Forms (things people read or print) | adoc templates and records, in git | git and restic
+| Photos, audio, PDFs | As files. Sorted by folders and names | restic
+| Row records to count and search (few) | CSV, in git | git and restic
+| Row records to count and search (needing totals or search) | SQLite | `.backup`, then restic
+| Things reached from several machines, or where each user sees different things | PostgreSQL | `pg_dump`, then restic
 |===
 
-The policy is this. *SQLite first, PostgreSQL once it grows up — that is the natural path.* Start small, and move when it outgrows the file. But in this server sub-series there is a separate consideration. *Put PostgreSQL on the server from the start and get used to it.* Far better to get your hands dirty while it is still an experiment box than to scramble to learn it once production needs it. We do that in the back half of this chapter.
+Text (adoc and CSV) kept in git records who changed what, and when. Claude can read and write it as it is.
 
-First, let's touch SQLite with a minimal example, to feel the foundation in your hands.
+SQLite makes the whole database one file. No server process is needed. With the WAL mode, readers and a writer can work at the same time. But only one writes at a time, and everything using it must be on the same machine (link:https://www.sqlite.org/wal.html[SQLite, "Write-Ahead Logging"]). For a few family members using an app on the same machine, SQLite is enough.
+
+PostgreSQL is a database that keeps running as a service. Use it when several machines connect, or when each user should see different things. The app in Chapter 8 uses PostgreSQL, because it can be used in the same form later, when another machine connects or when each user should see different things.
+
+=== Ask Claude #1: Have it decide where your data lives
+
+____
+I want to keep the following data on my Debian 13 server:
+[e.g., household records, family photos, work notes, invoices, a book list, inventory... list whatever comes to mind]
+
+For each, choose a place from the following and give the reason: adoc text (git), files as they are, CSV (git), SQLite, PostgreSQL. Also say which is the original, and whether what goes into a database can be rebuilt from the original. Do not gather everything into one database.
+____
+
+Putting the places into words first makes the design ahead easier.
+
+== Section 2 — Make forms in AsciiDoc
+
+Forms are things people read or print: a month's household record, an invoice, an inventory list. Make forms in adoc.
+
+adoc (AsciiDoc) is text in which you can write headings and tables. Because it is text, git shows the differences, and Claude can read and write it. HTML and PDF both come from the same file. This site is written in adoc too.
+
+Here is an example that makes the household record one form per month.
+
+```
+= Household record, June 2026
+:author: name of the person who made it
+:reviewer: name of the person who checked it
+:revdate: 2026-07-01
+
+|===
+| Date | Item | Amount
+| 2026-06-01 | Rice | 2800
+| 2026-06-02 | Vegetables | 650
+| 2026-06-03 | Book | 1980
+|===
+```
+
+Decide four things about handling forms.
+
+* Decide one template (a model adoc), and use the template's field names as they are. Even when Claude writes, the names do not drift
+* Do not rewrite a closed form. To correct it, add a correction form. git keeps who added what, and when
+* Add fields for who made it and who checked it (`:author:` and `:reviewer:` above). That a person checked a draft Claude wrote is recorded too
+* When a spreadsheet is needed, make the xlsx from the form. Do not make the xlsx the original and edit it
+
+The tools that make HTML and PDF are in Debian 13's apt (link:https://packages.debian.org/trixie/asciidoctor[asciidoctor], link:https://packages.debian.org/trixie/ruby-asciidoctor-pdf[ruby-asciidoctor-pdf]).
 
 ```bash
-# Install SQLite (the command-line tool)
+sudo apt install asciidoctor ruby-asciidoctor-pdf
+
+# make HTML
+asciidoctor kakei-2026-06.adoc
+
+# make a PDF; for Japanese, add a theme that has the glyphs and an option that breaks lines between characters
+asciidoctor-pdf -a scripts=cjk --theme default-with-font-fallbacks kakei-2026-06.adoc
+```
+
+The options for Japanese PDFs are in the asciidoctor-pdf documentation (link:https://docs.asciidoctor.org/pdf-converter/latest/theme/font-support/[Asciidoctor PDF, "Font support"]).
+
+=== Ask Claude #2: Have it make a form template
+
+____
+Make the following form template in adoc:
+[e.g., an invoice, a month's household record, an inventory list]
+
+The fields are [e.g., date, item, quantity, amount]. Add fields for who made it and who checked it (`:author:` and `:reviewer:`). Also make the form for a correction made after closing. Write the commands that turn it into HTML with asciidoctor and into a Japanese PDF with asciidoctor-pdf.
+____
+
+Once the template is decided, Claude writes each month's form and a person only checks it.
+
+== Section 3 — Install SQLite and PostgreSQL
+
+=== SQLite
+
+For SQLite, install the command tool with apt.
+
+```bash
 sudo apt install sqlite3
 
-# Open a database (= a single file) at ~/data/notes.db
+# open a database called ~/data/notes.db (one file)
 mkdir -p ~/data
 sqlite3 ~/data/notes.db
 ```
 
-Once you are at the `sqlite3` prompt, type just a few lines.
+At the `sqlite3` prompt, type a few lines.
 
 ```sql
--- Create a table to hold notes
+-- make a table for notes
 CREATE TABLE notes (id INTEGER PRIMARY KEY, body TEXT, created TEXT);
 
--- Insert a row
+-- insert one row
 INSERT INTO notes (body, created) VALUES ('first note', '2026-06-10');
 
--- Pull it back out
+-- read it back
 SELECT * FROM notes;
 
--- List tables, then leave
+-- list the tables, then quit
 .tables
 .quit
 ```
 
-The ones starting with a dot, like `.tables` and `.quit`, are SQLite's own commands; everything else is SQL, the common language. That little is all it takes — `~/data/notes.db` is now a perfectly real database in a single file. Backing it up or copying it means dealing with this one file — that is the lightness of SQLite.
+Commands that start with a dot, like `.tables` and `.quit`, are SQLite's own; the rest is SQL, the common language. With that, one file, `~/data/notes.db`, has become a database.
 
-=== Ask Claude ①: Have It Judge Which One Suits
+=== PostgreSQL
 
-____
-On my Debian 13 server, I want to run / build the following:
-[e.g., a personal budget app, a book list shared with family, a web app I'm building to learn, inventory tracking… list whatever comes to mind]
-
-For each, judge whether SQLite or PostgreSQL is the better place for the data, with reasons. Make explicit the axes you used (number of writers, concurrent access, whether separate permissions are needed, etc.). For any where "SQLite first, PostgreSQL once it grows up" is reasonable, add a rough sign for when to migrate.
-____
-
-Putting "which one for my use case" into words up front makes the rest of the design easier. Have Claude judge it, and the things you were unsure about get a reasoned line drawn through them.
-
-== Section 2 — Installing PostgreSQL
-
-As planned, we put PostgreSQL on the experiment box. On Debian 13 (trixie), what you get is *PostgreSQL 17.*
+The PostgreSQL that Debian 13 (trixie) installs is version 17.
 
 ```bash
 sudo apt install postgresql
-```
-
-This is where Chapter 6 pays off. *PostgreSQL starts running as a service the moment you install it.* So you check it with exactly the craft from Chapter 6.
-
-```bash
 systemctl status postgresql
 ```
 
-If it shows `Active: active`, it is already running. On Debian, PostgreSQL is managed in units called "clusters" (just grasp this as the mechanism that lets you keep multiple versions side by side). The config files live under `/etc/postgresql/17/main/`.
+PostgreSQL starts running as a service as soon as it is installed. You check it the same way as in Chapter 6. If you see `Active: active`, it is running. Its configuration files are in `/etc/postgresql/17/main/`.
+
+=== Create no password — connect by the OS user name
+
+Debian's PostgreSQL accepts connections from inside the same machine with a method called *peer* from the start. Peer takes the operating-system user name of the connecting side from the kernel, and lets it in as the database user of the same name. It works only for connections inside the same machine (link:https://www.postgresql.org/docs/17/auth-peer.html[PostgreSQL, "Peer Authentication"]). So you enter as the admin user `postgres` by becoming the OS user `postgres`.
 
 ```bash
-# Peek at where the config files are
-ls /etc/postgresql/17/main/
-```
-
-=== The First Gate: "Peer Authentication"
-
-Right after installing, typing `psql` straight away gets rejected. The first gate is *peer authentication.* In Debian's default setup, you can reach PostgreSQL's admin user `postgres` *only while you are the OS user `postgres`.* The mechanism authenticates by matching the OS-side user name against the DB-side user name — that is peer authentication. So the first entrance looks like this.
-
-```bash
-# Launch psql as the OS user postgres
 sudo -u postgres psql
 ```
 
-This drops you at a `postgres=#` prompt. `\q` leaves it.
+You reach the `postgres=#` prompt. `\q` quits.
 
-=== Create Your Own Role and Database
+This book creates no passwords for database users. Passwords people make tend to be weak, and the more places they are written, the more secrets there are to protect. With peer, the secret value exists nowhere.
 
-Doing everything as the `postgres` user is poor manners. In the spirit of Chapter 5's "least necessary privilege," create a role (user) for your app and a dedicated database.
+Create the app's user in the OS and in the database with the same name. Following Chapter 5's idea of "give only the rights needed," the app gets its own user and database.
 
 ```bash
-# Create a role called myapp (set its password interactively)
-sudo -u postgres createuser --pwprompt myapp
+# create the app's user in the OS (no login; home is /srv/myapp)
+sudo adduser --system --group --home /srv/myapp myapp
 
-# Create a database myappdb owned by myapp
+# create a database user with the same name (no password)
+sudo -u postgres createuser myapp
+
+# create a database myappdb owned by myapp
 sudo -u postgres createdb -O myapp myappdb
+
+# connect as myapp
+sudo -u myapp psql -d myappdb
 ```
 
-Then try connecting as `myapp`.
+Because there is no password, connecting over the network, as with `-h localhost`, does not get in. Only the OS user `myapp` inside the same machine gets in. The app in Chapter 8 connects this way too.
 
-```bash
-psql -h localhost -U myapp -d myappdb
-```
+=== Where it is listening
 
-Adding `-h localhost` switches you from peer authentication to password authentication, so it asks for the password you just set. Now you have your own role and DB, with their own entrance.
-
-=== A Defensive Check — Where Is It Listening?
-
-In Chapter 5 we practiced the craft of "confirming the attack surface (the entrances you've exposed) with your own eyes." We do that for the database too. See for yourself *where PostgreSQL is waiting for connections.*
+See with your own eyes where PostgreSQL is waiting for connections.
 
 ```bash
 ss -tlnp | grep 5432
 ```
 
-PostgreSQL's port is 5432. If the address column of the output shows *`127.0.0.1:5432`*, that means "reachable only from within the same machine." It is not listening to the outside world.
+If the address column says `127.0.0.1:5432`, it can be reached only from inside the same machine. This is how Debian's PostgreSQL starts out.
 
 ```
 LISTEN 0  244  127.0.0.1:5432  0.0.0.0:*  ...
 ```
 
-This is the default state of PostgreSQL on Debian, and *external exposure is closed by default.* That is a safe default. If you ever want to connect from another machine, you would edit `listen_addresses` in `/etc/postgresql/17/main/postgresql.conf` and `pg_hba.conf` — but *before you open it, talk through the threat model with Claude first.* As Chapter 5 drilled in, exposing a database to the outside is a heavy decision. As long as it stays closed to `127.0.0.1`, the attack surface stays near zero.
+When you want to connect from another machine, still create no password. Connect with a TLS certificate. With PostgreSQL's `cert` method, no password is asked for (link:https://www.postgresql.org/docs/17/auth-cert.html[PostgreSQL, "Certificate Authentication"]). Before opening it, talk with Claude about what you are protecting. Opening a database to the outside is a weighty decision.
 
-=== Ask Claude ②: Have It Explain Your PostgreSQL's Current State
+=== Ask Claude #3: Have it explain the current state of PostgreSQL
 
 ____
 I have just installed PostgreSQL 17 on my Debian 13 server. When I checked its state, I got this output:
@@ -3502,121 +3596,121 @@ I have just installed PostgreSQL 17 on my Debian 13 server. When I checked its s
 ```
 [paste the output of ss -tlnp | grep 5432]
 ```
-Explain, one piece at a time, what state my PostgreSQL is in. In particular, tell me where it is waiting for connections (open to the outside, or closed), and which part of the output I can read that from. How would you assess this state from a security standpoint?
+Explain the current state of PostgreSQL, one item at a time. Also tell me which part of the output shows where it is waiting for connections. And check whether, in this state, the setup of creating no passwords for database users and connecting with peer holds.
 ____
 
-The trick is to paste *both* the `status` and `ss` output. "Is it running (status)" and "where is it open (ss)" are separate questions, and Claude reads the two against each other to assess your current defensive posture.
+Paste both the `status` and `ss` output. Whether it is running (status) and where it is open (ss) are separate questions.
 
-== Section 3 — Your First Table, and the Entrance to SQL
+== Section 4 — Make a table to count, from the forms
 
-The database foundation is in place. Make one small example inside it, and peek at the entrance to SQL. Let's make the subject a household budget.
+Take the form from Section 2 as the original, and make a table in the database for counting.
 
 ```bash
-psql -h localhost -U myapp -d myappdb
+sudo -u myapp psql -d myappdb
 ```
 
-Once you are at the `myappdb=>` prompt, create one table.
+At the `myappdb=>` prompt, make a table.
 
 ```sql
--- Budget table: date, item, amount
+-- household table: date, item, amount
 CREATE TABLE kakeibo (
-    id     SERIAL PRIMARY KEY,
-    hizuke DATE       NOT NULL,
-    item   TEXT       NOT NULL,
-    amount INTEGER    NOT NULL
+    id      SERIAL PRIMARY KEY,
+    hizuke  DATE    NOT NULL,
+    himmoku TEXT    NOT NULL,
+    kingaku INTEGER NOT NULL
 );
 
--- Insert a few rows
-INSERT INTO kakeibo (hizuke, item, amount) VALUES
-    ('2026-06-01', 'rice', 2800),
-    ('2026-06-02', 'vegetables', 650),
-    ('2026-06-03', 'book', 1980);
+-- insert the rows of the form's table
+INSERT INTO kakeibo (hizuke, himmoku, kingaku) VALUES
+    ('2026-06-01', 'Rice', 2800),
+    ('2026-06-02', 'Vegetables', 650),
+    ('2026-06-03', 'Book', 1980);
 
--- Pull it back out
-SELECT * FROM kakeibo;
+-- totals by month
+SELECT date_trunc('month', hizuke) AS tsuki, sum(kingaku) FROM kakeibo GROUP BY tsuki;
 ```
 
-Learn PostgreSQL's own handy commands too.
+Learn a few PostgreSQL commands too.
 
 ```sql
-\d kakeibo   -- see this table's structure (schema)
+\d kakeibo   -- show this table's structure (schema)
 \dt          -- list tables
-\q           -- leave
+\q           -- quit
 ```
 
-`SERIAL` is a type that "auto-assigns a running number," `DATE` is a date, and `INTEGER` is an integer. `NOT NULL` is a constraint meaning "no empties allowed," and thanks to it, a "record with no amount" cannot slip in — that is one example of consistency.
+`SERIAL` is a type that numbers rows automatically, `DATE` is a date, and `INTEGER` is a whole number. `NOT NULL` is a rule that forbids empty values, so a record with no amount cannot slip in.
 
-=== SQL Is Not a Thing to Memorize Anymore — It's a Thing to Have Claude Write and You Read
+Have Claude write the small script that loads each month's form into the table. If the table breaks, load it again from the forms. The table is an index you can rebuild from the original.
 
-Here is the crucial point. *SQL is no longer something to memorize; it is something to have Claude write and you read.* Queries like "monthly totals" or "a breakdown by item" can be written without reciting SQL grammar from memory. The way to do it is simply to show Claude the table structure and tell it what you want in plain language.
+You do not need to memorize SQL either. Paste the output of `\d kakeibo` to Claude and ask, "write SQL that gives the monthly total per item, and explain what each clause means." Read the meaning of each clause in what comes back at least once. When an error appears, paste the error text as it is (main series link:/en/claude-debian/08-first-troubleshooting/[Chapter 8]).
 
-```sql
--- First, grab this output to show the structure
-\d kakeibo
-```
-
-Paste that `\d kakeibo` output and ask, "Write the SQL to produce monthly totals, and explain what each clause means." Don't swallow the returned SQL whole — read through what each clause means at least once. It is the same "have it write, you review" style as the unit files in Chapter 6. When an error comes up, paste the error message as-is. The "hand over the log as-is" craft you picked up in the main series' link:/en/claude-debian/08-first-troubleshooting/[Chapter 8 troubleshooting] works here too.
-
-=== Ask Claude ③: Have It Design a Table for Your Own Data
+=== Ask Claude #4: Have it design a table for your data
 
 ____
-On PostgreSQL 17 on my Debian 13 server, I want to manage the following data:
-[e.g., reading log (book title, author, finish date, rating), inventory (item name, quantity, purchase date), customer notes… whatever data you want to accumulate]
+On my Debian 13 server, I want to count and search the following data:
+[e.g., reading records (title, author, date finished, rating), inventory (item, quantity, purchase date)...]
 
-Design a table to hold this data. Write the `CREATE TABLE` statement, and for each column explain why you chose that type (TEXT / INTEGER / DATE / SERIAL, etc.), one by one. For any columns that should not allow empties (NOT NULL), add the reason too.
+The original is an adoc form, and the database table is an index rebuilt from the forms. Design the table and write the `CREATE TABLE` statement. Give the reason for each column's type, and the reason for any column that should not allow empty values (NOT NULL). If the data is small and CSV or SQLite is enough, say so.
 ____
 
-Table design is the first — and most consequential — judgment you make with a database. By having Claude explain the choice of types, you become able to read "why this shape" yourself. Do it once, and you can take a fair guess at the next table on your own.
+== Section 5 — The entrance to taking copies
 
-== Section 4 — The Entrance to Protecting Your Data
-
-Let me plant one piece of foreshadowing for Chapter 10 here. Having gone to the trouble of gathering data into a database, if you protect it the wrong way, the worst can happen: when the moment comes, all you have on hand is a *corrupt backup.*
-
-What you must not do is *directly copy the files of a running database.* If you duplicate a file that PostgreSQL or SQLite is in the middle of writing, with `cp`, you freeze a half-written, incomplete state — and when you try to restore, it's broken. A dangerous method. The correct entrance is to have the database itself emit a "backup-shaped" output.
+How to take copies depends on where the data lives.
 
 ```bash
-# PostgreSQL: dump myappdb as text (a collection of SQL statements)
-pg_dump -h localhost -U myapp myappdb > ~/data/myappdb-backup.sql
+# adoc and CSV: record in git
+cd ~/data/kakei && git add . && git commit -m "June 2026 record"
 
-# SQLite: copy safely with the dedicated command, even while running
+# PostgreSQL: write it out as SQL text (with peer, as the postgres user)
+sudo -u postgres pg_dump myappdb > ~/data/myappdb-backup.sql
+
+# SQLite: copy with the dedicated command that is safe while it runs
 sqlite3 ~/data/notes.db ".backup ~/data/notes-backup.db"
 ```
 
-What `pg_dump` emits is *text.* Inside, it is a sequence of `CREATE TABLE` and `INSERT` statements — humans can read it, git can diff it, and you can even paste it to Claude to check the contents. That is a strength a binary copy does not have. SQLite's `.backup` is a dedicated command that, instead of copying the file directly, takes a copy in a state that is safe even mid-write.
+Do not copy a running database's files as they are with `cp`. The half-written state gets copied, and when you try to restore, it may be broken. Have the database write itself out in a form meant for copies. What `pg_dump` writes is SQL text, readable by people and by Claude.
 
-Here we only go as far as getting our hands on "the correct entrance." *Automation (taking it at a fixed time every night, reliably) and — most important of all — the "restore drill" come in earnest in Chapter 10.* A backup is only half done if you merely take it; it is complete only when you can put it back — and that story is two chapters out.
+Without a center, there are more places to copy and more places to update. Decide the following.
 
-=== Ask Claude ④: Have It Write the Backup Steps for Your DB Setup
+* Copies are taken by the copy machine going to each machine. The key it uses to fetch can only read. If each machine sends to the copy destination, breaking into one machine lets the copies be deleted too. If you do send, make the destination append-only (restic's rest-server `--append-only`; link:https://github.com/restic/rest-server[rest-server])
+* Now and then, actually restore from the copies to check
+* Write in a register (adoc) which machine has what, and which key is where
+* Connect machines with SSH keys, and limit what each key can do (read only, place files only in a set location)
+* Send a notice every morning, even on days that went well. If nothing comes, you cannot tell whether it is working or stopped
+* Keep personal information only where it is needed. Not gathering it is itself protection
+
+Automating this and practicing restores are covered in Chapter 10.
+
+=== Ask Claude #5: Have it write how to take your copies
 
 ____
-My Debian 13 server has the following databases:
-[e.g., PostgreSQL 17's myappdb, SQLite's ~/data/notes.db]
+My Debian 13 server holds the following data:
+[e.g., adoc forms (~/data/kakei), photos (~/data/photos), SQLite ~/data/notes.db, PostgreSQL 17 myappdb]
 
-For each, write the minimal steps to take a correct, uncorrupted backup. Add a one-liner, understandable to a beginner, on why you must not directly copy the files of a running database. Also suggest where to put the backup files and how to name them (e.g., include the date).
+For each, write the smallest procedure that takes an uncorrupted copy. Add a word on why a running database's files must not be copied as they are. Also write how to limit the keys when the copy machine goes and fetches the copies.
 ____
-
-This ④ is optional. But handing your setup to Claude once gives you a foundation for moving on to automation in Chapter 10.
 
 == Summary
 
-What you did in this chapter:
+What this chapter did:
 
-. From the idea that "the only thing you cannot rebuild is the data," confirmed what it means to design where your data lives as a foundation.
-. Sorted out the difference between a pile of files and a database (searching, consistency, concurrent access, data that has structure).
-. Split the territory of SQLite and PostgreSQL in a table, and set the policy of "SQLite first, PostgreSQL once it grows up."
-. Touched SQLite as a single file, and installed PostgreSQL 17 on Debian 13.
-. Got past peer authentication, created your own role and DB, and confirmed with `ss`, with your own eyes, that it is only open on 127.0.0.1.
-. Peeked at the entrance to SQL with a budget table, and picked up the "have Claude write, you read" pattern.
-. Confirmed, hands-on, the correct entrance to uncorrupted backups (`pg_dump` / `.backup`).
+. Decided on one original: for records of daily life and work, the form (adoc) is the original, and a database is an index you can rebuild
+. Confirmed why not to gather everything into one database (shapes do not fit; breaking one place reaches everything)
+. Made a table that chooses the place by the shape of the data (adoc, files, CSV, SQLite, PostgreSQL)
+. Made forms in adoc, and turned them into HTML and PDF with asciidoctor
+. Installed SQLite and PostgreSQL 17, and connected PostgreSQL with peer, creating no password
+. Made a table to count from the forms, and had Claude write the SQL for you to read
+. Confirmed the entrance to copies (git, `pg_dump`, `.backup`) and the rules for a build with no center
 
 What you hold now:
-* A SQLite database that is a single file (`~/data/notes.db`).
-* PostgreSQL 17 running as a service, with your own role and database (`myapp` / `myappdb`).
-* Your first table holding "data that has structure" (`kakeibo`).
-* The dialogue pattern of handing over `\d` output and having SQL written for you.
-* How to take an uncorrupted backup (the entrance to Chapter 10).
 
-The data foundation is in place. The OS and the apps can be rebuilt, but the data you have just started loading onto this foundation cannot — carrying that weight, we move on. In link:/en/debian-server/08-fastapi/[Chapter 8, "Running Your Own App,"] we build *your own app* on top of this foundation with Python and FastAPI — settling the directory layout and running it as a systemd service, together with Claude.
+* An adoc form template, and one month's form
+* A SQLite database that is one file (`~/data/notes.db`)
+* PostgreSQL 17 running as a service, with a user and database that have no password (`myapp` / `myappdb`)
+* A table to count, made from the forms (`kakeibo`)
+* How to take copies (the entrance to Chapter 10)
+
+Where the data lives is decided. In link:/en/debian-server/08-fastapi/[Chapter 8, "Running Your Own App,"] you build your own app on top of it with Python and FastAPI. The app connects to `myappdb` as this chapter's `myapp`, with no password.
 
 '''
 
@@ -3657,7 +3751,7 @@ endif::[]
 ifdef::lang-ja[]
 == なぜ自作アプリの章か
 
-第6章で「サービスという単位」が手に入り、第7章で「データという土台」が据わった。動かす型と、載せるデータ。ここまで来れば、もう自分のアプリを建てられる。
+第6章で「サービスという単位」が手に入り、第7章で「データの置き場所」が決まった。動かす型と、載せるデータ。ここまで来れば、もう自分のアプリを建てられる。
 
 この本は、最後までコンテナを使わない。Docker も Kubernetes も出てこない。*アプリは「ふつうのディレクトリ + venv + systemd」で動かす*——これがこの本の一貫した方針だ。なぜか。コンテナは便利だが、その下で何が起きているかを覆い隠す。この本が目指すのは、覆いを外して、自分の手で直せる範囲を広げることだ。だからアプリも、ディレクトリにコードを置き、Pythonの仮想環境を作り、第6章のsystemdで動かす——それだけで、ちゃんと動く。
 
@@ -3675,24 +3769,24 @@ ifdef::lang-ja[]
 /srv/myapp/
 ├── app/        コード本体（git管理）
 ├── .venv/      Pythonの仮想環境（使い捨て・git外）
-├── .env        接続情報などの秘密（chmod 600・git外）
+├── .env        接続先などの設定（chmod 600・git外）
 └── data/       アプリが書くファイルがあれば（任意）
 ```
 
-四つの役割をはっきり分ける。*`app/` はコード*で、gitで管理する。*`.venv/` は仮想環境*で、次節で作るが、これは「いつでも作り直せる使い捨て」だからgitには入れない。*`.env` は秘密*——データベースのパスワードなどが入るので `chmod 600` で本人しか読めなくし、これもgitには絶対に入れない。*`data/` はアプリが書くファイル置き場*だが、これは必要な場合だけだ。
+四つの役割をはっきり分ける。*`app/` はコード*で、gitで管理する。*`.venv/` は仮想環境*で、次節で作るが、これは「いつでも作り直せる使い捨て」だからgitには入れない。*`.env` は設定*——データベースの接続先などが入る。パスワードは入れない（第7章）。それでも `chmod 600` で本人しか読めなくし、gitには入れない。*`data/` はアプリが書くファイル置き場*だが、これは必要な場合だけだ。
 
-データの本体は、第7章で据えたPostgreSQL（または SQLite）に入る。`data/` を作るのは、アップロードされた画像のような「ファイルそのもの」を置く必要があるときだけで、構造を持ったデータはデータベースに任せる。
+このアプリが受け付けるデータは、第7章で作ったPostgreSQLの `myappdb` に入る。`data/` を作るのは、アップロードされた画像のような「ファイルそのもの」を置く必要があるときだけで、構造を持ったデータはデータベースに任せる。
 
 ログも自前で作らない。*ログは journald に任せる。* 第6章で `journalctl -u myapp` を覚えたが、systemdのサービスとして動かす限り、アプリが標準出力に吐いた行は自動でジャーナルに集まる。自分でログファイルを作って肥大化を心配するより、systemdに任せるほうが筋がいい。
 
 そして、アプリは*専用のシステムユーザー*で動かす。第5章で叩き込んだ「必要最小限の権限」の実践だ。アプリが乗っ取られても、そのユーザーにできることしかできない。
 
 ```bash
-# myapp という専用ユーザーを作る（ログインさせない・/srv/myapp を家とする）
-sudo adduser --system --group --home /srv/myapp myapp
+# 第7章で作った myapp を確かめる（ログインさせない・/srv/myapp を家とする）
+id myapp
 ```
 
-`--system` はログイン用でないシステムユーザー、`--group` は同名のグループも作る、`--home` は家のディレクトリだ。第7章で作ったデータベースのロール名 `myapp` と、ここで作るOSユーザー名 `myapp` を揃えておくと、後で頭がこんがらがらない。
+`myapp` は、第7章で `sudo adduser --system --group --home /srv/myapp myapp` として作った。`--system` はログイン用でないシステムユーザー、`--group` は同名のグループも作る、`--home` は家のディレクトリだ。OS の利用者とデータベースの利用者が同じ名前なので、パスワード無しでつながる（peer、第7章）。
 
 作ったら、家全体の所有権を渡し、よそからは覗けないようにしておく。
 
@@ -3712,12 +3806,12 @@ sudo chmod 750 /srv/myapp
 | 何を | どこに | git管理 | 復旧の方法
 | コード | `/srv/myapp/app/` | する | gitから戻す
 | 仮想環境 | `/srv/myapp/.venv/` | しない | 作り直す（次節の手順）
-| 秘密（接続情報） | `/srv/myapp/.env` | しない | *バックアップ（第10章）*
+| 設定（接続先） | `/srv/myapp/.env` | しない | 書き直す（秘密は入っていない）
 | アプリが書くファイル | `/srv/myapp/data/` | しない | バックアップ（第10章）
 | データ本体 | PostgreSQL `myappdb` | しない | DBダンプ（第7章 `pg_dump`）
 |===
 
-この表を眺めると、第10章のバックアップ思想がディレクトリ構成にそのまま現れていることが見えてくる。*コードはgitで戻せる。venvは作り直せる。戻せないのは `.env` とデータだけだ。* だからバックアップで本当に守るべきは、その二つに絞られる。構成をこう分けておくと、「何を守ればいいのか」が構成図そのものから読める。逆に言えば、すべてを一つのディレクトリにごちゃ混ぜにすると、この区別が消えてしまう。
+この表を眺めると、第10章のバックアップ思想がディレクトリ構成にそのまま現れていることが見えてくる。*コードはgitで戻せる。venvと `.env` は作り直せる。戻せないのはデータだけだ。* だからバックアップで本当に守るべきは、データに絞られる（外のサービスの鍵は、第三節で別に扱う）。構成をこう分けておくと、「何を守ればいいのか」が構成図そのものから読める。逆に言えば、すべてを一つのディレクトリにごちゃ混ぜにすると、この区別が消えてしまう。
 
 === Claudeに聞いてみよう①：自分のアプリの構成とテーブルを設計させる
 
@@ -3769,7 +3863,7 @@ import psycopg
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-# 接続情報は .env から環境変数で受け取る（コードに秘密を書かない）
+# 接続先は .env から環境変数で受け取る（パスワードは無い。peer でつなぐ）
 DB = os.environ["DATABASE_URL"]
 
 app = FastAPI()
@@ -3807,14 +3901,14 @@ def add_note(note: Note):
     return {"id": row[0], "body": note.body}
 ```
 
-40行ほどだ。これは*読んで理解するための見本*であって、丸暗記するものではない。秘密（接続情報）はコードに書かず `os.environ` から受け取る、`%s` でSQLに値を渡す（文字列連結ではなく、こうすると不正な入力を防げる）、`pydantic` の `Note` で入力の形を決める——この三つだけ目で追えれば十分だ。自分のアプリは、この見本を出発点にClaudeに書かせてよい。
+40行ほどだ。これは*読んで理解するための見本*であって、丸暗記するものではない。接続先はコードに書かず `os.environ` から受け取る、`%s` でSQLに値を渡す（文字列連結ではなく、こうすると不正な入力を防げる）、`pydantic` の `Note` で入力の形を決める——この三つだけ目で追えれば十分だ。自分のアプリは、この見本を出発点にClaudeに書かせてよい。
 
-接続情報を `.env` に書く。ここが第一節で `chmod 600` にした秘密のファイルだ。
+接続先を `.env` に書く。パスワードは書かない。同じ機械の中のソケット（`/var/run/postgresql`）に、OS の利用者 `myapp` としてつなぐ（peer、第7章）。
 
 ```bash
-# /srv/myapp/.env （myapp だけが読める秘密ファイル）
+# /srv/myapp/.env （myapp だけが読める設定ファイル）
 sudo -u myapp tee /srv/myapp/.env > /dev/null <<'EOF'
-DATABASE_URL=postgresql://myapp:あなたのパスワード@localhost/myappdb
+DATABASE_URL=postgresql:///myappdb?host=/var/run/postgresql
 EOF
 sudo chmod 600 /srv/myapp/.env
 ```
@@ -3856,7 +3950,7 @@ ____
 ```
 〔上の main.py をそのまま貼る〕
 ```
-作り替えたコードを示したうえで、追加・変更した各部分が何をしているかを説明してください。秘密（接続情報）はコードに書かず .env から読む形を保ってください。
+作り替えたコードを示したうえで、追加・変更した各部分が何をしているかを説明してください。接続先はコードに書かず .env から読み、パスワードを使わない形（peer）を保ってください。
 ____
 
 見本をそのまま渡して「これを土台に作り替えて」と頼むのがコツだ。ゼロから書かせるより、動く形を起点にしたほうが、構成も流儀もブレない。返ってきたコードは、第6章のunit fileと同じく、各部分の意味を一度は説明させて読む。
@@ -3986,7 +4080,7 @@ unit file はこれです：
 原因の候補を可能性の高い順に挙げ、それぞれの確認手順を教えてください。.env の読み込み・venvのパス・データベース接続・ユーザー権限のどれが怪しいか、切り分けの順番も示してください。
 ____
 
-第6章と同じく、*unit fileとエラーログを両方貼る*のがコツだ。FastAPIのアプリでよく詰まるのは、`.env` が読めていない（`DATABASE_URL` が無い）か、`.venv` のパスが違うか、DBのパスワードが合わないかの三つ。Claudeは設定と結果を突き合わせて、その切り分けを示してくれる。
+第6章と同じく、*unit fileとエラーログを両方貼る*のがコツだ。FastAPIのアプリでよく詰まるのは、`.env` が読めていない（`DATABASE_URL` が無い）か、`.venv` のパスが違うか、OS の利用者とデータベースの利用者の名前が合っていないか（peer）の三つ。Claudeは設定と結果を突き合わせて、その切り分けを示してくれる。
 
 == 第四節 Claudeと開発を回す
 
@@ -4002,7 +4096,7 @@ ____
 
 そして、*「動いたら終わり」ではない。* サービスが動いた後に、公開前のチェックを必ず一度通す。第9章で外に出す前の、最後の確認だ。
 
-* 秘密は `.env` にあるか（コードやgitに漏れていないか）
+* 接続の文字列にパスワードが無く、秘密がコードやgitに漏れていないか
 * バインドは `127.0.0.1` か（`ss -tlnp | grep 8000` で確かめる）
 * 専用ユーザー（`myapp`）で動いているか（`systemctl status myapp` の `User=` 行）
 * 外の鍵は `ImportCredential=` で渡し、値がログにも `/health` にも出ていないか（`journalctl -u myapp` を、鍵の種類ごとに決まった頭で探す。Anthropic の鍵なら `sk-ant-`。鍵ごとに違う文字を打つと、それがシェルの履歴に残る）
@@ -4050,7 +4144,7 @@ ____
 ```
 〔ls -l /srv/myapp の出力（.env の権限が分かるように）〕
 ```
-これらから、(1) 秘密がコード外の .env に隔離されているか、(2) アプリが 127.0.0.1 にだけバインドされているか、(3) 専用ユーザーで動いているか、を点検してください。公開前に直すべき点があれば、優先度つきで挙げてください。
+これらから、(1) 接続の文字列にパスワードが無く、秘密がコードの外にあるか、(2) アプリが 127.0.0.1 にだけバインドされているか、(3) 専用ユーザーで動いているか、を点検してください。公開前に直すべき点があれば、優先度つきで挙げてください。
 ____
 
 公開という不可逆な一歩の前に、自分の構成をClaudeの目で一度点検させる。出力を貼るだけで、見落としていた穴が一つは見つかる。これが第9章への準備運動になる。
@@ -4060,7 +4154,7 @@ ____
 この章でやったこと：
 
 . コンテナを使わず「ふつうのディレクトリ + venv + systemd」でアプリを動かす方針と、その代わりにディレクトリ構成の規約が秩序を作ることを確認した
-. `/srv/myapp/` に app/・.venv/・.env・data/ を分け、専用ユーザー `myapp` を作り、「git管理・作り直せる・バックアップ」の対応表を引いた
+. `/srv/myapp/` に app/・.venv/・.env・data/ を分け、第7章の専用ユーザー `myapp` に家を渡し、「git管理・作り直せる・バックアップ」の対応表を引いた
 . PEP 668（externally managed）の理由を押さえ、`python3-venv` で仮想環境を作り、FastAPIとpsycopgを `.venv` に入れた
 . 最小のメモAPI `app/main.py` を読み、第7章の `myappdb` に繋いで `curl` で動作を確かめた（`/docs` の自動ドキュメントとSSHポート転送も）
 . 第6章の型で `myapp.service` を書き、daemon-reload → enable --now → status → journalctl を通してサービスにした
@@ -4068,7 +4162,7 @@ ____
 
 手元に残ったもの：
 * 専用ユーザーで動き、落ちても復活する自作のFastAPIサービス（`myapp.service`）
-* git管理のコード・使い捨てのvenv・秘密の `.env` を分けたディレクトリ構成（`/srv/myapp/`）
+* git管理のコード・使い捨てのvenv・設定の `.env` を分けたディレクトリ構成（`/srv/myapp/`）
 * 第7章の `myappdb` に繋がって動く、最初の自作API
 * 「見本を渡して作り替えさせる」「公開前に構成を点検させる」対話の型
 
@@ -4081,7 +4175,7 @@ endif::[]
 ifdef::lang-en[]
 == Why a Chapter on Running Your Own App
 
-Chapter 6 handed you "the service as a unit," and Chapter 7 set down "the database as a foundation." A pattern for running things, and data to put on it. With both in hand, you can finally stand up your own app.
+Chapter 6 handed you "the service as a unit," and Chapter 7 decided "where the data lives." A pattern for running things, and data to put on it. With both in hand, you can finally stand up your own app.
 
 This book never uses containers. There is no Docker, no Kubernetes. *Apps run as a plain directory plus a venv plus a systemd service* — that is this book's consistent stance. Why? Containers are convenient, but they hide what is happening underneath. What this book aims for is to lift the lid and widen the range you can fix with your own hands. So your app, too: put code in a directory, create a Python virtual environment, run it with the systemd from Chapter 6 — and that alone makes it work.
 
@@ -4099,24 +4193,24 @@ Put the app's home at `/srv/myapp/`. `/srv` is the place Debian has long provide
 /srv/myapp/
 ├── app/        the code itself (tracked in git)
 ├── .venv/      the Python virtual environment (disposable, not in git)
-├── .env        secrets such as connection info (chmod 600, not in git)
+├── .env        settings such as where to connect (chmod 600, not in git)
 └── data/       files the app writes, if any (optional)
 ```
 
-Keep four roles cleanly separate. *`app/` is the code*, tracked in git. *`.venv/` is the virtual environment*, created in the next section — because it is "disposable, recreatable at any time," it does not go in git. *`.env` is secrets* — it holds things like the database password, so `chmod 600` makes it readable only by its owner, and it absolutely never goes in git. *`data/` is where files the app writes live*, but only if you need it.
+Keep four roles cleanly separate. *`app/` is the code*, tracked in git. *`.venv/` is the virtual environment*, created in the next section — because it is "disposable, recreatable at any time," it does not go in git. *`.env` is settings* — it holds things like where the database is. No password goes in it (Chapter 7). Even so, `chmod 600` makes it readable only by its owner, and it does not go in git. *`data/` is where files the app writes live*, but only if you need it.
 
-The data itself goes into the PostgreSQL (or SQLite) you set up in Chapter 7. You create `data/` only when you need to store "files as such," like uploaded images; structured data is left to the database.
+The data this app accepts goes into `myappdb`, the PostgreSQL database you made in Chapter 7. You create `data/` only when you need to store "files as such," like uploaded images; structured data is left to the database.
 
 Don't roll your own logs either. *Leave logging to journald.* You learned `journalctl -u myapp` in Chapter 6: as long as you run as a systemd service, lines the app prints to standard output are gathered into the journal automatically. Better to leave it to systemd than to create your own log file and worry about it bloating.
 
 And run the app as a *dedicated system user*. This is the practice of "least privilege" drilled in Chapter 5. Even if the app is taken over, the attacker can only do what that user can.
 
 ```bash
-# Create a dedicated user named myapp (no login, home at /srv/myapp)
-sudo adduser --system --group --home /srv/myapp myapp
+# Check the myapp user made in Chapter 7 (no login, home at /srv/myapp)
+id myapp
 ```
 
-`--system` makes a non-login system user, `--group` creates a group of the same name, and `--home` sets the home directory. Matching the database role name `myapp` from Chapter 7 with the OS user name `myapp` here keeps your head from getting tangled later.
+`myapp` was made in Chapter 7 with `sudo adduser --system --group --home /srv/myapp myapp`. `--system` makes a non-login system user, `--group` creates a group of the same name, and `--home` sets the home directory. Because the OS user and the database user have the same name, it connects with no password (peer, Chapter 7).
 
 Once it exists, hand over ownership of the whole house and keep strangers out.
 
@@ -4136,12 +4230,12 @@ Now make the single most useful table in this chapter. What, where, tracked in g
 | What | Where | In git | How to recover
 | Code | `/srv/myapp/app/` | yes | restore from git
 | Virtual environment | `/srv/myapp/.venv/` | no | recreate (next section's steps)
-| Secrets (connection info) | `/srv/myapp/.env` | no | *back up (Chapter 10)*
+| Settings (where to connect) | `/srv/myapp/.env` | no | rewrite it (no secret in it)
 | Files the app writes | `/srv/myapp/data/` | no | back up (Chapter 10)
 | The data itself | PostgreSQL `myappdb` | no | DB dump (Chapter 7 `pg_dump`)
 |===
 
-Stare at this table and you see Chapter 10's backup philosophy appearing directly in the directory layout. *Code can be restored from git. The venv can be recreated. The only things you cannot recreate are `.env` and the data.* So what backups truly need to protect narrows down to those two. Lay out the structure this way and "what do I need to protect?" reads straight off the layout itself. Conversely, jumble everything into a single directory and that distinction vanishes.
+Stare at this table and you see Chapter 10's backup philosophy appearing directly in the directory layout. *Code can be restored from git. The venv and `.env` can be recreated. The only thing you cannot recreate is the data.* So what backups truly need to protect narrows down to the data (keys for outside services are handled separately in Section 3). Lay out the structure this way and "what do I need to protect?" reads straight off the layout itself. Conversely, jumble everything into a single directory and that distinction vanishes.
 
 === Ask Claude ①: Design Your App's Layout and Tables
 
@@ -4193,8 +4287,8 @@ import psycopg
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-# Receive connection info from .env as an environment variable
-# (no secrets written in the code)
+# Receive where to connect from .env as an environment variable
+# (no password; connects with peer)
 DB = os.environ["DATABASE_URL"]
 
 app = FastAPI()
@@ -4232,14 +4326,14 @@ def add_note(note: Note):
     return {"id": row[0], "body": note.body}
 ```
 
-About 40 lines. This is *a sample to read and understand*, not something to memorize whole. Secrets (connection info) are not written in the code but received from `os.environ`; values are passed to SQL with `%s` (not string concatenation — this prevents malformed input); the input shape is fixed by pydantic's `Note`. Following just those three with your eyes is enough. For your own app, you may have Claude write it, starting from this sample.
+About 40 lines. This is *a sample to read and understand*, not something to memorize whole. Where to connect is not written in the code but received from `os.environ`; values are passed to SQL with `%s` (not string concatenation — this prevents malformed input); the input shape is fixed by pydantic's `Note`. Following just those three with your eyes is enough. For your own app, you may have Claude write it, starting from this sample.
 
-Write the connection info into `.env`. This is the secret file you set to `chmod 600` in Section 1.
+Write where to connect into `.env`. No password goes in it. It connects to the socket inside the same machine (`/var/run/postgresql`) as the OS user `myapp` (peer, Chapter 7).
 
 ```bash
-# /srv/myapp/.env  (a secret file only myapp can read)
+# /srv/myapp/.env  (a settings file only myapp can read)
 sudo -u myapp tee /srv/myapp/.env > /dev/null <<'EOF'
-DATABASE_URL=postgresql://myapp:your-password@localhost/myappdb
+DATABASE_URL=postgresql:///myappdb?host=/var/run/postgresql
 EOF
 sudo chmod 600 /srv/myapp/.env
 ```
@@ -4281,7 +4375,7 @@ Starting from the following `main.py`, rework it into an API for [your use, e.g.
 ```
 [paste the main.py above as-is]
 ```
-Show the reworked code, then explain what each added or changed part does. Keep the form where secrets (connection info) are not written in the code but read from .env.
+Show the reworked code, then explain what each added or changed part does. Keep the form where the connection target is not written in the code but read from .env, and no password is used (peer).
 ____
 
 The trick is to hand over the sample as-is and ask "rework this as the base." Starting from a working shape, rather than writing from zero, keeps the structure and style from drifting. Read the returned code as you did the unit file in Chapter 6, having each part explained once.
@@ -4411,7 +4505,7 @@ The unit file is this:
 List candidate causes in order of likelihood, with how to check each. Show the order in which to narrow it down — which of these is suspect: .env loading, the venv path, the database connection, or user permissions.
 ____
 
-As in Chapter 6, the trick is to paste *both the unit file and the error log*. With FastAPI apps the common snags are three: `.env` not being read (`DATABASE_URL` missing), a wrong `.venv` path, or a mismatched DB password. Claude cross-checks config against result and shows the way to isolate it.
+As in Chapter 6, the trick is to paste *both the unit file and the error log*. With FastAPI apps the common snags are three: `.env` not being read (`DATABASE_URL` missing), a wrong `.venv` path, or an OS user name that does not match the database user name (peer). Claude cross-checks config against result and shows the way to isolate it.
 
 == Section 4 — Running the Development Loop with Claude
 
@@ -4427,7 +4521,7 @@ What matters most in this circle is *how you convey requirements*. Hand over thr
 
 And *"it works" is not the end.* After the service is up, always run one pre-publish check. It is the last confirmation before going outside in Chapter 9.
 
-* Are secrets in `.env`? (Not leaked into the code or git.)
+* Is there no password in the connection string, and no secret leaked into the code or git?
 * Is the bind `127.0.0.1`? (Confirm with `ss -tlnp | grep 8000`.)
 * Is it running as the dedicated user (`myapp`)? (The `User=` line in `systemctl status myapp`.)
 * Are outside keys handed over with `ImportCredential=`, with the value showing neither in the logs nor in `/health`? (Search `journalctl -u myapp` for the fixed prefix that every key of that kind starts with — `sk-ant-` for an Anthropic key. Typing characters unique to one key leaves them in the shell history.)
@@ -4475,7 +4569,7 @@ Here is some output:
 ```
 [ls -l /srv/myapp output (so the .env permissions are visible)]
 ```
-From these, check whether (1) secrets are isolated in .env outside the code, (2) the app is bound only to 127.0.0.1, and (3) it runs as a dedicated user. If anything should be fixed before publishing, list it with priorities.
+From these, check whether (1) there is no password in the connection string and secrets are kept outside the code, (2) the app is bound only to 127.0.0.1, and (3) it runs as a dedicated user. If anything should be fixed before publishing, list it with priorities.
 ____
 
 Before the irreversible step of publishing, have Claude review your structure once. Just by pasting the output, you'll find at least one hole you overlooked. This is the warm-up for Chapter 9.
@@ -4485,7 +4579,7 @@ Before the irreversible step of publishing, have Claude review your structure on
 What you did in this chapter:
 
 . Confirmed the stance of running the app as "a plain directory plus a venv plus systemd" without a container, and that the directory-layout convention creates order in its place.
-. Split app/, .venv/, .env, and data/ under `/srv/myapp/`, created the dedicated user `myapp`, and drew the "in git / recreatable / back up" mapping table.
+. Split app/, .venv/, .env, and data/ under `/srv/myapp/`, handed the home to Chapter 7's dedicated user `myapp`, and drew the "in git / recreatable / back up" mapping table.
 . Grasped the reason for PEP 668 (externally managed), created a virtual environment with `python3-venv`, and installed FastAPI and psycopg into `.venv`.
 . Read the minimal note API `app/main.py`, connected it to Chapter 7's `myappdb`, and checked it with `curl` (plus the `/docs` auto-docs and SSH port forwarding).
 . Wrote `myapp.service` in Chapter 6's pattern and made it a service through daemon-reload → enable --now → status → journalctl.
@@ -4493,7 +4587,7 @@ What you did in this chapter:
 
 What you hold now:
 * Your own FastAPI service that runs as a dedicated user and revives when it falls (`myapp.service`).
-* A directory layout (`/srv/myapp/`) separating git-tracked code, a disposable venv, and the secret `.env`.
+* A directory layout (`/srv/myapp/`) separating git-tracked code, a disposable venv, and the settings `.env`.
 * Your first homemade API, running connected to Chapter 7's `myappdb`.
 * The dialogue patterns "hand over the sample and have it reworked" and "have the structure reviewed before publishing."
 
@@ -4755,7 +4849,7 @@ ____
 * 動いた Caddyfile（または公開しない判断のメモ）
 * 公開直後のログを読んだ経験——「世界に晒す」の実感
 
-次の第10章では、ここまで動かしてきたサービスとデータを、いよいよ*守る*ことを考える。第7章でデータをデータベースという一箇所に集めた意味が、ここで効いてくる。何を、どこへ、どのくらいの頻度でバックアップし、どうやって「本当に戻せるか」を確かめるのか——壊れる前提で備える作法を、Claudeと一緒に組み立てる。
+次の第10章では、ここまで動かしてきたサービスとデータを、いよいよ*守る*ことを考える。第7章でデータの置き場所を形で分け、原本を一つに決めた事が、ここで効いてくる。何を、どこへ、どのくらいの頻度でバックアップし、どうやって「本当に戻せるか」を確かめるのか——壊れる前提で備える作法を、Claudeと一緒に組み立てる。
 
 '''
 
@@ -4981,7 +5075,7 @@ What you hold now:
 * A working Caddyfile (or a note on the decision not to publish).
 * The experience of reading the logs right after publishing — the realization of "exposing yourself to the world."
 
-In Chapter 10, we consider finally *protecting* the services and data you have been running. The meaning of Chapter 7 — gathering your data into one database — pays off here. What to back up, to where, how often, and how to confirm you can "truly restore it" — together with Claude, we assemble the craft of preparing on the premise that things break.
+In Chapter 10, we consider finally *protecting* the services and data you have been running. Chapter 7's choice — placing data by its shape and deciding on one original — pays off here. What to back up, to where, how often, and how to confirm you can "truly restore it" — together with Claude, we assemble the craft of preparing on the premise that things break.
 
 '''
 
@@ -5024,7 +5118,7 @@ ifdef::lang-ja[]
 
 ここまでの章で、あなたはサーバーを一台組み立て、サービスを動かし、外の世界に公開するところまで来た。ここで一度、立ち止まって考えてほしい。*もし今、このサーバーのディスクが物理的に壊れたら、何が失われるか。*
 
-OSは失われる。だが、それは惜しくない。第3章でやった最小インストールは、手順さえ残っていれば数十分でやり直せる。第6章で作ったサービスは unit file から数分で戻せるし、第7章で入れたPostgreSQLも `apt` で入れ直せる。*サーバー本体は、思想として最初から使い捨てだ。* 第3章で最小インストールを勧めたのも、第7章でデータをデータベースに集めたのも、実はこの章への伏線だった——「作り直せるもの」と「作り直せない データ」を、最初から分けて作ってきた。
+OSは失われる。だが、それは惜しくない。第3章でやった最小インストールは、手順さえ残っていれば数十分でやり直せる。第6章で作ったサービスは unit file から数分で戻せるし、第7章で入れたPostgreSQLも `apt` で入れ直せる。*サーバー本体は、思想として最初から使い捨てだ。* 第3章で最小インストールを勧めたのも、第7章でデータの置き場所を決め、原本を一つにしたのも、実はこの章への伏線だった——「作り直せるもの」と「作り直せない データ」を、最初から分けて作ってきた。
 
 作り直せないものが一つだけある。*データだ。* 家族の写真、仕事のファイル、メモ、自作アプリがため込んできた記録。これらは世界に一つしかない。ディスクと一緒に消えたら、もう戻らない。
 
@@ -5050,7 +5144,7 @@ OSそのもの（`/usr` や `/bin`、パッケージで入ったファイル）�
 
 *設定（テキストファイル）は、git で管理する。* これは本編link:/claude-debian/13-config-management/[第13章「設定管理の作法」]でデスクトップ向けにやったことの、そのままサーバー版だ。`Caddyfile` も自作 unit も、すべてテキストだ。テキストは git が最も得意とする。変更の履歴が残り、「いつ・なぜこの設定にしたか」が後から辿れる。
 
-*データ（写真や文書やデータベース）は、バックアップツールで取る。* こちらはテキストではなく、量も大きく、頻繁に変わる。git には向かない。専用のバックアップツール（このあと使う restic）の仕事だ。
+*データ（写真やデータベース）は、バックアップツールで取る。* こちらはテキストではなく、量も大きく、頻繁に変わる。git には向かない。adoc の帳票や CSV の様なテキストのデータは、git に記録したうえで、バックアップツールでも取る（第7章）。専用のバックアップツール（このあと使う restic）の仕事だ。
 
 二本立てにする理由はこうだ。設定を git に置いておけば、復旧は「git clone して、データを書き戻す」の二段になる。設定とデータが分かれていると、何が壊れても落ち着いて対処できる。
 
@@ -5140,7 +5234,7 @@ sqlite3 ~/data/notes.db ".backup $HOME/backup-staging/notes-backup.db"
 restic backup -r /mnt/backup/repo ~/backup-staging
 ```
 
-`pg_dump` の出力はただのSQLテキストなので、中身を自分の目でもClaudeでも点検できる。戻すときは `psql myappdb < myappdb.sql` で流し込むだけだ。第7章の最後で予告した「データを守る入口」が、ここで本流に合流する。
+`pg_dump` の出力はただのSQLテキストなので、中身を自分の目でもClaudeでも点検できる。戻すときは `sudo -u myapp psql -d myappdb < myappdb.sql` で流し込むだけだ（パスワードは無い。peer、第7章）。第7章の最後で予告した「データを守る入口」が、ここで本流に合流する。
 
 === リモートの宛先
 
@@ -5336,7 +5430,7 @@ ifdef::lang-en[]
 
 By now you have assembled a server, run services on it, and gone as far as publishing it to the outside world. Stop here for a moment and consider one thing. *If the disk in this server were to physically fail right now, what would be lost?*
 
-The OS would be lost. But that is no great loss. The minimal install you did in Chapter 3 can be redone in tens of minutes as long as you kept the steps. The services you built in Chapter 6 come back in minutes from their unit files, and the PostgreSQL you installed in Chapter 7 can be reinstalled with `apt`. *The server itself was, by design, disposable from the start.* Recommending a minimal install in Chapter 3 and gathering your data into a database in Chapter 7 were, in fact, foreshadowing for this chapter — from the start, we kept "what can be rebuilt" and "the data that cannot" apart.
+The OS would be lost. But that is no great loss. The minimal install you did in Chapter 3 can be redone in tens of minutes as long as you kept the steps. The services you built in Chapter 6 come back in minutes from their unit files, and the PostgreSQL you installed in Chapter 7 can be reinstalled with `apt`. *The server itself was, by design, disposable from the start.* Recommending a minimal install in Chapter 3 and deciding where data lives and keeping one original in Chapter 7 were, in fact, foreshadowing for this chapter — from the start, we kept "what can be rebuilt" and "the data that cannot" apart.
 
 There is exactly one thing that cannot be rebuilt. *The data.* Family photos, work files, notes, the records your home-grown apps have accumulated. There is only one of each in the world. If it vanishes with the disk, it is gone for good.
 
@@ -5362,7 +5456,7 @@ Here, split the craft in two.
 
 *Configuration (text files) goes under git.* This is simply the server version of what you did for the desktop in link:/en/claude-debian/13-config-management/[Chapter 13, "The Craft of Config Management"] of the main series. The `Caddyfile`, your home-grown units — all of it is text. Text is exactly what git is best at. The history of changes stays, and "when and why did I set it this way" can be traced afterward.
 
-*Data (photos, documents, databases) is taken with a backup tool.* This is not text; it is large in volume and changes often. It is unsuited to git. It is the job of a dedicated backup tool — restic, which we use next.
+*Data (photos, databases) is taken with a backup tool.* This is not text; it is large in volume and changes often. It is unsuited to git. Text data, such as adoc forms and CSV, is recorded in git and also taken with the backup tool (Chapter 7). It is the job of a dedicated backup tool — restic, which we use next.
 
 The reason for the two tracks is this: with the configuration in git, recovery becomes two steps — "git clone, then write the data back." With configuration and data kept separate, you can deal calmly with whatever breaks.
 
@@ -5452,7 +5546,7 @@ sqlite3 ~/data/notes.db ".backup $HOME/backup-staging/notes-backup.db"
 restic backup -r /mnt/backup/repo ~/backup-staging
 ```
 
-The output of `pg_dump` is plain SQL text, so you can inspect it with your own eyes or with Claude. Restoring is just feeding it back: `psql myappdb < myappdb.sql`. The "entrance to protecting your data" previewed at the end of Chapter 7 joins the main current here.
+The output of `pg_dump` is plain SQL text, so you can inspect it with your own eyes or with Claude. Restoring is just feeding it back: `sudo -u myapp psql -d myappdb < myappdb.sql` (no password; peer, Chapter 7). The "entrance to protecting your data" previewed at the end of Chapter 7 joins the main current here.
 
 === Remote Destinations
 

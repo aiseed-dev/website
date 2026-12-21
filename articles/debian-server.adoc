@@ -5088,19 +5088,19 @@ slug: 10-backup
 number: 10
 title.ja: 第10章 データを守る
 title.en: Chapter 10 — Protecting Your Data
-subtitle.ja: バックアップを自動にし、復元を演習する
-subtitle.en: Automate backups, rehearse restores
-description.ja: サーバー本体は使い捨て、データだけが本体だ。OSもサービスも数十分で作り直せるが、データだけは作り直せない。何を守るかを決め、resticで暗号化バックアップを取り、systemd timerで自動化し、そして復元を実際に演習する——「復元したことのないバックアップは無いのと同じ」という原則を、Claudeと一緒に手で確かめる章。
-description.en: The server itself is disposable; only the data is the real thing. The OS and your services can be rebuilt in tens of minutes, but the data cannot. Decide what to protect, take encrypted backups with restic, automate them with a systemd timer, and then actually rehearse a restore — proving, with your own hands and alongside Claude, the principle that a backup you have never restored is the same as no backup at all.
+subtitle.ja: 写しの機械が取りに行き、復元を演習する
+subtitle.en: The copy machine fetches the data; rehearse restores
+description.ja: サーバー本体は使い捨てで、作り直せないのはデータだけである。何を守るかを決め、写しは、ほかの用に使わない写しの機械が、読むだけの鍵で各サーバーに取りに行く。サーバーは写しの鍵を持たないので、一台を破られても写しは消されない。restic で暗号化して取り、systemd timer で自動にし、復元を実際に演習する。
+description.en: The server itself is disposable; only the data cannot be rebuilt. Decide what to protect. A copy machine used for nothing else fetches the copies from each server with a key that can only read. The servers hold no key to the copies, so breaking into one server does not let the copies be deleted. Take encrypted copies with restic, automate them with systemd timers, and actually rehearse a restore.
 date: 2026.06.10
 label.ja: Claude × Debian サーバー 10
 label.en: Claude × Debian Server 10
 cta_label.ja: Claudeと学ぶ
 cta_label.en: Learn with Claude
-cta_title.ja: 守るのは機械ではなく、データだ。
+cta_title.ja: 守るのは機械ではなく、データである。
 cta_title.en: You protect the data, not the machine.
-cta_text.ja: サーバーは何度でも作り直せる。作り直せないのはデータだけだ。バックアップを自動で取り、そして実際に復元してみる——「いざ」を一度演習しておけば、サーバーが壊れた日も慌てない。その備えを、Claudeと一緒に整える。
-cta_text.en: A server can be rebuilt any number of times. The only thing that cannot be rebuilt is the data. Take backups automatically, and then actually try restoring — rehearse the "what if" once, and the day your server breaks you will not panic. Get that preparation in place together with Claude.
+cta_text.ja: サーバーは何度でも作り直せる。作り直せないのはデータだけである。写しの機械が取りに行き、サーバーからは写しに触れない様にする。そして実際に戻してみる。
+cta_text.en: A server can be rebuilt any number of times. The only thing that cannot be rebuilt is the data. Have the copy machine fetch it, keep the servers from touching the copies, and then actually try restoring.
 cta_btn1_text.ja: 第11章へ進む
 cta_btn1_text.en: Continue to Chapter 11
 cta_btn1_link.ja: /debian-server/11-operations/
@@ -5116,310 +5116,380 @@ endif::[]
 ifdef::lang-ja[]
 == なぜバックアップが独立した章か
 
-ここまでの章で、あなたはサーバーを一台組み立て、サービスを動かし、外の世界に公開するところまで来た。ここで一度、立ち止まって考えてほしい。*もし今、このサーバーのディスクが物理的に壊れたら、何が失われるか。*
+ここまでの章で、サーバーを一台組み立て、サービスを動かし、外に公開した。ここで一つ考える。*今、このサーバーのディスクが壊れたら、何が失われるか。*
 
-OSは失われる。だが、それは惜しくない。第3章でやった最小インストールは、手順さえ残っていれば数十分でやり直せる。第6章で作ったサービスは unit file から数分で戻せるし、第7章で入れたPostgreSQLも `apt` で入れ直せる。*サーバー本体は、思想として最初から使い捨てだ。* 第3章で最小インストールを勧めたのも、第7章でデータの置き場所を決め、原本を一つにしたのも、実はこの章への伏線だった——「作り直せるもの」と「作り直せない データ」を、最初から分けて作ってきた。
+OS は失われる。だが、それは惜しくない。第3章の最小インストールは、手順が残っていればやり直せる。第6章のサービスは unit file から戻せる。第7章で入れた PostgreSQL も `apt` で入れ直せる。*サーバー本体は、初めから使い捨てである。* 第3章で最小インストールを勧めたのも、第7章でデータの置き場所を決め、原本を一つにしたのも、作り直せる物と、作り直せないデータを分けておくためだった。
 
-作り直せないものが一つだけある。*データだ。* 家族の写真、仕事のファイル、メモ、自作アプリがため込んできた記録。これらは世界に一つしかない。ディスクと一緒に消えたら、もう戻らない。
+作り直せない物が一つだけある。*データである。* 家族の写真、仕事のファイル、メモ、自作のアプリが貯めた記録は、一つしかない。ディスクと一緒に消えたら、戻らない。
 
-だから、この章は独立している。*サーバー編で最も重要な章はここだ*と言ってもいい。守るべきものを決め、それを自動で取り、そして——ここが肝心だが——*復元を実際に演習する*。
+だから、この章は独立している。守る物を決め、写しを自動で取り、*復元を実際に演習する*。
 
 == 第一節 何を守るかを決める
 
-=== 守る対象の棚卸し
+=== 守る物の棚卸し
 
-闇雲に「全部バックアップする」のは、実は下手なやり方だ。OSのシステムファイルまで丸ごと取ると、バックアップは肥大化し、復元も遅くなる。先に「何が作り直せて、何が作り直せないか」を仕分けする。
+全部を写すのではなく、先に、作り直せる物と作り直せない物を分ける。OS の系統のファイルまで丸ごと写すと、写しは大きくなり、戻すのも遅くなる。
 
-サーバーで守るべきものは、おおむね三種類に分かれる。
+サーバーで守る物は、三つに分かれる。
 
-. *アプリのデータ*：第7章のPostgreSQLとSQLiteの中身、`/srv/photos` や `~/data` のファイル群など。これが本体中の本体だ。
-. *設定*：第9章で書いた `Caddyfile`、第6章で作った自作の systemd unit、第7章で触ったPostgreSQLの設定、`/etc` 以下に手で加えた変更。
-. *この本を通じて作ってきたメモ*：`my-server.md`、各章の「Claudeに聞いてみよう」の回答集、トラブル解決ログ。
+. *アプリのデータ*：第7章の帳票(adoc)、写真などのファイル、SQLite と PostgreSQL の中身。これが一番守る物である
+. *設定*：第9章の `Caddyfile`、第6章の自作の systemd unit、第7章で触った PostgreSQL の設定、`/etc` の下に手で加えた変更
+. *この本を通じて作ってきたメモ*：`my-server.md`、各章の「Claudeに聞いてみよう」の答え、トラブルを直した記録
 
-OSそのもの（`/usr` や `/bin`、パッケージで入ったファイル）は、原則として守らなくていい。それらは `apt` で作り直せる。
+OS そのもの(`/usr` や `/bin`、パッケージで入ったファイル)は守らなくてよい。`apt` で作り直せる。
 
-=== 設定はgitに、データはバックアップツールに——二本立て
+守るデータは、サーバーの `/srv` の下にまとめて置く(第8章のアプリも `/srv/myapp`)。後で、写しの機械に読ませる所を `/srv` 一つに絞れるからである。
 
-ここで一つ、作法を分ける。
+=== 設定は git に、データは restic に
 
-*設定（テキストファイル）は、git で管理する。* これは本編link:/claude-debian/13-config-management/[第13章「設定管理の作法」]でデスクトップ向けにやったことの、そのままサーバー版だ。`Caddyfile` も自作 unit も、すべてテキストだ。テキストは git が最も得意とする。変更の履歴が残り、「いつ・なぜこの設定にしたか」が後から辿れる。
+*設定(テキストのファイル)は、git で管理する。* 本編link:/claude-debian/13-config-management/[第13章「設定管理の作法」]のサーバー版である。`Caddyfile` も自作の unit もテキストなので、変えた履歴が残り、いつ、なぜその設定にしたかを後から辿れる。
 
-*データ（写真やデータベース）は、バックアップツールで取る。* こちらはテキストではなく、量も大きく、頻繁に変わる。git には向かない。adoc の帳票や CSV の様なテキストのデータは、git に記録したうえで、バックアップツールでも取る（第7章）。専用のバックアップツール（このあと使う restic）の仕事だ。
+*データ(写真やデータベース)は、restic で取る。* テキストではなく、量が大きく、よく変わるので、git には向かない。adoc の帳票や CSV の様なテキストのデータは、git に記録したうえで、restic でも取る(第7章)。
 
-二本立てにする理由はこうだ。設定を git に置いておけば、復旧は「git clone して、データを書き戻す」の二段になる。設定とデータが分かれていると、何が壊れても落ち着いて対処できる。
+設定を git に置いておけば、立て直しは「git clone して、データを書き戻す」の二段になる。
+
+*鍵は、自動の写しに入れない。* `/etc/credstore` の鍵(第8章)や、サーバーの秘密は、人が別に控える。入られた後に戻す時は、鍵を作り直す。
 
 === 3-2-1ルール
 
-バックアップの世界に、古くからの目安がある。*3-2-1ルール*だ。データのコピーを *3* つ持つ（本番1つ＋バックアップ2つ）、*2* 種類の異なる媒体に置く（例：内蔵SSDと外付けディスク）、そのうち *1* つは別の場所（オフサイト）に置く。一箇所が火事や水害や盗難で消えても、別の場所のコピーが生き残る、という考え方だ。個人サーバーなら厳密に守らなくてもいいが、「コピーは一つでは不安、できれば離れた場所にも一つ」という感覚だけは持っておきたい。
+写しには、古くからの目安がある。*3-2-1ルール*である。データの写しを *3* つ持つ(本番が 1 つと写しが 2 つ)、*2* 種類の違う媒体に置く(例 内蔵の SSD と外付けのディスク)、そのうち *1* つは別の場所に置く。一か所が火事や水害や盗難で消えても、別の場所の写しが残る。
 
-この目安に、二つ足しておく。*スナップショットはバックアップではない。* 基盤が用意するスナップショットは本体と同じ基盤に載った差分で、基盤ごと取られれば一緒に消える。控えは、本体とは別の機械・別の場所・別の権限に置く。もう一つ、*基盤の管理面を共有している事業者は、リージョンを分けても一つの障害領域だ。* 2026年10月の IDCF クラウドの事故では、事業者自身が「スナップショットからの復元も困難、他リージョンでの再構築も当面推奨しない」と利用者に通知した(ITmedia、2026年10月7日)。地理の分散と、権限の分散は別のものである。
+この目安に、二つ足しておく。*スナップショットはバックアップではない。* 基盤が用意するスナップショットは、本体と同じ基盤に載った差分で、基盤ごと取られれば一緒に消える。写しは、本体とは別の機械・別の場所・別の権限に置く。もう一つ、*基盤の管理の面を共有している事業者は、リージョンを分けても一つの障害の領域である。* 2026年10月の IDCF クラウドの事故では、事業者自身が「スナップショットからの復元も困難、他リージョンでの再構築も当面推奨しない」と利用者に通知した(ITmedia、2026年10月7日)。場所を分ける事と、権限を分ける事は、別の物である。
 
-=== Claudeに聞いてみよう①：守るべきものリストを作る
+=== Claudeに聞いてみよう①：守る物の一覧を作らせる
 
 ____
 私はDebianサーバーで次のものを動かしています：
-〔第8章までで動かしているもの一覧。例：写真サーバー（データは /srv/photos）、ファイル共有（~/share）、自作のメモアプリ（DBはPostgreSQLの notesdb）……〕
+〔第8章までで動かしている物の一覧。例：写真(/srv/photos)、ファイル共有(/srv/share)、帳票(/srv/kakei)、自作のアプリ(DB は PostgreSQL の myappdb)……〕
 
-これらについて、「データ（作り直せない・バックアップ必須）」「設定（テキスト・gitで管理）」「OS/再作成可能（守らなくてよい）」の三つに仕分けて、表にしてください。
-データに分類したものについては、サーバー上の具体的なパスの候補と、バックアップで取りこぼしやすい場所（データベースは稼働中にファイルを直接コピーすると壊れる、等の注意点）も添えてください。
+これらを、「データ(作り直せない・写しが要る)」「設定(テキスト・gitで管理)」「OS/作り直せる(守らなくてよい)」の三つに分けて、表にしてください。
+データについては、サーバーの上の置き場所と、写しで取りこぼしやすい所(動いているデータベースのファイルをそのまま写すと壊れる、/srv の外に置いた物、など)も書いてください。鍵は自動の写しに入れない前提です。
 ____
 
-自分の構成を渡すと、「そのDBは稼働中のファイルコピーでは壊れる。ダンプを取るべきだ」「その設定はgit側に寄せられる」といった、自分では見落としがちな点が表に並ぶ。守るべきものリストは、この章の出発点だ。
+自分の構成を渡すと、自分では見落としがちな所が表に並ぶ。守る物の一覧は、この章の出発点である。
 
-== 第二節 restic で取る
+== 第二節 写しは、写しの機械が取りに行く
 
-=== なぜ restic か
+=== 送る形と、取りに行く形
 
-バックアップツールは数多いが、このサーバー編では *restic* を使う。理由は四つ。
+写しの取り方には、向きが二つある。
 
-* *一本のバイナリで動く*：複雑な依存関係がない。`apt` 一発で入る。
-* *暗号化が標準*：バックアップは最初から暗号化される。外付けディスクを盗まれても、鍵がなければ中身は読めない。
-* *重複排除する*：同じデータは一度しか保存しない。毎日取っても、ディスクは思ったほど増えない。
-* *宛先が多彩*：ローカルディスク、別のマシン、S3互換ストレージ、rclone経由のクラウドなど、同じ操作で様々な場所に取れる。
+|===
+| 向き | 鍵を持つのは | 一台を破られた時
+| 各サーバーから写し先へ送る | 各サーバー(写し先に書ける鍵) | その鍵で、写しも消される
+| 写しの機械が各サーバーに取りに行く | 写しの機械(各サーバーを読むだけの鍵) | サーバーからは写しに届かない
+|===
 
-インストールは一行だ。
+この本は、*写しの機械が取りに行く形*にする。サーバーは、写しに書ける鍵も、写しを開ける鍵も持たない。写しの機械は、ほかの用に使わず、外から届かない所に置く一台である。
 
-```bash
-sudo apt update
-sudo apt install restic
-```
+=== サーバーの側 ── 読むだけの利用者を作る
 
-=== ローカルUSBディスクに取ってみる
-
-まずは一番分かりやすい、外付けUSBディスクへのバックアップで感覚を掴む。USBディスクを `/mnt/backup` にマウントしてある前提で進める。
-
-最初に一度だけ、*リポジトリ（バックアップの保管庫）を初期化*する。
+サーバーに、写しの機械が入るための利用者 `pull` を作る。Debian には `backup` という名の利用者が初めからあるので、別の名前にする。
 
 ```bash
-# リポジトリを初期化する（最初の一度だけ）
-restic init -r /mnt/backup/repo
-# パスワード（リポジトリ鍵）の設定を求められる。後述するが、これは絶対に失くしてはいけない
+sudo apt install rsync acl
+
+# 取りに来るための利用者を作る(シェルは sh。出来る事は、次の鍵の設定で絞る)
+sudo adduser --system --group --home /var/lib/pull --shell /bin/sh pull
+
+# pull が /srv の下を読める様にする(今ある物と、これから作る物)
+sudo setfacl -R -m u:pull:rX /srv
+sudo setfacl -R -d -m u:pull:rX /srv
 ```
 
-初期化できたら、実際にバックアップを取る。第一節で仕分けた「守るべきもの」を指定する。
+写しの機械の公開鍵(次の項で作る)を、`pull` の `authorized_keys` に、出来る事を絞って置く。ファイルは root の持ち物にして、`pull` からは書き換えられない様にする。
 
 ```bash
-# データと設定を指定してバックアップ
-restic backup -r /mnt/backup/repo /srv/photos /srv/notes ~/share /etc
-
-# Caddyfile や自作 unit を集めた git 作業ディレクトリも忘れずに
-restic backup -r /mnt/backup/repo ~/server-config
+sudo install -d -o pull -g pull -m 700 /var/lib/pull/.ssh
+sudo tee /var/lib/pull/.ssh/authorized_keys > /dev/null <<'EOF'
+restrict,command="rrsync -ro /srv" ecdsa-sha2-nistp384 AAAA...(写しの機械の公開鍵) pull
+EOF
+sudo chown root:root /var/lib/pull/.ssh/authorized_keys
+sudo chmod 644 /var/lib/pull/.ssh/authorized_keys
 ```
 
-取れたかどうかは、スナップショット一覧で確認する。
+`restrict` は、ポートの転送や端末を全部止める。`command="rrsync -ro /srv"` は、この鍵で出来る事を、`/srv` の下を rsync で読む事だけにする。`rrsync` は Debian 13 の rsync のパッケージに入っている。`-ro` は読むだけで、写す側で消す指定(`--delete`)も受け付けない(link:https://manpages.debian.org/trixie/rsync/rrsync.1.en.html[rrsync の説明書])。
 
-```bash
-# これまでに取ったバックアップ（スナップショット）の一覧
-restic snapshots -r /mnt/backup/repo
-```
+=== データベースは、サーバーの上で先に書き出しておく
 
-日付とIDの並んだ一覧が出れば成功だ。二回目以降は、変わったところだけが追加される（重複排除のおかげで速いし小さい）。
-
-=== データベースは「ダンプしてから」取る
-
-一つだけ、特別扱いが要るものがある。*稼働中のデータベースだ。* 第7章で入れたPostgreSQLのデータファイルを、動いたまま restic で直接コピーすると、書き込みの途中を写してしまい、*戻せないバックアップ*ができることがある。
-
-正しい型は、「*まずダンプ（テキストへの書き出し）、それをバックアップ*」だ。
-
-```bash
-mkdir -p ~/backup-staging
-
-# PostgreSQL：データベースをSQLテキストに書き出す
-sudo -u postgres pg_dump myappdb > ~/backup-staging/myappdb.sql
-
-# SQLite：稼働中でも安全なコピーを作る
-sqlite3 ~/data/notes.db ".backup $HOME/backup-staging/notes-backup.db"
-
-# 書き出した先ごと restic で取る
-restic backup -r /mnt/backup/repo ~/backup-staging
-```
-
-`pg_dump` の出力はただのSQLテキストなので、中身を自分の目でもClaudeでも点検できる。戻すときは `sudo -u myapp psql -d myappdb < myappdb.sql` で流し込むだけだ（パスワードは無い。peer、第7章）。第7章の最後で予告した「データを守る入口」が、ここで本流に合流する。
-
-=== リモートの宛先
-
-3-2-1ルールを思い出してほしい。外付けディスクへのバックアップは「別の媒体」までは満たすが、「別の場所」はまだだ。restic は宛先を変えるだけで、離れた場所にも取れる。
-
-* *別マシン（SFTP経由）*：`-r sftp:ユーザー@別のホスト:/path/to/repo`
-* *S3互換ストレージ*：環境変数で鍵を渡し、`-r s3:...` を指定
-* *rclone経由*：rclone が対応する多数のクラウドへ、`-r rclone:remote:path`
-
-ここで、本書の前提（データは自分で管理する）とクラウド宛先の関係をはっきりさせておく。*restic は、バックアップを手元で暗号化してから送る。* だから宛先にクラウドを使っても、事業者に見えるのは意味を持たない暗号データの塊だけで、鍵はあなたの手元にある。「別の場所」を二台目の機械や実家・職場のディスクで満たせるなら、それが前提に最も素直だ。本体がVPSにあるなら、自宅の機械を「別の場所」にする逆向きのバックアップが自然だ。だが暗号化済みのバックアップに限っては、クラウドを借りても主導権は手放していない——線はここに引ける。
-
-具体的なコマンドは、あなたが選ぶ宛先によって細部が変わる。自分の宛先に合わせたコマンドは、Claudeに書いてもらうのが速い（後述の枠②）。
-
-=== 鍵を失くしたバックアップは、ただの乱数
-
-ここで最も大事な注意を一つ。restic のバックアップは暗号化されている。つまり、*初期化のときに設定したパスワード（リポジトリ鍵）を失くすと、バックアップは永遠に復元できない。* 暗号化された乱数の山が残るだけだ。
-
-だから鍵は、サーバーの外に、安全に保管する。パスワードマネージャに入れる、紙に書いて金庫に置く、信頼できる別の場所に控える——方法は何でもいいが、*「サーバーが丸ごと消えても手元に残る場所」*に置くこと。サーバーの中だけに鍵を置いていたら、サーバーが壊れた瞬間に鍵も一緒に消える。これでは本末転倒だ。
-
-=== Claudeに聞いてみよう②：バックアップ用のコマンドを自分の宛先向けに書かせる
-
-____
-私はDebianサーバーで restic を使ってバックアップを取りたいです。
-守る対象（パス）：〔第一節①で作った表のデータ部分を貼る〕
-バックアップの宛先：〔例：自宅NASのSFTP / Backblaze B2 / rclone経由のGoogle Drive など、決まっている範囲で〕
-
-この宛先向けに、(1) リポジトリの初期化コマンド (2) バックアップを取るコマンド (3) スナップショットを確認するコマンド を書いてください。
-パスワード（リポジトリ鍵）と、宛先の認証情報を、どこに・どう保管するのが安全かも教えてください。各コマンドが何をしているか一行ずつ説明を添えてください。
-____
-
-宛先ごとの細かな違い（環境変数の名前、URLの書式）は、自分で覚える必要はない。Claudeに自分の構成を渡し、出てきたコマンドを一行ずつ理解しながら使う。これがこの本の流儀だ。
-
-== 第三節 自動化する
-
-=== 第6章の systemd timer をそのまま使う
-
-バックアップは「気が向いたときに手で取る」では続かない。必ず取り忘れる。だから自動化する。ここで使う道具は、第6章で学んだ *systemd timer* だ。新しいことは何も覚えなくていい——あのとき身につけた仕組みを、バックアップに当てはめるだけだ。
-
-まず、バックアップを実行するサービスを書く。
+動いているデータベースのファイルをそのまま写すと、書いている途中の形が写り、戻せない事がある(第7章)。サーバーの上で、写しの機械が来る前に書き出しておく。
 
 ```ini
-# /etc/systemd/system/backup.service
+# /etc/systemd/system/backup-dump.service (サーバー)
 [Unit]
-Description=restic backup of server data
-Wants=network-online.target
-After=network-online.target
+Description=dump databases for the copy machine
 
 [Service]
 Type=oneshot
-# 鍵と宛先は環境ファイルに分けておく（中身は次の説明を参照）
-EnvironmentFile=/etc/restic/backup.env
-# データベースは先にダンプしてから取る（第二節）
-ExecStartPre=/bin/sh -c 'runuser -u postgres -- pg_dump myappdb > /srv/backup-staging/myappdb.sql'
-ExecStart=/usr/bin/restic backup /srv/photos /srv/notes /srv/backup-staging /home/youruser/share /etc
-# 古いスナップショットを整理する（直近7日 + 4週間 + 6ヶ月分を残す）
-ExecStartPost=/usr/bin/restic forget --prune --keep-daily 7 --keep-weekly 4 --keep-monthly 6
+ExecStart=/bin/sh -c 'runuser -u postgres -- pg_dump myappdb > /srv/backup-staging/myappdb.sql'
+ExecStart=/usr/bin/sqlite3 /srv/notes/notes.db ".backup /srv/backup-staging/notes.db"
 ```
-
-鍵と宛先は、サービス本体に直書きせず、環境ファイルに分ける。
-
-```bash
-# /etc/restic/backup.env （root だけが読める権限にすること）
-RESTIC_REPOSITORY=/mnt/backup/repo
-RESTIC_PASSWORD=（リポジトリ鍵）
-```
-
-```bash
-# 環境ファイルは root 以外に読まれないよう、権限を絞る
-sudo chmod 600 /etc/restic/backup.env
-```
-
-次に、それを「毎日決まった時刻に動かす」タイマーを書く。
 
 ```ini
-# /etc/systemd/system/backup.timer
+# /etc/systemd/system/backup-dump.timer (サーバー)
 [Unit]
-Description=Run restic backup daily
+Description=dump databases daily
 
 [Timer]
-# 毎日 04:00 に実行（時刻は負荷の低い時間帯を選ぶ）
-OnCalendar=*-*-* 04:00:00
-# サーバーが止まっていて実行を逃したら、起動後に取り返す
+OnCalendar=*-*-* 03:30:00
 Persistent=true
 
 [Install]
 WantedBy=timers.target
 ```
 
-タイマーを有効にして起動する。
+```bash
+sudo install -d -m 750 /srv/backup-staging
+sudo systemctl daemon-reload
+sudo systemctl enable --now backup-dump.timer
+```
+
+`/srv/backup-staging` の中の物も、上の既定の ACL で `pull` から読める。
+
+=== 写しの機械の側 ── 取りに行く鍵を作る
+
+写しの機械で、取りに行く鍵を作る。自動で使うので、鍵に合言葉は付けない。その代わり、出来る事はサーバーの側で読むだけに絞った。
+
+```bash
+sudo apt install restic rsync
+
+# 取りに行く鍵を作る(鍵の方式は第4章と同じ P-384)
+sudo ssh-keygen -t ecdsa -b 384 -N "" -f /root/.ssh/pull-myserver -C pull
+sudo cat /root/.ssh/pull-myserver.pub
+```
+
+出てきた公開鍵を、上のサーバーの `authorized_keys` の `AAAA...` の所に置く。鍵の指紋は、第4章と同じく、確かめてから置く。試しに、一度手で取ってみる(`myserver` は、自分のサーバーの名前に替える)。
+
+```bash
+sudo mkdir -p /var/lib/pull/myserver
+sudo rsync -a -e "ssh -i /root/.ssh/pull-myserver" pull@myserver:./ /var/lib/pull/myserver/
+```
+
+`/var/lib/pull/myserver` に、サーバーの `/srv` の中身が並べば、取りに行く道が出来た。同じ鍵でサーバーに入ろうとしても、端末は開かない。
+
+`-ro` なので、サーバーで消した物も、写しの機械の `/var/lib/pull/myserver` には残る。要らなくなった物は、人が写しの機械で消す。
+
+=== Claudeに聞いてみよう②：取りに行く形を自分の構成に合わせて書かせる
+
+____
+私は、写しの機械が各サーバーに取りに行く形で、写しを取りたいです。
+サーバー：〔台数と役割。例：公開用のサーバー一台、データを持つサーバー一台〕
+守るデータ：〔第一節の表のデータの部分を貼る〕
+写しの機械：〔例：ほかの用に使わない小さな PC。外から届かない所に置く〕
+
+各サーバーに、読むだけの利用者(pull)と、`restrict,command="rrsync -ro /srv"` を付けた鍵を置く手順を書いてください。/srv の外にある物を /srv に移す手順と、ACL で pull に読ませる手順も書いてください。各コマンドが何をしているか、一行ずつ説明を添えてください。
+____
+
+台数が増えても、サーバーごとに鍵を一つ作り、その鍵で出来る事を、そのサーバーの `/srv` を読む事だけにする。
+
+== 第三節 restic で取る
+
+=== なぜ restic か
+
+写しの道具は、*restic* を使う。理由は四つある。
+
+* *一つのファイルで動く*：Debian 13 の apt で入る
+* *暗号化が標準*：写しは初めから暗号化される。外付けのディスクを盗まれても、鍵が無ければ読めない
+* *同じデータは一度しか保存しない*：毎日取っても、ディスクは思ったほど増えない
+* *写し先が多い*：外付けのディスク、別の機械、S3 互換のストレージなどに、同じ操作で取れる
+
+=== 写しの機械の外付けディスクに取る
+
+写しの機械に外付けのディスクを付け、`/mnt/backup` にマウントしてある前提で進める。
+
+まず、写しを開ける鍵(リポジトリの鍵)を作る。人が考えた言葉にせず、長い乱数で作る。
+
+```bash
+sudo install -d -m 700 /etc/restic
+openssl rand -base64 32 | sudo tee /etc/restic/password > /dev/null
+sudo chmod 600 /etc/restic/password
+```
+
+最初に一度だけ、*リポジトリ(写しの保管庫)を作る*。
+
+```bash
+sudo restic init -r /mnt/backup/repo --password-file /etc/restic/password
+```
+
+取りに行った物を、restic で取る。
+
+```bash
+sudo restic backup -r /mnt/backup/repo --password-file /etc/restic/password /var/lib/pull/myserver
+
+# 取った写し(スナップショット)の一覧
+sudo restic snapshots -r /mnt/backup/repo --password-file /etc/restic/password
+```
+
+日付と ID の並んだ一覧が出れば、取れている。二回目からは、変わった所だけが足される。
+
+`/var/lib/pull/myserver` には、サーバーで消した物も残る(第二節)。だが、日ごとの姿は restic のスナップショットに残るので、ある日の姿に戻せる。サーバーで誰かがデータを消したり書き換えたりしても、前の日の写しは残る。
+
+=== 鍵を失くした写しは、戻せない
+
+restic の写しは暗号化されている。*リポジトリの鍵(`/etc/restic/password`)を失くすと、写しは戻せない。*
+
+だから鍵は、写しの機械の外にも控える。紙に書いて金庫に置く、パスワードの管理の道具に入れる、など、*写しの機械が丸ごと消えても残る所*に置く。
+
+=== 別の場所に、もう一つ写す
+
+3-2-1ルールの「別の場所」を満たすには、写しの機械から、別の場所にもう一つ写す。restic は、写し先を変えるだけで取れる。
+
+* *別の機械(SFTP)*：`-r sftp:利用者@別の機械:/path/to/repo`
+* *S3 互換のストレージ*：環境変数で鍵を渡し、`-r s3:...` を指定する
+* *restic の rest-server*：`-r rest:https://別の機械/...`
+
+写しの機械から別の場所へは、送る形になる。だから写し先は、*追記だけ*にする。restic の rest-server は、`--append-only` を付けると、今ある写しを消す事も書き換える事も断る(link:https://github.com/restic/rest-server[rest-server])。Debian 13 の apt では `restic-rest-server` で入る。古い写しを整理する(`forget --prune`)のは、写し先の機械の上で、人がする。
+
+*restic は、写しを手元で暗号化してから送る。* だから写し先にクラウドを使っても、事業者に見えるのは暗号化されたデータだけで、鍵は手元にある。別の場所を二台目の機械や実家・職場のディスクで満たせるなら、それが一番、この本の前提(データは自分で管理する)に合う。
+
+=== Claudeに聞いてみよう③：別の場所への写しを書かせる
+
+____
+私の写しの機械は、各サーバーから取りに行った物を、restic で外付けのディスク(/mnt/backup/repo)に取っています。
+別の場所の写し先：〔例：実家の機械に rest-server を立てる、S3 互換のストレージ、など〕
+
+この写し先に、(1) リポジトリを作るコマンド (2) 写しの機械から写すコマンド (3) スナップショットを確かめるコマンド を書いてください。写し先を追記だけにする設定と、古い写しを写し先の機械の上で整理する手順も書いてください。リポジトリの鍵と写し先の認証の情報を、どこに置くのが安全かも教えてください。
+____
+
+写し先ごとの細かい違い(環境変数の名前、URL の書き方)は、覚えなくてよい。Claude に自分の構成を渡し、出てきたコマンドを一行ずつ確かめて使う。
+
+== 第四節 自動にする
+
+=== 第6章の systemd timer を使う
+
+写しは、気が向いた時に手で取るのでは続かない。だから自動にする。使うのは、第6章の *systemd timer* である。サーバーの側は、第二節の `backup-dump.timer` で済んでいる。写しの機械の側に、取りに行って restic で取るサービスを書く。
+
+```ini
+# /etc/systemd/system/pull-backup.service (写しの機械)
+[Unit]
+Description=pull data from the server and back it up with restic
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=RESTIC_REPOSITORY=/mnt/backup/repo
+Environment=RESTIC_PASSWORD_FILE=/etc/restic/password
+# 取りに行く(サーバーの backup-dump が 03:30 に書き出した後)
+ExecStartPre=/usr/bin/rsync -a -e "ssh -i /root/.ssh/pull-myserver" pull@myserver:./ /var/lib/pull/myserver/
+ExecStart=/usr/bin/restic backup /var/lib/pull/myserver
+# 古いスナップショットを整理する(直近7日 + 4週間 + 6ヶ月分を残す)
+ExecStartPost=/usr/bin/restic forget --prune --keep-daily 7 --keep-weekly 4 --keep-monthly 6
+```
+
+```ini
+# /etc/systemd/system/pull-backup.timer (写しの機械)
+[Unit]
+Description=Pull and back up daily
+
+[Timer]
+# 毎日 04:00 に動かす(サーバーの書き出しの後)
+OnCalendar=*-*-* 04:00:00
+# 止まっていて逃したら、起動の後に取り返す
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+```
 
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl enable --now backup.timer
+sudo systemctl enable --now pull-backup.timer
 ```
 
-=== 動いているか確認する
+サーバーが増えたら、サーバーごとに `ExecStartPre=` の行と鍵を一つずつ足す。
 
-タイマーが仕込めたら、ちゃんと予定されているか確認する。
+=== 動いているか確かめる
 
 ```bash
-# 登録されているタイマーの一覧と、次回実行予定の時刻
+# 登録されているタイマーの一覧と、次に動く時刻
 systemctl list-timers
 
-# バックアップの実行結果（成功したか、失敗したか）を見る
-journalctl -u backup.service
+# 写しの結果(うまくいったか、失敗したか)を見る
+journalctl -u pull-backup.service
 ```
 
-`list-timers` に `backup.timer` が並び、次回実行時刻が表示されていれば、自動化は完成だ。
+`list-timers` に `pull-backup.timer` が並び、次に動く時刻が出ていれば、自動にできた。サーバーの側でも、`backup-dump.timer` が並んでいるかを見る。
 
 === 失敗に気付く仕組み
 
-自動化には落とし穴が一つある。*「自動で取れているつもり」が一番危ない。* ある日ディスクが満杯になって、あるいは外付けが外れていて、何週間もバックアップが失敗し続けていた——いざ復元しようとしたら何もなかった、という事故は実際によくある。
+一番危ないのは、*自動で取れているつもりで、止まっている事*である。ディスクが一杯になった、外付けが外れていた、鍵が置き換わっていた、などで、何週間も失敗し続けていた事に、戻す日に初めて気付く事がある。
 
-凝った監視を組むのは第11章に譲るとして、まずは素朴な運用から始めればいい。*週に一度、自分の目で `restic snapshots` を見る。* 一覧の一番上の日付が、ちゃんと「昨日」や「今朝」になっているか確かめる。これだけで、「気付かないうちに止まっていた」を防げる。
-
-```bash
-# 週に一度、これを自分の目で見る習慣をつける
-restic snapshots -r /mnt/backup/repo | tail
-```
-
-== 第四節 復元の演習
-
-=== 復元したことのないバックアップは、無いのと同じ
-
-この章で一番伝えたいことを書く。*復元したことのないバックアップは、無いのと同じだ。*
-
-バックアップは「取れている」だけでは半分でしかない。本当に大事なのは「いざというときに戻せる」ことだ。だが、取りっぱなしで一度も復元を試していないバックアップは、本当に戻せるかどうか誰も知らない。鍵を取り違えていた、肝心のディレクトリを指定し忘れていた、ファイルが壊れていた——こうした「いざ戻そうとしたら戻らなかった」は、復元を一度も演習していないから起きる。
-
-だから、取れたら*必ず一度、復元してみる*。
-
-=== 実際に復元してみる
-
-復元の演習は、本番を上書きしないよう、別の場所（`/tmp/restore-test` など）に書き出す形でやる。これなら何も壊さずに試せる。
+だから、*うまくいった日も、毎朝、写しの機械から結果を一行で知らせる*。何も来ないと、動いているのか止まっているのかが分からない。知らせの送り方(メール、チャットなど)は、使っている物に合わせて Claude に書かせる。知らせが出来るまでは、自分の目で、スナップショットの一覧の一番上の日付が「今朝」になっているかを見る。
 
 ```bash
-# 最新のスナップショットを、テスト用の場所に復元してみる
-restic restore latest -r /mnt/backup/repo --target /tmp/restore-test
-
-# 中身を確認する。守りたかったファイルが、ちゃんと入っているか
-ls -R /tmp/restore-test
+sudo restic snapshots -r /mnt/backup/repo --password-file /etc/restic/password | tail
 ```
 
-`/tmp/restore-test` の中に、写真も文書も設定ファイルも、見覚えのある形で並んでいれば成功だ。*この瞬間、あなたのバックアップは「あるかもしれないもの」から「確かに戻せるもの」に変わる。* 確認が終わったらテスト用ディレクトリは消してよい。
+== 第五節 復元の演習
 
-=== 上級演習：サーバー再構築
+=== 復元した事の無い写しは、無いのと同じ
 
-もう一段進んだ演習を提案しておく。*予備の機械に、ゼロからサーバーを再現してみる*のだ。予備の機械は、壊れたときに立て直す先として、一台置いておく。
+*復元した事の無い写しは、無いのと同じである。*
 
-手順はこうなる。第3章の最小インストールから始め、git に置いた設定（`Caddyfile`、自作 unit、セットアップメモ）を clone し、restic でデータを書き戻し、データベースは `pg_dump` のダンプを `psql` で流し込んで戻す。これで、本番とほぼ同じサーバーが新しい機械の上に立ち上がるはずだ。
+写しは、取れているだけでは半分である。大事なのは、戻せる事である。一度も戻していない写しは、本当に戻せるかが分からない。鍵を取り違えていた、肝心の所を指定し忘れていた、ファイルが壊れていた。こうした「戻そうとしたら戻らなかった」は、戻す演習をしていないから起きる。
 
-この演習をやり遂げると、二つのことが手に入る。一つは「本当に最初から作り直せる」という確信。もう一つは、再構築の途中で必ず見つかる*「手順に抜けていたもの」*——メモし忘れていた設定、git に入れ忘れていたファイル。それを見つけて埋めておけば、本物の「いざ」のときに慌てずに済む。第11章で扱う「構成のコード化」は、ここに直結する。
+だから、取れたら*必ず一度、戻してみる*。
 
-=== Claudeに聞いてみよう③：復元演習の手順書を作る
+=== 実際に戻してみる
+
+戻す演習は、写しの機械の上で、本番に触らない場所(`/tmp/restore-test` など)に書き出す。
+
+```bash
+# 最新のスナップショットを、試しの場所に戻す
+sudo restic restore latest -r /mnt/backup/repo --password-file /etc/restic/password --target /tmp/restore-test
+
+# 中身を確かめる。守りたかったファイルが入っているか
+sudo ls -R /tmp/restore-test
+```
+
+`/tmp/restore-test` の中に、写真も帳票もデータベースの書き出しも、見覚えのある形で並んでいれば、戻せる事が確かめられた。確かめたら、試しの場所は消してよい。
+
+本番のサーバーに書き戻す時は、人が、自分の鍵でサーバーに入って書き戻す。取りに行く鍵は読むだけなので、それでは書けない。データベースは、書き出しを流し込んで戻す(`sudo -u myapp psql -d myappdb < myappdb.sql`。パスワードは無い。peer、第7章)。
+
+=== 上級の演習：サーバーを立て直す
+
+もう一段進んだ演習がある。*予備の機械に、ゼロからサーバーを立て直してみる*。予備の機械は、壊れた時に立て直す先として、一台置いておく。
+
+手順はこうなる。第3章の最小インストールから始め、git に置いた設定(`Caddyfile`、自作の unit、立てた時のメモ)を clone し、写しの機械からデータを書き戻し、データベースは `pg_dump` の書き出しを `psql` で流し込む。鍵は、人が控えておいた物を置くか、作り直す。第二節の `pull` の利用者と鍵も置き直す。
+
+この演習をすると、二つの物が手に入る。一つは、初めから作り直せるという確かさ。もう一つは、立て直す途中で見つかる*手順の抜け*である。メモし忘れていた設定、git に入れ忘れていたファイルを見つけて埋めておけば、本当に壊れた日に慌てずに済む。第11章の「構成のコード化」は、ここにつながる。
+
+=== Claudeに聞いてみよう④：復元演習の手順書を作らせる
 
 ____
-私は restic で次の構成のバックアップを取っています：
-守っているデータ：〔パス一覧〕
-設定の管理：〔git リポジトリに Caddyfile / 自作 unit / セットアップメモを置いている、等〕
-バックアップ宛先：〔ローカルUSB / SFTP / クラウド など〕
+私は、写しの機械が各サーバーに取りに行く形で、restic の写しを取っています：
+守っているデータ：〔/srv の下の一覧〕
+設定の管理：〔git に Caddyfile / 自作の unit / 立てた時のメモを置いている、など〕
+写し先：〔写しの機械の外付けディスク、別の場所の rest-server、など〕
 
-この構成を、新しい機械（VPSまたはVM）にゼロから再現する「サーバー再構築演習」の手順書を作ってください。
-(1) OSの最小インストール後にやること (2) 設定をgitから戻す手順 (3) resticからデータを戻す手順 (4) 各サービスが正しく動いているか確認する方法 の順で、私の構成に合わせて具体的に。
-演習の途中で「手順に抜けがあった」と気づくためのチェックリストも添えてください。
+この構成を、新しい機械にゼロから立て直す演習の手順書を作ってください。
+(1) OS の最小インストールの後にする事 (2) 設定を git から戻す手順 (3) 写しの機械からデータを戻す手順 (4) 鍵と pull の利用者を置き直す手順 (5) 各サービスが正しく動いているかを確かめる方法 の順で、私の構成に合わせて具体的に。
+演習の途中で「手順に抜けがあった」と気付くための確かめの一覧も添えてください。
 ____
 
-この手順書は、演習のためだけのものではない。本物の災害が起きたとき、これがそのまま復旧マニュアルになる。一度作って git に置いておけば、未来のあなた（知識が抜けた一年後のあなた）を救う。
+この手順書は、演習のためだけの物ではない。本当に壊れた日には、これがそのまま立て直しの手順になる。一度作って git に置いておけば、一年後の自分を助ける。
 
 == まとめ
 
-この章でやったこと：
+この章でした事:
 
-. 「サーバー本体は使い捨て、データだけが本体」という思想を確認し、守るべきものを棚卸しした
-. 設定は git に、データは restic に、という二本立ての方針を決めた
-. restic でローカルディスクへ実際にバックアップを取り、スナップショットを確認した
-. systemd timer でバックアップを毎日自動化し、`list-timers` と `journalctl` で動作を確かめた
-. *復元を実際に演習し*、バックアップが「確かに戻せるもの」であることを確認した
-. サーバー再構築という上級演習で、「最初から作り直せる」確信を手に入れた
+. サーバー本体は使い捨てで、作り直せないのはデータだけである事を確かめ、守る物を棚卸しした
+. 設定は git に、データは restic に、鍵は自動の写しに入れない、と決めた
+. 写しの機械が、読むだけの鍵(`rrsync -ro`)で各サーバーに取りに行く形にした
+. restic で写しの機械の外付けディスクに取り、別の場所の写し先は追記だけにした
+. systemd timer で、サーバーの書き出しと、写しの機械の取りに行く処理を毎日自動にした
+. *復元を実際に演習し*、写しが戻せる事を確かめた
+. サーバーを立て直す演習で、初めから作り直せる事を確かめた
 
-手元に残ったもの：
-* 暗号化されたバックアップリポジトリと、安全な場所に保管したリポジトリ鍵
-* `backup.service` と `backup.timer`（毎日自動でバックアップを取る仕組み）
-* 「守るべきものリスト」と「復元演習の手順書」（これらは git に置く）
-* 「いざとなれば作り直せる」という、運用の余裕を生む安心感
+手元に残った物:
 
-これで、サーバーが物理的に壊れても、あなたは慌てない。OSもサービスも作り直せて、データは戻せる。最後の第11章では、この安心感を土台に、サーバーを*長く育てていく*話をする。週に15分の見守りで回す設計、保守のリズム、壊れたときの型、そして「次の一手」——一台のサーバーを、生き物のように手入れして育てる作法だ。
+* 各サーバーの、読むだけの利用者 `pull` と、出来る事を絞った鍵
+* 写しの機械の、暗号化された写しと、乱数で作り、機械の外にも控えたリポジトリの鍵
+* `backup-dump.timer`(サーバー)と `pull-backup.timer`(写しの機械)
+* 「守る物の一覧」と「復元演習の手順書」(どちらも git に置く)
+
+これで、サーバーが壊れても慌てない。OS もサービスも作り直せて、データは戻せる。サーバーを一台破られても、写しは写しの機械にあり、サーバーからは届かない。最後の第11章では、サーバーを*長く育てていく*話をする。週に15分の見守りで回す設計、保守のリズム、壊れた時の型、そして次の一手である。
 
 '''
 
@@ -5428,310 +5498,380 @@ endif::[]
 ifdef::lang-en[]
 == Why Backup Gets Its Own Chapter
 
-By now you have assembled a server, run services on it, and gone as far as publishing it to the outside world. Stop here for a moment and consider one thing. *If the disk in this server were to physically fail right now, what would be lost?*
+By now you have assembled a server, run services on it, and published it to the outside. Stop here and consider one thing. *If this server's disk failed right now, what would be lost?*
 
-The OS would be lost. But that is no great loss. The minimal install you did in Chapter 3 can be redone in tens of minutes as long as you kept the steps. The services you built in Chapter 6 come back in minutes from their unit files, and the PostgreSQL you installed in Chapter 7 can be reinstalled with `apt`. *The server itself was, by design, disposable from the start.* Recommending a minimal install in Chapter 3 and deciding where data lives and keeping one original in Chapter 7 were, in fact, foreshadowing for this chapter — from the start, we kept "what can be rebuilt" and "the data that cannot" apart.
+The OS would be lost. But that is no great loss. The minimal install from Chapter 3 can be redone as long as you kept the steps. The services from Chapter 6 come back from their unit files. The PostgreSQL installed in Chapter 7 can be reinstalled with `apt`. *The server itself is disposable from the start.* Recommending a minimal install in Chapter 3, and deciding where data lives and keeping one original in Chapter 7, were both to keep what can be rebuilt apart from the data that cannot.
 
-There is exactly one thing that cannot be rebuilt. *The data.* Family photos, work files, notes, the records your home-grown apps have accumulated. There is only one of each in the world. If it vanishes with the disk, it is gone for good.
+There is exactly one thing that cannot be rebuilt. *The data.* Family photos, work files, notes, the records your own apps have stored: there is only one of each. If it vanishes with the disk, it does not come back.
 
-That is why this chapter stands alone. You could fairly call it *the single most important chapter in the Server Edition*. Decide what to protect, take it automatically, and — this is the crux — *actually rehearse the restore*.
+That is why this chapter stands alone. Decide what to protect, take copies automatically, and *actually rehearse the restore*.
 
-== Section 1 — Deciding What to Protect
+== Section 1 — Decide what to protect
 
-=== Taking Stock of What to Protect
+=== Taking stock of what to protect
 
-Blindly "backing up everything" is actually the clumsy approach. Take the whole OS, system files and all, and your backup bloats and your restore slows down. First, sort out "what can be rebuilt and what cannot."
+Rather than copying everything, first separate what can be rebuilt from what cannot. Copy the OS's system files wholesale and the copies grow large and restores slow down.
 
-What a server needs to protect falls roughly into three kinds.
+What to protect on a server falls into three kinds.
 
-. *Application data.* The contents of the PostgreSQL and SQLite databases from Chapter 7, the files under `/srv/photos` and `~/data`. This is the heart of the heart.
-. *Configuration.* The `Caddyfile` you wrote in Chapter 9, the home-grown systemd units you made in Chapter 6, the PostgreSQL settings you touched in Chapter 7, the changes you made by hand under `/etc`.
-. *The notes you have built up through this book.* `my-server.md`, your collected "Ask Claude" answers, your troubleshooting logs.
+. *App data*: Chapter 7's forms (adoc), files such as photos, and the contents of SQLite and PostgreSQL. This is what most needs protecting
+. *Configuration*: Chapter 9's `Caddyfile`, Chapter 6's home-grown systemd units, the PostgreSQL settings you touched in Chapter 7, and changes you made by hand under `/etc`
+. *The notes made through this book*: `my-server.md`, the answers from each chapter's "Ask Claude," and records of fixing trouble
 
-The OS itself (`/usr`, `/bin`, files installed by packages) you can, as a rule, leave unprotected. Those can be rebuilt with `apt`.
+The OS itself (`/usr`, `/bin`, files installed by packages) does not need protecting. `apt` can rebuild it.
 
-=== Config to Git, Data to a Backup Tool — A Two-Track Setup
+Keep the data to protect together under the server's `/srv` (the app in Chapter 8 is at `/srv/myapp` too). Later, this lets you narrow what the copy machine may read to `/srv` alone.
 
-Here, split the craft in two.
+=== Configuration in git, data in restic
 
-*Configuration (text files) goes under git.* This is simply the server version of what you did for the desktop in link:/en/claude-debian/13-config-management/[Chapter 13, "The Craft of Config Management"] of the main series. The `Caddyfile`, your home-grown units — all of it is text. Text is exactly what git is best at. The history of changes stays, and "when and why did I set it this way" can be traced afterward.
+*Configuration (text files) is managed in git.* This is the server version of link:/en/claude-debian/13-config-management/[Chapter 13, "The Craft of Configuration Management"] in the main series. The `Caddyfile` and your home-grown units are text, so the history of changes stays, and you can trace later when and why you set things that way.
 
-*Data (photos, databases) is taken with a backup tool.* This is not text; it is large in volume and changes often. It is unsuited to git. Text data, such as adoc forms and CSV, is recorded in git and also taken with the backup tool (Chapter 7). It is the job of a dedicated backup tool — restic, which we use next.
+*Data (photos, databases) is taken with restic.* It is not text; it is large and changes often, so it does not suit git. Text data such as adoc forms and CSV is recorded in git and also taken with restic (Chapter 7).
 
-The reason for the two tracks is this: with the configuration in git, recovery becomes two steps — "git clone, then write the data back." With configuration and data kept separate, you can deal calmly with whatever breaks.
+With configuration in git, rebuilding becomes two steps: "git clone, then write the data back."
 
-=== The 3-2-1 Rule
+*Keys do not go into the automatic copies.* The keys in `/etc/credstore` (Chapter 8) and the server's secrets are kept separately by a person. When restoring after a break-in, make the keys anew.
 
-The backup world has a long-standing rule of thumb: *the 3-2-1 rule.* Keep *3* copies of your data (1 live plus 2 backups), on *2* different kinds of media (say, internal SSD and an external disk), with *1* of them in another location (off-site). If one place is wiped out by fire, flood, or theft, a copy elsewhere survives. A personal server need not follow it strictly, but do keep the instinct: "one copy is not enough; ideally one more in a separate place."
+=== The 3-2-1 rule
 
-Add two points to that rule of thumb. *A snapshot is not a backup.* A snapshot the platform provides is a delta that sits on the same platform as the original, and if the platform is taken, it goes with it. Keep your copy on another machine, in another place, under another authority. And *a provider whose management plane is shared is one failure domain, even across regions.* In the IDCF Cloud incident of October 2026, the provider itself told customers that restoring from snapshots was difficult and that rebuilding in its other regions was not recommended for now (ITmedia, 7 October 2026). Geographic separation and separation of authority are different things.
+Copies have a long-standing rule of thumb, the *3-2-1 rule*. Keep *3* copies of the data (the live one plus two copies), on *2* different kinds of media (e.g., an internal SSD and an external disk), with *1* of them in a different place. If one place is lost to fire, flood, or theft, the copy in the other place survives.
 
-=== Ask Claude ①: Build the List of What to Protect
+Add two things to this rule. *A snapshot is not a backup.* A snapshot provided by the platform is a set of differences living on the same platform as the original; take the platform and it vanishes with it. Keep copies on a different machine, in a different place, under different permissions. And *a provider that shares its platform's management plane is one failure domain, even across regions.* In the October 2026 IDCF Cloud incident, the provider itself told customers that "restoring from snapshots is also difficult, and rebuilding in other regions is not recommended for the time being" (ITmedia, October 7, 2026). Separating places and separating permissions are different things.
+
+=== Ask Claude #1: Have it make the list of what to protect
 
 ____
 I am running the following on my Debian server:
-[list of what you are running as of Chapter 8. e.g. photo server (data at /srv/photos), file share (~/share), home-grown note app (DB: notesdb in PostgreSQL)…]
+[list of what you run through Chapter 8. e.g., photos (/srv/photos), file sharing (/srv/share), forms (/srv/kakei), my own app (DB is PostgreSQL myappdb)...]
 
-Please sort these into three categories — "data (cannot be rebuilt, backup essential)", "config (text, managed in git)", and "OS / re-creatable (no need to protect)" — and put them in a table.
-For anything you classify as data, also add candidate concrete paths on the server, and the places easy to miss in a backup (warnings such as: copying a database's files directly while it is running can corrupt them).
+Sort these into three categories — "data (cannot be rebuilt; needs copies)," "configuration (text; managed in git)," and "OS / rebuildable (no need to protect)" — and make a table.
+For the data, add where it lives on the server and the places that are easy to miss in copies (a running database's files break when copied as they are, things kept outside /srv, and so on). Assume keys do not go into the automatic copies.
 ____
 
-When you hand over your own setup, points you would easily overlook line up in the table — "copying that database while it is live will corrupt the backup — dump it first," "that config can move to the git side." The list of what to protect is the starting point of this chapter.
+Hand over your own setup and the points you tend to miss line up in the table. The list of what to protect is this chapter's starting point.
 
-== Section 2 — Taking Backups with restic
+== Section 2 — The copy machine fetches the copies
 
-=== Why restic
+=== Sending, and fetching
 
-There are many backup tools, but in this Server Edition we use *restic*. There are four reasons.
+Copies can be taken in two directions.
 
-* *It runs as a single binary.* No tangled dependencies. It installs with one `apt`.
-* *Encryption is the default.* Backups are encrypted from the start. Even if your external disk is stolen, the contents are unreadable without the key.
-* *It deduplicates.* Identical data is stored only once. Take it daily, and the disk grows less than you would expect.
-* *It supports many destinations.* Local disk, another machine, S3-compatible storage, cloud via rclone — the same operation takes backups to a variety of places.
+|===
+| Direction | Who holds the key | When one machine is broken into
+| Each server sends to the copy destination | Each server (a key that can write to the copies) | That key lets the copies be deleted too
+| The copy machine fetches from each server | The copy machine (a key that can only read each server) | The copies cannot be reached from the server
+|===
 
-Installation is one line.
+This book uses *the form where the copy machine fetches*. The servers hold neither a key that can write to the copies nor a key that can open them. The copy machine is one machine used for nothing else, placed where the outside cannot reach it.
 
-```bash
-sudo apt update
-sudo apt install restic
-```
+=== On the server — create a read-only user
 
-=== Try It Against a Local USB Disk
-
-First get a feel for it with the most straightforward case: a backup to an external USB disk. We proceed assuming the USB disk is mounted at `/mnt/backup`.
-
-Once, and only once at the start, *initialize the repository (the backup store)*.
+On the server, create a user `pull` for the copy machine to come in as. Debian already has a user named `backup`, so use a different name.
 
 ```bash
-# Initialize the repository (only the very first time)
-restic init -r /mnt/backup/repo
-# You will be asked to set a password (the repository key). As covered below, this must never be lost.
+sudo apt install rsync acl
+
+# create the user that comes to fetch (shell is sh; what it can do is limited by the key setting next)
+sudo adduser --system --group --home /var/lib/pull --shell /bin/sh pull
+
+# let pull read under /srv (what exists now, and what is made later)
+sudo setfacl -R -m u:pull:rX /srv
+sudo setfacl -R -d -m u:pull:rX /srv
 ```
 
-Once initialized, take an actual backup. Specify the "things to protect" you sorted in Section 1.
+Place the copy machine's public key (made in the next part) in `pull`'s `authorized_keys`, limiting what it can do. Make the file owned by root, so `pull` cannot rewrite it.
 
 ```bash
-# Back up data and config by specifying them
-restic backup -r /mnt/backup/repo /srv/photos /srv/notes ~/share /etc
-
-# Do not forget the git working directory holding the Caddyfile and your units
-restic backup -r /mnt/backup/repo ~/server-config
+sudo install -d -o pull -g pull -m 700 /var/lib/pull/.ssh
+sudo tee /var/lib/pull/.ssh/authorized_keys > /dev/null <<'EOF'
+restrict,command="rrsync -ro /srv" ecdsa-sha2-nistp384 AAAA...(the copy machine's public key) pull
+EOF
+sudo chown root:root /var/lib/pull/.ssh/authorized_keys
+sudo chmod 644 /var/lib/pull/.ssh/authorized_keys
 ```
 
-Check whether it worked with the list of snapshots.
+`restrict` turns off port forwarding, terminals, and the rest. `command="rrsync -ro /srv"` limits what this key can do to reading under `/srv` with rsync. `rrsync` comes in Debian 13's rsync package. `-ro` means read only, and it also refuses the option to delete on the copying side (`--delete`) (link:https://manpages.debian.org/trixie/rsync/rrsync.1.en.html[rrsync manual]).
 
-```bash
-# The list of backups (snapshots) taken so far
-restic snapshots -r /mnt/backup/repo
-```
+=== Write the databases out on the server first
 
-If a list of dates and IDs appears, it worked. From the second time on, only what changed gets added (thanks to deduplication it is fast and small).
-
-=== Databases Get Dumped First
-
-One thing needs special handling: *a live database.* If you copy the data files of the PostgreSQL you installed in Chapter 7 while it is running, you can capture a half-finished write — and produce a backup *that will not restore*.
-
-The correct pattern is: *dump first (write it out as text), then back up the dump.*
-
-```bash
-mkdir -p ~/backup-staging
-
-# PostgreSQL: write the database out as SQL text
-sudo -u postgres pg_dump myappdb > ~/backup-staging/myappdb.sql
-
-# SQLite: make a safe copy even while in use
-sqlite3 ~/data/notes.db ".backup $HOME/backup-staging/notes-backup.db"
-
-# back up the staging directory with restic
-restic backup -r /mnt/backup/repo ~/backup-staging
-```
-
-The output of `pg_dump` is plain SQL text, so you can inspect it with your own eyes or with Claude. Restoring is just feeding it back: `sudo -u myapp psql -d myappdb < myappdb.sql` (no password; peer, Chapter 7). The "entrance to protecting your data" previewed at the end of Chapter 7 joins the main current here.
-
-=== Remote Destinations
-
-Recall the 3-2-1 rule. A backup to an external disk satisfies "a different medium," but not yet "a different location." restic takes backups to distant places simply by changing the destination.
-
-* *Another machine (via SFTP):* `-r sftp:user@otherhost:/path/to/repo`
-* *S3-compatible storage:* pass the keys via environment variables and specify `-r s3:...`
-* *Via rclone:* to any of the many clouds rclone supports, `-r rclone:remote:path`
-
-Here, let me make clear how cloud destinations square with this book's premise (you manage your own data). *restic encrypts the backup on your machine before sending it.* So even with a cloud destination, all the provider can see is a meaningless blob of ciphertext, and the key stays in your hands. If you can satisfy "a different location" with a second machine, or a disk at a relative's house or your office, that is truest to the premise. If the body lives on a VPS, the natural move is the reverse: make your home machine the "different location." But for encrypted backups alone, renting a cloud does not surrender the initiative — that is where the line can be drawn.
-
-The exact commands vary in detail depending on the destination you choose. The fastest way to get a command tuned to your own destination is to have Claude write it (box ② below).
-
-=== A Backup Whose Key Is Lost Is Just Random Noise
-
-Here is the single most important caution. A restic backup is encrypted. Which means *if you lose the password (the repository key) you set at initialization, the backup can never be restored.* All that remains is a heap of encrypted random noise.
-
-So keep the key safely, outside the server. Put it in a password manager, write it on paper in a safe, keep a copy in another trusted place — any method will do, but put it *somewhere that survives even if the entire server vanishes.* If the key lived only inside the server, the moment the server breaks the key is gone with it. That would defeat the whole purpose.
-
-=== Ask Claude ②: Have It Write the Backup Command for Your Destination
-
-____
-I want to take backups with restic on my Debian server.
-What to protect (paths): [paste the data part of the table you made in Section 1 ①]
-Backup destination: [e.g. home NAS over SFTP / Backblaze B2 / Google Drive via rclone, as far as decided]
-
-For this destination, please write (1) the repository init command, (2) the command to take a backup, and (3) the command to check snapshots.
-Also tell me where and how to safely keep the password (repository key) and the destination's credentials. Add a one-line explanation of what each command does.
-____
-
-The fine differences per destination (environment variable names, URL formats) are not something you need to memorize. Hand Claude your own setup, and use the commands it produces while understanding them one line at a time. That is the way of this book.
-
-== Section 3 — Automating It
-
-=== Reuse the systemd Timer from Chapter 6
-
-"Take it by hand when the mood strikes" will not last for backups. You will always forget. So automate it. The tool here is the *systemd timer* you learned in Chapter 6. You need to learn nothing new — just apply the mechanism you picked up then to backups.
-
-First, write the service that runs the backup.
+Copy a running database's files as they are and the half-written state is copied, which may not restore (Chapter 7). Write them out on the server before the copy machine comes.
 
 ```ini
-# /etc/systemd/system/backup.service
+# /etc/systemd/system/backup-dump.service (server)
 [Unit]
-Description=restic backup of server data
-Wants=network-online.target
-After=network-online.target
+Description=dump databases for the copy machine
 
 [Service]
 Type=oneshot
-# Keep the key and destination separate in an environment file (see the next note for its contents)
-EnvironmentFile=/etc/restic/backup.env
-# Dump the database first, then back it up (Section 2)
-ExecStartPre=/bin/sh -c 'runuser -u postgres -- pg_dump myappdb > /srv/backup-staging/myappdb.sql'
-ExecStart=/usr/bin/restic backup /srv/photos /srv/notes /srv/backup-staging /home/youruser/share /etc
-# Tidy up old snapshots (keep the last 7 daily + 4 weekly + 6 monthly)
-ExecStartPost=/usr/bin/restic forget --prune --keep-daily 7 --keep-weekly 4 --keep-monthly 6
+ExecStart=/bin/sh -c 'runuser -u postgres -- pg_dump myappdb > /srv/backup-staging/myappdb.sql'
+ExecStart=/usr/bin/sqlite3 /srv/notes/notes.db ".backup /srv/backup-staging/notes.db"
 ```
-
-Do not write the key and destination into the service itself; split them into an environment file.
-
-```bash
-# /etc/restic/backup.env (set permissions so only root can read it)
-RESTIC_REPOSITORY=/mnt/backup/repo
-RESTIC_PASSWORD=(repository key)
-```
-
-```bash
-# Tighten permissions so nobody but root can read the environment file
-sudo chmod 600 /etc/restic/backup.env
-```
-
-Next, write the timer that "runs it at a fixed time every day."
 
 ```ini
-# /etc/systemd/system/backup.timer
+# /etc/systemd/system/backup-dump.timer (server)
 [Unit]
-Description=Run restic backup daily
+Description=dump databases daily
 
 [Timer]
-# Run at 04:00 every day (pick a low-load time of day)
-OnCalendar=*-*-* 04:00:00
-# If the server was off and missed a run, catch up after it boots
+OnCalendar=*-*-* 03:30:00
 Persistent=true
 
 [Install]
 WantedBy=timers.target
 ```
 
-Enable and start the timer.
+```bash
+sudo install -d -m 750 /srv/backup-staging
+sudo systemctl daemon-reload
+sudo systemctl enable --now backup-dump.timer
+```
+
+What is in `/srv/backup-staging` is readable by `pull` too, through the default ACL above.
+
+=== On the copy machine — make the key that fetches
+
+On the copy machine, make the key that fetches. It is used automatically, so give the key no passphrase. Instead, what it can do was limited to reading, on the server side.
+
+```bash
+sudo apt install restic rsync
+
+# make the key that fetches (same key type as Chapter 4, P-384)
+sudo ssh-keygen -t ecdsa -b 384 -N "" -f /root/.ssh/pull-myserver -C pull
+sudo cat /root/.ssh/pull-myserver.pub
+```
+
+Put the public key that appears where `AAAA...` is in the server's `authorized_keys` above. As in Chapter 4, check the key's fingerprint before placing it. Try fetching once by hand (replace `myserver` with your server's name).
+
+```bash
+sudo mkdir -p /var/lib/pull/myserver
+sudo rsync -a -e "ssh -i /root/.ssh/pull-myserver" pull@myserver:./ /var/lib/pull/myserver/
+```
+
+If the contents of the server's `/srv` appear in `/var/lib/pull/myserver`, the fetching path is in place. Try to log in to the server with the same key and no terminal opens.
+
+Because of `-ro`, things deleted on the server remain in the copy machine's `/var/lib/pull/myserver`. A person deletes what is no longer needed, on the copy machine.
+
+=== Ask Claude #2: Have it write the fetching form for your setup
+
+____
+I want to take copies in the form where the copy machine fetches from each server.
+Servers: [how many and their roles. e.g., one public server, one server holding data]
+Data to protect: [paste the data part of the Section 1 table]
+Copy machine: [e.g., a small PC used for nothing else, placed where the outside cannot reach it]
+
+Write the steps that put, on each server, a read-only user (pull) and a key with `restrict,command="rrsync -ro /srv"`. Also write the steps to move things outside /srv into /srv, and to let pull read with ACLs. Add a one-line explanation of what each command does.
+____
+
+As servers increase, make one key per server, and limit what that key can do to reading that server's `/srv`.
+
+== Section 3 — Take copies with restic
+
+=== Why restic
+
+The copy tool is *restic*. There are four reasons.
+
+* *It runs as one file*: it installs from Debian 13's apt
+* *Encryption is standard*: copies are encrypted from the start. If an external disk is stolen, it cannot be read without the key
+* *The same data is stored only once*: take copies every day and the disk grows less than you would think
+* *Many destinations*: external disks, another machine, S3-compatible storage, all with the same operations
+
+=== Take copies to the copy machine's external disk
+
+Proceed assuming an external disk is attached to the copy machine and mounted at `/mnt/backup`.
+
+First, make the key that opens the copies (the repository key). Do not use words a person thought up; make it from a long random value.
+
+```bash
+sudo install -d -m 700 /etc/restic
+openssl rand -base64 32 | sudo tee /etc/restic/password > /dev/null
+sudo chmod 600 /etc/restic/password
+```
+
+Once, at the start, *create the repository (the store for the copies)*.
+
+```bash
+sudo restic init -r /mnt/backup/repo --password-file /etc/restic/password
+```
+
+Take what was fetched with restic.
+
+```bash
+sudo restic backup -r /mnt/backup/repo --password-file /etc/restic/password /var/lib/pull/myserver
+
+# list the copies taken (snapshots)
+sudo restic snapshots -r /mnt/backup/repo --password-file /etc/restic/password
+```
+
+If a list of dates and IDs appears, the copy is taken. From the second time on, only what changed is added.
+
+Things deleted on the server remain in `/var/lib/pull/myserver` (Section 2). But each day's state stays in restic's snapshots, so you can go back to a given day's state. Even if someone deletes or rewrites data on the server, the previous day's copy remains.
+
+=== Copies whose key is lost cannot be restored
+
+restic's copies are encrypted. *Lose the repository key (`/etc/restic/password`) and the copies cannot be restored.*
+
+So keep the key outside the copy machine too. Write it on paper in a safe, put it in a password manager, and so on — somewhere *that survives even if the whole copy machine vanishes*.
+
+=== Copy once more, to another place
+
+To meet the "different place" of the 3-2-1 rule, copy once more from the copy machine to another place. restic takes copies there by changing only the destination.
+
+* *Another machine (SFTP)*: `-r sftp:user@other-machine:/path/to/repo`
+* *S3-compatible storage*: pass keys in environment variables and give `-r s3:...`
+* *restic's rest-server*: `-r rest:https://other-machine/...`
+
+From the copy machine to the other place, it is the sending form. So make the destination *append-only*. With `--append-only`, restic's rest-server refuses to delete or rewrite existing copies (link:https://github.com/restic/rest-server[rest-server]). On Debian 13's apt it installs as `restic-rest-server`. Tidying old copies (`forget --prune`) is done by a person, on the destination machine.
+
+*restic encrypts copies locally before sending them.* So even if the destination is a cloud, the provider sees only encrypted data, and the key stays with you. If a second machine, or a disk at a relative's home or at work, can serve as the other place, that fits this book's premise (you manage your own data) best.
+
+=== Ask Claude #3: Have it write the copy to another place
+
+____
+My copy machine takes what it fetched from each server with restic, onto an external disk (/mnt/backup/repo).
+Destination in another place: [e.g., a rest-server at a relative's home, S3-compatible storage, etc.]
+
+For this destination, write (1) the command to create the repository (2) the command to copy from the copy machine (3) the command to check the snapshots. Also write the setting that makes the destination append-only, and the steps to tidy old copies on the destination machine. And tell me where it is safe to keep the repository key and the destination's credentials.
+____
+
+You do not need to memorize the small differences between destinations (environment variable names, URL formats). Hand Claude your own setup, and use the commands that come out after checking them line by line.
+
+== Section 4 — Make it automatic
+
+=== Use Chapter 6's systemd timer
+
+Copies taken by hand whenever you feel like it do not last. So make them automatic. The tool is Chapter 6's *systemd timer*. On the server side, Section 2's `backup-dump.timer` already covers it. On the copy machine, write the service that fetches and takes the copy with restic.
+
+```ini
+# /etc/systemd/system/pull-backup.service (copy machine)
+[Unit]
+Description=pull data from the server and back it up with restic
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=RESTIC_REPOSITORY=/mnt/backup/repo
+Environment=RESTIC_PASSWORD_FILE=/etc/restic/password
+# fetch (after the server's backup-dump wrote things out at 03:30)
+ExecStartPre=/usr/bin/rsync -a -e "ssh -i /root/.ssh/pull-myserver" pull@myserver:./ /var/lib/pull/myserver/
+ExecStart=/usr/bin/restic backup /var/lib/pull/myserver
+# tidy old snapshots (keep the last 7 days + 4 weeks + 6 months)
+ExecStartPost=/usr/bin/restic forget --prune --keep-daily 7 --keep-weekly 4 --keep-monthly 6
+```
+
+```ini
+# /etc/systemd/system/pull-backup.timer (copy machine)
+[Unit]
+Description=Pull and back up daily
+
+[Timer]
+# run every day at 04:00 (after the server's dump)
+OnCalendar=*-*-* 04:00:00
+# if it was down and missed a run, catch up after it starts
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+```
 
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl enable --now backup.timer
+sudo systemctl enable --now pull-backup.timer
 ```
 
-=== Confirm It Is Running
+When servers increase, add one `ExecStartPre=` line and one key per server.
 
-Once the timer is in place, confirm it is properly scheduled.
+=== Check that it is running
 
 ```bash
-# The list of registered timers and the next scheduled run time
+# list registered timers and when each runs next
 systemctl list-timers
 
-# See the result of the backup run (whether it succeeded or failed)
-journalctl -u backup.service
+# see the result of the copy (whether it succeeded or failed)
+journalctl -u pull-backup.service
 ```
 
-If `backup.timer` appears in `list-timers` with a next-run time shown, the automation is complete.
+If `pull-backup.timer` appears in `list-timers` with its next run time, it is automatic. On the server side too, check that `backup-dump.timer` appears.
 
-=== A Mechanism for Noticing Failure
+=== A way to notice failure
 
-Automation has one trap. *"Believing it is being taken automatically" is the most dangerous state.* One day the disk fills up, or the external drive comes unplugged, and backups have been failing for weeks — and when you finally try to restore, there is nothing there. That accident really does happen often.
+The most dangerous state is *believing copies are taken automatically while they have stopped*. The disk filled up, the external disk came loose, a key was replaced — and weeks of failures are first noticed on the day you try to restore.
 
-Leave elaborate monitoring for Chapter 11; start with a plain habit. *Once a week, look at `restic snapshots` with your own eyes.* Check that the date at the top of the list is properly "yesterday" or "this morning." That alone prevents "it stopped without my noticing."
+So *every morning, even on days that went well, have the copy machine report the result in one line*. If nothing comes, you cannot tell whether it is working or stopped. Have Claude write how to send the notice (mail, chat, and so on) for what you use. Until the notice is in place, check with your own eyes that the date at the top of the snapshot list is "this morning."
 
 ```bash
-# Make it a habit to look at this with your own eyes once a week
-restic snapshots -r /mnt/backup/repo | tail
+sudo restic snapshots -r /mnt/backup/repo --password-file /etc/restic/password | tail
 ```
 
-== Section 4 — Rehearsing the Restore
+== Section 5 — Rehearsing the restore
 
-=== A Backup You Have Never Restored Is the Same as No Backup
+=== A backup you have never restored is the same as no backup
 
-Here is the thing this chapter most wants to convey. *A backup you have never restored is the same as no backup at all.*
+*A copy you have never restored is the same as no copy.*
 
-A backup that is merely "being taken" is only half of it. What truly matters is that you can "bring it back when it counts." But a backup you have only ever taken and never tried to restore — nobody knows whether it can really be brought back. You had the wrong key, you forgot to specify the crucial directory, the files were corrupt — these "tried to restore and it would not come back" cases happen precisely because the restore was never rehearsed.
+Copies are only half done when they are taken. What matters is that they can be restored. A copy never once restored may or may not restore; no one knows. The wrong key, a forgotten directory, a broken file — "I tried to restore and it would not" happens because the restore was never rehearsed.
 
-So once you can take it, *always restore it once.*
+So once copies are taken, *always try restoring once*.
 
-=== Actually Restore It
+=== Actually try restoring
 
-Do the restore rehearsal by writing out to a separate location (such as `/tmp/restore-test`), so as not to overwrite the live data. This way you can try it without breaking anything.
+Rehearse the restore on the copy machine, writing out to a place that does not touch the live data (`/tmp/restore-test` or similar).
 
 ```bash
-# Try restoring the latest snapshot to a test location
-restic restore latest -r /mnt/backup/repo --target /tmp/restore-test
+# restore the latest snapshot to a test location
+sudo restic restore latest -r /mnt/backup/repo --password-file /etc/restic/password --target /tmp/restore-test
 
-# Check the contents. Are the files you wanted to protect properly there?
-ls -R /tmp/restore-test
+# check the contents: are the files you meant to protect there?
+sudo ls -R /tmp/restore-test
 ```
 
-If the photos, the documents, and the config files all line up inside `/tmp/restore-test` in a form you recognize, it worked. *At this moment, your backup changes from "something that might exist" into "something you can certainly bring back."* Once you have confirmed it, you may delete the test directory.
+If photos, forms, and the database dumps are all lined up in `/tmp/restore-test` in a form you recognize, you have confirmed that the copies restore. Once confirmed, you may delete the test location.
 
-=== Advanced Rehearsal: Rebuilding the Server
+To write back to the live server, a person logs in to the server with their own key and writes it back. The fetching key can only read, so it cannot write. A database is restored by feeding in its dump (`sudo -u myapp psql -d myappdb < myappdb.sql`; no password, peer, Chapter 7).
 
-Let me propose one step further. *Recreate the server from scratch on the spare machine.* Keep one spare machine as the place to rebuild when something breaks.
+=== Advanced rehearsal: rebuilding a server
 
-The steps go like this. Start from the minimal install of Chapter 3, clone the config you put in git (the `Caddyfile`, home-grown units, setup notes), write the data back with restic, and feed the database back in from the `pg_dump` dump with `psql`. A server nearly identical to your live one should come up on the new machine.
+There is a further rehearsal. *Rebuild the server from zero on a spare machine.* Keep one spare machine as the place to rebuild onto when something breaks.
 
-See this rehearsal through and you gain two things. One is the conviction that "I really can rebuild from the start." The other is the *"things missing from the steps"* you are sure to find partway through — a setting you forgot to note, a file you forgot to put in git. Find and fill those, and you will not panic during a real "what if." The "encoding the configuration as code" covered in Chapter 11 connects directly here.
+The steps go like this. Start from Chapter 3's minimal install, clone the configuration you put in git (the `Caddyfile`, home-grown units, setup notes), write the data back from the copy machine, and feed the database back in from the `pg_dump` dump with `psql`. For keys, place the ones a person kept, or make them anew. Place Section 2's `pull` user and key again too.
 
-=== Ask Claude ③: Build the Restore-Rehearsal Runbook
+Doing this rehearsal gives you two things. One is the certainty that you can rebuild from the start. The other is *the gaps in the steps* found along the way: settings you forgot to note, files you forgot to put in git. Find and fill them, and you will not panic on the day something really breaks. Chapter 11's "configuration as code" connects here.
+
+=== Ask Claude #4: Have it write a restore-rehearsal runbook
 
 ____
-I take backups with restic of the following setup:
-Data I protect: [list of paths]
-Config management: [e.g. I keep the Caddyfile / home-grown units / setup notes in a git repository]
-Backup destination: [local USB / SFTP / cloud, etc.]
+I take restic copies in the form where the copy machine fetches from each server:
+Data being protected: [list under /srv]
+Configuration management: [I keep the Caddyfile / home-grown units / setup notes in a git repository, etc.]
+Copy destinations: [the copy machine's external disk, a rest-server in another place, etc.]
 
-Please build a "server rebuild rehearsal" runbook for recreating this setup from scratch on a new machine (VPS or VM).
-In this order, concretely tailored to my setup: (1) what to do after the minimal OS install, (2) the steps to restore config from git, (3) the steps to restore data from restic, (4) how to confirm each service is running correctly.
-Also add a checklist for noticing "there was a gap in the steps" partway through the rehearsal.
+Write a runbook for a rehearsal that rebuilds this setup from zero on a new machine.
+In this order, concretely, fitted to my setup: (1) what to do after a minimal OS install (2) the steps to restore configuration from git (3) the steps to restore data from the copy machine (4) the steps to place the keys and the pull user again (5) how to confirm each service is working correctly.
+Also include a checklist for noticing, during the rehearsal, that "there was a gap in the steps."
 ____
 
-This runbook is not just for the rehearsal. When a real disaster strikes, it becomes your recovery manual as-is. Make it once and put it in git, and it will save the future you (the you of a year from now, with the knowledge faded).
+This runbook is not only for rehearsal. On the day something really breaks, it becomes the rebuild procedure as it is. Make it once and put it in git, and it will help you a year from now.
 
 == Summary
 
-What you did in this chapter:
+What this chapter did:
 
-. Confirmed the philosophy that "the server itself is disposable; only the data is the real thing," and took stock of what to protect.
-. Set the two-track policy: config to git, data to restic.
-. Took an actual backup to a local disk with restic and checked the snapshots.
-. Automated a daily backup with a systemd timer, and confirmed it works with `list-timers` and `journalctl`.
-. *Actually rehearsed a restore*, confirming the backup is "something you can certainly bring back."
-. Through the advanced server-rebuild rehearsal, gained the conviction that "I can rebuild from the start."
+. Confirmed that the server itself is disposable and only the data cannot be rebuilt, and took stock of what to protect
+. Decided: configuration in git, data in restic, and keys not in the automatic copies
+. Set up the form where the copy machine fetches from each server with a read-only key (`rrsync -ro`)
+. Took copies with restic onto the copy machine's external disk, and made the destination in another place append-only
+. Automated, with systemd timers, the server's dump and the copy machine's fetching, every day
+. *Actually rehearsed a restore*, and confirmed that the copies restore
+. Confirmed, with a server-rebuild rehearsal, that you can rebuild from the start
 
 What you hold now:
-* An encrypted backup repository, and a repository key kept in a safe place.
-* `backup.service` and `backup.timer` (the mechanism that takes a backup automatically every day).
-* A "list of what to protect" and a "restore-rehearsal runbook" (these go in git).
-* The reassurance — which gives operational slack — that "if it comes to it, I can rebuild."
 
-With this, even if the server physically breaks, you will not panic. The OS and the services can be rebuilt, and the data can be brought back. In the final Chapter 11, on that foundation of reassurance, we talk about *growing the server over the long run* — a design that runs on fifteen minutes of watching a week, a rhythm of maintenance, a pattern for when things break, and "the next move." The craft of tending and growing a single server like a living thing.
+* On each server, a read-only user `pull` and a key whose powers are limited
+* On the copy machine, encrypted copies and a repository key made from random values and kept outside the machine too
+* `backup-dump.timer` (server) and `pull-backup.timer` (copy machine)
+* A "list of what to protect" and a "restore-rehearsal runbook" (both go in git)
+
+With this, even if a server breaks, you will not panic. The OS and the services can be rebuilt, and the data can be brought back. Even if one server is broken into, the copies are on the copy machine, out of the server's reach. In the final Chapter 11, we talk about *growing the server over the long run*: a design that runs on fifteen minutes of watching a week, a rhythm of maintenance, a pattern for when things break, and the next move.
 
 '''
 

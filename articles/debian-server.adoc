@@ -1381,6 +1381,30 @@ scp taro@192.168.1.50:memo.txt .
 
 この章の後の方で `~/.ssh/config` に `Host home` を書けば、`scp home:memo.txt .` だけで取れる。フォルダーごと取る時は、`scp -r home:フォルダー .` か `rsync -av home:フォルダー/ ./フォルダー/` を使う。取る前に、使う人がサーバーに入り、`ls -l` で置かれたファイルと持ち主を確かめると、ssh で入って見る練習にもなる。
 
+*サーバーに置いてあるファイルは、使う人が ssh で入って見る。* 自分のホームなので、sudo は要らない。
+
+```bash
+ssh taro@192.168.1.50
+ls -la          # 一覧を見る
+cd docs         # docs に移る(cd だけを打つとホームに戻る)
+less memo.txt   # 中身を見る(q で終わる)
+nano memo.txt   # 中身を直す(Ctrl+O と Enter で保存し、Ctrl+X で終わる)
+exit            # サーバーから出る
+```
+
+写真や PDF の様に端末で見られない物は、上の `scp` で自分の PC に取ってきて見る。
+
+画面で見る事もできる。どちらも ssh と同じ鍵とポートを使うので、サーバーに足す物は無い。GNOME の「ファイル」では、サイドバーの Other Locations(他の場所)を開き、Connect to Server(サーバーへ接続)に `ssh://taro@192.168.1.50/home/taro` と入れる(link:https://help.gnome.org/users/gnome-help/stable/nautilus-connect.html.en[GNOME のヘルプ])。Windows や Mac では、FileZilla の Site Manager(サイトマネージャー)で、Protocol を SFTP、Logon Type を Key file にし、自分の秘密鍵を選ぶ(link:https://wiki.filezilla-project.org/Howto[FileZilla の手引き])。秘密鍵は自分の PC に置いたままにし、サーバーにも、ほかの人にも渡さない。
+
+*管理する人が使う人のホームを見る時は、sudo を付ける。* Debian 13 では、使う人のホームは本人だけが入れる権限(`drwx------`)で作られる(link:https://manpages.debian.org/trixie/adduser/adduser.conf.5.en.html[adduser.conf の説明書] の DIR_MODE)。
+
+```bash
+sudo ls -la /home/taro
+sudo less /home/taro/memo.txt
+```
+
+`sudo cd /home/taro` は動かない。`cd` はシェルの中の命令で、sudo からは動かせないからである。`sudo ls /home/taro/*` もうまくいかない。`*` は、sudo が動く前に、管理する人の権限で開かれるからである。管理する人がホームの中を見られる事は、使う人に先に伝えておく。
+
 === Claudeに聞いてみよう①：接続できないときの診断
 
 ____
@@ -1683,6 +1707,30 @@ scp taro@192.168.1.50:memo.txt .
 ```
 
 Once you write `Host home` in `~/.ssh/config` later in this chapter, `scp home:memo.txt .` alone fetches it. To fetch a whole folder, use `scp -r home:FOLDER .` or `rsync -av home:FOLDER/ ./FOLDER/`. Before fetching, if the user logs in to the server and checks the placed file and its owner with `ls -l`, that is also practice in logging in over ssh and looking around.
+
+*The user looks at files on the server by logging in over ssh.* It is their own home, so sudo is not needed.
+
+```bash
+ssh taro@192.168.1.50
+ls -la          # see the list
+cd docs         # move into docs (cd alone returns to the home)
+less memo.txt   # see the contents (q to quit)
+nano memo.txt   # edit the contents (Ctrl+O and Enter to save, Ctrl+X to quit)
+exit            # leave the server
+```
+
+Things that cannot be viewed in a terminal, such as photos and PDFs, are fetched to your own PC with the `scp` above and viewed there.
+
+You can also look on screen. Both of the following use the same key and port as ssh, so nothing needs to be added to the server. In GNOME's Files, open Other Locations in the sidebar and enter `ssh://taro@192.168.1.50/home/taro` in Connect to Server (link:https://help.gnome.org/users/gnome-help/stable/nautilus-connect.html.en[GNOME Help]). On Windows or a Mac, in FileZilla's Site Manager, set Protocol to SFTP and Logon Type to Key file, and choose your own private key (link:https://wiki.filezilla-project.org/Howto[FileZilla's guide]). Keep the private key on your own PC; give it neither to the server nor to anyone else.
+
+*When the manager looks in the user's home, they add sudo.* On Debian 13, a user's home is created with permissions only its owner can enter (`drwx------`) (link:https://manpages.debian.org/trixie/adduser/adduser.conf.5.en.html[adduser.conf manual], DIR_MODE).
+
+```bash
+sudo ls -la /home/taro
+sudo less /home/taro/memo.txt
+```
+
+`sudo cd /home/taro` does not work, because `cd` is a command inside the shell and cannot be run through sudo. `sudo ls /home/taro/*` does not work either, because the `*` is opened with the manager's own permissions before sudo runs. Tell the user in advance that the manager can see inside the home.
 
 === Ask Claude ①: Diagnose When You Cannot Connect
 

@@ -1359,6 +1359,28 @@ ssh-keygen -lf ~/.ssh/id_ecdsa.pub
 
 Windows の PowerShell でも、`ssh-keygen` と `ssh` はこのページのとおりに動く。ファイルの場所は `~` ではなく `$HOME` で書く(`type $HOME\.ssh\id_ecdsa.pub`、`ssh-keygen -lf $HOME\.ssh\id_ecdsa.pub`)。
 
+*管理する人が置いたファイルは、使う人が取ってくる。* 管理する人が、使う人のホームにファイル(例 `memo.txt`)を置き、使う人がそれを自分の PC に取ってくる。下の例では、使う人を `taro`、管理する人を `kanri`、サーバーを `192.168.1.50` とする。使う人は sudo を持たず、鍵だけで入る。
+
+管理する人は、自分の利用者では、使う人のホームに直接は書けない。まず自分の PC から、サーバーの自分のホームに送る(管理する人の PC で打つ)。
+
+```bash
+scp memo.txt kanri@192.168.1.50:
+```
+
+次に、サーバーで、使う人のホームに置き、持ち主を使う人にする。持ち主を使う人にしないと、使う人がそのファイルを直したり消したりできない。
+
+```bash
+sudo install -o taro -g taro -m 644 ~/memo.txt /home/taro/
+```
+
+使う人は、自分の PC で次を打って取ってくる。`:` の後ろは、使う人のホーム(`/home/taro`)から見た場所である。最後の `.` は、今いるフォルダーに置く、という意味である。
+
+```bash
+scp taro@192.168.1.50:memo.txt .
+```
+
+この章の後の方で `~/.ssh/config` に `Host home` を書けば、`scp home:memo.txt .` だけで取れる。フォルダーごと取る時は、`scp -r home:フォルダー .` か `rsync -av home:フォルダー/ ./フォルダー/` を使う。取る前に、使う人がサーバーに入り、`ls -l` で置かれたファイルと持ち主を確かめると、ssh で入って見る練習にもなる。
+
 === Claudeに聞いてみよう①：接続できないときの診断
 
 ____
@@ -1639,6 +1661,28 @@ ssh-keygen -lf ~/.ssh/id_ecdsa.pub
 *Get the server's fingerprint from the manager.* Someone far away cannot see the server's screen. The manager types `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on the server and tells you the value by phone or a messaging app. Compare it with the value shown on your first connection, and only then answer `yes`.
 
 In Windows PowerShell, too, `ssh-keygen` and `ssh` work as this page shows. Write file locations with `$HOME` instead of `~` (`type $HOME\.ssh\id_ecdsa.pub`, `ssh-keygen -lf $HOME\.ssh\id_ecdsa.pub`).
+
+*Files the manager places are fetched by the user.* The manager places a file (e.g. `memo.txt`) in the user's home, and the user fetches it to their own PC. In the example below, the user is `taro`, the manager is `kanri`, and the server is `192.168.1.50`. The user has no sudo and logs in with a key only.
+
+As their own user, the manager cannot write directly into the user's home. First, send the file from the manager's own PC to the manager's home on the server (typed on the manager's PC).
+
+```bash
+scp memo.txt kanri@192.168.1.50:
+```
+
+Next, on the server, place it in the user's home and make the user its owner. Unless the user owns it, the user cannot edit or delete the file.
+
+```bash
+sudo install -o taro -g taro -m 644 ~/memo.txt /home/taro/
+```
+
+The user fetches it by typing the following on their own PC. What follows the `:` is a location seen from the user's home (`/home/taro`). The final `.` means "put it in the folder you are in now."
+
+```bash
+scp taro@192.168.1.50:memo.txt .
+```
+
+Once you write `Host home` in `~/.ssh/config` later in this chapter, `scp home:memo.txt .` alone fetches it. To fetch a whole folder, use `scp -r home:FOLDER .` or `rsync -av home:FOLDER/ ./FOLDER/`. Before fetching, if the user logs in to the server and checks the placed file and its owner with `ls -l`, that is also practice in logging in over ssh and looking around.
 
 === Ask Claude ①: Diagnose When You Cannot Connect
 

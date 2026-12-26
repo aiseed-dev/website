@@ -631,3 +631,582 @@ For `address`, choose an address outside the range the router hands out. Choose 
 
 The server series can be navigated from link:/en/debian-server/[the Server Edition index]. The main series is at link:/en/claude-debian/[all chapters]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
 endif::[]
+// ===== article: 04-ssh =====
+////
+slug: 04-ssh
+number: 04
+title.ja: 第4章 SSHという玄関
+title.en: Chapter 4 — SSH, the Front Door
+subtitle.ja: 鍵で入る様にし、パスワードで入る口を閉じ、サーバーの上に sudo の無い AI を置く
+subtitle.en: Get in with keys, close the password door, and put an AI without sudo on the server
+description.ja: ここから先、サーバーには画面をつながない。手元の機械から SSH で入る。鍵を作って置き、パスワードで入る口と root で直に入る口を閉じる。閉じる時は、締め出されない手順を守る。最後に、サーバーの上に AI の利用者を sudo 無しで作り、Claude Code を入れ、毎回同じ決まりを一度だけ書く。
+description.en: From here on, no screen is connected to the server. You get in with SSH from the machine at hand. Make and place a key, and close the password door and the direct root door, following steps that keep you from locking yourself out. Finally, create an AI user on the server without sudo, install Claude Code, and write the standing rules once.
+date: 2026.12.27
+label.ja: Claude × Debian サーバー 04
+label.en: Claude × Debian Server 04
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: 玄関は鍵だけにする
+cta_title.en: Make the front door key-only
+cta_text.ja: パスワードで入る口を閉じる前に、別の窓を開いたままにする。AI の利用者には sudo を渡さない。
+cta_text.en: Before closing the password door, keep another window open. Do not give the AI's user sudo.
+cta_btn1_text.ja: 第5章へ進む
+cta_btn1_text.en: Continue to Chapter 5
+cta_btn1_link.ja: /debian-server/05-security-basics/
+cta_btn1_link.en: /en/debian-server/05-security-basics/
+cta_btn2_text.ja: 第3章に戻る
+cta_btn2_text.en: Back to Chapter 3
+cta_btn2_link.ja: /debian-server/03-minimal-install/
+cta_btn2_link.en: /en/debian-server/03-minimal-install/
+////
+ifdef::env-github[]
+= 第4章 SSHという玄関
+endif::[]
+ifdef::lang-ja[]
+== なぜ SSH を玄関にするか
+
+ここから先、サーバーには画面とキーボードをつながない。全部の操作を、手元の機械(Debian でも、Windows でも、Mac でもよい)から、SSH で行う。SSH は、離れた機械に、暗号で守った道で入り、コマンドを打ち、ファイルを送る仕組みである。
+
+だから、玄関の作りが、サーバーの守りの多くを決める。この章でする事は二つある。鍵で入る様にする事と、パスワードで入る口を閉じる事である。最後に、サーバーの上に AI を置く。それまでは、分からない所をスマホか手元の PC の Claude に聞く。
+
+== 第一節 鍵を作る
+
+パスワードは覚える物で、人が覚えられる長さには限りがある。サーバーに何度でも試せるなら、いつかは当てられる。SSH の鍵は持つ物で、手元に隠す*秘密鍵*と、サーバーに置く*公開鍵*の対である。秘密鍵は長く、当てる事は出来ない。
+
+手元の機械(サーバーではない方)で作る。
+
+```bash
+ssh-keygen -t ecdsa -b 384 -C "taro@home-server"
+```
+
+`-t ecdsa -b 384` は、鍵の方式(ECDSA の P-384)である。`-t` と `-b` は必ず書く。書かないと、OpenSSH の版によって、出来る鍵の方式が変わる。`-C` の後ろは、どの鍵かを見分けるための覚え書きである。
+
+保存先は、Enter で初めの値(`~/.ssh/id_ecdsa`)でよい。パスフレーズは、空にせず付ける。秘密鍵のファイルを盗まれても、パスフレーズが無ければ使えない。出来るのは二つのファイルである。
+
+* `~/.ssh/id_ecdsa`:秘密鍵。誰にも渡さない。サーバーにも置かない。
+* `~/.ssh/id_ecdsa.pub`:公開鍵。サーバーに置く。人に見せてよい。
+
+=== なぜ P-384 か
+
+この章は、2026 年 12 月まで、`-t ed25519`(Ed25519 という方式)で鍵を作っていた。替えた元は、次の三つの事実である。2026 年 12 月 20 日に確かめた。
+
+* 2026 年 12 月 5 日、OpenAI と Anthropic が共同の声明を出した。両社の研究者が、インターネットを守る暗号の一部に弱さを見つけた。弱さは、元になる数学に在る。どの方式かは書いていない。今すぐの脅威ではない、とも書いている(link:https://openai.com/index/joint-statement-recent-advances-cryptography/[共同声明])
+* 米国の NSA は、2026 年 12 月に、国の安全保障のシステム向けの勧告を出した。暗号を使っている所を調べ、NSA が認めていない方式を探す様に求めている。SSH も調べる所に入っている。認めていない方式の例に、P-384 と P-521 以外の楕円曲線と、EdDSA(Ed25519 はこの仲間)が在る(link:https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF[NSA「Immediate Actions to Push Toward Post-Quantum」])
+* OpenSSH は、2026 年 12 月 3 日、開発中の版で、`ssh-keygen` が初めに作る鍵を、Ed25519 から ECDSA の P-384 に替えた。理由は書いていない。配られている版には、まだ入っていない(link:https://github.com/openssh/openssh-portable/commit/5b63da2[OpenSSH のコミット])
+
+Ed25519 が破られた、という公開の事実は無い。Ed25519 の鍵は、今も使える。それでも、SSH を作っている人たちが初めの値を替えたので、この章もそれに合わせる。打つ文字が少し変わるだけで、Debian 13 の OpenSSH でそのまま動くからである。ここは、私たちの考えである。
+
+P-384 なら安全、とも言えない。見つかった弱さがどの方式の物かは、公開されていない。OpenSSH の開発中の版が一番に置いているのは、量子コンピューターでも破れない様に作った方式(耐量子の方式)と、今の方式を組み合わせた鍵である(link:https://github.com/openssh/openssh-portable/blob/master/myproposal.h[OpenSSH の初めの値の一覧])。Debian 13 の OpenSSH では、この鍵はまだ使えない。使える様になったら、この章を直す。
+
+鍵は、つないで来たのが誰かを確かめる物である。通信の中身を隠すのは、鍵交換という別の仕組みである。こちらは、Debian 13 どうしなら、耐量子の方式と今の方式の組み合わせが、初めから選ばれる。サーバーにつなげる様になったら、確かめられる。
+
+```bash
+ssh -v taro@192.168.1.50 exit 2>&1 | grep "kex: algorithm"
+# debug1: kex: algorithm: mlkem768x25519-sha256 と出れば、組み合わせの方式でつながっている
+```
+
+=== 公開鍵をサーバーに置き、初めてつなぐ
+
+```bash
+ssh-copy-id taro@192.168.1.50
+```
+
+`taro` は第3章で作った利用者、`192.168.1.50` は第3章で決めた番地である。この一回だけ、パスワードを聞かれる。公開鍵が、サーバーの `~/.ssh/authorized_keys` に足される。次からは鍵で入る。
+
+初めてつなぐ時、相手が本当に目的のサーバーかを聞かれる。
+
+```text
+The authenticity of host '192.168.1.50' can't be established.
+ED25519 key fingerprint is SHA256:xxxxxxxx...
+Are you sure you want to continue connecting (yes/no)?
+```
+
+`yes` と答える前に、サーバーの画面で `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` を打ち、出た指紋と同じかを比べる。`yes` と答えると、指紋が手元の `~/.ssh/known_hosts` に残り、次からは聞かれない。後で「指紋が変わった」と出たら、途中ですり替えられたか、サーバーを入れ直したかである。どちらかが分かるまで、つながない。
+
+ここに `ED25519` と出るのは、サーバーの鍵の方式である。自分で作った鍵(P-384)とは別の物で、Debian がサーバーを入れた時に作っている。サーバーの鍵を入れ替えると、つないだ事のある全部の PC で、指紋の確かめをやり直す事になる。この章では、サーバーの鍵は入れ替えていない。
+
+つながらない時は、`ssh -v taro@192.168.1.50` の出力をスマホの Claude に見せる。
+
+____
+SSH でサーバーにつながりません。ssh -v の出力を貼ります。どこで止まっているか、鍵、網、サーバーの設定のどれが原因かを、調べる順に教えてください。
+〔出力を貼る〕
+____
+
+=== 人が確かめる事
+
+* 初めてつなぐ時、指紋をサーバーの画面の値と比べてから `yes` にした事。
+
+== 第二節 管理する人が別にいる時
+
+ここまでは、自分のサーバーに自分で入る手順である。サーバーを管理する人が別にいる時は、次の所が変わる。
+
+*公開鍵は、管理する人に送る。* 管理する人がいるサーバーは、初めからパスワードで入れない事が多い。その時は `ssh-copy-id` が使えない。公開鍵の中身を表示して、管理する人に送る。管理する人が、それをサーバーの `~/.ssh/authorized_keys` に置く。
+
+```bash
+cat ~/.ssh/id_ecdsa.pub
+```
+
+公開鍵は、メールで送ってよい。秘密鍵(`.pub` の付かない `id_ecdsa`)は送らない。送った後で、途中ですり替えられていないかを確かめる。次のコマンドで出る `SHA256:` の値を、メールとは別の方法(電話、LINE など)で管理する人に伝える。管理する人は、受け取った鍵で同じコマンドを打ち、値が同じかを比べる。
+
+```bash
+ssh-keygen -lf ~/.ssh/id_ecdsa.pub
+```
+
+*サーバーの指紋は、管理する人から聞く。* 遠くにいる人は、サーバーの画面を見られない。管理する人がサーバーで `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` を打ち、出た値を電話や LINE で伝える。初めてつないだ時に出る値と同じかを比べてから、`yes` にする。
+
+Windows の PowerShell でも、`ssh-keygen` と `ssh` はこのページの通りに動く。ファイルの場所は `~` ではなく `$HOME` で書く(`type $HOME\.ssh\id_ecdsa.pub`、`ssh-keygen -lf $HOME\.ssh\id_ecdsa.pub`)。
+
+*管理する人が置いたファイルは、使う人が取ってくる。* 下の例では、使う人を `taro`、管理する人を `kanri` とする。管理する人は、自分の利用者では、使う人のホームに直には書けない。まず自分の PC から、サーバーの自分のホームに送る。
+
+```bash
+scp memo.txt kanri@192.168.1.50:
+```
+
+次に、サーバーで、使う人のホームに置き、持ち主を使う人にする。持ち主を使う人にしないと、使う人がそのファイルを直したり消したりできない。
+
+```bash
+sudo install -o taro -g taro -m 644 ~/memo.txt /home/taro/
+```
+
+使う人は、自分の PC で次を打って取ってくる。`:` の後ろは、使う人のホーム(`/home/taro`)から見た場所である。最後の `.` は、今いるフォルダーに置く、という意味である。
+
+```bash
+scp taro@192.168.1.50:memo.txt .
+```
+
+フォルダーごと取る時は、`scp -r` か `rsync -av` を使う。
+
+*サーバーに置いてあるファイルは、使う人が ssh で入って見る。* 自分のホームなので、sudo は要らない。
+
+```bash
+ssh taro@192.168.1.50
+ls -la          # 一覧を見る
+cd docs         # docs に移る(cd だけを打つとホームに戻る)
+less memo.txt   # 中身を見る(q で終わる)
+nano memo.txt   # 中身を直す(Ctrl+O と Enter で保存し、Ctrl+X で終わる)
+exit            # サーバーから出る
+```
+
+写真や PDF の様に端末で見られない物は、`scp` で自分の PC に取ってきて見る。画面で見る事もできる。どちらも ssh と同じ鍵とポートを使うので、サーバーに足す物は無い。GNOME の「ファイル」では、サイドバーの Other Locations(他の場所)を開き、Connect to Server(サーバーへ接続)に `ssh://taro@192.168.1.50/home/taro` と入れる(link:https://help.gnome.org/users/gnome-help/stable/nautilus-connect.html.en[GNOME のヘルプ])。Windows や Mac では、FileZilla の Site Manager(サイトマネージャー)で、Protocol を SFTP、Logon Type を Key file にし、自分の秘密鍵を選ぶ(link:https://wiki.filezilla-project.org/Howto[FileZilla の手引き])。秘密鍵は自分の PC に置いたままにし、サーバーにも、ほかの人にも渡さない。
+
+*管理する人が使う人のホームを見る時は、sudo を付ける。* Debian 13 では、使う人のホームは本人だけが入れる権限(`drwx------`)で作られる(link:https://manpages.debian.org/trixie/adduser/adduser.conf.5.en.html[adduser.conf の説明書] の DIR_MODE)。
+
+```bash
+sudo ls -la /home/taro
+sudo less /home/taro/memo.txt
+```
+
+`sudo cd /home/taro` は動かない。`cd` はシェルの中の命令で、sudo からは動かせないからである。`sudo ls /home/taro/*` もうまくいかない。`*` は、sudo が動く前に、管理する人の権限で開かれるからである。管理する人がホームの中を見られる事は、使う人に先に伝えておく。
+
+== 第三節 パスワードで入る口を閉じる
+
+鍵で入れる様になった。今はまだ、パスワードでも入れる。パスワードで入る口と、root で直に入る口を閉じる。
+
+設定は、本体の `/etc/ssh/sshd_config` を書き換えず、`/etc/ssh/sshd_config.d/` にファイルを置く。自分の変更が一つのファイルにまとまり、後で見返せる。
+
+```bash
+sudo nano /etc/ssh/sshd_config.d/10-hardening.conf
+```
+
+```text
+PasswordAuthentication no
+PermitRootLogin no
+```
+
+ファイルの名前の頭は、若い番号(`10-`)にする。sshd は、同じ項目が二度出ると最初に読んだ値を使い、`sshd_config.d/` のファイルは名前の順に読む。VPS の雛形には、`50-cloud-init.conf` の様に `PasswordAuthentication yes` を書いたファイルが入っている事がある。自分のファイルが後ろの番号だと、その値が勝ち、パスワードで入れる口が残る。
+
+*締め出されない様に、次の三つを守る。*
+
+. *別の窓を開いたままにする。* 設定を変える前に、SSH の窓をもう一枚、つないだまま開いておく。新しい設定で入れなくなっても、この窓から戻せる。
+. *当てる前に、書き方を確かめる。* `sudo sshd -t` が何も出さなければ、書き方は正しい。
+. *再起動ではなく、読み直させる。* `sudo systemctl reload ssh` は、今の接続を切らずに設定を読み直す。
+
+当てたら、効いている値を見る。
+
+```bash
+sudo sshd -T | grep -Ei '^(passwordauthentication|permitrootlogin)'
+# passwordauthentication no と permitrootlogin no が出れば、効いている
+```
+
+それでも締め出された時の退路を、閉じる前に確かめておく。自宅なら、画面とキーボードをつないで直せる。VPS なら、事業者の画面に、ネットを通らない「Web コンソール」の様な入口がある。
+
+*前に Ed25519 の鍵で入る様にした人は、* 鍵を入れ替える。急がなくてよい。今つながっている窓を開いたままにして、次の順でする。
+
+. 手元で、第一節のコマンドで新しい鍵を作る。古い鍵は、まだ消さない。
+. `ssh-copy-id -i ~/.ssh/id_ecdsa.pub taro@192.168.1.50` で、新しい公開鍵を置く。今の鍵でつながるので、パスワードの口を閉じていても使える。
+. 別の窓から、`ssh -i ~/.ssh/id_ecdsa -o IdentitiesOnly=yes taro@192.168.1.50` で、新しい鍵だけで入れる事を確かめる。`-o IdentitiesOnly=yes` が無いと、古い鍵で入れてしまい、確かめにならない。
+. 入れたら、サーバーの `~/.ssh/authorized_keys` から `ssh-ed25519` で始まる行を消す。残すと、鍵を替えた意味が無い。サーバーは、在る鍵のどれか一つが合えば通すからである。
+
+=== 人が確かめる事
+
+* 新しく開いた窓から、鍵で入れる事。`sshd -T` で、二つが `no` である事。
+
+== 第四節 毎日の出入りを楽にする
+
+手元の `~/.ssh/config` に書くと、短い名前でつなげる。
+
+```text
+Host home
+    HostName 192.168.1.50
+    User taro
+    IdentityFile ~/.ssh/id_ecdsa
+```
+
+Windows の PowerShell には `nano` が無いので、メモ帳で開く。ファイルが無いまま開くと名前に `.txt` が付く事があるので、無ければ先に空のファイルを作る。
+
+```powershell
+if (-not (Test-Path $HOME\.ssh\config)) { New-Item -ItemType File $HOME\.ssh\config }
+notepad $HOME\.ssh\config
+```
+
+これで `ssh home` だけでつながる。`scp home:memo.txt .` の様に、`scp` と `rsync` もこの名前を使える。
+
+== 第五節 サーバーの上に AI を置く
+
+次の章から、サーバーの作業を、サーバーの上の Claude Code にさせる。AI は人とは別の利用者で動かし、sudo を渡さない。sudo が無ければ、root だけが読める所(サーバーの鍵、第8章の `/etc/credstore`)と、ほかの人のホームは、何も設定しなくても AI から読めない。root が要る操作は、AI がコマンドを書き、人が自分の利用者で読んでから打つ。
+
+*AI の利用者を作る。* 人の利用者(`taro`)で打つ。パスワードは作らない。人は、自分の利用者から `sudo -iu claude` で替わって入る。
+
+```bash
+sudo apt install curl
+sudo adduser --disabled-password --comment "" claude
+# ログ(journal)を読める組に入れる。sudo の組には入れない
+sudo adduser claude systemd-journal
+```
+
+`systemd-journal` の組の利用者は、全部のログを読める(link:https://manpages.debian.org/trixie/systemd/journalctl.1.en.html[journalctl の説明書])。AI が、`journalctl` でサーバーの様子を読むために入れる。
+
+*Claude Code を入れる。* AI の利用者に替わり、その利用者のホームに入れる。sudo は要らない。
+
+```bash
+sudo -iu claude
+curl -fsSL https://claude.ai/install.sh | bash
+exit
+sudo -iu claude
+claude --version
+```
+
+入れた物は `~/.local/bin/claude` から動き、裏で自分を新しくする(link:https://code.claude.com/docs/en/setup[Claude Code の入れ方])。一度 `exit` して入り直すのは、`~/.local/bin` を道に足すためである。Claude Code の説明書は、4 GB 以上のメモリを求めている。
+
+*ログインする。* `claude` を打つと、ブラウザを開こうとする。サーバーには画面が無いので、`c` を押してログインの URL を写し、手元の PC のブラウザで開く。サインインの後、ブラウザにコードが出たら、端末の `Paste code here if prompted` に貼る(link:https://code.claude.com/docs/en/authentication[Claude Code のログイン])。ログインの情報は、AI の利用者のホームの `~/.claude/.credentials.json` に、本人だけが読める権限で置かれる。
+
+*my-server.md を渡す。* 第1章の my-server.md を、手元の PC からサーバーに送り、AI の利用者のホームに置く。第二節のファイルの渡し方と同じである。
+
+```bash
+scp my-server.md home:
+ssh home
+sudo install -o claude -g claude -m 644 ~/my-server.md /home/claude/
+```
+
+*毎回同じ決まりを、一度だけ書く。* AI の利用者の `~/.claude/CLAUDE.md` に書く。Claude Code は、このファイルを毎回読む(link:https://code.claude.com/docs/en/memory[Claude Code の CLAUDE.md])。
+
+```markdown
+# このサーバーでの決まり
+
+- 守る物とこのサーバーの様子は ~/my-server.md にある。作業の前に読む。
+- 鍵、パスワード、トークンの入ったファイルを読まない。作らない。
+- root が要るコマンドは打たない。コマンドを書いて、人に渡す。
+- 消す、止める、外に向けた口を開ける前に、人に聞く。
+- データはこのサーバーに置く。クラウドや外のサービスを使う時は、先に人に聞く。
+- 終わったら、変えたファイルと、確かめ方を報告する。
+```
+
+この決まりで、鍵が守られるのではない。Claude Code の許可の決まりで読むのを止めても、シェルのコマンドからは読める事がある、と説明書にある(link:https://code.claude.com/docs/en/permissions[Claude Code の許可])。鍵を守るのは、OS の権限(AI の利用者に sudo が無い事)である。
+
+Claude Code は、初めの設定では、コマンドを打つ前と、ファイルを書き換える前に、人に聞く。中身を読んでから許す。初めの頼み事として、サーバーの様子を読ませる。
+
+____
+このサーバーの様子を調べて、~/my-server.md に書き足してください。Debian の版、CPU、メモリ、ディスクの空き、番地、動いているサービス、外からの通信を待ち受けている口。root が要る所は、コマンドを書いて私に渡してください。
+____
+
+=== 人が確かめる事
+
+* `sudo -iu claude` で入り、`sudo true` がエラーになる事(AI の利用者に sudo が無い事)。
+
+== まとめ
+
+* 手元で P-384 の鍵を作り、公開鍵をサーバーに置いた。初めてつなぐ時に、サーバーの指紋を比べた。
+* 管理する人が別にいる時は、公開鍵を送り、鍵とサーバーの指紋をメールとは別の方法で確かめる。ファイルは、使う人が取ってくる。
+* パスワードで入る口と root で直に入る口を閉じた。別の窓、`sshd -t`、`reload` で、締め出されずに当てた。
+* `~/.ssh/config` に短い名前を書いた。
+* AI の利用者 `claude` を sudo 無しで作り、Claude Code を入れ、my-server.md と毎回同じ決まりを渡した。
+* 次の第5章では、ファイアウォールと自動の更新で守りを固め、外から来る通信を自分のログで見る。
+
+'''
+
+シリーズ全体はlink:/debian-server/[サーバー編 一覧]から辿れる。本編はlink:/claude-debian/[全章一覧]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why SSH Is the Front Door
+
+From here on, no screen or keyboard is connected to the server. Every operation is done with SSH from the machine at hand (Debian, Windows, or Mac). SSH is a system for getting into a distant machine over a path protected by encryption, typing commands, and sending files.
+
+So how the front door is built decides much of the server's protection. This chapter does two things: make it possible to get in with a key, and close the door that lets you in with a password. At the end, you put AI on the server. Until then, ask Claude on your phone or the PC at hand about anything unclear.
+
+== Section 1 — Make a Key
+
+A password is something you remember, and there is a limit to how long a password people can remember. If the server can be tried any number of times, it will be guessed some day. An SSH key is something you hold: a pair of a *private key* you keep hidden at hand and a *public key* you put on the server. The private key is long and cannot be guessed.
+
+Make it on the machine at hand (not the server).
+
+```bash
+ssh-keygen -t ecdsa -b 384 -C "taro@home-server"
+```
+
+`-t ecdsa -b 384` is the key type (ECDSA P-384). Always write `-t` and `-b`. Without them, the type of key you get changes with the OpenSSH version. What follows `-C` is a note to tell which key it is.
+
+For the location, press Enter for the default (`~/.ssh/id_ecdsa`). Set a passphrase; do not leave it empty. Even if the private key file is stolen, it cannot be used without the passphrase. Two files are made.
+
+* `~/.ssh/id_ecdsa`: the private key. Give it to no one. Do not put it on the server either.
+* `~/.ssh/id_ecdsa.pub`: the public key. Put it on the server. It is fine to show others.
+
+=== Why P-384
+
+Until December 2026, this chapter made the key with `-t ed25519` (the type called Ed25519). The change rests on three facts, checked on December 20, 2026.
+
+* On December 5, 2026, OpenAI and Anthropic issued a joint statement. Researchers at both companies found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics. The statement does not say which algorithms. It also says they are not an immediate threat (link:https://openai.com/index/joint-statement-recent-advances-cryptography/[the joint statement])
+* In December 2026, the US NSA issued an advisory for national security systems. It asks organizations to find where cryptography is used and to look for algorithms the NSA has not approved. SSH is among the places to check. Its examples of unapproved algorithms include elliptic curves other than P-384 and P-521, and EdDSA (Ed25519 belongs to this family) (link:https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF[NSA, "Immediate Actions to Push Toward Post-Quantum"])
+* On December 3, 2026, OpenSSH changed, in its development version, the key that `ssh-keygen` makes by default from Ed25519 to ECDSA P-384. It gives no reason. The change is not yet in a released version (link:https://github.com/openssh/openssh-portable/commit/5b63da2[the OpenSSH commit])
+
+There is no public fact that Ed25519 has been broken. Ed25519 keys still work. Even so, the people who make SSH changed their default, so this chapter follows them. Only a few typed characters change, and it runs as is on Debian 13's OpenSSH. This is our view.
+
+Nor can we say that P-384 is safe. Which algorithms the weaknesses affect has not been made public. What OpenSSH's development version puts first is a key that combines an algorithm built to resist even a quantum computer (a post-quantum algorithm) with a current one (link:https://github.com/openssh/openssh-portable/blob/master/myproposal.h[OpenSSH's list of defaults]). Debian 13's OpenSSH cannot use that key yet. When it can, this chapter will be revised.
+
+A key checks who is connecting. Hiding the contents of the traffic is the job of a separate mechanism, the key exchange. Between two Debian 13 machines, a combination of a post-quantum algorithm and a current one is chosen for it by default. Once you can connect to the server, you can check.
+
+```bash
+ssh -v taro@192.168.1.50 exit 2>&1 | grep "kex: algorithm"
+# if you see debug1: kex: algorithm: mlkem768x25519-sha256, the connection uses the combined method
+```
+
+=== Put the Public Key on the Server and Connect for the First Time
+
+```bash
+ssh-copy-id taro@192.168.1.50
+```
+
+`taro` is the user made in Chapter 3, and `192.168.1.50` is the address fixed in Chapter 3. Just this once, you are asked for the password. The public key is added to the server's `~/.ssh/authorized_keys`. From then on you get in with the key.
+
+When you connect for the first time, you are asked whether the other side is really the server you meant.
+
+```text
+The authenticity of host '192.168.1.50' can't be established.
+ED25519 key fingerprint is SHA256:xxxxxxxx...
+Are you sure you want to continue connecting (yes/no)?
+```
+
+Before answering `yes`, type `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on the server's own screen and compare the fingerprint it prints. Answer `yes`, and the fingerprint is kept in your `~/.ssh/known_hosts` and you are not asked again. If later it says "the fingerprint has changed," either it was swapped along the way or the server was reinstalled. Do not connect until you know which.
+
+The `ED25519` shown here is the type of the server's key. It is separate from the key you made (P-384); Debian made it when the server was installed. Replace the server's key, and every PC that has connected must redo the fingerprint check. This chapter does not replace the server's key.
+
+If you cannot connect, show the output of `ssh -v taro@192.168.1.50` to Claude on your phone.
+
+____
+I cannot connect to the server with SSH. I am pasting the ssh -v output. Tell me where it stops, and, in the order to check, whether the cause is the key, the network, or the server's settings.
+[paste the output]
+____
+
+=== What You Check
+
+* That on first connecting, you compared the fingerprint with the value on the server's screen before answering `yes`.
+
+== Section 2 — When Someone Else Manages the Server
+
+So far these are the steps for getting into your own server yourself. When someone else manages the server, the following changes.
+
+*Send the public key to the person who manages it.* A managed server often does not allow password login from the start. Then `ssh-copy-id` cannot be used. Display the contents of the public key and send it to the manager. The manager puts it in the server's `~/.ssh/authorized_keys`.
+
+```bash
+cat ~/.ssh/id_ecdsa.pub
+```
+
+The public key may be sent by email. Do not send the private key (`id_ecdsa`, without `.pub`). After sending it, check that it was not swapped on the way. Tell the manager the `SHA256:` value from the following command by a means other than email (phone, a messaging app, and so on). The manager runs the same command on the key received and compares the values.
+
+```bash
+ssh-keygen -lf ~/.ssh/id_ecdsa.pub
+```
+
+*Get the server's fingerprint from the manager.* Someone far away cannot see the server's screen. The manager types `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on the server and passes on the value by phone or a messaging app. Compare it with the value shown when you first connect before answering `yes`.
+
+In Windows PowerShell too, `ssh-keygen` and `ssh` work as on this page. Write file locations with `$HOME` instead of `~` (`type $HOME\.ssh\id_ecdsa.pub`, `ssh-keygen -lf $HOME\.ssh\id_ecdsa.pub`).
+
+*Files the manager places are fetched by the user.* In the example below, the user is `taro` and the manager is `kanri`. As their own user, the manager cannot write directly into the user's home. First, send it from their own PC to their own home on the server.
+
+```bash
+scp memo.txt kanri@192.168.1.50:
+```
+
+Next, on the server, place it in the user's home and make the user its owner. Without making the user the owner, the user cannot edit or delete the file.
+
+```bash
+sudo install -o taro -g taro -m 644 ~/memo.txt /home/taro/
+```
+
+The user fetches it by typing the following on their own PC. What follows `:` is the location as seen from the user's home (`/home/taro`). The final `.` means "put it in the current folder."
+
+```bash
+scp taro@192.168.1.50:memo.txt .
+```
+
+To fetch a whole folder, use `scp -r` or `rsync -av`.
+
+*Files on the server are viewed by the user getting in with ssh.* It is their own home, so no sudo is needed.
+
+```bash
+ssh taro@192.168.1.50
+ls -la          # see the list
+cd docs         # move into docs (cd alone returns home)
+less memo.txt   # see the contents (q to quit)
+nano memo.txt   # edit (Ctrl+O and Enter to save, Ctrl+X to quit)
+exit            # leave the server
+```
+
+Things a terminal cannot show, such as photos and PDFs, are fetched to your own PC with `scp` and viewed there. You can also view them in a window. Both use the same key and port as ssh, so nothing needs adding to the server. In GNOME's "Files," open Other Locations in the sidebar and enter `ssh://taro@192.168.1.50/home/taro` in Connect to Server (link:https://help.gnome.org/users/gnome-help/stable/nautilus-connect.html.en[GNOME Help]). On Windows or Mac, in FileZilla's Site Manager, set Protocol to SFTP and Logon Type to Key file, and choose your private key (link:https://wiki.filezilla-project.org/Howto[FileZilla's guide]). Keep the private key on your own PC; give it neither to the server nor to anyone else.
+
+*When the manager looks in the user's home, add sudo.* On Debian 13, a user's home is created with permissions only its owner can enter (`drwx------`) (link:https://manpages.debian.org/trixie/adduser/adduser.conf.5.en.html[adduser.conf manual], DIR_MODE).
+
+```bash
+sudo ls -la /home/taro
+sudo less /home/taro/memo.txt
+```
+
+`sudo cd /home/taro` does not work. `cd` is a command inside the shell, and sudo cannot run it. `sudo ls /home/taro/*` does not work well either. The `*` is expanded with the manager's own permissions before sudo runs. Tell the user in advance that the manager can see inside their home.
+
+== Section 3 — Close the Password Door
+
+You can now get in with the key. For now, you can still get in with a password too. Close the password door and the door that lets root in directly.
+
+Do not rewrite the main file `/etc/ssh/sshd_config`; place a file in `/etc/ssh/sshd_config.d/`. Your changes stay together in one file you can look back at later.
+
+```bash
+sudo nano /etc/ssh/sshd_config.d/10-hardening.conf
+```
+
+```text
+PasswordAuthentication no
+PermitRootLogin no
+```
+
+Start the file name with a low number (`10-`). When the same item appears twice, sshd uses the first value it read, and it reads the files in `sshd_config.d/` in name order. A VPS template may contain a file such as `50-cloud-init.conf` with `PasswordAuthentication yes`. If your file has a later number, that value wins and the password door stays open.
+
+*To avoid locking yourself out, keep these three.*
+
+. *Keep another window open.* Before changing the settings, open one more SSH window and keep it connected. Even if the new settings keep you out, you can roll back from this window.
+. *Check the syntax before applying.* If `sudo sshd -t` prints nothing, the syntax is correct.
+. *Reload, do not restart.* `sudo systemctl reload ssh` rereads the settings without cutting current connections.
+
+Once applied, look at the values in effect.
+
+```bash
+sudo sshd -T | grep -Ei '^(passwordauthentication|permitrootlogin)'
+# if passwordauthentication no and permitrootlogin no appear, they are in effect
+```
+
+Before closing, confirm the way back in case you are still locked out. At home, connect a screen and keyboard and fix it. On a VPS, the provider's screen has an entrance that does not go over the network, such as a "web console."
+
+*If you earlier set things up to get in with an Ed25519 key,* replace the key. There is no hurry. Keep your current window connected and do it in this order.
+
+. At hand, make a new key with the command in Section 1. Do not delete the old key yet.
+. Place the new public key with `ssh-copy-id -i ~/.ssh/id_ecdsa.pub taro@192.168.1.50`. You connect with the current key, so it works even with the password door closed.
+. From another window, check that you can get in with only the new key using `ssh -i ~/.ssh/id_ecdsa -o IdentitiesOnly=yes taro@192.168.1.50`. Without `-o IdentitiesOnly=yes`, you get in with the old key and it is no check.
+. Once in, delete the lines starting with `ssh-ed25519` from the server's `~/.ssh/authorized_keys`. Leave them, and replacing the key means nothing. The server lets you in if any one of the keys there matches.
+
+=== What You Check
+
+* That you can get in with the key from a newly opened window, and that `sshd -T` shows both as `no`.
+
+== Section 4 — Make Daily Access Easy
+
+Write it in `~/.ssh/config` at hand, and you can connect by a short name.
+
+```text
+Host home
+    HostName 192.168.1.50
+    User taro
+    IdentityFile ~/.ssh/id_ecdsa
+```
+
+Windows PowerShell has no `nano`, so open it in Notepad. Opening it while the file does not exist can add `.txt` to the name, so if it is missing, create an empty file first.
+
+```powershell
+if (-not (Test-Path $HOME\.ssh\config)) { New-Item -ItemType File $HOME\.ssh\config }
+notepad $HOME\.ssh\config
+```
+
+Now `ssh home` alone connects. `scp` and `rsync` can use this name too, as in `scp home:memo.txt .`.
+
+== Section 5 — Put AI on the Server
+
+From the next chapter on, the work on the server is done by Claude Code on the server. The AI runs as a user separate from people and is not given sudo. Without sudo, places only root can read (the server's keys, Chapter 8's `/etc/credstore`) and other people's homes cannot be read by the AI, with no setting at all. For operations that need root, the AI writes the command and the person reads it and types it as their own user.
+
+*Create the AI's user.* Type these as the person's user (`taro`). Make no password. The person switches in from their own user with `sudo -iu claude`.
+
+```bash
+sudo apt install curl
+sudo adduser --disabled-password --comment "" claude
+# add to the group that can read the logs (journal); not to the sudo group
+sudo adduser claude systemd-journal
+```
+
+Users in the `systemd-journal` group can read all the logs (link:https://manpages.debian.org/trixie/systemd/journalctl.1.en.html[journalctl manual]). It is added so the AI can read the server's state with `journalctl`.
+
+*Install Claude Code.* Switch to the AI's user and install into that user's home. No sudo is needed.
+
+```bash
+sudo -iu claude
+curl -fsSL https://claude.ai/install.sh | bash
+exit
+sudo -iu claude
+claude --version
+```
+
+What is installed runs from `~/.local/bin/claude` and updates itself in the background (link:https://code.claude.com/docs/en/setup[Claude Code setup]). You `exit` and come back in once to add `~/.local/bin` to the path. The Claude Code documentation asks for 4 GB or more of memory.
+
+*Log in.* Type `claude` and it tries to open a browser. The server has no screen, so press `c` to copy the login URL and open it in the browser on the PC at hand. After signing in, if the browser shows a code, paste it at the terminal's `Paste code here if prompted` (link:https://code.claude.com/docs/en/authentication[Claude Code authentication]). The login information is placed in `~/.claude/.credentials.json` in the AI user's home, with permissions only its owner can read.
+
+*Hand over my-server.md.* Send Chapter 1's my-server.md from the PC at hand to the server and place it in the AI user's home. It is the same as the file handoff in Section 2.
+
+```bash
+scp my-server.md home:
+ssh home
+sudo install -o claude -g claude -m 644 ~/my-server.md /home/claude/
+```
+
+*Write the standing rules once.* Write them in the AI user's `~/.claude/CLAUDE.md`. Claude Code reads this file every time (link:https://code.claude.com/docs/en/memory[Claude Code CLAUDE.md]).
+
+```markdown
+# Rules on this server
+
+- What to protect and the state of this server are in ~/my-server.md. Read it before working.
+- Do not read files containing keys, passwords, or tokens. Do not create them.
+- Do not type commands that need root. Write the command and hand it to the person.
+- Ask the person before deleting, stopping, or opening a port to the outside.
+- Keep data on this server. Ask the person first before using a cloud or outside service.
+- When done, report the files you changed and how to check.
+```
+
+These rules are not what protects the keys. The documentation says that even if Claude Code's permission rules stop reading a file, shell commands can sometimes still read it (link:https://code.claude.com/docs/en/permissions[Claude Code permissions]). What protects the keys is OS permissions (the AI's user has no sudo).
+
+By default, Claude Code asks the person before running a command and before rewriting a file. Read the content before allowing it. As the first request, have it read the state of the server.
+
+____
+Look into the state of this server and add it to ~/my-server.md: the Debian version, CPU, memory, free disk space, address, running services, and ports waiting for connections from outside. Where root is needed, write the command and hand it to me.
+____
+
+=== What You Check
+
+* Switching in with `sudo -iu claude`, `sudo true` fails (the AI's user has no sudo).
+
+== Summary
+
+* You made a P-384 key at hand and put the public key on the server. On first connecting, you compared the server's fingerprint.
+* When someone else manages the server, send the public key, and check the key and the server's fingerprint by a means other than email. Files are fetched by the user.
+* You closed the password door and the direct root door. You applied it without being locked out, using another window, `sshd -t`, and `reload`.
+* You wrote a short name in `~/.ssh/config`.
+* You created the AI's user `claude` without sudo, installed Claude Code, and handed over my-server.md and the standing rules.
+* In the next chapter, Chapter 5, you strengthen protection with a firewall and automatic updates, and see incoming traffic in your own logs.
+
+'''
+
+The server series can be navigated from link:/en/debian-server/[the Server Edition index]. The main series is at link:/en/claude-debian/[all chapters]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]

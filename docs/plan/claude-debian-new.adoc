@@ -2344,3 +2344,151 @@ Take copies before moving up.
 
 The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
 endif::[]
+// ===== article: 13-when-breached =====
+---
+slug: claude-debian-13-when-breached
+number: 13
+title.ja: 第13章 破られた時に備える
+title.en: Chapter 13 — Prepare for a Break-In
+subtitle.ja: いくら検査しても 100% ではない。する事を先に一枚に書き、機械の外に置き、一度練習する
+subtitle.en: No amount of inspection is 100%. Write what to do on one page in advance, keep it off the machine, and rehearse once
+description.ja: 検査をしても、破られる事はある。破られた時に慌てない様に、する事を先に一枚に書く。止める、記録を取る、鍵とパスワードを替える、新しく入れ直して写しから戻す、人に知らせる。破られた機械の上の AI は信じられないので、その時はスマホの Claude に聞く。一度、練習しておく。
+description.en: Even with inspection, break-ins happen. To avoid panicking when one does, write what to do on one page in advance: stop, take records, change keys and passwords, reinstall fresh and restore from copies, and tell people. The AI on a broken-into machine cannot be trusted, so at that time ask Claude on your phone. Rehearse once.
+date: 2026.12.26
+label.ja: Claude × Debian 13
+label.en: Claude × Debian 13
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: 手順は、破られる前に決める
+cta_title.en: Decide the steps before a break-in
+cta_text.ja: 一枚の手順を、紙かスマホに置く。破られた機械の AI ではなく、スマホの Claude に聞く。一度、練習する。
+cta_text.en: Keep the one-page steps on paper or your phone. Ask Claude on your phone, not the AI on the broken-into machine. Rehearse once.
+cta_btn1_text.ja: 第14章へ進む
+cta_btn1_text.en: Continue to Chapter 14
+cta_btn1_link.ja: /claude-debian/14-continuing/
+cta_btn1_link.en: /en/claude-debian/14-continuing/
+cta_btn2_text.ja: 第12章に戻る
+cta_btn2_text.en: Back to Chapter 12
+cta_btn2_link.ja: /claude-debian/12-operations/
+cta_btn2_link.en: /en/claude-debian/12-operations/
+---
+ifdef::lang-ja[]
+== なぜ先に決めるか
+
+いくら検査しても、100% ではない。破られた時に、何をするかをその場で考えると、慌てて、順を間違える。だから、する事を先に決めて、一度練習しておく。
+
+NIST の手引き(link:https://csrc.nist.gov/pubs/sp/800/61/r3/final[SP 800-61 Rev. 3])も、見つける、応じる、戻す、の前に、備える事を置いている。
+
+== 第一節 破られたかもしれない兆し
+
+次の様な事があれば、破られたかもしれないと考える。
+
+* 週の見回り(第12章)で、知らない口が外に向けて開いている。
+* 知らないプログラムが動いている。使っていないのに、CPU や通信が多い。
+* 自分の知らない利用者や、鍵が増えている。
+* 外のサービスから、知らないログインの知らせが来た。
+
+== 第二節 破られた時の手順を、一枚に書く
+
+する事を、一枚に書く。この機械の中に置くと、破られた時に読めないか、書き換えられているかもしれない。紙に書くか、スマホに置く。
+
+____
+この機械が破られた時の手順を、一枚にまとめてください。/srv/work/my-protect.md と /srv/work/my-system.md を読み、この機械に合わせてください。止める、記録を取る、鍵とパスワードを替える、入れ直して写しから戻す、人に知らせる、の順にしてください。私はこれを紙に写して、機械の外に置きます。
+____
+
+手順の中身は、次の五つである。
+
+. *止める*:網から外す(Wi-Fi を切る、線を抜く)。電源は、記録を取るまで切らない。
+. *記録を取る*:ログと、動いているプログラムの一覧を、写し用とは別の USB メモリに取る。写し用のディスクは、破られた機械につながない。
+. *鍵とパスワードを替える*:外のサービスのパスワードとパスキー、Claude のアカウントなどを、*別の機械から* 替える。破られた機械から替えると、新しい物も読まれる。
+. *入れ直して、写しから戻す*:第3章の通りに入れ直し、写しからデータを戻す。戻すのは、文書や写真などのデータにする。プログラムと設定は、入れ直した後に、AI と一緒に作り直す。
+. *人に知らせる*:ほかの人のデータが漏れたかもしれない時は、その人に知らせる。仕事で人のデータを扱っていて、日本の法の決まった場合に当たる時は、個人情報保護委員会への報告と本人への通知が要る(link:https://www.ppc.go.jp/personalinfo/legal/leakAction/[個人情報保護委員会「漏えい等の対応」])。
+
+破られた機械の上の AI は、信じられない。AI が使う道具やファイルが、書き換えられているかもしれないからである。その時は、第3章と同じく、スマホの Claude に聞く。
+
+=== 人が確かめる事
+
+* 手順の紙が、機械の外の決まった所にある事。
+
+== 第三節 一度、練習する
+
+手順は、一度してみないと、どこで詰まるかが分からない。練習では、破られたと仮に決めて、次をする。
+
+* 網から外す手順を、実際にする。
+* 別の機械から、外のサービスのパスワードを一つ替えてみる。
+* 写しから、ファイルを別の機械に戻してみる。
+
+詰まった所は、手順の紙に書き足す。
+
+== まとめ
+
+* いくら検査しても 100% ではないので、破られた時の手順を先に決めた。
+* 手順は、止める、記録を取る、鍵とパスワードを別の機械から替える、入れ直して写しから戻す、人に知らせる、の順である。
+* 手順の紙は、機械の外に置く。破られた機械の AI ではなく、スマホの Claude に聞く。
+* 一度練習し、詰まった所を書き足した。
+* 次の第14章では、この機械と AI を、どう続けていくかを考える。
+
+'''
+
+シリーズ全体はlink:/claude-debian/[全章一覧]から辿れる。サーバーはlink:/debian-server/[サーバー編]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why Decide in Advance
+
+No amount of inspection is 100%. If you work out what to do on the spot when broken into, you panic and get the order wrong. So decide what to do in advance, and rehearse once.
+
+The NIST guide (link:https://csrc.nist.gov/pubs/sp/800/61/r3/final[SP 800-61 Rev. 3]) also puts preparing before detecting, responding, and recovering.
+
+== Section 1 — Signs You May Have Been Broken Into
+
+If any of the following happens, consider that you may have been broken into.
+
+* The weekly rounds (Chapter 12) find an unknown port open to the outside.
+* An unknown program is running. CPU or network use is high when you are not using it.
+* Users or keys you do not know about have appeared.
+* An outside service sent a notice of a login you do not know.
+
+== Section 2 — Write the Steps for a Break-In on One Page
+
+Write what to do on one page. If it is kept on this machine, after a break-in it may be unreadable or rewritten. Write it on paper or keep it on your phone.
+
+____
+Put together, on one page, the steps for when this machine is broken into. Read /srv/work/my-protect.md and /srv/work/my-system.md, and fit it to this machine. Use this order: stop, take records, change keys and passwords, reinstall and restore from copies, tell people. I will copy it onto paper and keep it off the machine.
+____
+
+The steps are these five.
+
+. *Stop*: take it off the network (turn off Wi-Fi, pull the cable). Do not cut the power until records are taken.
+. *Take records*: save the logs and the list of running programs to a USB stick separate from the one for copies. Do not connect the copy disk to the broken-into machine.
+. *Change keys and passwords*: change the passwords and passkeys of outside services, your Claude account, and so on, *from another machine*. Change them from the broken-into machine, and the new ones are read too.
+. *Reinstall and restore from copies*: reinstall as in Chapter 3, and restore data from the copies. Restore data such as documents and photos. Rebuild programs and settings with the AI after reinstalling.
+. *Tell people*: if other people's data may have leaked, tell them. If you handle people's data for work and it falls under the cases set in Japanese law, a report to the Personal Information Protection Commission and notice to the individuals are required (link:https://www.ppc.go.jp/personalinfo/legal/leakAction/[Personal Information Protection Commission, "Responding to leaks"]).
+
+The AI on a broken-into machine cannot be trusted, because the tools and files it uses may have been rewritten. At that time, as in Chapter 3, ask Claude on your phone.
+
+=== What You Check
+
+* That the paper with the steps is in a set place off the machine.
+
+== Section 3 — Rehearse Once
+
+Until you do the steps once, you do not know where you will get stuck. For the rehearsal, assume you were broken into and do the following.
+
+* Actually carry out taking it off the network.
+* From another machine, try changing one outside service's password.
+* Try restoring a file from the copies onto another machine.
+
+Add where you got stuck to the paper with the steps.
+
+== Summary
+
+* No amount of inspection is 100%, so you decided the steps for a break-in in advance.
+* The steps, in order: stop, take records, change keys and passwords from another machine, reinstall and restore from copies, tell people.
+* The paper with the steps is kept off the machine. Ask Claude on your phone, not the AI on the broken-into machine.
+* You rehearsed once and added where you got stuck.
+* In the next chapter, Chapter 14, you think about how to keep going with this machine and the AI.
+
+'''
+
+The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]

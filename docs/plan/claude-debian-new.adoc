@@ -1996,3 +1996,175 @@ Change the page first, and what the app does is always written on the page. Read
 
 The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
 endif::[]
+// ===== article: 11-inspection =====
+---
+slug: claude-debian-11-inspection
+number: 11
+title.ja: 第11章 検査して直す
+title.en: Chapter 11 — Inspect and Fix
+subtitle.ja: 作った AI の「大丈夫です」ではなく、別のセッションの AI に検査させ、直し、もう一度検査する
+subtitle.en: Not the building AI's "it's fine": have an AI in a separate session inspect, fix, and inspect again
+description.ja: 作った AI は、自分の作った物の穴に気付きにくい。作ったのとは別のセッションの AI に、コードと文だけを渡して検査させる。見つかった物は直させ、もう一度検査する。この機械そのものも、同じ様に検査する。大きく変えた後と、新しいモデルが出た時にも、また検査する。
+description.en: The AI that built something has trouble noticing the holes in it. Give only the code and the page to an AI in a session separate from the one that built it, and have it inspect. Have what it finds fixed, then inspect again. Inspect this machine itself the same way. Inspect again after big changes and when a new model comes out.
+date: 2026.12.26
+label.ja: Claude × Debian 11
+label.en: Claude × Debian 11
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: 書いた側とは別の側で検査する
+cta_title.en: Inspect from a side other than the one that wrote it
+cta_text.ja: 渡すのは、コードと設定と文だけ。作った側の説明、鍵、データは渡さない。重い問題が残る間は、使わない。
+cta_text.en: Hand over only the code, settings, and page. Not the builder's explanation, keys, or data. While a serious problem remains, do not use it.
+cta_btn1_text.ja: 第12章へ進む
+cta_btn1_text.en: Continue to Chapter 12
+cta_btn1_link.ja: /claude-debian/12-operations/
+cta_btn1_link.en: /en/claude-debian/12-operations/
+cta_btn2_text.ja: 第10章に戻る
+cta_btn2_text.en: Back to Chapter 10
+cta_btn2_link.ja: /claude-debian/10-small-app/
+cta_btn2_link.en: /en/claude-debian/10-small-app/
+---
+ifdef::lang-ja[]
+== なぜ別の AI に検査させるか
+
+作った AI は、自分の作った物が文の通りに動くかを見る。穴があるかは、別の目で見る方が見つかる。同じ会話の中で「大丈夫ですか」と聞くと、作った時の考えのまま答える。
+
+だから、作ったのとは別のセッションの AI に検査させる。渡すのは、コード、設定、第10章の文だけにする。作った側の説明、鍵、利用者のデータは渡さない。
+
+検査の頼み方は、短くてよい。AI は、何を見るかを自分で考える。人が決めるのは、何を渡し、何を渡さないかである。
+
+== 第一節 アプリを検査する
+
+検査には、アプリの git のリポジトリの写しを渡す。データ(`data.csv`)は git に入れていないので(第8章)、写しには入らない。
+
+```bash
+git clone /srv/work/apps/weight /srv/work/inspect/weight
+cd /srv/work/inspect/weight
+claude
+```
+
+新しく `claude` を始めると、前の会話は引き継がれない。作った時の説明を持たないまま、コードを読む。
+
+____
+このアプリを、セキュリティの面から検査してください。spec.md が、このアプリが何をする物かの文です。見つけた物を重い順に並べ、それぞれ、どう悪用されるかと、直し方を書いてください。
+____
+
+=== 人が確かめる事
+
+* 重いと言われた物が、何で、どう悪用されるかを、自分の言葉で言える事。言えない物は、AI に聞き直す。
+
+== 第二節 直し、もう一度検査する
+
+見つかった物は、作った側の AI に直させる。検査の報告を、そのまま渡す。
+
+____
+別のセッションで検査をして、次の報告が出ました。重い物から順に直してください。直したら、それぞれ、直った事を確かめるテストを足してください。
+〔検査の報告を貼る〕
+____
+
+直したら、もう一度、別のセッションで検査する。Claude Code の `/security-review` は、今のブランチの変更を検査する(link:https://code.claude.com/docs/en/commands[Claude Code のコマンド])。直した後の検査には、これが使える。
+
+重い問題が残る間は、そのアプリを使わない。
+
+== 第三節 この機械を検査する
+
+アプリだけでなく、この機械そのものも検査する。外から入れる口(第5章)、更新、利用者と sudo の持ち主、AI の利用者の権限などである。
+
+AI の利用者から見えない所があるので、root が要るコマンドは、AI が書き、人が打って、出た物を AI に渡す。
+
+____
+この機械を、セキュリティの面から検査してください。/srv/work/my-protect.md が、守る物の一覧です。見つけた物を重い順に並べ、直し方を書いてください。root が要る調べ物は、コマンドを書いて私に渡してください。私が打って、出た物を渡します。
+____
+
+== 第四節 いつ検査するか
+
+検査は、一度で終わりではない。次の時に、また検査する。
+
+* 使い始める前。
+* 大きく変えた後。
+* 新しいモデルが出た時。前のモデルで見つからなかった物が、見つかる事がある。
+
+== まとめ
+
+* 作ったのとは別のセッションの AI に、コード、設定、文だけを渡して検査させた。
+* 見つかった物は作った側に直させ、もう一度検査した。重い問題が残る間は使わない。
+* この機械そのものも検査した。root が要る所は、AI が書き、人が打った。
+* 使い始める前、大きく変えた後、新しいモデルが出た時に、また検査する。
+* 次の第12章では、この機械を毎日動かし続ける運用を決める。
+
+'''
+
+シリーズ全体はlink:/claude-debian/[全章一覧]から辿れる。サーバーはlink:/debian-server/[サーバー編]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why Have a Separate AI Inspect
+
+The AI that built something checks whether it works as the page says. Whether it has holes is found better with another pair of eyes. Ask "is it fine?" in the same conversation, and it answers with the same thinking it had while building.
+
+So have an AI in a session separate from the one that built it do the inspection. Hand over only the code, the settings, and Chapter 10's page. Do not hand over the builder's explanation, keys, or users' data.
+
+The request for inspection can be short. The AI works out for itself what to look at. What the person decides is what to hand over and what not to.
+
+== Section 1 — Inspect the App
+
+For inspection, hand over a copy of the app's git repository. The data (`data.csv`) is not in git (Chapter 8), so it is not in the copy.
+
+```bash
+git clone /srv/work/apps/weight /srv/work/inspect/weight
+cd /srv/work/inspect/weight
+claude
+```
+
+Start `claude` anew, and the earlier conversation is not carried over. It reads the code without the explanation from the time it was built.
+
+____
+Inspect this app from the security side. spec.md is the page describing what this app does. List what you find in order of severity, and for each, write how it could be abused and how to fix it.
+____
+
+=== What You Check
+
+* That for anything called serious, you can say in your own words what it is and how it could be abused. For anything you cannot, ask the AI again.
+
+== Section 2 — Fix, Then Inspect Again
+
+Have the building side's AI fix what was found. Hand over the inspection report as it is.
+
+____
+An inspection in a separate session produced the following report. Fix them in order, most serious first. Once fixed, add a test for each that checks it is fixed.
+[paste the inspection report]
+____
+
+Once fixed, inspect again in a separate session. Claude Code's `/security-review` inspects the changes on the current branch (link:https://code.claude.com/docs/en/commands[Claude Code commands]). It can be used for the inspection after fixing.
+
+While a serious problem remains, do not use that app.
+
+== Section 3 — Inspect This Machine
+
+Inspect not only the app but this machine itself: the doors in from the outside (Chapter 5), updates, users and who holds sudo, the AI user's permissions, and so on.
+
+Some places cannot be seen from the AI's user, so for commands that need root, the AI writes them, the person types them, and hands the output to the AI.
+
+____
+Inspect this machine from the security side. /srv/work/my-protect.md is the list of what to protect. List what you find in order of severity, and write how to fix each. For checks that need root, write the commands and hand them to me. I will type them and hand you the output.
+____
+
+== Section 4 — When to Inspect
+
+Inspection does not end after one time. Inspect again at these times.
+
+* Before starting to use it.
+* After big changes.
+* When a new model comes out. What the earlier model did not find may be found.
+
+== Summary
+
+* You had an AI in a session separate from the one that built it inspect, handing over only the code, settings, and page.
+* What was found was fixed by the building side and inspected again. While a serious problem remains, it is not used.
+* You inspected this machine itself as well. Where root was needed, the AI wrote and the person typed.
+* Inspect again before starting to use, after big changes, and when a new model comes out.
+* In the next chapter, Chapter 12, you decide the operations that keep this machine running every day.
+
+'''
+
+The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]

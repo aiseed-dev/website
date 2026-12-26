@@ -2492,3 +2492,133 @@ Add where you got stuck to the paper with the steps.
 
 The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
 endif::[]
+// ===== article: 14-continuing =====
+---
+slug: claude-debian-14-continuing
+number: 14
+title.ja: 第14章 続ける
+title.en: Chapter 14 — Keep Going
+subtitle.ja: 記録を残して機械を育て、見つけた不具合は伝え、次の一台に広げる
+subtitle.en: Keep records and grow the machine, report the bugs you find, and spread to the next machine
+description.ja: この本の手順は、一度で終わりではない。AI に頼んだ事と結果を記録に残せば、半年後の自分と AI が続きから始められる。見つけた不具合は、AI と一緒に Debian に伝える。人に伝える時と、組織で使う時は、守る物から話す。次は、サーバー編で、もう一台を同じ考えで作る。
+description.en: The steps in this book do not end after one time. Keep a record of what you asked the AI and the results, and you and the AI can pick up where you left off six months later. Report the bugs you find to Debian together with the AI. When telling others, and when using it in an organization, start from what to protect. Next, in the Server Edition, build one more machine on the same idea.
+date: 2026.12.26
+label.ja: Claude × Debian 14
+label.en: Claude × Debian 14
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: 次は、もう一台
+cta_title.en: Next, one more machine
+cta_text.ja: 同じ考えで、サーバーを一台作る。AI を各機械に置き、人が決めて確かめる。
+cta_text.en: Build one server on the same idea. Put AI on each machine, and people decide and check.
+cta_btn1_text.ja: サーバー編へ進む
+cta_btn1_text.en: Continue to the Server Edition
+cta_btn1_link.ja: /debian-server/
+cta_btn1_link.en: /en/debian-server/
+cta_btn2_text.ja: 全章一覧に戻る
+cta_btn2_text.en: Back to all chapters
+cta_btn2_link.ja: /claude-debian/
+cta_btn2_link.en: /en/claude-debian/
+---
+ifdef::lang-ja[]
+== なぜ続ける事を考えるか
+
+AI は、これからも速く変わる。今の手順のいくつかは、一年後には AI がもっと少ない手間でする様になる。変わらないのは、人が、何を守るかを決め、言葉で書き、結果を確かめる事である。それを続ければ、AI が変わっても、この機械は自分の物のままである。
+
+== 第一節 記録を残して、機械を育てる
+
+AI に頼んだ事と、その結果を、`/srv/work` に残す。第10章の文、第8章の設定の git、第12章の見回りの報告が、それである。
+
+記録があれば、半年後の自分も、新しく始めた AI のセッションも、続きから始められる。
+
+____
+/srv/work の中を読んで、この機械で今までに何をしてきたかを、一枚にまとめてください。次にした方がよい事があれば、挙げてください。
+____
+
+== 第二節 見つけた不具合を伝える
+
+Debian のパッケージで不具合を見つけたら、Debian に伝える。Debian は、`reportbug` で伝える事を勧めている。`reportbug` は、聞かれる事に答えていけば、報告の形になる(link:https://www.debian.org/Bugs/Reporting[Debian の不具合の伝え方])。
+
+報告は英語で書く。何が起きて、何が起きるべきかを、AI に整えさせる。
+
+____
+〔パッケージの名前〕で、次の事が起きます。〔起きた事〕。Debian に伝えたいので、まず、同じ報告がもう出ていないかを調べてください。出ていなければ、起きた事、起きるべき事、起こし方を、英語の報告の形にまとめてください。
+____
+
+送る前に、報告に自分の番地や鍵の様な物が入っていないかを見る。報告は、誰でも読める所に出る。
+
+== 第三節 人に伝える時、組織で使う時
+
+人に伝える時は、Debian の良さからではなく、その人が守りたい物から話す。第1章の問いを、その人と一緒にする。
+
+組織で使う時も、守る物から始める。組織では、何を守るかを決める事、起きた事を調べる事、人と人の間を調整する事に、人が要る。これは、外に頼めない。中の人が、AI と一緒にする(私たちの考え)。
+
+== 第四節 次の一台
+
+この本で作ったのは、自分が毎日使う一台である。同じ考えで、もう一台、サーバーを作れる。サーバーでも、AI は人とは別の利用者で動かし、sudo を渡さず、人が決めて確かめる。
+
+続きは、link:/debian-server/[サーバー編]にある。
+
+== まとめ
+
+* AI が変わっても、人が何を守るかを決め、言葉で書き、結果を確かめる事は変わらない。
+* 頼んだ事と結果を /srv/work に残し、続きから始められる様にする。
+* 見つけた不具合は、reportbug で Debian に伝える。報告は誰でも読めるので、番地や鍵を入れない。
+* 人に伝える時と組織で使う時は、守る物から話す。組織では、調べる事と調整に、中の人が要る。
+* 次は、サーバー編で、もう一台を同じ考えで作る。
+
+'''
+
+シリーズ全体はlink:/claude-debian/[全章一覧]から辿れる。サーバーはlink:/debian-server/[サーバー編]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why Think About Keeping Going
+
+AI will keep changing fast. Some of today's steps will, a year from now, be done by AI with less effort. What does not change is that people decide what to protect, write it in words, and check the results. Keep doing that, and even as AI changes, this machine stays yours.
+
+== Section 1 — Keep Records and Grow the Machine
+
+Keep what you asked the AI and the results in `/srv/work`. Chapter 10's page, Chapter 8's settings in git, and Chapter 12's reports from the rounds are those records.
+
+With records, you six months later, and a newly started AI session, can pick up where you left off.
+
+____
+Read what is in /srv/work and summarize, on one page, what has been done on this machine so far. If there is something better done next, list it.
+____
+
+== Section 2 — Report the Bugs You Find
+
+When you find a bug in a Debian package, report it to Debian. Debian recommends reporting with `reportbug`. Answer what `reportbug` asks, and it becomes a report (link:https://www.debian.org/Bugs/Reporting[How to report a bug in Debian]).
+
+Write the report in English. Have the AI put in order what happened and what should happen.
+
+____
+With [package name], the following happens: [what happened]. I want to report it to Debian, so first check whether the same report is already out. If not, put what happened, what should happen, and how to make it happen into the form of an English report.
+____
+
+Before sending, check that the report contains nothing like your addresses or keys. Reports go where anyone can read them.
+
+== Section 3 — When Telling Others, When Using It in an Organization
+
+When telling others, start not from what is good about Debian but from what that person wants to protect. Go through Chapter 1's questions together with them.
+
+When using it in an organization, also start from what to protect. In an organization, people are needed to decide what to protect, to investigate what happened, and to coordinate between people. This cannot be handed to outsiders. People inside do it together with the AI (our view).
+
+== Section 4 — The Next Machine
+
+What you built in this book is the one machine you use every day. On the same idea, you can build one more machine, a server. On a server too, the AI runs as a user separate from people, is not given sudo, and people decide and check.
+
+The continuation is in the link:/en/debian-server/[Server Edition].
+
+== Summary
+
+* Even as AI changes, people deciding what to protect, writing it in words, and checking the results does not change.
+* Keep what you asked and the results in /srv/work so you can pick up where you left off.
+* Report the bugs you find to Debian with reportbug. Reports can be read by anyone, so put no addresses or keys in them.
+* When telling others and when using it in an organization, start from what to protect. In an organization, people inside are needed for investigating and coordinating.
+* Next, in the Server Edition, build one more machine on the same idea.
+
+'''
+
+The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]

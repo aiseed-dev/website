@@ -1208,3 +1208,155 @@ Functions go not inside the network but in the machines at the two ends (link:ht
 
 The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
 endif::[]
+// ===== article: 06-desktop =====
+---
+slug: claude-debian-06-desktop
+number: 06
+title.ja: 第6章 画面と日本語入力を整える
+title.en: Chapter 6 — Set Up the Desktop and Japanese Input
+subtitle.ja: 日本語が打てる事を確かめ、自分の画面の設定は、AI が書いたコマンドを人が打って変える
+subtitle.en: Check that you can type Japanese, and change your own desktop settings by typing commands the AI writes
+description.ja: 毎日使うために、日本語入力と画面を整える。GNOME を日本語で入れると、日本語入力の Mozc が入る。自分の画面の設定は、人のホームにあり、AI からは読めない。だから AI が設定のコマンドを書き、人が読んでから打つ。人と AI の境目が、ここで初めて目に見える。
+description.en: Set up Japanese input and the desktop for daily use. Installing GNOME in Japanese brings in the Mozc Japanese input method. Your desktop settings live in your home, which the AI cannot read. So the AI writes the setting commands and the person reads them before typing them. The line between person and AI becomes visible here for the first time.
+date: 2026.12.26
+label.ja: Claude × Debian 06
+label.en: Claude × Debian 06
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: 人のホームは、AI から読めない
+cta_title.en: The AI cannot read your home
+cta_text.ja: 自分の画面の設定は、AI が書いたコマンドを人が打って変える。それで、AI に見せない物を見せずに済む。
+cta_text.en: Change your desktop settings by typing commands the AI writes. That way, what you do not show the AI stays unseen.
+cta_btn1_text.ja: 第7章へ進む
+cta_btn1_text.en: Continue to Chapter 7
+cta_btn1_link.ja: /claude-debian/07-applications/
+cta_btn1_link.en: /en/claude-debian/07-applications/
+cta_btn2_text.ja: 第5章に戻る
+cta_btn2_text.en: Back to Chapter 5
+cta_btn2_link.ja: /claude-debian/05-internet-basics/
+cta_btn2_link.en: /en/claude-debian/05-internet-basics/
+---
+ifdef::lang-ja[]
+== なぜ画面を整える章か
+
+毎日使えないと、機械は続かない。日本語が打てる事と、画面が使いやすい事を、ここで整える。
+
+この章で、人と AI の境目が初めて目に見える。自分の画面の設定は、人のホームにある。第4章で決めた通り、人のホームは AI から読めない。だから、AI は設定を直接は変えられない。AI が設定のコマンドを書き、人が読んでから自分の利用者で打つ。
+
+== 第一節 日本語が打てる事を確かめる
+
+GNOME を日本語で入れると、日本語入力の Mozc(`ibus-mozc`)が入る(link:https://packages.debian.org/trixie/task-japanese-gnome-desktop[task-japanese-gnome-desktop])。
+
+GNOME では、「設定」の「キーボード」の「入力ソース」に「日本語(Mozc)」があるかを見る。無ければ「+ 入力ソースを追加」で足す。入力ソースは、Super キー(Windows キー)と空白で切り替える(link:https://help.gnome.org/users/gnome-help/stable/keyboard-layouts.html.en[GNOME のヘルプ])。
+
+Mozc が入っていない時は、AI に入れ方を聞く。入れるのは root が要るので、AI はコマンドを書いて渡す。
+
+____
+日本語が打てません。この機械で日本語入力の Mozc が入っているかを調べてください。入っていなければ、入れるコマンドを書いて私に渡してください。GNOME の設定でする事も教えてください。
+____
+
+=== 人が確かめる事
+
+* 日本語で文字が打てる事。
+
+== 第二節 自分の画面の設定を変える
+
+画面の明るさ、文字の大きさ、使わない時に画面をロックするまでの時間などは、人の利用者の設定である。AI は人のホームを読めないので、今の設定も見えない。
+
+そこで、変えたい事を言葉で伝え、AI に設定のコマンドを書かせる。GNOME の設定は、多くを `gsettings` というコマンドで変えられる。
+
+____
+GNOME で、次の様にしたいです。文字を少し大きくする。5 分使わないと画面をロックする。このための gsettings のコマンドを書いてください。私の利用者で打ちます。今の値を見るコマンドも添えてください。
+____
+
+人は、渡されたコマンドを読み、今の値を見てから、変えるコマンドを打つ。
+
+使わない時に画面をロックするのは、守るための設定でもある。席を離れた時に、ほかの人が触れない様にする。
+
+=== 人が確かめる事
+
+* 席を離れた時に、画面がロックされる事。
+
+== 第三節 画面の種類を変える時
+
+第2章で選んだ画面の種類が重い時は、軽い物に替えられる。たとえば Xfce は、`task-xfce-desktop` で入る。
+
+____
+この機械が重く感じます。メモリと CPU の使われ方を調べて、画面の種類を Xfce に替えると軽くなりそうかを教えてください。替えるなら、入れるコマンドを書いて私に渡してください。
+____
+
+入れた後、ログインの画面で、使う画面の種類を選ぶ。
+
+== まとめ
+
+* 日本語入力の Mozc が入っている事を確かめ、日本語が打てる様にした。
+* 自分の画面の設定は、AI が書いたコマンドを人が打って変えた。人のホームは AI から読めない。
+* 使わない時に画面をロックする様にした。
+* 次の第7章では、毎日使うアプリを選び、Windows でしか動かない物を仮想マシンに入れる。
+
+'''
+
+シリーズ全体はlink:/claude-debian/[全章一覧]から辿れる。サーバーはlink:/debian-server/[サーバー編]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why a Chapter on Setting Up the Desktop
+
+A machine you cannot use every day does not last. Here you set up typing Japanese and a desktop that is easy to use.
+
+In this chapter, the line between person and AI becomes visible for the first time. Your desktop settings are in your home. As decided in Chapter 4, your home cannot be read by the AI. So the AI cannot change the settings directly. The AI writes the setting commands, and the person reads them and types them as their own user.
+
+== Section 1 — Check That You Can Type Japanese
+
+Installing GNOME in Japanese brings in the Mozc Japanese input method (`ibus-mozc`) (link:https://packages.debian.org/trixie/task-japanese-gnome-desktop[task-japanese-gnome-desktop]).
+
+In GNOME, see whether "Japanese (Mozc)" is under Settings, Keyboard, Input Sources. If not, add it with "+ Add Input Source." Switch input sources with the Super key (Windows key) and Space (link:https://help.gnome.org/users/gnome-help/stable/keyboard-layouts.html.en[GNOME Help]).
+
+If Mozc is not installed, ask the AI how to install it. Installing needs root, so the AI writes the command and hands it over.
+
+____
+I cannot type Japanese. Find out whether the Mozc Japanese input method is installed on this machine. If not, write the command to install it and hand it to me. Also tell me what to do in GNOME's settings.
+____
+
+=== What You Check
+
+* That you can type characters in Japanese.
+
+== Section 2 — Change Your Own Desktop Settings
+
+Screen brightness, text size, the time before the screen locks when idle, and so on are settings of the person's user. The AI cannot read your home, so it cannot see the current settings either.
+
+So say in words what you want to change, and have the AI write the setting commands. Many GNOME settings can be changed with a command called `gsettings`.
+
+____
+In GNOME, I want the following: make text a little larger, and lock the screen after 5 minutes of not being used. Write the gsettings commands for this. I will type them as my own user. Add the commands to see the current values too.
+____
+
+The person reads the commands handed over, looks at the current values, and then types the commands that change them.
+
+Locking the screen when idle is also a setting for protection. It keeps others from touching the machine when you leave your seat.
+
+=== What You Check
+
+* That the screen locks when you leave your seat.
+
+== Section 3 — When Changing the Kind of Desktop
+
+If the kind of desktop chosen in Chapter 2 is heavy, you can switch to a lighter one. Xfce, for example, comes with `task-xfce-desktop`.
+
+____
+This machine feels heavy. Look into how memory and CPU are used, and tell me whether switching the kind of desktop to Xfce is likely to make it lighter. If switching, write the command to install it and hand it to me.
+____
+
+After installing, choose the kind of desktop to use on the login screen.
+
+== Summary
+
+* You checked that the Mozc Japanese input method is installed, and made it possible to type Japanese.
+* You changed your desktop settings by typing commands the AI wrote. Your home cannot be read by the AI.
+* You set the screen to lock when idle.
+* In the next chapter, Chapter 7, you choose the apps you use every day, and put what runs only on Windows into a virtual machine.
+
+'''
+
+The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]

@@ -796,3 +796,241 @@ If something does not work, such as Wi-Fi, sound, or screen brightness, describe
 
 The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
 endif::[]
+// ===== article: 04-claude-code =====
+---
+slug: claude-debian-04-claude-code
+number: 04
+title.ja: 第4章 Claude Code を入れる
+title.en: Chapter 4 — Install Claude Code
+subtitle.ja: AI の利用者を人と分けて作り、sudo を渡さず、毎回同じ決まりを一度だけ書く
+subtitle.en: Create the AI's user apart from yours, give it no sudo, and write the standing rules once
+description.ja: 入れた Debian の上に Claude Code を入れる。AI は、人とは別の利用者で動かし、sudo を渡さない。だから、root だけが読める鍵は、何も設定しなくても AI から読めない。人と AI が一緒に使うフォルダーを一つ作り、毎回同じ決まりを CLAUDE.md に一度だけ書く。ここから後は、AI が作業し、人が決めて確かめる。
+description.en: Install Claude Code on the Debian you installed. The AI runs as a user separate from the person, and is not given sudo. So keys only root can read cannot be read by the AI, with no setting at all. Make one folder that the person and the AI share, and write the standing rules once in CLAUDE.md. From here on, the AI does the work, and people decide and check.
+date: 2026.12.26
+label.ja: Claude × Debian 04
+label.en: Claude × Debian 04
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: AI には、人とは別の利用者を
+cta_title.en: Give the AI a user separate from yours
+cta_text.ja: AI の利用者に sudo を渡さない。root が要る操作は、AI がコマンドを書き、人が読んでから打つ。
+cta_text.en: Do not give the AI's user sudo. For operations that need root, the AI writes the command and a person reads it before typing it.
+cta_btn1_text.ja: 第5章へ進む
+cta_btn1_text.en: Continue to Chapter 5
+cta_btn1_link.ja: /claude-debian/05-internet-basics/
+cta_btn1_link.en: /en/claude-debian/05-internet-basics/
+cta_btn2_text.ja: 第3章に戻る
+cta_btn2_text.en: Back to Chapter 3
+cta_btn2_link.ja: /claude-debian/03-installation/
+cta_btn2_link.en: /en/claude-debian/03-installation/
+---
+ifdef::lang-ja[]
+== なぜ機械の上に AI を置くか
+
+ここまでは、スマホの Claude に聞き、人がコマンドを打ってきた。この章で、Debian の上に Claude Code を入れる。Claude Code は、機械の上で、状態を読み、手順を考え、コマンドを打つ。人は、何をするかを決め、AI が打とうとする物を読んで許し、結果を確かめる。
+
+AI は、人とは別の利用者で動かし、sudo を渡さない。sudo が無ければ、root だけが読める所(機械の鍵など)と、人のホーム(Debian 13 では本人だけが入れる)は、何も設定しなくても AI から読めない(link:https://manpages.debian.org/trixie/adduser/adduser.conf.5.en.html[adduser.conf の説明書] の DIR_MODE)。root が要る操作は、AI がコマンドを書き、人が自分の利用者で読んでから打つ。
+
+== 第一節 AI の利用者と、一緒に使うフォルダーを作る
+
+自分の利用者(例 `taro`)の端末で打つ。AI の利用者 `claude` を作る。パスワードは作らない。人は、自分の利用者から `sudo -iu claude` で替わって入る。
+
+```bash
+sudo apt install curl
+sudo adduser --disabled-password --comment "" claude
+# ログ(journal)を読める組に入れる。sudo の組には入れない
+sudo adduser claude systemd-journal
+```
+
+`systemd-journal` の組の利用者は、全部のログを読める(link:https://manpages.debian.org/trixie/systemd/journalctl.1.en.html[journalctl の説明書])。AI が、動かない物を調べる時にログを読むために入れる。
+
+人と AI が一緒に使うフォルダーを一つ作る。AI に渡す物は、ここに置く。
+
+```bash
+sudo addgroup work
+sudo adduser taro work
+sudo adduser claude work
+sudo install -d -g work -m 2770 /srv/work
+```
+
+`2770` の `2` は、このフォルダーの中に作った物が、`work` の組の物になる様にする印である。人の組を足した後は、一度ログアウトして入り直す。
+
+第1章の `my-protect.md` を、ここに置く。鍵、パスワード、口座番号が入っていない事を、置く前に見る。
+
+=== 人が確かめる事
+
+* `sudo -iu claude` で入り、`sudo true` がエラーになる事(AI の利用者に sudo が無い事)。
+
+== 第二節 Claude Code を入れ、ログインする
+
+AI の利用者に替わり、その利用者のホームに入れる。sudo は要らない。
+
+```bash
+sudo -iu claude
+curl -fsSL https://claude.ai/install.sh | bash
+exit
+sudo -iu claude
+claude --version
+```
+
+入れた物は `~/.local/bin/claude` から動き、裏で自分を新しくする(link:https://code.claude.com/docs/en/setup[Claude Code の入れ方])。一度 `exit` して入り直すのは、`~/.local/bin` を道に足すためである。
+
+`claude` を打つと、ログインのためにブラウザを開こうとする。別の利用者から開くので、開かない事がある。その時は `c` を押してログインの URL を写し、自分の利用者のブラウザで開く。サインインの後、ブラウザにコードが出たら、端末の `Paste code here if prompted` に貼る(link:https://code.claude.com/docs/en/authentication[Claude Code のログイン])。
+
+== 第三節 毎回同じ決まりを、一度だけ書く
+
+毎回同じ決まりは、頼む度に書かず、AI の利用者の `~/.claude/CLAUDE.md` に一度だけ書く。Claude Code は、このファイルを毎回読む(link:https://code.claude.com/docs/en/memory[Claude Code の CLAUDE.md])。
+
+```markdown
+# この機械での決まり
+
+- 守る物の一覧は /srv/work/my-protect.md にある。作業の前に読む。
+- 鍵、パスワード、トークンの入ったファイルを読まない。作らない。
+- root が要るコマンドは打たない。コマンドを書いて、人に渡す。
+- 消す、止める、外に向けた口を開ける前に、人に聞く。
+- データはこの機械に置く。クラウドや外のサービスを使う時は、先に人に聞く。
+- 終わったら、変えたファイルと、確かめ方を報告する。
+```
+
+この決まりで、鍵が守られるのではない。Claude Code の許可の決まりで読むのを止めても、シェルのコマンドからは読める事がある、と説明書にある(link:https://code.claude.com/docs/en/permissions[Claude Code の許可])。鍵を守るのは、OS の権限(AI の利用者に sudo が無い事)である。CLAUDE.md は、AI が迷わずに働くための物である。
+
+== 第四節 初めての頼み事
+
+Claude Code は、初めの設定では、コマンドを打つ前と、ファイルを書き換える前に、人に聞く(link:https://code.claude.com/docs/en/permissions[Claude Code の許可])。中身を読んでから許す。
+
+初めの頼み事として、この機械の様子を AI に読ませる。
+
+____
+この機械の様子を調べて、/srv/work/my-system.md にまとめてください。Debian の版、CPU、メモリ、ディスクの空き、画面の種類、ネットワークの機械、動いていない物があればそれも。root が要る所は、コマンドを書いて私に渡してください。
+____
+
+前の版のこの本では、人が自分の機械の様子を調べて、AI に伝えていた。今は、AI が自分で読む。人は、出来た `my-system.md` を読み、違う所が無いかを見る。
+
+第3章で動かなかった物があれば、ここで頼む。
+
+____
+〔Wi-Fi が切れる、など〕が起きます。ログを読んで、原因を調べてください。直すのに root が要るなら、コマンドを書いて私に渡してください。
+____
+
+=== 人が確かめる事
+
+* AI が渡した root のコマンドを、読んで分かってから打つ事。分からない所は、打つ前に AI に聞く。
+
+== まとめ
+
+* AI の利用者 `claude` を、パスワード無し、sudo 無しで作った。root だけが読める物は、AI から読めない。
+* 人と AI が一緒に使うフォルダー `/srv/work` を作り、守る物の一覧を置いた。
+* Claude Code を AI の利用者のホームに入れ、ログインした。
+* 毎回同じ決まりを CLAUDE.md に一度だけ書いた。鍵を守るのは、決まりではなく OS の権限である。
+* AI に機械の様子を読ませた。ここから後は、AI が作業し、人が決めて確かめる。
+* 次の第5章では、AI と一緒に、インターネットの基礎を自分の機械で確かめる。
+
+'''
+
+シリーズ全体はlink:/claude-debian/[全章一覧]から辿れる。サーバーはlink:/debian-server/[サーバー編]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why Put AI on the Machine
+
+So far you have asked Claude on your phone and typed commands yourself. In this chapter you install Claude Code on Debian. Claude Code, on the machine, reads the state, works out the steps, and types commands. The person decides what to do, reads and allows what the AI is about to run, and checks the result.
+
+The AI runs as a user separate from the person and is not given sudo. Without sudo, places only root can read (the machine's keys, and so on) and the person's home (on Debian 13, only its owner can enter) cannot be read by the AI, with no setting at all (link:https://manpages.debian.org/trixie/adduser/adduser.conf.5.en.html[adduser.conf manual], DIR_MODE). For operations that need root, the AI writes the command and the person reads it and types it as their own user.
+
+== Section 1 — Create the AI's User and a Shared Folder
+
+Type these in a terminal as your own user (e.g. `taro`). Create the AI's user `claude`. Make no password. The person switches in from their own user with `sudo -iu claude`.
+
+```bash
+sudo apt install curl
+sudo adduser --disabled-password --comment "" claude
+# add to the group that can read the logs (journal); not to the sudo group
+sudo adduser claude systemd-journal
+```
+
+Users in the `systemd-journal` group can read all the logs (link:https://manpages.debian.org/trixie/systemd/journalctl.1.en.html[journalctl manual]). It is added so the AI can read the logs when investigating what does not work.
+
+Make one folder that the person and the AI share. What you hand to the AI goes here.
+
+```bash
+sudo addgroup work
+sudo adduser taro work
+sudo adduser claude work
+sudo install -d -g work -m 2770 /srv/work
+```
+
+The `2` in `2770` is the mark that makes things created in this folder belong to the `work` group. After adding your user to the group, log out once and log back in.
+
+Put Chapter 1's `my-protect.md` here. Before putting it here, check that it contains no keys, passwords, or account numbers.
+
+=== What You Check
+
+* Switching in with `sudo -iu claude`, `sudo true` fails (the AI's user has no sudo).
+
+== Section 2 — Install Claude Code and Log In
+
+Switch to the AI's user and install into that user's home. No sudo is needed.
+
+```bash
+sudo -iu claude
+curl -fsSL https://claude.ai/install.sh | bash
+exit
+sudo -iu claude
+claude --version
+```
+
+What is installed runs from `~/.local/bin/claude` and updates itself in the background (link:https://code.claude.com/docs/en/setup[Claude Code setup]). You `exit` and come back in once to add `~/.local/bin` to the path.
+
+Type `claude` and it tries to open a browser to log in. Because it is opened from a different user, it may not open. Then press `c` to copy the login URL and open it in your own user's browser. After signing in, if the browser shows a code, paste it at the terminal's `Paste code here if prompted` (link:https://code.claude.com/docs/en/authentication[Claude Code authentication]).
+
+== Section 3 — Write the Standing Rules Once
+
+Rules that are the same every time are not written into every request; write them once in the AI user's `~/.claude/CLAUDE.md`. Claude Code reads this file every time (link:https://code.claude.com/docs/en/memory[Claude Code CLAUDE.md]).
+
+```markdown
+# Rules on this machine
+
+- The list of what to protect is at /srv/work/my-protect.md. Read it before working.
+- Do not read files containing keys, passwords, or tokens. Do not create them.
+- Do not type commands that need root. Write the command and hand it to the person.
+- Ask the person before deleting, stopping, or opening a port to the outside.
+- Keep data on this machine. Ask the person first before using a cloud or outside service.
+- When done, report the files you changed and how to check.
+```
+
+These rules are not what protects the keys. The documentation says that even if Claude Code's permission rules stop reading a file, shell commands can sometimes still read it (link:https://code.claude.com/docs/en/permissions[Claude Code permissions]). What protects the keys is OS permissions (the AI's user has no sudo). CLAUDE.md is there so the AI works without getting lost.
+
+== Section 4 — The First Request
+
+By default, Claude Code asks the person before running a command and before rewriting a file (link:https://code.claude.com/docs/en/permissions[Claude Code permissions]). Read the content before allowing it.
+
+As the first request, have the AI read the state of this machine.
+
+____
+Look into the state of this machine and summarize it in /srv/work/my-system.md: the Debian version, CPU, memory, free disk space, the kind of desktop, the network devices, and anything that is not working. Where root is needed, write the command and hand it to me.
+____
+
+The earlier version of this book had people look into their own machine and tell the AI. Now the AI reads it itself. The person reads the resulting `my-system.md` and looks for anything wrong.
+
+If something did not work in Chapter 3, ask here.
+
+____
+[The Wi-Fi drops, etc.] happens. Read the logs and find the cause. If fixing it needs root, write the command and hand it to me.
+____
+
+=== What You Check
+
+* That you read and understand the root commands the AI hands you before typing them. Ask the AI about anything unclear before typing.
+
+== Summary
+
+* You created the AI's user `claude` with no password and no sudo. What only root can read cannot be read by the AI.
+* You made a folder `/srv/work` shared by the person and the AI, and put the list of what to protect there.
+* You installed Claude Code in the AI user's home and logged in.
+* You wrote the standing rules once in CLAUDE.md. What protects the keys is not the rules but OS permissions.
+* You had the AI read the state of the machine. From here on, the AI does the work, and people decide and check.
+* In the next chapter, Chapter 5, you check the basics of the internet on your own machine together with the AI.
+
+'''
+
+The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]

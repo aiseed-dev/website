@@ -1,0 +1,428 @@
+// debian-server — シリーズ全記事(このファイル1つで管理)
+// 記事の区切り: // ===== article: <記事ID> =====
+// フロントマター: 日英共通は裸キー、異なる値は key.ja / key.en
+// 本文: ifdef::lang-ja[] / ifdef::lang-en[] で言語別
+// prev/next 連鎖は書かない(記事の並び順から自動導出)
+// 書き直しの下書き(2026-12-27〜)。決め事は docs/plan/debian-ai-to-hataraku.md
+ifdef::env-github[]
+= Claudeと一緒に育てるDebian サーバー
+:lang-ja:
+:doctype: book
+:toc:
+:toc-title: 目次
+:toclevels: 1
+
+サイトで読む: https://aiseed.dev/debian-server/
+endif::[]
+// ===== article: 01-what-is-a-server =====
+////
+slug: 01-what-is-a-server
+number: 01
+title.ja: 第1章 サーバーとは何か
+title.en: Chapter 1 — What Is a Server
+subtitle.ja: 人が触っていない間も動き続ける機械を、自分で持ち、AI と一緒に守る
+subtitle.en: Own a machine that keeps running while no one touches it, and protect it with AI
+description.ja: サーバーは、人が触っていない間も動き続ける機械である。この本では、自宅か VPS にサーバーを置き、データを自分で管理する。作業はサーバーの上の AI がし、人は、何を守るかを決め、言葉で書き、結果を確かめる。サーバーで学ぶのは、コマンドではなく、データがどこを通り、どこに置かれ、どこから入れるかである。
+description.en: A server is a machine that keeps running while no one is touching it. In this book, you put a server at home or on a VPS and manage your data yourself. The AI on the server does the work; people decide what to protect, write it in words, and check the results. What you learn on a server is not commands but where data travels, where it is kept, and where someone can get in.
+date: 2026.12.27
+label.ja: Claude × Debian サーバー 01
+label.en: Claude × Debian Server 01
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: 作業は AI、決めて確かめるのは人
+cta_title.en: AI does the work; people decide and check
+cta_text.ja: 何を動かし、何を守るかを、my-server.md に書く。この一枚を、サーバーの上の AI が毎回読む。
+cta_text.en: Write in my-server.md what to run and what to protect. The AI on the server reads this page every time.
+cta_btn1_text.ja: 第2章へ進む
+cta_btn1_text.en: Continue to Chapter 2
+cta_btn1_link.ja: /debian-server/02-where-to-run/
+cta_btn1_link.en: /en/debian-server/02-where-to-run/
+cta_btn2_text.ja: 全章一覧
+cta_btn2_text.en: All chapters
+cta_btn2_link.ja: /debian-server/
+cta_btn2_link.en: /en/debian-server/
+////
+ifdef::env-github[]
+= 第1章 サーバーとは何か
+endif::[]
+ifdef::lang-ja[]
+== なぜサーバーを学ぶか
+
+サーバーは、人が触っていない間も動き続ける機械である。夜中も、ファイルを配り、写真を置き、自分で作ったアプリを動かす。
+
+コマンドとコードの多くは、AI が書ける様になった。だから、この本はコマンドを覚える本ではない。学ぶのは、何が起きると困るか、どう防ぐか、直ったかをどう確かめるか、破られたらどう戻すか、である。そのために、データがどこを通り、どこに置かれ、どこから入れるかを、自分のサーバーの上で見て確かめる。Linux では、それをコマンドで見られる(`ss`、`ip`、`journalctl` など)。
+
+この本の前提は、次の四つである。
+
+. *サーバーは、自宅か VPS に置く。* どちらでも、OS の中(root の権限)は自分の物である。どちらで始めるかは第2章で決める。
+. *データは自分で管理する。* ほかの会社のクラウドに預けず、自分のサーバーの、データの形に合った所に置き(第7章)、自分で写しを取る(第10章)。
+. *コンテナは使わない。* アプリは、フォルダーと Python の venv と systemd で動かし、OS の利用者と systemd の制限で分ける(第8章)。
+. *機械は役で分ける。* 練習は一台で始める。続けるなら、外に向く機械と、データを持つ機械を分ける(第9章、第11章)。
+
+本編(link:/claude-debian/[Claudeと一緒に学ぶDebian])を読んでいなくても、読める。
+
+== 第一節 デスクトップとの違い
+
+*画面が無い。* サーバーには、ふつう画面が無い。操作も出力も、全部が文字である。文字は、AI がそのまま読める。
+
+*離れた所から入る。* サーバーは、別の部屋や、ネットの向こうに置く。手元の機械から SSH で入る(第4章)。
+
+*止めると、皆が止まる。* サーバーを再起動すると、その間、そこで動いている物が全部止まる。使う人が増えるほど、止める時を選ぶ様になる。
+
+*外に出すと、相手は世界になる。* 家の中だけで使う間は、相手は自分だけである。インターネットに出すと、知らない所から通信が来る。第5章で、それを自分のサーバーのログで見る。
+
+== 第二節 なぜ自分のサーバーか
+
+写真、ファイル、メモをほかの会社のサービスに置くと、データがどこにあり、誰が見られ、いつまで使えるかを、その会社が決める。自分のサーバーに置けば、それを自分で決める。値上げや、規約の変更や、サービスの終わりに、データが引きずられない。
+
+その代わり、守るのも自分である。守るために、何を守るかを決め、データがどこを通るかを知り、破られた時の戻し方を先に決める。それを学ぶのが、この本である。
+
+大きな一つに全部を載せず、小さな物を数多く作る。一つが止まっても、破られても、困るのはその一つだけにする(私たちの考え)。
+
+== 第三節 AI がする事と、人がする事
+
+この本では、サーバーの作業を、サーバーの上で動く Claude Code にさせる(第4章で入れる)。
+
+|===
+| する事 | 誰が
+
+| 何をするか、何を守るかを決める | 人
+| 作りたい物、したい事を言葉で書く | 人
+| 今の状態を読む、手順を考える、コマンドを打つ、設定とテストを書く | AI
+| root の権限が要る操作 | 人(AI がコマンドを書き、人が読んでから打つ)
+| 鍵を作る、置く、渡す事を決める | 人
+| 検査する | 書いたのとは別の AI
+| 結果を確かめる | 人(AI の説明ではなく、結果で見る)
+| 止める、戻す、を決める | 人
+|===
+
+AI は、人とは別の利用者で動かし、sudo を渡さない。sudo が無ければ、root だけが読める鍵は、何も設定しなくても AI から読めない(第4章)。
+
+== 第四節 my-server.md を書く
+
+何を動かし、何を守るかを、一枚に書く。この一枚を、第4章でサーバーの上の AI に渡す。
+
+```markdown
+# 私のサーバー
+
+## 動かしたい物
+- 家族の写真を置く
+- 自分で作ったアプリ
+
+## 守る物
+- 写真(無くなると困る。人に見られると困る)
+
+## 置き場所
+- 未定(第2章で決める)
+
+## 公開
+- 当面は家の中だけ
+```
+
+書くのは、AI と一緒でよい。今はまだサーバーが無いので、スマホか手元の PC の Claude に聞く。
+
+____
+Debian でサーバーを始めます。動かしたい物は〔思いつくままに〕です。my-server.md の下書きを作ってください。決めていない所は「未定」とし、決めるための問いを添えてください。
+____
+
+最初の一台は、壊してよい練習の機械にする。本物のデータを載せる前なら、何度入れ直してもよい。
+
+=== 人が確かめる事
+
+* my-server.md に、鍵、パスワード、口座番号が入っていない事。
+
+== まとめ
+
+* サーバーは、人が触っていない間も動き続ける機械である。学ぶのは、データがどこを通り、どこに置かれ、どこから入れるかである。
+* 自宅か VPS に置き、データは自分で管理する。コンテナは使わない。機械は役で分ける。
+* 作業はサーバーの上の AI がし、人は決めて確かめる。AI の利用者に sudo を渡さない。
+* 何を動かし、何を守るかを、my-server.md に書いた。
+* 次の第2章では、サーバーをどこに置くかを決める。
+
+'''
+
+シリーズ全体はlink:/debian-server/[サーバー編 一覧]から辿れる。本編はlink:/claude-debian/[全章一覧]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why Learn Servers
+
+A server is a machine that keeps running while no one is touching it. Through the night it serves files, keeps photos, and runs apps you made.
+
+AI can now write most commands and code. So this is not a book for memorizing commands. What you learn is what would hurt, how to prevent it, how to check it is fixed, and how to recover if broken into. For that, you look at and check, on your own server, where data travels, where it is kept, and where someone can get in. On Linux you can see this with commands (`ss`, `ip`, `journalctl`, and so on).
+
+This book rests on four premises.
+
+. *The server goes at home or on a VPS.* Either way, what is inside the OS (root) is yours. Which to start with is decided in Chapter 2.
+. *You manage your data yourself.* Do not entrust it to another company's cloud; keep it on your server in a place that fits the data's form (Chapter 7), and take copies yourself (Chapter 10).
+. *No containers.* Apps run with a folder, a Python venv, and systemd, separated by OS users and systemd's restrictions (Chapter 8).
+. *Machines are split by role.* Practice starts with one machine. If you continue, separate the machine facing outward from the machine holding the data (Chapter 9, Chapter 11).
+
+You can read it without having read the main series (link:/en/claude-debian/[Learning Debian with Claude]).
+
+== Section 1 — How It Differs from a Desktop
+
+*No screen.* A server usually has no screen. Operation and output are all text. Text the AI can read as it is.
+
+*You get in from a distance.* A server sits in another room, or across the net. You get in from the machine at hand with SSH (Chapter 4).
+
+*Stop it, and everyone stops.* While a server restarts, everything running on it stops. The more people use it, the more you choose when to stop it.
+
+*Put it out, and the other side is the world.* While used only at home, the other side is just you. Put it on the internet, and connections come from places you do not know. In Chapter 5, you see this in your own server's logs.
+
+== Section 2 — Why Your Own Server
+
+Put photos, files, and notes in another company's service, and that company decides where the data is, who can see it, and how long you can use it. Put them on your own server, and you decide. Price rises, changed terms, and services ending do not drag your data along.
+
+In exchange, protecting it is also yours. To protect it, you decide what to protect, know where data travels, and decide in advance how to recover if broken into. That is what this book teaches.
+
+Do not put everything on one big thing; make many small things. If one stops, or is broken into, only that one is affected (our view).
+
+== Section 3 — What the AI Does and What People Do
+
+In this book, the work on the server is done by Claude Code running on the server (installed in Chapter 4).
+
+|===
+| Task | Who
+
+| Decide what to do and what to protect | Person
+| Write in words what to make or do | Person
+| Read the current state, work out steps, type commands, write settings and tests | AI
+| Operations that need root | Person (the AI writes the command; the person reads it before typing)
+| Decide on making, placing, and handing over keys | Person
+| Inspect | An AI separate from the one that wrote it
+| Check the results | Person (by results, not the AI's explanation)
+| Decide to stop or roll back | Person
+|===
+
+The AI runs as a user separate from people and is not given sudo. Without sudo, keys only root can read cannot be read by the AI, with no setting at all (Chapter 4).
+
+== Section 4 — Write my-server.md
+
+Write on one page what to run and what to protect. In Chapter 4, you hand this page to the AI on the server.
+
+```markdown
+# My server
+
+## What to run
+- Keep family photos
+- An app I made
+
+## What to protect
+- Photos (losing them would hurt; others seeing them would hurt)
+
+## Location
+- Undecided (decide in Chapter 2)
+
+## Publishing
+- Home only for now
+```
+
+You may write it with the AI. There is no server yet, so ask Claude on your phone or the PC at hand.
+
+____
+I am starting a server on Debian. What I want to run is [whatever comes to mind]. Make a draft of my-server.md. Mark what I have not decided as "undecided," and add questions for deciding it.
+____
+
+Make the first machine a practice machine you may break. Before real data goes on it, reinstall it as many times as you like.
+
+=== What You Check
+
+* That my-server.md contains no keys, passwords, or account numbers.
+
+== Summary
+
+* A server is a machine that keeps running while no one touches it. What you learn is where data travels, where it is kept, and where someone can get in.
+* Put it at home or on a VPS, and manage your data yourself. No containers. Split machines by role.
+* The AI on the server does the work, and people decide and check. The AI's user gets no sudo.
+* You wrote in my-server.md what to run and what to protect.
+* In the next chapter, Chapter 2, you decide where to put the server.
+
+'''
+
+The server series can be navigated from link:/en/debian-server/[the Server Edition index]. The main series is at link:/en/claude-debian/[all chapters]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]
+// ===== article: 02-where-to-run =====
+////
+slug: 02-where-to-run
+number: 02
+title.ja: 第2章 サーバーをどこに置くか
+title.en: Chapter 2 — Where to Run the Server
+subtitle.ja: 置き場所で、費用と、壊れた時に誰が直すかと、外からのつながり方が決まる
+subtitle.en: The location decides the cost, who fixes it when it breaks, and how it connects from outside
+description.ja: 機械を選ぶ前に、置き場所を決める。自宅の機械、VPS、大手のクラウドを、費用、壊れた時に誰が直すか、データがどこにあるかで比べる。練習は家の中の一台か、数日借りた VPS で始め、外に出す時に本番の形を決める。続けるなら、役ごとに機械を分けるので、自宅に揃える方が向く。
+description.en: Before choosing a machine, decide the location. Compare a machine at home, a VPS, and a large cloud by cost, who fixes it when it breaks, and where the data is. Start practicing on one machine at home or a VPS rented for a few days, and decide the production form when you publish. If you continue, machines are split by role, so building it up at home fits better.
+date: 2026.12.27
+label.ja: Claude × Debian サーバー 02
+label.en: Claude × Debian Server 02
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: 練習は家の中で、本番の形は外に出す時に
+cta_title.en: Practice at home; decide the production form when you publish
+cta_text.ja: 急いで決める物は無い。練習の一台で第3〜8章を回し、第9章で外に出す形を決める。
+cta_text.en: Nothing needs deciding in a hurry. Run Chapters 3–8 on a practice machine, and decide in Chapter 9 how to publish.
+cta_btn1_text.ja: 第3章へ進む
+cta_btn1_text.en: Continue to Chapter 3
+cta_btn1_link.ja: /debian-server/03-minimal-install/
+cta_btn1_link.en: /en/debian-server/03-minimal-install/
+cta_btn2_text.ja: 第1章に戻る
+cta_btn2_text.en: Back to Chapter 1
+cta_btn2_link.ja: /debian-server/01-what-is-a-server/
+cta_btn2_link.en: /en/debian-server/01-what-is-a-server/
+////
+ifdef::env-github[]
+= 第2章 サーバーをどこに置くか
+endif::[]
+ifdef::lang-ja[]
+== なぜ置き場所から決めるか
+
+機械を選ぶ前に、置き場所を決める。置き場所で、三つが決まるからである。費用(初めと毎月)、壊れた時に誰が直すか、外からどうつながるか。
+
+== 第一節 三つの選択肢
+
+|===
+| 見る所 | 自宅の機械 | VPS | 大手のクラウド
+
+| 初めの費用 | 古い PC なら機械代は要らない | 要らない | 要らない
+| 毎月の費用 | 電気代 | 決まった月額 | 使った分(読みにくい)
+| 壊れた時に直すのは | 全部自分 | 機械と回線は事業者、OS の中は自分 | 機械と回線は事業者、OS の中は自分
+| データのある所 | 自分の家 | 事業者のデータセンター | 事業者のデータセンター
+|===
+
+大事なのは、下の二行である。自宅は、直すのは全部自分だが、データは自分の家にある。VPS とクラウドは、機械と回線は事業者が見るが、データは事業者のデータセンターにある。
+
+デスクトップとして使わなくなった古い PC は、サーバーに向く。サーバーは画面を使わないので、多くの物を動かさない限り、古い PC でも足りる。
+
+== 第二節 自宅に置く時
+
+*電気代。* サーバーは一日中動くので、消費電力がそのまま毎月の電気代になる。自分の機械の消費電力と電気の単価で、AI に計算させる。
+
+____
+サーバーにする機械は〔型番、分かれば消費電力〕です。電気の単価は〔契約の単価〕です。一日中動かした時の、一か月の電気代を計算してください。考えた VPS の月額〔〕と並べてください。
+____
+
+*外からのつながり方。* 家の回線が CGNAT(いくつもの家で一つの外向きの番地を分ける仕組み)だと、外から家のサーバーに直接はつなげない。ルーターの外側の番地が `100.64.0.0/10` の中にあれば、CGNAT の番地である(link:https://www.rfc-editor.org/rfc/rfc6598[RFC 6598])。外に出す時の形は、第9章で決める。家の中だけで使う間は、関係ない。
+
+*停電、熱、ほこり。* 停電すれば止まる。風通しの悪い所に置かない。吸気のほこりを時々掃除する。練習の機械なら、止まっても入れ直せばよい。本物のデータを載せる時に、改めて考える。
+
+== 第三節 VPS に置く時
+
+VPS は、事業者のデータセンターの仮想の機械を、月額で借りる。電源、回線、機械の故障は、事業者が見る。
+
+借りるのは、機械と回線と電源だけである。OS の中とデータの管理は、自分の物のままである。root は自分が持ち、データベースも写しも自分で作る。ただ、データは事業者のデータセンターにあり、自分の家には無い。
+
+選ぶ時は、国内か海外か(日本から使うなら近い方が速い)、メモリ、ディスク、課金の形(月額か時間か)を見る。時間で払える所なら、作っては消して作り直す練習に向く。
+
+== 第四節 続けるなら、役ごとに分ける
+
+練習は一台でよい。続けるなら、役ごとに機械を分ける。外に出す機械、AI が動く作る機械、人のデータを持つ機械、控え、などである(第11章)。
+
+役ごとに分けると、VPS の弱さが出る。
+
+* 分けたつもりでも、同じ事業者の上にある。事業者の障害は、全部に一度に届く。2026 年 10 月には、IDCF クラウドで、495 の企業と自治体の仮想サーバーが止まった(link:/blog/cloud-vanished/[「クラウドが丸ごと消えた日」])。
+* データを持つ機械を外から届かない所に置き、家の中の網からだけつなぐ形は、自宅なら作れるが、VPS では作れない。
+* 機械を分けるほど、月額が積み上がる。
+
+外に出す機械だけは、外に借りてもよい。ただ、前に Cloudflare の様な物を置けば、自宅の機械でも外に出せる(第9章)。
+
+だから、続けると決めたら、要る PC とルーターを買う。ルーターは、網を分けられる物にする。
+
+== 第五節 どう決めるか
+
+急いで決める物は無い。
+
+. まず、家の中に練習の機械を置き、第3〜8章を回す。古い PC が無ければ、VPS を数日借りてもよい。家の中なら、外に出す危険が無く、何度でも入れ直せる。
+. 外に出す時(第9章)に、本番の形を決める。自宅に本体を置き、入口だけを外に置くか、VPS に本体ごと載せるか。
+
+____
+私の状況は次の通りです。目的〔my-server.md の「動かしたい物」〕、毎月の予算〔〕、手元の機械〔〕、回線〔〕、外に出したいか〔〕。練習は家の中で始め、外に出す時に本番の形を決める、という順で、私の計画を立ててください。決まった事を my-server.md の「置き場所」と「公開」に書き足してください。
+____
+
+== まとめ
+
+* 置き場所で、費用、壊れた時に誰が直すか、外からのつながり方が決まる。
+* 自宅はデータが手元にあり、直すのは全部自分である。VPS は機械を事業者が見るが、データは事業者の所にある。
+* 続けるなら役ごとに機械を分けるので、自宅に揃える方が向く。ルーターは網を分けられる物にする。
+* 練習は家の中で始め、外に出す時に本番の形を決める。
+* 次の第3章では、練習の機械に、画面の無い Debian を入れる。
+
+'''
+
+シリーズ全体はlink:/debian-server/[サーバー編 一覧]から辿れる。本編はlink:/claude-debian/[全章一覧]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why Decide the Location First
+
+Before choosing a machine, decide the location. The location decides three things: cost (at the start and monthly), who fixes it when it breaks, and how it connects from outside.
+
+== Section 1 — Three Choices
+
+|===
+| Aspect | Machine at home | VPS | Large cloud
+
+| Starting cost | None for the machine if it is an old PC | None | None
+| Monthly cost | Electricity | A fixed monthly fee | What you use (hard to predict)
+| Who fixes it when it breaks | All you | Provider for the machine and line; you inside the OS | Provider for the machine and line; you inside the OS
+| Where the data is | Your home | The provider's data center | The provider's data center
+|===
+
+The important rows are the bottom two. At home, you fix everything, but the data is in your home. With a VPS or cloud, the provider looks after the machine and line, but the data is in the provider's data center.
+
+An old PC no longer used as a desktop suits a server. A server does not use a screen, so unless you run many things, an old PC is enough.
+
+== Section 2 — When Putting It at Home
+
+*Electricity.* A server runs all day, so its power draw becomes your monthly electricity bill as it is. Have the AI calculate it with your machine's power draw and your electricity rate.
+
+____
+The machine for the server is [model, power draw if known]. My electricity rate is [contract rate]. Calculate the monthly electricity cost of running it all day. Put it next to the monthly fee of the VPS I considered [ ].
+____
+
+*How it connects from outside.* If your home line uses CGNAT (a system where several homes share one outward address), you cannot connect directly to your home server from outside. If the address on the outside of your router is within `100.64.0.0/10`, it is a CGNAT address (link:https://www.rfc-editor.org/rfc/rfc6598[RFC 6598]). How to publish is decided in Chapter 9. While used only at home, it does not matter.
+
+*Power cuts, heat, dust.* A power cut stops it. Do not put it where airflow is poor. Clean the dust from the intake now and then. For a practice machine, if it stops, reinstall it. Think again when real data goes on it.
+
+== Section 3 — When Putting It on a VPS
+
+A VPS is a virtual machine in a provider's data center rented monthly. Power, line, and machine failures are the provider's to look after.
+
+What you rent is only the machine, line, and power. What is inside the OS and the management of the data stay yours. You hold root, and you make the databases and copies yourself. But the data is in the provider's data center, not in your home.
+
+When choosing, look at domestic or overseas (if using it from Japan, closer is faster), memory, disk, and how billing works (monthly or hourly). Where you can pay by the hour, it suits practicing making, deleting, and remaking.
+
+== Section 4 — If You Continue, Split by Role
+
+Practice is fine on one machine. If you continue, split machines by role: a machine that faces outward, a machine for making things where the AI runs, a machine holding people's data, a spare, and so on (Chapter 11).
+
+Split by role, and a VPS's weaknesses show.
+
+* Even if you think you split them, they sit on the same provider. A provider failure reaches all of them at once. In October 2026, at IDCF Cloud, the virtual servers of 495 companies and local governments stopped (link:/en/blog/cloud-vanished/["The Day a Cloud Vanished"]).
+* The form where the data machine sits out of reach from outside and connects only from the home network can be built at home, but not on a VPS.
+* The more you split machines, the more the monthly fees pile up.
+
+Only the machine that faces outward may be rented outside. But put something like Cloudflare in front, and even a machine at home can be published (Chapter 9).
+
+So once you decide to continue, buy the PCs and router you need. Choose a router that can split the network.
+
+== Section 5 — How to Decide
+
+Nothing needs deciding in a hurry.
+
+. First, put a practice machine at home and run Chapters 3–8. If you have no old PC, you may rent a VPS for a few days. At home there is no risk of exposure, and you can reinstall as often as you like.
+. When publishing (Chapter 9), decide the production form: keep the main machine at home and put only the entrance outside, or put the whole thing on a VPS.
+
+____
+My situation is as follows: purpose [what to run from my-server.md], monthly budget [ ], machine at hand [ ], line [ ], whether I want to publish [ ]. In the order of starting practice at home and deciding the production form when publishing, make my plan. Add what is decided to "Location" and "Publishing" in my-server.md.
+____
+
+== Summary
+
+* The location decides the cost, who fixes it when it breaks, and how it connects from outside.
+* At home the data is at hand, and you fix everything. With a VPS the provider looks after the machine, but the data is with the provider.
+* If you continue, machines are split by role, so building it up at home fits better. Choose a router that can split the network.
+* Start practicing at home, and decide the production form when publishing.
+* In the next chapter, Chapter 3, you install Debian without a screen on the practice machine.
+
+'''
+
+The server series can be navigated from link:/en/debian-server/[the Server Edition index]. The main series is at link:/en/claude-debian/[all chapters]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]

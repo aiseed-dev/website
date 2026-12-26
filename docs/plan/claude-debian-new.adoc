@@ -1792,3 +1792,207 @@ ____
 
 The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
 endif::[]
+// ===== article: 10-small-app =====
+---
+slug: claude-debian-10-small-app
+number: 10
+title.ja: 第10章 小さなアプリを一つ作る
+title.en: Chapter 10 — Make One Small App
+subtitle.ja: 人は、何をするか、データをどこに置くか、誰が見られるかを言葉で書き、出来た物を使って確かめる
+subtitle.en: The person writes in words what it does, where the data goes, and who can see it, then checks the result by using it
+description.ja: 自分の困り事を一つ選び、それを片付ける小さなアプリを作る。人は、何をするか、データをどこに置くか、誰が見られるかを、一枚の文に書く。コードは AI が書く。人は、出来たアプリを使って、文の通りかを確かめる。直す時も、先に文を直す。
+description.en: Pick one problem of your own and make a small app that takes care of it. The person writes, on one page, what it does, where the data goes, and who can see it. The AI writes the code. The person uses the finished app and checks that it matches the page. When changing it, change the page first.
+date: 2026.12.26
+label.ja: Claude × Debian 10
+label.en: Claude × Debian 10
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: コードではなく、文を書く
+cta_title.en: Write the page, not the code
+cta_text.ja: 何をするか、データをどこに置くか、誰が見られるかを一枚に書く。出来た物は、使って確かめる。
+cta_text.en: Write on one page what it does, where the data goes, and who can see it. Check the result by using it.
+cta_btn1_text.ja: 第11章へ進む
+cta_btn1_text.en: Continue to Chapter 11
+cta_btn1_link.ja: /claude-debian/11-inspection/
+cta_btn1_link.en: /en/claude-debian/11-inspection/
+cta_btn2_text.ja: 第9章に戻る
+cta_btn2_text.en: Back to Chapter 9
+cta_btn2_link.ja: /claude-debian/09-dev-tools/
+cta_btn2_link.en: /en/claude-debian/09-dev-tools/
+---
+ifdef::lang-ja[]
+== なぜ人は文を書くか
+
+AI は、言われた通りの物を、速く作る。言われていない事は、AI が決める。データをクラウドに置くか、家の中の網から入れる様にするかも、言わなければ AI が決める事がある。
+
+だから、人は、守る事を含めて、何を作るかを言葉で書く。コードは書かなくてよい。人が書くのは、何をするか、データをどこに置くか、誰が見られるか、の三つである。
+
+== 第一節 一枚の文を書く
+
+自分の困り事を一つ選ぶ。小さい物がよい。たとえば、毎日の体重を記録して、週ごとの変化を見る、など。
+
+それを片付けるアプリを、一枚の文に書く。
+
+```markdown
+# 体重の記録
+
+## 何をするか
+- 毎朝、日付と体重を入れる。
+- 入れた物を、日付の順に一覧で見る。
+- 週ごとの平均を出す。
+
+## データをどこに置くか
+- この機械の /srv/work/apps/weight/data.csv に置く。
+- クラウドや外のサービスには送らない。
+
+## 誰が見られるか
+- この機械の中からだけ開ける(127.0.0.1 で待ち受ける)。
+```
+
+文は、AI と一緒に書いてよい。何が足りないかを、AI に聞く。
+
+____
+/srv/work/apps/weight/spec.md に、作りたいアプリの文を書きました。足りない事、決めていない事を挙げてください。私が決めるべき事は、質問にしてください。
+____
+
+== 第二節 AI に作らせる
+
+文が決まったら、AI に作らせる。
+
+____
+/srv/work/apps/weight/spec.md の通りに、Flet でアプリを作ってください。uv のプロジェクトにして、git に残してください。文に無い事をする時は、先に私に聞いてください。出来たら、動かし方と、文のどこをどう作ったかを報告してください。
+____
+
+AI は、第9章の道具で作り、`flet run --web --host 127.0.0.1` で動かす。
+
+== 第三節 使って確かめる
+
+出来たら、人が使う。コードを読む必要は無い。文の一行ずつについて、その通りに動くかを見る。
+
+* 体重を入れて、一覧に出るか。
+* 週ごとの平均が、自分で計算した物と合うか。
+* `data.csv` に、入れた物が書かれているか。
+* 待ち受けているのが `127.0.0.1` か(第9章)。
+
+動かない所は、どう動いて、どう動くべきかを、そのまま AI に伝える。
+
+____
+体重を入れて「保存」を押しても、一覧に出ません。data.csv には書かれています。原因を調べて直してください。直したら、同じ事が二度と起きない事を確かめるテストを足してください。
+____
+
+テストは、AI が書き、AI が動かす。人は、テストが何を確かめているかの説明を読む。
+
+=== 人が確かめる事
+
+* 文の一行ずつについて、使ってみて、その通りに動いた事。
+
+== 第四節 直す時は、先に文を直す
+
+使っていると、足したい事が出て来る。その時は、先に文を直し、AI に、文の変わった所の通りに直させる。
+
+____
+spec.md に「体重の変化をグラフで見る」を足しました。git の差分を見て、変わった所の通りにアプリを直してください。
+____
+
+文を先に直すと、アプリが何をする物かが、いつも文に書かれている。半年後に自分が読んでも、AI が読んでも、同じに分かる。
+
+== まとめ
+
+* 何をするか、データをどこに置くか、誰が見られるかを、一枚の文に書いた。
+* コードは AI が書き、git に残した。
+* 人は、出来たアプリを使い、文の一行ずつを確かめた。テストは AI が書いて動かす。
+* 直す時は、先に文を直す。
+* 次の第11章では、作った物とこの機械を、別の AI に検査させる。
+
+'''
+
+シリーズ全体はlink:/claude-debian/[全章一覧]から辿れる。サーバーはlink:/debian-server/[サーバー編]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why the Person Writes the Page
+
+AI makes what it is told, fast. What it is not told, the AI decides. Whether to keep data in a cloud, or to make the app reachable from the home network, the AI may decide too, if you do not say.
+
+So the person writes in words what to make, including what to protect. There is no need to write code. The person writes three things: what it does, where the data goes, and who can see it.
+
+== Section 1 — Write One Page
+
+Pick one problem of your own. Small is good. For example, recording your weight every day and seeing the change week by week.
+
+Write the app that takes care of it on one page.
+
+```markdown
+# Weight log
+
+## What it does
+- Every morning, enter the date and weight.
+- See what was entered as a list in date order.
+- Show the average for each week.
+
+## Where the data goes
+- Keep it at /srv/work/apps/weight/data.csv on this machine.
+- Do not send it to a cloud or outside service.
+
+## Who can see it
+- It opens only from inside this machine (waits on 127.0.0.1).
+```
+
+You may write the page together with the AI. Ask the AI what is missing.
+
+____
+I wrote the page for the app I want in /srv/work/apps/weight/spec.md. List what is missing and what is undecided. Turn what I should decide into questions.
+____
+
+== Section 2 — Have the AI Make It
+
+Once the page is settled, have the AI make it.
+
+____
+Make an app with Flet as written in /srv/work/apps/weight/spec.md. Make it a uv project and keep it in git. Before doing anything not on the page, ask me first. When done, report how to run it and how you built each part of the page.
+____
+
+The AI builds it with Chapter 9's tools and runs it with `flet run --web --host 127.0.0.1`.
+
+== Section 3 — Check by Using It
+
+Once it is made, the person uses it. There is no need to read the code. For each line of the page, see whether it works as written.
+
+* Enter a weight; does it appear in the list?
+* Does the weekly average match the one you work out yourself?
+* Is what you entered written in `data.csv`?
+* Is it waiting on `127.0.0.1` (Chapter 9)?
+
+For anything that does not work, tell the AI plainly how it behaves and how it should behave.
+
+____
+When I enter a weight and press "Save," it does not appear in the list. It is written in data.csv. Find the cause and fix it. Once fixed, add a test that checks the same thing never happens again.
+____
+
+The AI writes the tests and the AI runs them. The person reads the explanation of what the tests check.
+
+=== What You Check
+
+* That for each line of the page, you used it and it worked as written.
+
+== Section 4 — When Changing It, Change the Page First
+
+As you use it, things you want to add come up. Then change the page first, and have the AI change the app to match what changed on the page.
+
+____
+I added "see the change in weight as a graph" to spec.md. Look at the git diff and change the app to match what changed.
+____
+
+Change the page first, and what the app does is always written on the page. Read it yourself six months later, or have the AI read it, and it is understood the same way.
+
+== Summary
+
+* You wrote on one page what it does, where the data goes, and who can see it.
+* The AI wrote the code and kept it in git.
+* The person used the finished app and checked each line of the page. The AI writes and runs the tests.
+* When changing it, change the page first.
+* In the next chapter, Chapter 11, you have a separate AI inspect what you made and this machine.
+
+'''
+
+The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]

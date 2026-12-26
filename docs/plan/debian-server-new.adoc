@@ -1633,3 +1633,306 @@ After writing it to `/etc/fail2ban/jail.local`, apply it with `sudo systemctl re
 
 The server series can be navigated from link:/en/debian-server/[the Server Edition index]. The main series is at link:/en/claude-debian/[all chapters]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
 endif::[]
+// ===== article: 06-systemd-services =====
+////
+slug: 06-systemd-services
+number: 06
+title.ja: 第6章 サービスという単位
+title.en: Chapter 6 — The Unit Called a Service
+subtitle.ja: サーバーの中で動く物は、全部 systemd のサービスである。見る、読む、書く、決まった時に動かす
+subtitle.en: Everything running in a server is a systemd service: look, read, write, and run at set times
+description.ja: SSH も、fail2ban も、これから動かす自分のアプリも、systemd から見れば同じサービスである。様子は systemctl status で、記録は journalctl で読む。これは AI が root 無しで出来る。サービスの設定は AI が書いて git に残し、人が差分を見てから /etc に当てる。決まった時に動かす物は、timer で書く。
+description.en: SSH, fail2ban, and the apps you will run are all the same thing to systemd: services. Read the state with systemctl status and the records with journalctl; the AI can do this without root. The AI writes service settings and keeps them in git, and a person looks at the diff before applying them to /etc. What runs at set times is written as a timer.
+date: 2026.12.27
+label.ja: Claude × Debian サーバー 06
+label.en: Claude × Debian Server 06
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: 一つの型で、全部を扱う
+cta_title.en: Handle everything with one pattern
+cta_text.ja: 見るのは status と journalctl。設定は git の差分を見てから当てる。書き換えたら daemon-reload。
+cta_text.en: Look with status and journalctl. Apply settings after looking at the git diff. After rewriting, daemon-reload.
+cta_btn1_text.ja: 第7章へ進む
+cta_btn1_text.en: Continue to Chapter 7
+cta_btn1_link.ja: /debian-server/07-database/
+cta_btn1_link.en: /en/debian-server/07-database/
+cta_btn2_text.ja: 第5章に戻る
+cta_btn2_text.en: Back to Chapter 5
+cta_btn2_link.ja: /debian-server/05-security-basics/
+cta_btn2_link.en: /en/debian-server/05-security-basics/
+////
+ifdef::env-github[]
+= 第6章 サービスという単位
+endif::[]
+ifdef::lang-ja[]
+== なぜサービスという単位を学ぶか
+
+サーバーの中で動いている物は、systemd が面倒を見るプログラムの集まりである。SSH も、cron も、第5章の fail2ban も、これから動かす自分のアプリも、systemd から見れば同じ「サービス」である。
+
+サービスという一つの単位で考えると、動かす、止める、起動の時に動かす、記録を読む、が全部同じ形で扱える。新しいソフトを入れても、同じ言葉で扱える。
+
+== 第一節 様子を見る
+
+`systemctl` の言葉は、全部のサービスに同じに効く。
+
+```bash
+systemctl status ssh                 # 様子を見る
+systemctl list-units --type=service  # 動いているサービスの一覧
+sudo systemctl start ssh             # 今動かす
+sudo systemctl stop ssh              # 今止める
+sudo systemctl restart ssh           # 止めて動かし直す
+sudo systemctl reload ssh            # 接続を切らずに設定を読み直す
+sudo systemctl enable ssh            # 次の起動から動かす
+sudo systemctl disable ssh           # 次の起動から動かさない
+```
+
+`start` と `stop` は今を変え、`enable` と `disable` は次の起動を変える。二つは別である。第5章の `disable --now` は、両方を一度にする書き方である。
+
+様子を見る `status` と `list-units` は、root 無しで動く。だから AI が自分で見られる。動かす、止める、は root が要るので、AI がコマンドを書き、人が打つ。
+
+____
+このサーバーで動いているサービスを一覧にし、それぞれ何のための物かを説明してください。止まっている物、起動に失敗した物があれば、記録を読んで原因を調べてください。
+____
+
+`status` の出力で見る所は、`Active: active (running)`(今動いている)、`enabled`(次の起動でも動く)、`Main PID`(プログラムの番号)、末尾の数行の記録である。
+
+== 第二節 記録を読む
+
+systemd は、全部のサービスの記録を一か所に集める。それを読むのが `journalctl` である。AI の利用者は `systemd-journal` の組にいるので、全部を読める(第4章)。
+
+```bash
+journalctl -u ssh                     # ssh の記録の全部
+journalctl -u ssh -f                  # 流れる記録を追う(Ctrl+C で終わる)
+journalctl -u ssh --since "10 min ago"  # この 10 分だけ
+journalctl -p err -b                  # 今の起動から後の、エラーから上だけ
+```
+
+`-u` でサービスを、`--since` で時を、`-p err -b` で重さと起動の回を絞る。長い記録は、絞ってから読む。
+
+前は、人がこの記録をチャットの AI に貼っていた。今は、サーバーの上の AI が自分で読む。人は、何を調べてほしいかを言う。
+
+== 第三節 自分のサービスを書く
+
+自分のプログラムを、起動の時に動き、落ちても動き直すサービスにする。題材は、Python に付いている小さなウェブサーバーである。
+
+サービスの設定は `/etc/systemd/system/` に置く。ここに書くには root が要るので、AI は書けない。そこで、AI は設定を自分のホームの `~/config` に書き、git に残す。人は差分を見てから、`/etc` に当てる。
+
+____
+~/config を git のリポジトリにしてください。/srv/hello のファイルを、この機械の中だけ(127.0.0.1 の 8000 番)で配るサービス hello.service を書いて、そこにコミットしてください。動かす利用者は、使い捨ての物(DynamicUser)にしてください。当てるコマンドを私に渡してください。
+____
+
+AI が書く物は、次の形になる。
+
+```ini
+[Unit]
+Description=Hello web server
+After=network.target
+
+[Service]
+DynamicUser=yes
+ExecStart=/usr/bin/python3 -m http.server 8000 --bind 127.0.0.1 --directory /srv/hello
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+
+`[Unit]` は説明と、網が立ち上がってから動かす事。`[Service]` は、何を、誰として動かし、落ちたらどうするか。`DynamicUser=yes` は、動かす時だけ使い捨ての利用者を作る(link:https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html[systemd.exec の説明書])。root で動かさない。`[Install]` は、`enable` した時に、ふつうの動きの状態になったら動かす事である。
+
+人は、差分を見てから当てる。AI のホームは本人だけが入れるので、人は sudo で見る。
+
+```bash
+sudo -iu claude git -C config show
+sudo install -d /srv/hello
+sudo install -m 644 /home/claude/config/hello.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now hello
+```
+
+設定のファイルを書き換えたら、`daemon-reload` で systemd に読み直させる。忘れると、書き換えが効かない。
+
+`/etc` の変更そのものも、`etckeeper` を入れると git に残る(link:https://packages.debian.org/trixie/etckeeper[etckeeper])。いつ何を変えたかが、後で分かる。
+
+=== 人が確かめる事
+
+* `systemctl status hello` が `active (running)` で、AI に `ss -tln` を見させて、待ち受けが `127.0.0.1:8000` だけである事。
+
+== 第四節 決まった時に動かす
+
+毎晩写しを取る、の様に決まった時に動かす物は、systemd の timer で書く。結果が `journalctl` で読め、次にいつ動くかが `systemctl list-timers` で見える。
+
+timer は、`.service`(何をするか)と `.timer`(いつ動かすか)の対で書く。
+
+```ini
+# mybackup.service
+[Unit]
+Description=Daily backup job
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/backup.sh
+```
+
+```ini
+# mybackup.timer
+[Unit]
+Description=Run mybackup daily
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+```
+
+`OnCalendar=daily` は毎日 0 時である(link:https://manpages.debian.org/trixie/systemd/systemd.time.7.en.html[systemd.time の説明書])。`Persistent=true` は、止まっていて時を逃したら、次に動いた時に遅れて動かす(link:https://manpages.debian.org/trixie/systemd/systemd.timer.5.en.html[systemd.timer の説明書])。当てる時は、第三節と同じく AI が `~/config` に書き、人が差分を見て当て、`sudo systemctl enable --now mybackup.timer` で動かす。第10章の写しは、この形で動かす。
+
+== まとめ
+
+* サーバーの中で動く物は、全部 systemd のサービスである。`start`/`stop` は今を、`enable`/`disable` は次の起動を変える。
+* 様子は `systemctl status` で、記録は `journalctl` で読む。AI が root 無しで出来る。
+* サービスの設定は AI が `~/config` に書いて git に残し、人が `git show` で差分を見てから `/etc` に当てる。書き換えたら `daemon-reload`。
+* 決まった時に動かす物は、`.service` と `.timer` の対で書く。
+* 次の第7章では、サービスが読み書きするデータを、どこにどの形で置くかを決める。
+
+'''
+
+シリーズ全体はlink:/debian-server/[サーバー編 一覧]から辿れる。本編はlink:/claude-debian/[全章一覧]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why Learn the Unit Called a Service
+
+What runs in a server is a collection of programs that systemd looks after. SSH, cron, Chapter 5's fail2ban, and the apps you will run are all the same "service" to systemd.
+
+Think in the single unit of a service, and starting, stopping, starting at boot, and reading records are all handled the same way. Install new software, and it is handled with the same words.
+
+== Section 1 — Look at the State
+
+`systemctl`'s words work the same on every service.
+
+```bash
+systemctl status ssh                 # look at the state
+systemctl list-units --type=service  # list of running services
+sudo systemctl start ssh             # start now
+sudo systemctl stop ssh              # stop now
+sudo systemctl restart ssh           # stop and start again
+sudo systemctl reload ssh            # reread settings without cutting connections
+sudo systemctl enable ssh            # start from the next boot
+sudo systemctl disable ssh           # do not start from the next boot
+```
+
+`start` and `stop` change now; `enable` and `disable` change the next boot. The two are different. Chapter 5's `disable --now` does both at once.
+
+Looking at the state with `status` and `list-units` works without root. So the AI can look for itself. Starting and stopping need root, so the AI writes the command and a person types it.
+
+____
+List the services running on this server and explain what each is for. If any have stopped or failed to start, read the records and find the cause.
+____
+
+In the `status` output, look at `Active: active (running)` (running now), `enabled` (runs at the next boot too), `Main PID` (the program's number), and the few lines of records at the end.
+
+== Section 2 — Read the Records
+
+systemd gathers the records of every service in one place. `journalctl` reads them. The AI's user is in the `systemd-journal` group, so it can read all of them (Chapter 4).
+
+```bash
+journalctl -u ssh                     # all of ssh's records
+journalctl -u ssh -f                  # follow the records as they flow (Ctrl+C to stop)
+journalctl -u ssh --since "10 min ago"  # only the last 10 minutes
+journalctl -p err -b                  # since this boot, errors and above only
+```
+
+Narrow by service with `-u`, by time with `--since`, and by severity and boot with `-p err -b`. Narrow long records before reading.
+
+Before, people pasted these records into a chat AI. Now the AI on the server reads them itself. The person says what to look into.
+
+== Section 3 — Write Your Own Service
+
+Make your own program a service that starts at boot and restarts if it falls over. The example is the small web server that comes with Python.
+
+Service settings go in `/etc/systemd/system/`. Writing there needs root, so the AI cannot. Instead, the AI writes the settings in `~/config` in its own home and keeps them in git. The person looks at the diff, then applies them to `/etc`.
+
+____
+Make ~/config a git repository. Write a service, hello.service, that serves the files in /srv/hello only inside this machine (127.0.0.1, port 8000), and commit it there. Run it as a throwaway user (DynamicUser). Hand me the commands to apply it.
+____
+
+What the AI writes takes the following form.
+
+```ini
+[Unit]
+Description=Hello web server
+After=network.target
+
+[Service]
+DynamicUser=yes
+ExecStart=/usr/bin/python3 -m http.server 8000 --bind 127.0.0.1 --directory /srv/hello
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+
+`[Unit]` is the description and starting after the network is up. `[Service]` is what to run, as whom, and what to do if it falls over. `DynamicUser=yes` creates a throwaway user only while it runs (link:https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html[systemd.exec manual]). It does not run as root. `[Install]` says that when enabled, it starts once the system reaches its normal running state.
+
+The person looks at the diff before applying. Only its owner can enter the AI's home, so the person looks with sudo.
+
+```bash
+sudo -iu claude git -C config show
+sudo install -d /srv/hello
+sudo install -m 644 /home/claude/config/hello.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now hello
+```
+
+After rewriting a settings file, have systemd reread it with `daemon-reload`. Forget it, and the rewrite does not take effect.
+
+Changes to `/etc` itself are also kept in git if you install `etckeeper` (link:https://packages.debian.org/trixie/etckeeper[etckeeper]). You can tell later when what changed.
+
+=== What You Check
+
+* That `systemctl status hello` shows `active (running)`, and, having the AI look at `ss -tln`, that it waits only on `127.0.0.1:8000`.
+
+== Section 4 — Run at Set Times
+
+Things that run at set times, such as taking copies every night, are written as systemd timers. The results can be read with `journalctl`, and when it runs next is shown by `systemctl list-timers`.
+
+A timer is written as a pair: a `.service` (what to do) and a `.timer` (when to run).
+
+```ini
+# mybackup.service
+[Unit]
+Description=Daily backup job
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/backup.sh
+```
+
+```ini
+# mybackup.timer
+[Unit]
+Description=Run mybackup daily
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+```
+
+`OnCalendar=daily` is every day at midnight (link:https://manpages.debian.org/trixie/systemd/systemd.time.7.en.html[systemd.time manual]). `Persistent=true` means that if it was stopped and missed the time, it runs late the next time it is up (link:https://manpages.debian.org/trixie/systemd/systemd.timer.5.en.html[systemd.timer manual]). To apply it, as in Section 3, the AI writes it in `~/config`, the person looks at the diff and applies it, and starts it with `sudo systemctl enable --now mybackup.timer`. Chapter 10's copies run in this form.
+
+== Summary
+
+* Everything running in a server is a systemd service. `start`/`stop` change now; `enable`/`disable` change the next boot.
+* Read the state with `systemctl status` and the records with `journalctl`. The AI can do this without root.
+* The AI writes service settings in `~/config` and keeps them in git; a person looks at the diff with `git show` and then applies them to `/etc`. After rewriting, `daemon-reload`.
+* What runs at set times is written as a `.service` and `.timer` pair.
+* In the next chapter, Chapter 7, you decide where and in what form to keep the data that services read and write.
+
+'''
+
+The server series can be navigated from link:/en/debian-server/[the Server Edition index]. The main series is at link:/en/claude-debian/[all chapters]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]

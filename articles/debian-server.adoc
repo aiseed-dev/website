@@ -183,11 +183,16 @@ ____
 
 理由は単純で、サーバーは本番のデータを載せる前なら、何度作り直してもいい。むしろ最初の一台は「壊して、消して、また入れ直す」を遠慮なくやるための練習台にすべきだ。第3章で最小インストールをやり、第4〜8章で基本を回すあいだ、この実験機は何度ひっくり返してもかまわない。失敗が怖くなくなって初めて、本番のデータを載せる準備ができる。
 
-=== 各章末のClaude枠を、自分の状況で埋める
+=== サーバーの上で AI に作業させる
 
-本編と同じく、このサーバー編も「半分しか印刷されていない本」だ。各章末の「Claudeに聞いてみよう」の枠は、参考資料ではない。〔ここに自分の状況を入れる〕という箇所をあなた自身の言葉で埋めて、Claudeに送る。返ってきた答えが、その章の「あなたにとっての結論」になる。
+このサーバー編では、サーバーの作業を、サーバーの上で動く Claude Code にさせる(第4章で入れる)。人がコマンドを書き写して打つのではなく、AI がサーバーの状態を読み、手順を考え、コマンドを打つ。人の仕事は、次の四つになる。
 
-著者は問いの立て方を整え、あなたは自分の状況を渡し、Claudeがそれを具体的な答えに翻訳する——この三者の役割分担は、サーバー編でも変わらない。
+. 何をするか、何を守るかを決める
+. AI が打とうとするコマンドと、書き換えようとするファイルを読んで、許すかを決める
+. root の権限が要る操作を、自分で打つ。AI の利用者には sudo を渡さない。だから、root だけが読める鍵は、AI から読めない
+. 結果を自分で確かめる。AI の「出来ました」ではなく、コマンドの出力で見る
+
+`my-server.md` は、AI の利用者のホームに置いておく。Claude Code が、いつでも読める。各章の「Claudeに聞いてみよう」の枠は、〔ここに自分の状況を入れる〕という箇所を自分の言葉で埋めて、Claude に渡す。
 
 === Claudeに聞いてみよう③：my-server.md の下書きを作る
 
@@ -208,7 +213,7 @@ ____
 
 . サーバーとデスクトップの違い（画面がない・リモート前提・再起動の重み・公開すると相手は全世界）を整理した
 . なぜ自分のサーバーを持つのか（データ主権・課金の積み上げ・学びの価値）を確認した
-. サーバー編の読み方（本編の作法の継承・実験機から始める・Claude枠の埋め方）を決めた
+. サーバー編の読み方（本編の作法の継承・実験機から始める・サーバーの上で AI に作業させ、人が決めて確かめる）を決めた
 . 自分が動かしたいものとクラウド自前化の候補を、Claudeと一緒に棚卸しした
 
 手元に残ったもの：
@@ -361,11 +366,16 @@ In the main edition we wrote, "do not hold both halfway — commit fully to one 
 
 The reason is simple: before you load real data onto it, you can rebuild a server as many times as you like. In fact, your first machine should be a practice rig for "break it, wipe it, reinstall it" without hesitation. While you do the minimal install in Chapter 3 and run the basics through Chapters 4 to 8, you can flip this experimental machine over and over. Only once failure stops scaring you are you ready to load real data.
 
-=== Fill the Ask-Claude Box at Each Chapter's End with Your Own Situation
+=== Have AI Do the Work on the Server
 
-Just like the main edition, this server edition is "a book printed only halfway." The "Ask Claude" box at each chapter's end is not reference material. Fill the [insert your situation here] spots with your own words and send it to Claude. The answer that comes back is that chapter's "conclusion for you."
+In this server edition, the work on the server is done by Claude Code running on the server (installed in Chapter 4). Rather than a person copying commands and typing them, the AI reads the server's state, works out the steps, and types the commands. The person's work becomes these four things.
 
-The author shapes how to pose the question, you hand over your situation, and Claude translates it into a concrete answer — this three-way division of roles is unchanged in the server edition.
+. Decide what to do and what to protect
+. Read the commands the AI is about to run and the files it is about to rewrite, and decide whether to allow them
+. Type the operations that need root yourself. The AI's user is not given sudo. So the keys only root can read cannot be read by the AI
+. Check the result yourself. Look at the output of commands, not at the AI's "done"
+
+Keep `my-server.md` in the AI user's home. Claude Code can read it at any time. In each chapter's "Ask Claude" box, fill the [insert your situation here] spots with your own words and hand it to Claude.
 
 === Ask Claude ③: Draft Your my-server.md
 
@@ -386,7 +396,7 @@ What you did in this chapter:
 
 . Sorted out how a server differs from a desktop (no screen, remote by default, the weight of a reboot, and that publishing makes your counterpart the whole world).
 . Confirmed why you would own your own server (data sovereignty, the pile-up of fees, the value as learning).
-. Decided how to read the server edition (carrying over the main edition's craft, starting from an experimental machine, how to fill the Ask-Claude boxes).
+. Decided how to read the server edition (carrying over the main edition's craft, starting from an experimental machine, having AI do the work on the server while you decide and check).
 . Took stock, together with Claude, of what you want to run and which cloud things are candidates to self-host.
 
 What you hold now:
@@ -1561,6 +1571,48 @@ ____
 
 複数台・複数鍵になると、`config` の手書きは間違いやすい。構成を伝えれば、Claudeが取り違えのない `config` を組み立てる。返ってきたものを貼り、`ssh 別名` で繋がるか一つずつ確かめる。
 
+== 第四節 サーバーの上に AI を置く
+
+=== AI の利用者を、人と分けて作る
+
+この本では、次の章から、サーバーの作業をサーバーの上の Claude Code にさせる(第1章)。AI は人とは別の利用者で動かし、*sudo は渡さない*。
+
+sudo が無ければ、root だけが読める所(サーバーの鍵、第8章の `/etc/credstore`)と、ほかの人のホーム(本人だけの権限)は、何も設定しなくても AI から読めない。root が要る操作は、AI がコマンドを書き、人が自分の利用者で打つ。
+
+人の利用者(`taro`)で、AI の利用者 `claude` を作る。パスワードは作らない。人は、自分の利用者から `sudo -iu claude` で替わって入る。
+
+```bash
+sudo adduser --disabled-password --comment "" claude
+# ログ(journal)を読める組に入れる。sudo の組には入れない
+sudo adduser claude systemd-journal
+```
+
+`systemd-journal` の組の人は、全部のログを読める(link:https://manpages.debian.org/trixie/systemd/journalctl.1.en.html[journalctl の説明書])。AI が `journalctl` でサーバーの様子を読むために入れる。
+
+=== Claude Code を入れる
+
+AI の利用者に替わり、その利用者のホームに入れる。sudo は要らない。
+
+```bash
+sudo -iu claude
+curl -fsSL https://claude.ai/install.sh | bash
+exit
+sudo -iu claude
+claude --version
+```
+
+入れた物は `~/.local/bin/claude` から動き、裏で自分を新しくする(link:https://code.claude.com/docs/en/setup[Claude Code の入れ方])。一度 `exit` して入り直すのは、`~/.local/bin` を道に足すためである。Claude Code の説明書は、4 GB 以上のメモリを求めている。
+
+=== 初めてのログイン
+
+`claude` を打つと、ログインのためにブラウザを開こうとする。サーバーには画面が無いので、`c` を押してログインの URL を写し、手元の PC のブラウザで開く。サインインの後、ブラウザにコードが出たら、端末の `Paste code here if prompted` に貼る。`Login successful` と出れば済みである(link:https://code.claude.com/docs/en/authentication[Claude Code のログイン])。ログインの情報は、AI の利用者のホームの `~/.claude/.credentials.json` に、本人だけが読める権限で置かれる。
+
+=== 頼む時の決まり
+
+Claude Code は、初めの設定では、コマンドを打つ前と、ファイルを書き換える前に、人に聞く(link:https://code.claude.com/docs/en/permissions[Claude Code の許可])。中身を読んでから許す。
+
+root が要る操作は、AI に「コマンドを書いて渡して」と頼む。人は、自分の利用者の端末で、中身を読んでから打つ。鍵の中身は、AI に貼らない。終わったら、AI の説明ではなく、コマンドの出力で結果を見る。
+
 == まとめ
 
 この章でやったこと：
@@ -1570,11 +1622,13 @@ ____
 . `sshd_config.d/` にファイルを置き、パスワード認証とroot直接ログインを禁止した
 . 別セッション・`sshd -t`・`reload` の三点で、締め出されずに反映した
 . `~/.ssh/config` でエイリアスを作り、`scp`/`rsync` でのファイル転送を覚えた
+. sudo を持たない AI の利用者 `claude` を作り、Claude Code を入れた
 
 手元に残ったもの：
 
 * 鍵だけで入れる、堅くなったSSHの玄関
 * 短い別名で繋げる `~/.ssh/config`
+* sudo を持たない AI の利用者と、その上の Claude Code
 * いざという時の退路（物理コンソールまたはWebコンソール）の確認
 
 これでサーバーからモニタを外せる。*画面の無い、ネットワーク越しに使うサーバー* が、ここに完成した。次のlink:/debian-server/05-security-basics/[第5章「守りの基本」]では、玄関の次の層——ファイアウォール、不要なサービスの停止、自動更新、そして総当たりを仕掛けてくる相手をどう遮断するか——を、Claudeと一緒に固めていく。
@@ -1888,6 +1942,48 @@ ____
 
 Once you have several machines and several keys, hand-writing `config` is error-prone. Tell it your setup and Claude assembles a `config` with no mix-ups. Paste back what it returns and confirm one by one that `ssh alias` connects.
 
+== Section 4 — Placing AI on the Server
+
+=== Create the AI's User Apart from the Person's
+
+From the next chapter on, this book has Claude Code on the server do the work on the server (Chapter 1). The AI runs as a user separate from the person, and is *not given sudo*.
+
+Without sudo, the places only root can read (the server's keys, Chapter 8's `/etc/credstore`) and other people's homes (owner-only permissions) cannot be read by the AI, with no setting at all. For operations that need root, the AI writes the command and the person types it as their own user.
+
+As the person's user (`taro`), create the AI's user `claude`. Make no password. The person switches in from their own user with `sudo -iu claude`.
+
+```bash
+sudo adduser --disabled-password --comment "" claude
+# add to the group that can read the logs (journal); not to the sudo group
+sudo adduser claude systemd-journal
+```
+
+Members of the `systemd-journal` group can read all the logs (link:https://manpages.debian.org/trixie/systemd/journalctl.1.en.html[journalctl manual]). It is added so the AI can read the server's state with `journalctl`.
+
+=== Install Claude Code
+
+Switch to the AI's user and install into that user's home. No sudo is needed.
+
+```bash
+sudo -iu claude
+curl -fsSL https://claude.ai/install.sh | bash
+exit
+sudo -iu claude
+claude --version
+```
+
+What is installed runs from `~/.local/bin/claude` and updates itself in the background (link:https://code.claude.com/docs/en/setup[Claude Code setup]). You `exit` and come back in once to add `~/.local/bin` to the path. Claude Code's documentation asks for 4 GB or more of memory.
+
+=== The First Login
+
+Type `claude` and it tries to open a browser to log in. The server has no screen, so press `c` to copy the login URL and open it in the browser on your own PC. After signing in, if the browser shows a code, paste it at the terminal's `Paste code here if prompted`. When `Login successful` appears, it is done (link:https://code.claude.com/docs/en/authentication[Claude Code authentication]). The login information is kept in `~/.claude/.credentials.json` in the AI user's home, with permissions only that user can read.
+
+=== Rules When Asking
+
+By default, Claude Code asks the person before running a command and before rewriting a file (link:https://code.claude.com/docs/en/permissions[Claude Code permissions]). Read the content before allowing it.
+
+For operations that need root, ask the AI to "write the command and hand it to me." The person reads it and types it in a terminal as their own user. Do not paste key contents to the AI. When it is done, look at the result in the output of commands, not in the AI's explanation.
+
 == Summary
 
 What you did in this chapter:
@@ -1897,11 +1993,13 @@ What you did in this chapter:
 . Placed a file in `sshd_config.d/` and forbade password authentication and direct root login.
 . Applied it without locking yourself out, via the three points of a second session, `sshd -t`, and `reload`.
 . Made an alias with `~/.ssh/config` and learned file transfer with `scp` / `rsync`.
+. Created the AI's user `claude` without sudo, and installed Claude Code.
 
 What you hold now:
 
 * A hardened SSH front door you enter with the key alone.
 * A `~/.ssh/config` that connects by a short alias.
+* An AI user without sudo, and Claude Code on it.
 * Confirmation of a way back for emergencies (physical console or web console).
 
 Now you can unplug the monitor from the server. A *screenless server, used across the network*, is complete here. In the next chapter, link:/en/debian-server/05-security-basics/[Chapter 5, "The Basics of Defense"], you lock down the layer beyond the door — the firewall, stopping unneeded services, automatic updates, and how to shut out the parties hammering you with brute force — together with Claude.

@@ -2170,3 +2170,177 @@ Inspection does not end after one time. Inspect again at these times.
 
 The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
 endif::[]
+// ===== article: 12-operations =====
+---
+slug: claude-debian-12-operations
+number: 12
+title.ja: 第12章 動かし続ける
+title.en: Chapter 12 — Keep It Running
+subtitle.ja: 更新は自動で入れ、写しは決まった間で取り、週に一度 AI に様子を見させる
+subtitle.en: Let updates install automatically, take copies at a set interval, and have the AI look things over once a week
+description.ja: 使い始めたら、運用である。する事は、動いているかを見る事、検査、更新、写しの四つである。安全のための更新は自動で入れる。写しは外付けのディスクに取り、戻せる事を確かめる。週に一度、AI にログと更新と空きを見させ、報告させる。年に一度、Debian の次の版への上げ方を確かめる。
+description.en: Once in use, it is operations. There are four things to do: watching that it runs, inspection, updates, and copies. Security updates install automatically. Copies go to an external disk, and you check that they can be restored. Once a week, have the AI look at the logs, updates, and free space, and report. Once a year, check how to move up to Debian's next release.
+date: 2026.12.26
+label.ja: Claude × Debian 12
+label.en: Claude × Debian 12
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: 運用は、決まった事を決まった時に
+cta_title.en: Operations: set things at set times
+cta_text.ja: 更新は自動で。写しは戻せるかまで確かめる。週に一度、AI に様子を見させる。
+cta_text.en: Updates automatically. Copies, checked until they restore. Once a week, have the AI look things over.
+cta_btn1_text.ja: 第13章へ進む
+cta_btn1_text.en: Continue to Chapter 13
+cta_btn1_link.ja: /claude-debian/13-when-breached/
+cta_btn1_link.en: /en/claude-debian/13-when-breached/
+cta_btn2_text.ja: 第11章に戻る
+cta_btn2_text.en: Back to Chapter 11
+cta_btn2_link.ja: /claude-debian/11-inspection/
+cta_btn2_link.en: /en/claude-debian/11-inspection/
+---
+ifdef::lang-ja[]
+== なぜ運用を決めるか
+
+機械は、使い始めた後も変わる。穴が見つかり、直しが出る。ディスクは埋まる。壊れる事もある。する事は、動いているかを見る事、検査(第11章)、更新、写しの四つである。決まった事を決まった時にすれば、難しくない。
+
+== 第一節 安全のための更新は、自動で入れる
+
+`unattended-upgrades` を入れると、安全のための更新を、自動で取ってきて入れる(link:https://packages.debian.org/trixie/unattended-upgrades[unattended-upgrades])。
+
+```bash
+sudo apt install unattended-upgrades
+sudo dpkg-reconfigure -plow unattended-upgrades
+```
+
+二つ目のコマンドで、自動の更新を有効にするかを聞かれる(link:https://github.com/mvo5/unattended-upgrades[unattended-upgrades の説明])。「はい」を選ぶ。
+
+Flathub から入れたアプリは、`flatpak update` で更新する。Claude Code は、自分で新しくなる(第4章)。
+
+== 第二節 写しを取り、戻せる事を確かめる
+
+人のホームは AI から読めないので、写しは人が取る。GNOME には、写しの道具 Déjà Dup(「バックアップ」)がある。暗号化して、決まった間で写しを取り、写しのどの時点からでも戻せる(link:https://apps.gnome.org/DejaDup/[Déjà Dup])。
+
+写す物は、人のホームと、一緒に使うフォルダー `/srv/work` である。写す先は、外付けのディスクにする。写し終えたら外しておけば、この機械で何かが起きても、写しは消されない。
+
+写しを暗号化するパスフレーズは、第2章のディスクのパスフレーズと同じ紙に書き、同じ所に置く。
+
+=== 人が確かめる事
+
+* 写しから、ファイルを一つ戻せる事。初めに一度と、その後も時々。
+
+== 第三節 週に一度、AI に様子を見させる
+
+週に一度、AI に、この機械の様子を見させる。見る事を一度ファイルに書いておき、毎週それを頼む。
+
+```markdown
+# 週の見回り
+
+- この一週間のログで、エラーと警告を拾い、意味を説明する。
+- 止まっているサービスが無いかを見る。
+- 入っていない更新が無いかを見る。
+- ディスクの空きを見る。
+- 外から入れる口が、前の週から増えていないかを見る。
+- 結果を /srv/work/reports/ に日付の名前で書く。
+```
+
+____
+/srv/work/weekly.md の通りに、この機械を見回ってください。
+____
+
+AI の利用者は `systemd-journal` の組にいるので、全部のログを読める(第4章)。人は、出来た報告を読み、直す物があれば、AI に直し方を書かせる。
+
+== 第四節 年に一度、次の版を確かめる
+
+Debian 13 は、2025 年 8 月に出て、5 年の間、安全のための直しが出る(link:https://www.debian.org/News/2025/20250809[Debian 13 の告知])。次の版が出たら、上げ方を確かめる。上げる手順は、版ごとのリリースノートにある。
+
+____
+Debian の次の版が出ているかを調べてください。出ていたら、リリースノートの「上げ方」を読み、この機械で気を付ける事を、my-system.md と照らして挙げてください。
+____
+
+上げる前に、写しを取る。
+
+== まとめ
+
+* 安全のための更新は、unattended-upgrades で自動で入れる。
+* 人のホームと /srv/work の写しを、外付けのディスクに取る。戻せる事を確かめた。
+* 週に一度、AI に、ログ、更新、空き、外から入れる口を見させ、報告させる。
+* 年に一度、次の版の上げ方を確かめる。上げる前に写しを取る。
+* 次の第13章では、破られた時に何をするかを、先に決めて練習する。
+
+'''
+
+シリーズ全体はlink:/claude-debian/[全章一覧]から辿れる。サーバーはlink:/debian-server/[サーバー編]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why Decide on Operations
+
+A machine keeps changing after you start using it. Holes are found and fixes come out. Disks fill. Things break. There are four things to do: watching that it runs, inspection (Chapter 11), updates, and copies. Do set things at set times, and it is not hard.
+
+== Section 1 — Install Security Updates Automatically
+
+Install `unattended-upgrades`, and security updates are fetched and installed automatically (link:https://packages.debian.org/trixie/unattended-upgrades[unattended-upgrades]).
+
+```bash
+sudo apt install unattended-upgrades
+sudo dpkg-reconfigure -plow unattended-upgrades
+```
+
+The second command asks whether to enable automatic updates (link:https://github.com/mvo5/unattended-upgrades[unattended-upgrades documentation]). Choose "Yes."
+
+Apps installed from Flathub are updated with `flatpak update`. Claude Code updates itself (Chapter 4).
+
+== Section 2 — Take Copies and Check They Can Be Restored
+
+Your home cannot be read by the AI, so the person takes the copies. GNOME has a copy tool, Déjà Dup ("Backups"). It encrypts, takes copies at a set interval, and can restore from any point in the copies (link:https://apps.gnome.org/DejaDup/[Déjà Dup]).
+
+What to copy is the person's home and the shared folder `/srv/work`. Copy to an external disk. Unplug it when the copy finishes, and even if something happens on this machine, the copies are not erased.
+
+Write the passphrase that encrypts the copies on the same paper as Chapter 2's disk passphrase, and keep it in the same place.
+
+=== What You Check
+
+* That you can restore one file from the copies. Once at the start, and now and then after.
+
+== Section 3 — Once a Week, Have the AI Look Things Over
+
+Once a week, have the AI look over the state of this machine. Write what to look at in a file once, and ask for it every week.
+
+```markdown
+# Weekly rounds
+
+- Pick out errors and warnings from this week's logs and explain what they mean.
+- See whether any service has stopped.
+- See whether any updates are not yet installed.
+- See how much disk space is free.
+- See whether the doors in from the outside have increased since last week.
+- Write the result in /srv/work/reports/ under a name with the date.
+```
+
+____
+Do the rounds of this machine as written in /srv/work/weekly.md.
+____
+
+The AI's user is in the `systemd-journal` group, so it can read all the logs (Chapter 4). The person reads the resulting report, and if anything needs fixing, has the AI write how to fix it.
+
+== Section 4 — Once a Year, Check the Next Release
+
+Debian 13 came out in August 2025, and security fixes come for 5 years (link:https://www.debian.org/News/2025/20250809[Debian 13 announcement]). When the next release comes out, check how to move up. The steps are in each release's release notes.
+
+____
+Find out whether Debian's next release is out. If it is, read the "upgrading" part of the release notes and, comparing with my-system.md, list what to watch out for on this machine.
+____
+
+Take copies before moving up.
+
+== Summary
+
+* Security updates install automatically with unattended-upgrades.
+* Copies of the person's home and /srv/work go to an external disk. You checked they can be restored.
+* Once a week, have the AI look at the logs, updates, free space, and doors in from the outside, and report.
+* Once a year, check how to move up to the next release. Take copies before moving up.
+* In the next chapter, Chapter 13, you decide in advance what to do if broken into, and rehearse it.
+
+'''
+
+The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]

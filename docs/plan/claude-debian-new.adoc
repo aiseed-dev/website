@@ -616,3 +616,183 @@ Make the decisions into one page to take to the installation in Chapter 3.
 
 The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
 endif::[]
+// ===== article: 03-installation =====
+---
+slug: claude-debian-03-installation
+number: 03
+title.ja: 第3章 Debian を入れる
+title.en: Chapter 3 — Install Debian
+subtitle.ja: 写しを取り、取ってきたイメージが本物かを確かめ、スマホの Claude に聞きながら入れる
+subtitle.en: Take copies, check that the downloaded image is genuine, and install while asking Claude on your phone
+description.ja: 入れる前に、その機械の守る物の写しを取る。Debian のイメージを取ってきたら、署名された照合用の値で本物かを確かめる。インストーラでは root のパスワードを空にし、自分の利用者が sudo を使う形にする。分からない画面は、写真をスマホの Claude に見せて聞く。
+description.en: Before installing, take copies of what that machine holds that you protect. After downloading the Debian image, check that it is genuine with the signed checksums. In the installer, leave the root password empty so that your own user uses sudo. For any screen you do not understand, show a photo to Claude on your phone and ask.
+date: 2026.12.26
+label.ja: Claude × Debian 03
+label.en: Claude × Debian 03
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: 取ってきた物は、本物かを確かめてから使う
+cta_title.en: Check that what you downloaded is genuine before using it
+cta_text.ja: 写しは、別の機械で開けるかまで確かめる。イメージは、照合用の値で確かめる。入れ終わったら、まず更新する。
+cta_text.en: Check that the copies open on another machine. Check the image with its checksums. Once installed, update first.
+cta_btn1_text.ja: 第4章へ進む
+cta_btn1_text.en: Continue to Chapter 4
+cta_btn1_link.ja: /claude-debian/04-claude-code/
+cta_btn1_link.en: /en/claude-debian/04-claude-code/
+cta_btn2_text.ja: 第2章に戻る
+cta_btn2_text.en: Back to Chapter 2
+cta_btn2_link.ja: /claude-debian/02-choosing-hardware/
+cta_btn2_link.en: /en/claude-debian/02-choosing-hardware/
+---
+ifdef::lang-ja[]
+== なぜ入れる前に確かめるか
+
+Debian を入れると、その機械の中は消える。消えて困る物の写しを、先に取る。もう一つ、取ってきたイメージが本物かを確かめる。途中ですり替えられたイメージを入れると、初めから中に悪い物が入った機械になる。
+
+この章は、まだ機械の上に AI が無い最後の章である。分からない所は、スマホか今の PC の Claude に聞く。インストーラの画面が分からない時は、画面の写真を撮って Claude に見せる。
+
+== 第一節 入れる前に写しを取る
+
+第2章の一枚に書いた「入れる前に取る写し」を、外付けのディスクか別の PC に写す。
+
+写しは、取っただけでは足りない。別の機械で開いて、中身が読める事を確かめる。読めない写しは、無いのと同じである。
+
+=== 人が確かめる事
+
+* 写しを別の機械で開き、守る物が読める事。
+
+== 第二節 イメージを取り、本物かを確かめる
+
+Debian のイメージは、link:https://www.debian.org/distrib/netinst[Debian の頁]から、amd64 の netinst を取る。同じ所にある `SHA512SUMS` と `SHA512SUMS.sign` も取る。
+
+`SHA512SUMS` には、本物のイメージの照合用の値(チェックサム)が並んでいる。`SHA512SUMS.sign` は、その一覧が Debian の作った物である事を示す署名である(link:https://www.debian.org/CD/verify[Debian のイメージの確かめ方])。
+
+Windows では、PowerShell で照合用の値を出し、`SHA512SUMS` の中の同じ名前の行と比べる。
+
+```powershell
+Get-FileHash -Algorithm SHA512 .\debian-13.*-amd64-netinst.iso
+```
+
+____
+Debian 13 のイメージを Windows で取りました。SHA512SUMS の値と、Get-FileHash の値を比べる手順を教えてください。SHA512SUMS.sign で一覧そのものが本物かを確かめる手順も、Windows で出来る形で教えてください。
+____
+
+値が違ったら、そのイメージは使わない。取り直す。
+
+確かめたイメージを、USB メモリに書き込む。イメージをそのまま書き込む道具を使う(ファイルとして写すだけでは起動しない)。どの道具を使うかは、AI に聞く。
+
+=== 人が確かめる事
+
+* イメージの照合用の値が、`SHA512SUMS` の値と同じだった事。
+
+== 第三節 インストーラで選ぶ所
+
+USB メモリから起動し、インストーラを進める。多くは初めの値のままでよい。選ぶ所は、次の三つである。
+
+* *root のパスワード*:空にする。空にすると、root の利用者は使えなくなり、初めに作る利用者が `sudo` で管理の作業をする形になる(link:https://www.debian.org/releases/trixie/amd64/ch06s03.en.html[Debian のインストールの手引き])。root と自分の二つのパスワードを持たずに済む。
+* *ディスクの分け方*:第2章で決めた物。暗号化するなら「暗号化した LVM」。
+* *入れるソフト*:「Debian デスクトップ環境」「選んだ画面の種類(GNOME など)」「標準システムユーティリティ」に印を付ける。SSH サーバーとウェブサーバーは、この機械には要らないので外す。使わない物は入れない。
+
+=== 人が確かめる事
+
+* 初めて入った後、自分の利用者で `sudo true` を打ち、パスワードを聞かれた後にエラーが出ない事。
+
+== 第四節 入れた後に、まず更新する
+
+入れ終わったら、まず更新する。イメージを作った後に出た、安全のための直しを入れる。
+
+```bash
+sudo apt update
+sudo apt upgrade
+```
+
+Wi-Fi、音、画面の明るさなどで動かない物があれば、その様子を AI に伝える。今はスマホの Claude に聞く。次の第4章で機械の上に Claude Code を入れれば、AI がログを自分で読んで調べられる様になる。
+
+== まとめ
+
+* 入れる前に写しを取り、別の機械で開ける事を確かめた。
+* イメージの照合用の値を比べ、本物かを確かめてから使った。
+* root のパスワードを空にし、自分の利用者が sudo を使う形にした。
+* 入れた後に、まず更新した。
+* 次の第4章では、この機械の上に Claude Code を入れる。
+
+'''
+
+シリーズ全体はlink:/claude-debian/[全章一覧]から辿れる。サーバーはlink:/debian-server/[サーバー編]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why Check Before Installing
+
+Installing Debian erases that machine. Take copies of what you cannot afford to lose first. One more thing: check that the image you downloaded is genuine. Install an image that was swapped on the way, and the machine has something bad inside from the start.
+
+This is the last chapter with no AI on the machine yet. For anything you do not understand, ask Claude on your phone or your current PC. When an installer screen is unclear, take a photo of it and show Claude.
+
+== Section 1 — Take Copies Before Installing
+
+Copy the "copies to take before installing" from Chapter 2's page to an external disk or another PC.
+
+Taking copies is not enough. Open them on another machine and check that the contents can be read. A copy that cannot be read is the same as no copy.
+
+=== What You Check
+
+* That you opened the copies on another machine and could read what you protect.
+
+== Section 2 — Download the Image and Check That It Is Genuine
+
+Download the amd64 netinst image from link:https://www.debian.org/distrib/netinst[Debian's page]. Also download `SHA512SUMS` and `SHA512SUMS.sign` from the same place.
+
+`SHA512SUMS` lists the check values (checksums) of the genuine images. `SHA512SUMS.sign` is a signature showing that the list was made by Debian (link:https://www.debian.org/CD/verify[Verifying Debian images]).
+
+On Windows, produce the check value in PowerShell and compare it with the line of the same name in `SHA512SUMS`.
+
+```powershell
+Get-FileHash -Algorithm SHA512 .\debian-13.*-amd64-netinst.iso
+```
+
+____
+I downloaded the Debian 13 image on Windows. Tell me the steps to compare the SHA512SUMS value with the Get-FileHash value. Also tell me the steps, doable on Windows, to check with SHA512SUMS.sign that the list itself is genuine.
+____
+
+If the values differ, do not use that image. Download it again.
+
+Write the checked image to a USB stick. Use a tool that writes the image as it is (copying it as a file will not boot). Ask the AI which tool to use.
+
+=== What You Check
+
+* That the image's check value matched the value in `SHA512SUMS`.
+
+== Section 3 — What to Choose in the Installer
+
+Boot from the USB stick and proceed through the installer. Most defaults are fine. There are three things to choose.
+
+* *The root password*: leave it empty. Then the root user is disabled, and the first user you create does administrative work with `sudo` (link:https://www.debian.org/releases/trixie/amd64/ch06s03.en.html[Debian installation guide]). You avoid holding two passwords, one for root and one for yourself.
+* *Disk partitioning*: what you decided in Chapter 2. To encrypt, "encrypted LVM."
+* *Software to install*: mark "Debian desktop environment," "the kind of desktop you chose (GNOME, etc.)," and "standard system utilities." Leave out SSH server and web server; this machine does not need them. Do not install what you will not use.
+
+=== What You Check
+
+* After logging in for the first time, typing `sudo true` as your own user gives no error after asking for your password.
+
+== Section 4 — After Installing, Update First
+
+Once installed, update first. This brings in the security fixes released after the image was made.
+
+```bash
+sudo apt update
+sudo apt upgrade
+```
+
+If something does not work, such as Wi-Fi, sound, or screen brightness, describe it to the AI. For now, ask Claude on your phone. Once Claude Code is on the machine in the next chapter, Chapter 4, the AI can read the logs itself and investigate.
+
+== Summary
+
+* You took copies before installing and checked that they open on another machine.
+* You compared the image's check value and used it only after confirming it is genuine.
+* You left the root password empty, so your own user uses sudo.
+* After installing, you updated first.
+* In the next chapter, Chapter 4, you install Claude Code on this machine.
+
+'''
+
+The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]

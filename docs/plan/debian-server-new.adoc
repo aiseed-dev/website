@@ -426,3 +426,208 @@ ____
 
 The server series can be navigated from link:/en/debian-server/[the Server Edition index]. The main series is at link:/en/claude-debian/[all chapters]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
 endif::[]
+// ===== article: 03-minimal-install =====
+////
+slug: 03-minimal-install
+number: 03
+title.ja: 第3章 最小インストール
+title.en: Chapter 3 — Minimal Install
+subtitle.ja: 画面を入れず、SSH と基本の道具だけを入れ、番地を決める
+subtitle.en: Install no desktop, only SSH and the basic tools, and fix the address
+description.ja: サーバーに載せる物は、少ないほどよい。入口が減り、更新が減り、何が入っているかを覚えていられる。インストーラでは「SSH server」と「standard system utilities」だけを選ぶ。root のパスワードは空にする。入れた後に更新し、番地を決めて変わらない様にする。まだサーバーの上に AI は無いので、スマホの Claude に聞く。
+description.en: The less you put on a server, the better: fewer ways in, fewer updates, and you can remember what is on it. In the installer, choose only "SSH server" and "standard system utilities." Leave the root password empty. After installing, update, and fix the address so it does not change. There is no AI on the server yet, so ask Claude on your phone.
+date: 2026.12.27
+label.ja: Claude × Debian サーバー 03
+label.en: Claude × Debian Server 03
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: 入れない物は、入口にならない
+cta_title.en: What you do not install cannot be a way in
+cta_text.ja: 選ぶのは SSH server と standard system utilities だけ。番地は、ルーターで予約して変わらない様にする。
+cta_text.en: Choose only SSH server and standard system utilities. Reserve the address at the router so it does not change.
+cta_btn1_text.ja: 第4章へ進む
+cta_btn1_text.en: Continue to Chapter 4
+cta_btn1_link.ja: /debian-server/04-ssh/
+cta_btn1_link.en: /en/debian-server/04-ssh/
+cta_btn2_text.ja: 第2章に戻る
+cta_btn2_text.en: Back to Chapter 2
+cta_btn2_link.ja: /debian-server/02-where-to-run/
+cta_btn2_link.en: /en/debian-server/02-where-to-run/
+////
+ifdef::env-github[]
+= 第3章 最小インストール
+endif::[]
+ifdef::lang-ja[]
+== なぜ最小にするか
+
+サーバーに載せる物は、少ないほどよい。理由は三つある。
+
+* *入口が減る。* 入れたソフトは、どれも入口になりうる。入れなければ、そこからは入られない。
+* *更新が減る。* パッケージが少なければ、更新で触る物も、更新で壊れる物も少ない。
+* *覚えていられる。* 何が入っているかを覚えていられれば、何か起きた時に見当が付く。
+
+イメージの取り方と、本物かの確かめ方、インストーラの共通の所は、本編のlink:/claude-debian/03-installation/[第3章「Debian を入れる」]と同じである。この章では、サーバーで違う所だけを書く。VPS を借りた時は、事業者の画面で Debian 13 を選べば最小の形で立ち上がるので、第二節から読む。
+
+この章では、まだサーバーの上に AI が無い。分からない所は、スマホか手元の PC の Claude に聞く。インストーラの画面が分からない時は、写真を撮って見せる。
+
+== 第一節 インストーラで選ぶ所
+
+*入れるソフト(「ソフトウェアの選択」)。* 次の二つだけに印を付け、ほかは全部外す。
+
+```text
+[ ] Debian desktop environment
+[ ] web server
+[*] SSH server
+[*] standard system utilities
+```
+
+画面(デスクトップ)を入れない。ウェブサーバーも、要る時に要る物だけを入れる。「SSH server」は、次の第4章で外から入るために要る。
+
+*root のパスワード。* 空にする。空にすると root の利用者は使えなくなり、初めに作る利用者が `sudo` で管理の作業をする(link:https://www.debian.org/releases/trixie/amd64/ch06s03.en.html[Debian のインストールの手引き])。利用者の名前は、英字の小文字で短くする。次の章から、SSH で毎回打つ名前になる。
+
+*言語。* 英語(`C.UTF-8` か `en_US.UTF-8`)にする。サーバーのログとエラーは英語で出る。英語のままの方が、元の文で調べられる。AI は英語のログをそのまま読める。
+
+== 第二節 初めて入った後
+
+画面の無い黒い画面に、ログインの促しが出る。作った利用者で入る。
+
+まず更新する。
+
+```bash
+sudo apt update
+sudo apt upgrade
+```
+
+番地と名前を見る。
+
+```bash
+ip a
+hostnamectl
+```
+
+`ip a` の中で、`127.0.0.1` ではない `inet` の行(家の中なら `192.168.` か `10.` で始まる事が多い)が、家の網の中でのこのサーバーの番地である。名前は、役の分かる物にする(例 `home-server`)。人の名前や会社の名前は使わない。変えるには `sudo hostnamectl set-hostname 名前` と打つ。
+
+== 第三節 番地を変わらない様にする
+
+家の網では、番地はルーターが配る(DHCP)。配られる番地が変わると、次の章で SSH で入る先が変わってしまう。だから、サーバーの番地は変わらない様にする。
+
+*ルーターで予約する(勧める)。* ルーターの設定に、「この機械(MAC アドレス)には、いつもこの番地を配る」という設定がある。名前と場所は機種ごとに違うので、型番を言って Claude に聞く。
+
+____
+家のルーターは〔メーカーと型番〕です。サーバーの MAC アドレスは〔ip a の link/ether の値〕で、いつも〔192.168.1.50 など〕を配る様にしたいです。このルーターの設定画面での手順を、画面の項目の名前に沿って教えてください。
+____
+
+*サーバーで決める。* ルーターを触れない時は、サーバーの `/etc/network/interfaces` に書く。`enp3s0` は、自分の `ip a` に出た名前にする。
+
+```text
+auto enp3s0
+iface enp3s0 inet static
+    address 192.168.1.50/24
+    gateway 192.168.1.1
+```
+
+`address` には、ルーターが配る範囲の外の番地を選ぶ。範囲の中を選ぶと、ほかの機械とぶつかる事がある。書いたら `sudo systemctl restart networking` で当てる。
+
+=== 人が確かめる事
+
+* 再起動した後も、`ip a` の番地が同じである事。
+
+== まとめ
+
+* サーバーには、SSH server と standard system utilities だけを入れた。入れない物は入口にならない。
+* root のパスワードを空にし、初めの利用者が sudo を使う形にした。言語は英語にした。
+* 入れた後に更新し、番地と名前を見た。
+* 番地を、ルーターの予約か、サーバーの設定で変わらない様にした。
+* 次の第4章では、別の機械から SSH で入る形を作り、サーバーの上に AI を置く。
+
+'''
+
+シリーズ全体はlink:/debian-server/[サーバー編 一覧]から辿れる。本編はlink:/claude-debian/[全章一覧]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why Keep It Minimal
+
+The less you put on a server, the better. There are three reasons.
+
+* *Fewer ways in.* Every installed program can be a way in. What you do not install, no one can get in through.
+* *Fewer updates.* With fewer packages, updates touch fewer things, and fewer things break in updates.
+* *You can remember it.* If you can remember what is installed, you have a guess when something happens.
+
+How to download the image, how to check it is genuine, and the parts of the installer in common are the same as in the main series, link:/en/claude-debian/03-installation/[Chapter 3, "Install Debian"]. This chapter covers only what differs for a server. If you rented a VPS, choose Debian 13 in the provider's screen and it starts in minimal form, so read from Section 2.
+
+In this chapter there is no AI on the server yet. For anything unclear, ask Claude on your phone or the PC at hand. When an installer screen is unclear, take a photo and show it.
+
+== Section 1 — What to Choose in the Installer
+
+*Software to install ("Software selection").* Mark only these two and clear everything else.
+
+```text
+[ ] Debian desktop environment
+[ ] web server
+[*] SSH server
+[*] standard system utilities
+```
+
+Do not install a desktop. Install a web server too only when needed, and only what is needed. "SSH server" is needed to get in from outside in the next chapter, Chapter 4.
+
+*The root password.* Leave it empty. Then the root user is disabled, and the first user you create does administrative work with `sudo` (link:https://www.debian.org/releases/trixie/amd64/ch06s03.en.html[Debian installation guide]). Make the user name short, in lowercase letters. From the next chapter on, it is the name you type for SSH every time.
+
+*Language.* Choose English (`C.UTF-8` or `en_US.UTF-8`). A server's logs and errors come out in English. Left in English, you can search with the original text. The AI reads English logs as they are.
+
+== Section 2 — After Logging In for the First Time
+
+On the black screen with no desktop, a login prompt appears. Log in as the user you created.
+
+First, update.
+
+```bash
+sudo apt update
+sudo apt upgrade
+```
+
+Look at the address and name.
+
+```bash
+ip a
+hostnamectl
+```
+
+In `ip a`, the `inet` line that is not `127.0.0.1` (at home, often starting with `192.168.` or `10.`) is this server's address on the home network. Make the name one that shows the role (e.g. `home-server`). Do not use a person's or company's name. To change it, type `sudo hostnamectl set-hostname name`.
+
+== Section 3 — Keep the Address from Changing
+
+On a home network, the router hands out addresses (DHCP). If the address handed out changes, the place you SSH into in the next chapter changes. So keep the server's address from changing.
+
+*Reserve it at the router (recommended).* The router's settings have a setting that says "always hand this address to this machine (MAC address)." The name and place differ by model, so give the model number and ask Claude.
+
+____
+My home router is [maker and model]. The server's MAC address is [the link/ether value from ip a], and I want it to always get [192.168.1.50, etc.]. Tell me the steps in this router's settings screen, following the names of the items on the screen.
+____
+
+*Set it on the server.* If you cannot touch the router, write it in the server's `/etc/network/interfaces`. Use the name that appeared in your own `ip a` in place of `enp3s0`.
+
+```text
+auto enp3s0
+iface enp3s0 inet static
+    address 192.168.1.50/24
+    gateway 192.168.1.1
+```
+
+For `address`, choose an address outside the range the router hands out. Choose one inside the range, and it may collide with another machine. After writing it, apply it with `sudo systemctl restart networking`.
+
+=== What You Check
+
+* That after a reboot, the address in `ip a` is the same.
+
+== Summary
+
+* You installed only SSH server and standard system utilities on the server. What you do not install cannot be a way in.
+* You left the root password empty so the first user uses sudo. The language is English.
+* After installing, you updated and looked at the address and name.
+* You kept the address from changing, by a reservation at the router or a setting on the server.
+* In the next chapter, Chapter 4, you make it possible to get in with SSH from another machine, and put AI on the server.
+
+'''
+
+The server series can be navigated from link:/en/debian-server/[the Server Edition index]. The main series is at link:/en/claude-debian/[all chapters]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]

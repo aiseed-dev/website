@@ -1650,3 +1650,145 @@ ____
 
 The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
 endif::[]
+// ===== article: 09-dev-tools =====
+---
+slug: claude-debian-09-dev-tools
+number: 09
+title.ja: 第9章 作る道具を整える
+title.en: Chapter 9 — Set Up the Tools for Making
+subtitle.ja: AI の利用者に Python の道具を入れ、作った画面はこの機械の中だけで開く
+subtitle.en: Install Python tools in the AI's user, and open the screens you make only inside this machine
+description.ja: 小さなアプリを作る道具を、AI の利用者に入れる。Python は uv で、画面は Flet で作る。どちらも sudo は要らない。AI の利用者が作った画面は、人の画面には直接出ないので、この機械の中だけで待ち受けるウェブの形で動かし、人のブラウザで開く。
+description.en: Install the tools for making a small app in the AI's user. Python comes with uv, and screens are made with Flet. Neither needs sudo. Screens made by the AI's user do not appear on the person's desktop directly, so run them as a web app that waits only inside this machine, and open them in the person's browser.
+date: 2026.12.26
+label.ja: Claude × Debian 09
+label.en: Claude × Debian 09
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: 道具は、AI の利用者の中に
+cta_title.en: The tools live inside the AI's user
+cta_text.ja: 作る道具は、AI の利用者のホームに入れる。作った物は、この機械の中だけで開く。
+cta_text.en: Install the tools for making in the AI user's home. Open what you make only inside this machine.
+cta_btn1_text.ja: 第10章へ進む
+cta_btn1_text.en: Continue to Chapter 10
+cta_btn1_link.ja: /claude-debian/10-small-app/
+cta_btn1_link.en: /en/claude-debian/10-small-app/
+cta_btn2_text.ja: 第8章に戻る
+cta_btn2_text.en: Back to Chapter 8
+cta_btn2_link.ja: /claude-debian/08-config-management/
+cta_btn2_link.en: /en/claude-debian/08-config-management/
+---
+ifdef::lang-ja[]
+== なぜ道具を AI の利用者に入れるか
+
+次の第10章で、小さなアプリを一つ作る。コードは AI が書く。だから、作る道具は、AI の利用者に入れる。人の利用者に入れる必要は無い。
+
+道具は、どれも AI の利用者のホームに入り、sudo は要らない。AI が道具を入れ直しても、機械全体には響かない。
+
+== 第一節 Python の道具を入れる
+
+Python のプログラムと、それが使う部品は、`uv` で扱う。`uv` は、アプリごとに Python と部品を分けて入れる(link:https://docs.astral.sh/uv/getting-started/installation/[uv の入れ方])。
+
+____
+この機械で、Python のアプリを作る準備をしてください。uv を、私の利用者ではなく、あなたの利用者のホームに入れてください。アプリは /srv/work/apps の下に作ります。
+____
+
+AI は、次の様に打つ。
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+== 第二節 画面は Flet で作り、この機械の中だけで開く
+
+画面は、Python の Flet で作る。Flet は、同じコードで、PC の窓、ブラウザ、スマホの画面を作れる。
+
+AI の利用者が動かした窓は、人の画面には直接出ない。利用者が違うからである。そこで、ウェブの形で動かし、人のブラウザで開く。待ち受けるのは、この機械の中(`127.0.0.1`)だけにする(第5章)。
+
+```bash
+uv run flet run --web --host 127.0.0.1 --port 8550 main.py
+```
+
+`--host` は、待ち受ける所である。`*` にすると、全部の番地で待ち受け、家の中の網からも入れる様になる(link:https://docs.flet.dev/cli/flet-run/[flet run の説明])。人は、自分のブラウザで `http://127.0.0.1:8550` を開く。
+
+=== 人が確かめる事
+
+* 作ったアプリが待ち受けている所が `127.0.0.1` である事(`ss -tln` で見る)。
+
+== 第三節 部品は、出どころを確かめて足す
+
+アプリが使う部品(ライブラリ)も、出どころで選ぶ。AI は、似た名前の部品や、ほとんど使われていない部品を入れる事がある。
+
+____
+このアプリに入れた部品を一覧にしてください。それぞれ、何のために入れたか、作っている所はどこか、よく使われている物か、を書いてください。要らない物があれば外してください。
+____
+
+== まとめ
+
+* 作る道具は、AI の利用者のホームに、sudo 無しで入れた。
+* Python は uv で、画面は Flet で作る。
+* AI の利用者が作った画面は、この機械の中だけで待ち受けるウェブの形で動かし、人のブラウザで開く。
+* 部品は、出どころを確かめて足す。
+* 次の第10章では、この道具で、小さなアプリを一つ作る。
+
+'''
+
+シリーズ全体はlink:/claude-debian/[全章一覧]から辿れる。サーバーはlink:/debian-server/[サーバー編]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why Install the Tools in the AI's User
+
+In the next chapter, Chapter 10, you make one small app. The AI writes the code. So the tools for making go into the AI's user. There is no need to install them in the person's user.
+
+All the tools go into the AI user's home, and none needs sudo. Even if the AI reinstalls a tool, the machine as a whole is not affected.
+
+== Section 1 — Install the Python Tools
+
+Python programs and the parts they use are handled with `uv`. `uv` installs Python and parts separately for each app (link:https://docs.astral.sh/uv/getting-started/installation/[installing uv]).
+
+____
+Get this machine ready for making Python apps. Install uv in your user's home, not mine. Apps will be made under /srv/work/apps.
+____
+
+The AI types the following.
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+== Section 2 — Make Screens with Flet, and Open Them Only Inside This Machine
+
+Screens are made with Python's Flet. Flet makes PC windows, browser pages, and phone screens from the same code.
+
+A window started by the AI's user does not appear on the person's desktop directly, because the users differ. So run it as a web app and open it in the person's browser. It waits only inside this machine (`127.0.0.1`) (Chapter 5).
+
+```bash
+uv run flet run --web --host 127.0.0.1 --port 8550 main.py
+```
+
+`--host` is where it waits. Set it to `*` and it waits on every address, reachable from the home network too (link:https://docs.flet.dev/cli/flet-run/[flet run documentation]). The person opens `http://127.0.0.1:8550` in their own browser.
+
+=== What You Check
+
+* That the app you made is waiting on `127.0.0.1` (see with `ss -tln`).
+
+== Section 3 — Add Parts After Checking Where They Come From
+
+The parts (libraries) an app uses are also chosen by where they come from. The AI sometimes installs parts with look-alike names, or parts hardly anyone uses.
+
+____
+List the parts you put into this app. For each, write what it is for, who makes it, and whether it is widely used. Remove any that are not needed.
+____
+
+== Summary
+
+* You installed the tools for making in the AI user's home, without sudo.
+* Python is handled with uv, and screens are made with Flet.
+* Screens made by the AI's user run as a web app waiting only inside this machine, opened in the person's browser.
+* Parts are added after checking where they come from.
+* In the next chapter, Chapter 10, you make one small app with these tools.
+
+'''
+
+The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]

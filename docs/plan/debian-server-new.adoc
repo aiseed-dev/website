@@ -2792,3 +2792,316 @@ These four check that Chapter 5's protection and Section 1's locations take effe
 
 The server series can be navigated from link:/en/debian-server/[the Server Edition index]. The main series is at link:/en/claude-debian/[all chapters]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
 endif::[]
+// ===== article: 09-publishing =====
+////
+slug: 09-publishing
+number: 09
+title.ja: 第9章 外の世界に公開する
+title.en: Chapter 9 — Publishing to the Outside World
+subtitle.ja: 出す前に別の AI に検査させ、入口を一つに絞り、出した日に外から確かめる
+subtitle.en: Have a separate AI inspect it before publishing, narrow the entrance to one, and check from outside on the day you publish
+description.ja: 公開は、取り消しにくい一歩である。出す前に、作ったのとは別のセッションの AI に、コードと設定とこの機械を検査させる。入口は Caddy 一つにし、本番では入口を別の機械にする。家の回線の壁(ポートの開放と CGNAT)と、その回り道を整理する。読まれるだけの頁は Cloudflare Pages に置く。出した日に、見せる物と見せない物を外から確かめ、届いた記録を AI に読ませる。
+description.en: Publishing is a step that is hard to take back. Before publishing, have an AI in a separate session from the one that built it inspect the code, the settings, and this machine. Make Caddy the one entrance, and in production put the entrance on a separate machine. Sort out the walls of a home line (port forwarding and CGNAT) and the ways around them. Put pages that are only read on Cloudflare Pages. On the day you publish, check from outside what should and should not be visible, and have the AI read the logs that arrive.
+date: 2026.12.27
+label.ja: Claude × Debian サーバー 09
+label.en: Claude × Debian Server 09
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: 検査してから、入口を一つだけ開ける
+cta_title.en: Inspect, then open one entrance
+cta_text.ja: 重い問題が残る間は出さない。出した日に、見せない物が見えない事を外から確かめる。
+cta_text.en: Do not publish while serious problems remain. On the day you publish, check from outside that what should not be seen is not seen.
+cta_btn1_text.ja: 第10章へ進む
+cta_btn1_text.en: Continue to Chapter 10
+cta_btn1_link.ja: /debian-server/10-backup/
+cta_btn1_link.en: /en/debian-server/10-backup/
+cta_btn2_text.ja: 第8章に戻る
+cta_btn2_text.en: Back to Chapter 8
+cta_btn2_link.ja: /debian-server/08-fastapi/
+cta_btn2_link.en: /en/debian-server/08-fastapi/
+////
+ifdef::env-github[]
+= 第9章 外の世界に公開する
+endif::[]
+ifdef::lang-ja[]
+== なぜ公開が一つの章になるか
+
+ここまでは、家の網の中で動かしてきた。つないで来るのは自分だけである。公開すると、つないで来る相手は世界中になる。人の手を通さない探るプログラムが、出した日から休まずに叩きに来る(第四節で、自分の記録で見る)。一度出した物は、写しを取られているかもしれず、取り消しにくい。
+
+自分が外から自分の機械に入りたいだけなら、公開は要らない。Tailscale の様な仕組みで、自分と許した人だけが、外から家の網に入れる(link:https://tailscale.com/kb/1151/what-is-tailscale[Tailscale「What is Tailscale?」])。家族の写真や自分のメモなら、これで足りる事が多い。
+
+この章は、それでも世界に何かを出す時の手順である。出す前に検査し、入口を一つに絞り、出した日に外から確かめる。
+
+== 第一節 出す前に、別の AI に検査させる
+
+作った AI は、自分の作った物が文の通りに動くかを見る。穴があるかは、別の目で見る方が見つかる。だから、作ったのとは別のセッションの AI に検査させる。渡すのは、コード、サービスの設定、第8章の仕様だけにする。作った時の説明、鍵、本物のデータは渡さない。
+
+```bash
+# AI の利用者で:検査用の写しを作り、新しいセッションを始める
+git clone /opt/myapp ~/inspect/myapp
+cp ~/config/myapp.service ~/inspect/myapp/
+cd ~/inspect/myapp && claude
+```
+
+新しく `claude` を始めると、前の会話は引き継がれない。作った時の考えを持たないまま、コードを読む。
+
+____
+このアプリを、外に公開する前に、セキュリティの面から検査してください。spec.md が仕様、myapp.service がサービスの設定です。見つけた物を重い順に並べ、それぞれ、どう悪用されるかと、直し方を書いてください。
+____
+
+見つかった物は、作った側の AI に、報告をそのまま渡して直させる。直したら、もう一度、別のセッションで検査する。Claude Code の `/security-review` は、今のブランチの変更を検査する(link:https://code.claude.com/docs/en/commands[Claude Code のコマンド])。直した後の検査には、これが使える。
+
+アプリだけでなく、この機械も検査する。外から入れる口(第5章)、利用者と sudo の持ち主、AI の利用者の権限、サービスの制限(第8章)などである。AI の利用者から見えない所は、root が要るコマンドを AI が書き、人が打って、出た物を AI に渡す。
+
+重い問題が残る間は、出さない。
+
+=== 人が確かめる事
+
+* 重いと言われた物が、何で、どう悪用されるかを、自分の言葉で言える事。言えない物は、AI に聞き直す。
+
+== 第二節 名前と証明書と、一つの入口
+
+世界から `https://` で見られる様にするには、三つの部品が要る。
+
+* *ドメイン。* `example.com` の様な、人が覚えられる名前である。登録の業者(レジストラ)で取る。
+* *DNS。* 名前を IP アドレスに引く仕組みである。ドメインの管理の画面で、名前と IP アドレスの組を書く。IPv4 は A レコード、IPv6 は AAAA レコードである。
+* *TLS の証明書。* 通信を暗号にし、相手が本物の名前の持ち主かを確かめる物である。後で入れる Caddy は、Let's Encrypt などから証明書を自動で取り、期限の前に自動で取り直す(link:https://caddyserver.com/docs/automatic-https[Caddy「Automatic HTTPS」])。
+
+*入口は一つにする。* 一つの入口(443 番)が、名前ごとに後ろのサービスへ渡す形を、リバースプロキシという。外から見えるのは入口だけで、証明書も入口がまとめて扱う。この本では Caddy を使う。設定が短く、証明書を自動で扱うからである。Debian 13 の apt で入る Caddy は 2.6 である(link:https://packages.debian.org/trixie/caddy[caddy の頁])。
+
+*本番では、入口を別の機械にする。* 外に向く機械には Caddy だけを置き、アプリとデータベースは、外から届かない機械に置く。入口が破られても、データを持つ機械には外から届かない。入口の機械は、ルーターで別の網に置き、網の間で通す物を決める。ルーターの管理の口にも、入口の機械から届かない様にする。入口の機械はデータを持たないので、証明書を取りに外へ出る通信を許せる(第5章で出る通信を断るのは、公開できない物を持つ機械である)。練習のうちは一台でよいが、公開を続けるなら、この形に移す。入口を別にした時は、第8章のアプリの待ち受けと `IPAddressAllow=` を、入口の機械の番地だけに変える。
+
+____
+Caddy を入れる前提で、myapp を app.example.com で出す Caddyfile を ~/config に書いてください。頁は Caddy が直に出し、/api/ だけを 127.0.0.1:8000 に渡す形にしてください。各行が何をしているかを書いてください。
+____
+
+AI が書く Caddyfile は、次の形になる。
+
+```caddyfile
+app.example.com {
+    root * /srv/www/myapp
+    handle /api/* {
+        reverse_proxy 127.0.0.1:8000
+    }
+    handle {
+        try_files {path} {path}/index.html {path}.html =404
+        file_server
+    }
+}
+```
+
+`try_files` の `{path}/index.html` を落とさない。私たちが畑の記録のアプリ(link:https://github.com/aiseed-dev/seed[seed])を置いた時、これが無い形では `/` だけが 404 になり、`/index.html` は 200 だった。`root` に指すフォルダーには、外に見せる物だけを置く。Caddy が出すのは `root` の下だけである。Caddy は `caddy` の利用者で動くので、`myapp` だけが入れる `/srv/myapp` の中には置けない。その外に置く。
+
+人が差分を見て、書き間違いを確かめてから当てる。`caddy validate` は、間違いがあればどの行かを出す。通らなければ当てない。
+
+```bash
+sudo apt install caddy
+sudo -iu claude git -C config show
+sudo caddy validate --config /home/claude/config/Caddyfile --adapter caddyfile
+sudo install -m 644 /home/claude/config/Caddyfile /etc/caddy/Caddyfile
+sudo systemctl reload caddy
+```
+
+== 第三節 家の回線の壁と、回り道
+
+家の回線から出す時は、壁が二つある。
+
+*ポートの開放。* 家のルーターは、外から来る接続を初めは全部断っている。出すには、ルーターで「443 番に来た接続を、この機械へ通す」と決める(ポートフォワーディング)。開けた時から、世界中の探るプログラムがそこを叩く。だから、第5章の守りが先に要る。
+
+*CGNAT。* 回線によっては、契約者ごとの IPv4 のグローバルアドレスが無く、何人もで一つを分けている。この時は、外から自分を指す番地が無いので、ポートを開けても届かない。自分の回線がそうかは、第2章で確かめた(RFC 6598 の範囲)。
+
+回り道は三つある。
+
+* *Cloudflare Tunnel。* 家の機械から Cloudflare へ、出る向きの接続を張り、Cloudflare を通して出す。グローバルアドレスもポートの開放も要らない(link:https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/[Cloudflare「Cloudflare Tunnel」])。
+* *Tailscale Funnel。* Tailscale の網の中の機械のサービスに、インターネットから届く様にする(link:https://tailscale.com/kb/1223/funnel[Tailscale「Tailscale Funnel」])。
+* *VPS を入口にする。* 小さな VPS を入口にし、そこから家の機械へトンネルでつなぐ。データは家に残る。VPS という見る物が一つ増える。
+
+どれも、自分の手の外にある相手に頼る所を一つ増やす。私たちの考えでは、本体とデータは自分が root を持つ機械に置き、入口だけを借りるなら、それでよい。本体が VPS にあるなら、この壁は無い。
+
+*Cloudflare を通すと、相手の番地が変わる。* Cloudflare の後ろに置くと、Caddy とアプリに届く相手の番地は、見に来た人の物ではなく、Cloudflare の物になる。アプリが「同じ番地から何回間違えたら止める」と数えていると、一人の間違いで、同じ Cloudflare の番地を通る全員が止まる。見に来た人の番地は、Cloudflare が付けるヘッダー `CF-Connecting-IP` に入っている(link:https://developers.cloudflare.com/fundamentals/reference/http-headers/[Cloudflare「HTTP headers」])。Caddy の全体の設定の `trusted_proxies` に Cloudflare の番地の範囲(link:https://www.cloudflare.com/ips/[cloudflare.com/ips])を書くと、Caddy はその範囲から来た時だけヘッダーを信じる(link:https://caddyserver.com/docs/caddyfile/options[Caddy「Global options」])。Tunnel なら、届くのは同じ機械の `cloudflared` からなので、信じる相手は `127.0.0.1` になる。uvicorn は、初めから `127.0.0.1` から来た `X-Forwarded-For` だけを信じる(link:https://github.com/encode/uvicorn/blob/master/docs/settings.md[uvicorn の設定])。書けるヘッダーの名前は Caddy の版で違うので、`caddy version` の出力を添えて AI に書かせる。
+
+*読まれるだけの頁は、自分の機械から出さない。* HTML と CSS だけの頁なら、Cloudflare Pages の様な置き場に置ける。無料の枠で、独自のドメインと TLS も使え、月に 500 回まで作り直せる(link:https://developers.cloudflare.com/pages/platform/limits/[Cloudflare Pages「Limits」])。問い合わせの形を受ける程度の小さな処理は、Pages Functions で書ける。Workers と同じに数えられ、無料の枠は一日に 10 万回である(link:https://developers.cloudflare.com/pages/functions/pricing/[Pages Functions「Pricing」]、link:https://developers.cloudflare.com/workers/platform/pricing/[Workers「Pricing」])。自分の機械から出すのは、自分のデータベースを読み書きする、第8章の様なアプリだけにする。
+
+____
+私の回線とルーターの WAN 側の番地は〔分かる範囲で〕です。myapp を出す道を、ポートの開放、Cloudflare Tunnel、Tailscale Funnel、VPS の入口から選び、理由を書いてください。それぞれで、外から叩かれる所がどこになるかも書いてください。
+____
+
+== 第四節 出した日に、外から確かめる
+
+出した日に、外から確かめる。サーバーの中からではなく、回線の外(スマホのモバイル回線など)から打つ。
+
+```bash
+# 見せる物が見えるか(証明書のエラーが出ないか)
+curl -I https://app.example.com/
+curl -I https://app.example.com/index.html
+# 見せない物が見えないか(404 か 403 になるか)
+curl -s -o /dev/null -w '%{http_code}\n' https://app.example.com/.env
+curl -s -o /dev/null -w '%{http_code}\n' https://app.example.com/〔見せない道〕
+```
+
+Cloudflare の後ろなら、Cloudflare が前の答えを覚えている事がある。`curl -sI` の `cf-cache-status:` が `HIT` なら、それは Cloudflare が覚えていた答えである。URL の後ろに `?x=1` を付けて取り直すと、サーバーの今の答えと比べられる。
+
+出した後は、何もしていないのに、知らない相手の記録が流れ始める。無い URL(`/wp-login.php` や `/.env`)を叩く記録、よくある名前で SSH に入ろうとする記録である。この記録は、AI に読ませる。AI の利用者は `systemd-journal` の組にいるので、root 無しで読める(第4章)。
+
+____
+今日 myapp を公開しました。今日の Caddy と ssh の記録を読み、何を狙った物かを分けて並べてください。第5章と第8章の守りで防げている物と、まだ穴になりそうな物を分けてください。
+____
+
+=== 人が確かめる事
+
+* 見せない道が、外から 404 か 403 になった事。
+
+== まとめ
+
+* 自分だけが外から入るなら、公開は要らない。
+* 出す前に、作ったのとは別のセッションの AI に、コードと設定とこの機械を検査させた。重い問題が残る間は出さない。
+* ドメイン、DNS、証明書をそろえ、入口を Caddy 一つにした。本番では入口を別の機械にする。
+* 家の回線の壁(ポートの開放と CGNAT)と回り道を整理した。読まれるだけの頁は Cloudflare Pages に置く。
+* 出した日に、見せる物と見せない物を外から確かめ、届いた記録を AI に読ませた。
+* 次の第10章では、データの写しを取り、戻せる事を確かめる。
+
+'''
+
+シリーズ全体はlink:/debian-server/[サーバー編 一覧]から辿れる。本編はlink:/claude-debian/[全章一覧]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why Publishing Is a Chapter of Its Own
+
+So far, things have run inside the home network. The only one connecting is you. Publish, and the ones connecting are the whole world. Probing programs with no human behind them come knocking without rest from the day you publish (in Section 4 you see it in your own logs). Something published once may already have been copied, and is hard to take back.
+
+If you only want to get into your own machine from outside, you do not need to publish. With a system like Tailscale, only you and those you allow can enter the home network from outside (link:https://tailscale.com/kb/1151/what-is-tailscale[Tailscale, "What is Tailscale?"]). For family photos or your own notes, this is often enough.
+
+This chapter is the procedure for when you still put something out to the world. Inspect before publishing, narrow the entrance to one, and check from outside on the day you publish.
+
+== Section 1 — Have a Separate AI Inspect It Before Publishing
+
+The AI that built it checks whether what it built works as written. Holes are found more easily by other eyes. So have an AI in a separate session from the one that built it do the inspection. Hand over only the code, the service settings, and Chapter 8's spec. Do not hand over the explanations from building it, keys, or real data.
+
+```bash
+# as the AI's user: make a copy for inspection and start a new session
+git clone /opt/myapp ~/inspect/myapp
+cp ~/config/myapp.service ~/inspect/myapp/
+cd ~/inspect/myapp && claude
+```
+
+Start `claude` anew, and the earlier conversation is not carried over. It reads the code without the thinking from when it was built.
+
+____
+Before this app is published, inspect it from a security standpoint. spec.md is the spec and myapp.service is the service settings. List what you find from most serious down, and for each, write how it could be abused and how to fix it.
+____
+
+Hand the report as it is to the AI on the building side and have it fix what was found. After fixing, inspect again in a separate session. Claude Code's `/security-review` inspects the changes on the current branch (link:https://code.claude.com/docs/en/commands[Claude Code commands]). It can be used for the inspection after fixing.
+
+Inspect not only the app but this machine too: the ways in from outside (Chapter 5), users and who holds sudo, the AI user's permissions, the service restrictions (Chapter 8), and so on. For what the AI's user cannot see, the AI writes the commands that need root, a person types them, and the output goes back to the AI.
+
+Do not publish while serious problems remain.
+
+=== What You Check
+
+* That you can say in your own words what each serious finding is and how it could be abused. For any you cannot, ask the AI again.
+
+== Section 2 — Name, Certificate, and One Entrance
+
+Three parts are needed to be seen from the world over `https://`.
+
+* *Domain.* A name people can remember, like `example.com`. Get it from a registrar.
+* *DNS.* The system that looks up a name's IP address. In the domain's control screen, write the pair of name and IP address. For IPv4 it is an A record; for IPv6, an AAAA record.
+* *TLS certificate.* It encrypts the traffic and confirms the other side really holds the name. Caddy, installed below, gets certificates automatically from Let's Encrypt and others and renews them automatically before they expire (link:https://caddyserver.com/docs/automatic-https[Caddy, "Automatic HTTPS"]).
+
+*Make one entrance.* The form where one entrance (port 443) hands off to the services behind it by name is called a reverse proxy. Only the entrance is visible from outside, and the entrance handles certificates for all. This book uses Caddy, because its settings are short and it handles certificates automatically. The Caddy in Debian 13's apt is 2.6 (link:https://packages.debian.org/trixie/caddy[caddy package page]).
+
+*In production, put the entrance on a separate machine.* Put only Caddy on the machine facing outside, and put the app and database on a machine the outside cannot reach. If the entrance is broken into, the machine holding the data still cannot be reached from outside. Put the entrance machine on a separate network with the router, and decide what passes between networks. Also keep the router's admin port out of the entrance machine's reach. The entrance machine holds no data, so it can be allowed outgoing traffic to fetch certificates (in Chapter 5, the machines that block outgoing traffic are those holding things that cannot be published). While practicing, one machine is fine, but if you keep publishing, move to this form. When the entrance is separate, change Chapter 8's app listening address and `IPAddressAllow=` to the entrance machine's address only.
+
+____
+Assuming Caddy will be installed, write in ~/config a Caddyfile that publishes myapp at app.example.com. Have Caddy serve the pages directly and pass only /api/ to 127.0.0.1:8000. Write what each line does.
+____
+
+The Caddyfile the AI writes takes the following form.
+
+```caddyfile
+app.example.com {
+    root * /srv/www/myapp
+    handle /api/* {
+        reverse_proxy 127.0.0.1:8000
+    }
+    handle {
+        try_files {path} {path}/index.html {path}.html =404
+        file_server
+    }
+}
+```
+
+Do not drop `{path}/index.html` from `try_files`. When we put our farm-records app (link:https://github.com/aiseed-dev/seed[seed]) up, without it only `/` returned 404 while `/index.html` returned 200. Put only what is to be shown outside in the folder `root` points to. Caddy serves only what is under `root`. Caddy runs as the `caddy` user, so the folder cannot be inside `/srv/myapp`, which only `myapp` can enter. Put it outside.
+
+The person looks at the diff and checks for mistakes before applying. `caddy validate` shows which line is wrong if there is a mistake. If it does not pass, do not apply.
+
+```bash
+sudo apt install caddy
+sudo -iu claude git -C config show
+sudo caddy validate --config /home/claude/config/Caddyfile --adapter caddyfile
+sudo install -m 644 /home/claude/config/Caddyfile /etc/caddy/Caddyfile
+sudo systemctl reload caddy
+```
+
+== Section 3 — The Walls of a Home Line, and the Ways Around
+
+Publishing from a home line has two walls.
+
+*Opening a port.* A home router starts out refusing every connection from outside. To publish, decide on the router that "connections arriving at port 443 pass to this machine" (port forwarding). From the moment it opens, probing programs from around the world knock on it. So Chapter 5's protection comes first.
+
+*CGNAT.* On some lines, there is no global IPv4 address per subscriber; many share one. Then there is no address pointing to you from outside, so opening a port does not reach you. Whether your line is like this was checked in Chapter 2 (the RFC 6598 range).
+
+There are three ways around.
+
+* *Cloudflare Tunnel.* Open an outbound connection from the home machine to Cloudflare and publish through Cloudflare. Neither a global address nor an open port is needed (link:https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/[Cloudflare, "Cloudflare Tunnel"]).
+* *Tailscale Funnel.* Makes a service on a machine in the Tailscale network reachable from the internet (link:https://tailscale.com/kb/1223/funnel[Tailscale, "Tailscale Funnel"]).
+* *Use a VPS as the entrance.* Make a small VPS the entrance and connect from it to the home machine by a tunnel. The data stays home. The VPS is one more thing to look after.
+
+Each adds one more party outside your hands to rely on. In our view, if the main body and data are on a machine you hold root on and you only borrow the entrance, that is fine. If the main body is on a VPS, this wall does not exist.
+
+*Through Cloudflare, the other side's address changes.* Behind Cloudflare, the address that reaches Caddy and the app is not the visitor's but Cloudflare's. If the app counts "stop after so many mistakes from the same address," one person's mistakes stop everyone coming through the same Cloudflare address. The visitor's address is in the header `CF-Connecting-IP` that Cloudflare adds (link:https://developers.cloudflare.com/fundamentals/reference/http-headers/[Cloudflare, "HTTP headers"]). Write Cloudflare's address ranges (link:https://www.cloudflare.com/ips/[cloudflare.com/ips]) in `trusted_proxies` in Caddy's global settings, and Caddy trusts the header only when the request comes from those ranges (link:https://caddyserver.com/docs/caddyfile/options[Caddy, "Global options"]). With Tunnel, requests arrive from `cloudflared` on the same machine, so the one to trust is `127.0.0.1`. uvicorn, from the start, trusts `X-Forwarded-For` only from `127.0.0.1` (link:https://github.com/encode/uvicorn/blob/master/docs/settings.md[uvicorn settings]). Which header names can be written differs by Caddy version, so have the AI write it with the output of `caddy version` attached.
+
+*Do not serve pages that are only read from your own machine.* Pages of only HTML and CSS can go in a place like Cloudflare Pages. On the free tier, your own domain and TLS can be used, and it can rebuild up to 500 times a month (link:https://developers.cloudflare.com/pages/platform/limits/[Cloudflare Pages, "Limits"]). Small processing on the level of receiving an inquiry form can be written with Pages Functions. They are counted the same as Workers, and the free tier is 100,000 a day (link:https://developers.cloudflare.com/pages/functions/pricing/[Pages Functions, "Pricing"], link:https://developers.cloudflare.com/workers/platform/pricing/[Workers, "Pricing"]). Serve from your own machine only apps that read and write your own database, like Chapter 8's.
+
+____
+My line and the router's WAN-side address are [as far as I know]. Choose a way to publish myapp from opening a port, Cloudflare Tunnel, Tailscale Funnel, and a VPS entrance, and write the reasons. For each, also write where it gets knocked on from outside.
+____
+
+== Section 4 — On the Day You Publish, Check from Outside
+
+On the day you publish, check from outside. Type it not from inside the server but from outside the line (a phone's mobile line, for example).
+
+```bash
+# is what should be seen visible (no certificate error)?
+curl -I https://app.example.com/
+curl -I https://app.example.com/index.html
+# is what should not be seen invisible (404 or 403)?
+curl -s -o /dev/null -w '%{http_code}\n' https://app.example.com/.env
+curl -s -o /dev/null -w '%{http_code}\n' https://app.example.com/[a path not to show]
+```
+
+Behind Cloudflare, Cloudflare may remember an earlier answer. If `cf-cache-status:` in `curl -sI` is `HIT`, that is an answer Cloudflare remembered. Fetch again with `?x=1` added to the URL, and you can compare with the server's current answer.
+
+After publishing, records from unknown parties start flowing in without your doing anything: records knocking on URLs that do not exist (`/wp-login.php` or `/.env`), and records trying to get into SSH with common names. Have the AI read these records. The AI's user is in the `systemd-journal` group, so it can read them without root (Chapter 4).
+
+____
+I published myapp today. Read today's Caddy and ssh records and sort them by what they were aiming at. Separate what Chapter 5's and Chapter 8's protection is stopping from what may still be a hole.
+____
+
+=== What You Check
+
+* That the paths not to show returned 404 or 403 from outside.
+
+== Summary
+
+* If only you enter from outside, you do not need to publish.
+* Before publishing, you had an AI in a separate session from the one that built it inspect the code, the settings, and this machine. Do not publish while serious problems remain.
+* You put together the domain, DNS, and certificate, and made Caddy the one entrance. In production, the entrance goes on a separate machine.
+* You sorted out the walls of a home line (opening a port and CGNAT) and the ways around. Pages that are only read go on Cloudflare Pages.
+* On the day you published, you checked from outside what should and should not be seen, and had the AI read the records that arrived.
+* In the next chapter, Chapter 10, you take copies of the data and check that they can be restored.
+
+'''
+
+The server series can be navigated from link:/en/debian-server/[the Server Edition index]. The main series is at link:/en/claude-debian/[all chapters]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]

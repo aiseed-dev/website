@@ -3856,3 +3856,304 @@ On the day something really breaks, this runbook becomes the rebuild procedure a
 
 The server series can be navigated from link:/en/debian-server/[the Server Edition index]. The main series is at link:/en/claude-debian/[all chapters]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
 endif::[]
+// ===== article: 11-operations =====
+////
+slug: 11-operations
+number: 11
+title.ja: 第11章 動かし続ける
+title.en: Chapter 11 — Keeping It Running
+subtitle.ja: 記録を別の機械に送り、毎日 AI に読ませ、破られた時の手順を先に決めて練習する
+subtitle.en: Send the logs to another machine, have the AI read them daily, and decide and rehearse the steps for a break-in in advance
+description.ja: サーバーは、使い始めた後も変わる。安全のための更新は自動で入れ、月に一度、人が残りの更新を当てる。記録(ジャーナル)は別の機械に送り、破られても消されない様にする。毎日 AI に記録を読ませ、報告を書かせる。破られた時の手順を一枚に書き、一度練習する。サーバー編の結びとして、続け方を書く。
+description.en: A server keeps changing after you start using it. Security updates go in automatically, and once a month a person applies the rest. The logs (the journal) are sent to another machine so they cannot be erased after a break-in. Every day the AI reads the logs and writes a report. Write the steps for a break-in on one page and rehearse them once. As the close of the Server Edition, we write how to keep going.
+date: 2026.12.27
+label.ja: Claude × Debian サーバー 11
+label.en: Claude × Debian Server 11
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: 記録は外に、手順は先に
+cta_title.en: Logs outside, steps in advance
+cta_text.ja: 記録を別の機械に送り、毎日 AI に読ませる。破られた時にする事は、先に決めて、一度練習しておく。
+cta_text.en: Send the logs to another machine and have the AI read them every day. Decide what to do after a break-in in advance, and rehearse it once.
+cta_btn1_text.ja: サーバー編 全章一覧
+cta_btn1_text.en: Server Edition — All Chapters
+cta_btn1_link.ja: /debian-server/
+cta_btn1_link.en: /en/debian-server/
+cta_btn2_text.ja: 本編へ
+cta_btn2_text.en: To the Main Series
+cta_btn2_link.ja: /claude-debian/
+cta_btn2_link.en: /en/claude-debian/
+////
+ifdef::env-github[]
+= 第11章 動かし続ける
+endif::[]
+ifdef::lang-ja[]
+== なぜ運用を決めるか
+
+サーバーは、使い始めた後も変わる。穴が見つかり、直しが出る。ディスクは埋まる。破られる事もある。する事は、更新、記録を残す事、記録を読む事、破られた時の備えの四つである。写しは第10章で自動にした。決まった事を決まった時にすれば、難しくない。
+
+== 第一節 更新
+
+安全のための更新は、第5章で入れた unattended-upgrades が、毎日自動で入れる。残りの更新は、月に一度、人が当てる。
+
+```bash
+sudo apt update && sudo apt full-upgrade
+# 動かし直しが要るか
+[ -f /var/run/reboot-required ] && echo "要る" || echo "要らない"
+sudo needrestart
+```
+
+カーネルが新しくなった時は、機械を動かし直す。動かし直す間は、全部のサービスが止まるので、使う人の少ない時を選ぶ。
+
+Debian 13 は 2025 年 8 月に出て、5 年の間、安全のための直しが出る(link:https://www.debian.org/News/2025/20250809[Debian 13 の告知])。次の版が出たら、上げる前に写しを取り、リリースノートの上げ方を読む。
+
+____
+Debian の次の版が出ているかを調べてください。出ていたら、リリースノートの上げ方を読み、この機械で気を付ける事を、my-server.md と照らして挙げてください。
+____
+
+== 第二節 記録を、別の機械に送る
+
+入った者は、跡を消そうとして、記録を消す。この機械の中にしか記録が無ければ、何が起きたかが分からなくなる。だから、記録(ジャーナル)を別の機械に送る。送った物は、この機械からは消せない。
+
+systemd には、記録を網の上で送る道具と受ける道具がある。送る側の `systemd-journal-upload` は、記録を読んで決めた URL に送り、その後も新しい記録を送り続ける。どこまで送ったかを覚えているので、つながらない間の分も後で送る(link:https://manpages.debian.org/trixie/systemd-journal-remote/systemd-journal-upload.8.en.html[systemd-journal-upload の説明書])。受ける側の `systemd-journal-remote` は、初めは 19532 番で待つ(link:https://manpages.debian.org/trixie/systemd-journal-remote/systemd-journal-remote.8.en.html[systemd-journal-remote の説明書])。どちらも Debian 13 の `systemd-journal-remote` のパッケージに入っている。
+
+受ける機械は、写しの機械とは別にする。写しの機械には、サーバーから届かない様にしてあるからである(第10章)。つなぐ時は、パスワードではなく、両方の側の鍵の証明書で確かめ合う。
+
+____
+この機械の記録を、記録を受ける機械に systemd-journal-upload で送る設定を書いてください。受ける機械の systemd-journal-remote の設定も書いてください。両方の側を鍵の証明書で確かめ合う形にし、証明書を作る手順も書いてください。設定は ~/config に置き、root が要るコマンドは私に渡してください。
+____
+
+=== 人が確かめる事
+
+* 受ける機械に、この機械の今日の記録が届いている事。
+
+== 第三節 毎日、AI に記録を読ませる
+
+記録は、読まなければ役に立たない。毎日、AI に記録を読ませ、報告を書かせる。AI の利用者は `systemd-journal` の組にいるので、全部の記録を root 無しで読める(第4章)。
+
+見る事を、一度ファイルに書いておく。
+
+```markdown
+# 毎日の見回り
+- 前の日の記録で、エラーと警告を拾い、意味を書く。
+- 外からの接続(ssh、Caddy)で、いつもと違う物を拾う。
+- 止まっているサービスが無いかを見る(systemctl --failed)。
+- 待ち受けの口が、前の日から増えていないかを見る(ss -tln)。
+- ディスクと /tmp の空きを見る。
+- 写し(第10章)が、前の日に動いたかを見る。
+- 初めに「すぐ見る」「後で見る」「いつもの通り」のどれかを書く。
+```
+
+Debian 13 では、`/tmp` が初めからメモリの上に置かれる(link:https://www.debian.org/releases/trixie/release-notes/issues.en.html[Debian 13 のリリースノート 5.1.6])。ディスクに空きがあっても、`/tmp` が先に埋まる事がある。AI が動く機械では、作業の一時ファイルが `/tmp` に残りやすい。私たちの作業の機械では `/tmp` が埋まり、テストがまとめて落ちた事がある。
+
+毎日動かすのは、第6章の timer である。Claude Code は、`claude -p` で、人と会話せずに一度だけ動く。使ってよい道具は `--allowedTools` で決める(link:https://code.claude.com/docs/en/headless[Claude Code「Run Claude Code programmatically」])。読むだけの道具に絞る。
+
+____
+~/daily.md の通りに毎日見回るための、systemd の service と timer を ~/config に書いてください。claude -p で動かし、--allowedTools は記録とサービスと空きを読む物だけに絞ってください。報告は ~/reports/ に日付の名前で書いてください。私が当てるコマンドも渡してください。
+____
+
+人は、報告を読む。「すぐ見る」と書かれた物は、その日に見る。直す物があれば、AI に直し方を書かせる。この機械が破られていたら、この機械の AI の報告は信じられない。その時は、受ける機械に送った記録を、別の機械から読む。
+
+=== 人が確かめる事
+
+* 「すぐ見る」と書かれた報告を、その日に読んだ事。
+
+== 第四節 破られた時の手順を、一枚に書く
+
+いくら検査しても、100% ではない。破られた時に、する事をその場で考えると、慌てて、順を間違える。NIST の手引きも、見つける、応じる、戻す、の前に、備える事を置いている(link:https://csrc.nist.gov/pubs/sp/800/61/r3/final[NIST SP 800-61 Rev. 3])。
+
+次の様な事があれば、破られたかもしれないと考える。
+
+* 毎日の報告で、知らない待ち受けの口や、知らないプログラムが出た。
+* 知らない利用者や鍵が増えている。
+* 使っていないのに、CPU や通信が多い。
+* 外のサービスから、知らないログインの知らせが来た。
+
+する事を、一枚に書く。この機械の中に置くと、破られた時に読めないか、書き換えられているかもしれない。紙に書くか、スマホに置く。
+
+____
+この機械が破られた時の手順を、一枚にまとめてください。my-server.md と第10章の立て直しの手順書を読み、この機械に合わせてください。止める、記録を取る、鍵を替える、入れ直して写しから戻す、人に知らせる、の順にしてください。私はこれを、機械の外に置きます。
+____
+
+手順の中身は、次の五つである。
+
+. *止める*:網から外す。家の機械なら線を抜き、VPS なら事業者の管理の画面で網を切る。電源は、記録を取るまで切らない。
+. *記録を取る*:受ける機械の記録は、そのまま残っている。破られた機械では、動いているプログラムの一覧と記録を、写し用とは別の USB メモリに取る。記録から、いつ入られたかを探す。
+. *鍵を替える*:外のサービスの鍵(第8章)、DNS とドメインの管理のアカウント、Claude のアカウント、写しの機械の取りに行く鍵(第10章)を、別の機械から替える。破られた機械から替えると、新しい物も読まれる。
+. *入れ直して、写しから戻す*:第10章の手順書の通りに、入れ直す。データは、入られた時より前の写しから戻す。コードと設定は、入られた時より前の写しにある git から戻し、その後の変更を `git log -p` で読んでから使う。鍵は作り直す。
+. *人に知らせる*:アプリを使う人のデータが漏れたかもしれない時は、その人に知らせる。日本の法の決まった場合に当たる時は、個人情報保護委員会への報告と本人への通知が要る(link:https://www.ppc.go.jp/personalinfo/legal/leakAction/[個人情報保護委員会「漏えい等の対応」])。
+
+破られた機械の上の AI は、信じられない。AI が使う道具やファイルが、書き換えられているかもしれないからである。その時は、別の機械の AI か、スマホの Claude に聞く。
+
+== 第五節 一度、練習する
+
+手順は、一度してみないと、どこで詰まるかが分からない。第10章の立て直しの演習と合わせて、破られたと仮に決めて、次をする。
+
+* 網から外す手順を、実際にする。
+* 受ける機械の記録を、別の機械から読み、ある時刻の前後を探してみる。
+* 別の機械から、外のサービスの鍵を一つ替えてみる。
+* 予備の機械に、ある日の写しから立て直してみる。
+
+詰まった所は、手順の紙に書き足す。
+
+=== 人が確かめる事
+
+* 手順の紙が、機械の外の決まった所にある事。
+
+== 結び ── 自分の機械を持ち続ける
+
+この本では、サーバーの上の作業の多くを AI がした。調べ、設定を書き、記録を読み、手順書を作った。人がしたのは、何を守るかを決め、sudo の要るコマンドを読んでから打ち、出来た物を確かめる事である。この分け方は、AI が強くなっても変わらない。AI に任せる所が増えるほど、何を渡し、何を渡さないかを決める事が大事になる。
+
+この後は、載せる物を一つずつ増やす。第8章の形で新しいアプリを作り、第9章の検査を通してから出す。一台に慣れたら、入口とデータを持つ機械を分ける(第9章)。
+
+私たちの考えでは、始める所は一人でできるが、人の物を預かって守り続けるには、一人では足りない。一人では、休んだ時や倒れた時に守りが止まる。攻撃は、その時を選ばない。
+
+本編のlink:/claude-debian/14-continuing/[第14章「続ける」]も、同じ事をデスクトップの側から書いている。
+
+== まとめ
+
+* 安全のための更新は自動で入れ、月に一度、人が残りの更新を当てる。次の版は、写しを取ってから上げる。
+* 記録を別の機械に送り、破られても消されない様にした。
+* 毎日 AI に記録を読ませ、報告を書かせる。人は「すぐ見る」物をその日に見る。
+* 破られた時の手順を一枚に書き、機械の外に置いた。止める、記録を取る、鍵を替える、入れ直して写しから戻す、人に知らせる、の順である。
+* 一度練習し、詰まった所を書き足した。
+
+'''
+
+シリーズ全体はlink:/debian-server/[サーバー編 一覧]から辿れる。本編はlink:/claude-debian/[全章一覧]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why Decide How to Run It
+
+A server keeps changing after you start using it. Holes are found and fixes come out. The disk fills. It may be broken into. There are four things to do: updates, keeping the logs, reading the logs, and preparing for a break-in. Copies were automated in Chapter 10. Do the set things at the set times, and it is not hard.
+
+== Section 1 — Updates
+
+Security updates are installed automatically every day by the unattended-upgrades set up in Chapter 5. Once a month, a person applies the remaining updates.
+
+```bash
+sudo apt update && sudo apt full-upgrade
+# is a restart needed?
+[ -f /var/run/reboot-required ] && echo "needed" || echo "not needed"
+sudo needrestart
+```
+
+When the kernel is updated, restart the machine. During the restart all services stop, so pick a time when few people use them.
+
+Debian 13 came out in August 2025, and security fixes come out for five years (link:https://www.debian.org/News/2025/20250809[Debian 13 announcement]). When the next release comes out, take copies before upgrading and read the release notes on how to upgrade.
+
+____
+Look into whether the next Debian release is out. If it is, read the release notes on how to upgrade and list what to watch out for on this machine, checking against my-server.md.
+____
+
+== Section 2 — Send the Logs to Another Machine
+
+An intruder tries to erase their tracks and erases the logs. If the logs exist only inside this machine, you can no longer tell what happened. So send the logs (the journal) to another machine. What has been sent cannot be erased from this machine.
+
+systemd has a tool to send logs over the network and a tool to receive them. The sending side, `systemd-journal-upload`, reads the logs, sends them to a set URL, and keeps sending new entries after that. It remembers how far it has sent, so entries from while it could not connect are sent later (link:https://manpages.debian.org/trixie/systemd-journal-remote/systemd-journal-upload.8.en.html[systemd-journal-upload manual]). The receiving side, `systemd-journal-remote`, waits on port 19532 by default (link:https://manpages.debian.org/trixie/systemd-journal-remote/systemd-journal-remote.8.en.html[systemd-journal-remote manual]). Both are in Debian 13's `systemd-journal-remote` package.
+
+Make the receiving machine separate from the copy machine, because the copy machine is kept out of the server's reach (Chapter 10). To connect, the two sides confirm each other not with passwords but with key certificates on both sides.
+
+____
+Write the settings to send this machine's logs to the log-receiving machine with systemd-journal-upload. Also write the systemd-journal-remote settings for the receiving machine. Make both sides confirm each other with key certificates, and write the steps to make the certificates. Put the settings in ~/config, and hand me the commands that need root.
+____
+
+=== What You Check
+
+* That today's logs from this machine have arrived at the receiving machine.
+
+== Section 3 — Have the AI Read the Logs Every Day
+
+Logs are useless unless read. Every day, have the AI read the logs and write a report. The AI's user is in the `systemd-journal` group, so it can read all the logs without root (Chapter 4).
+
+Write what to look at in a file once.
+
+```markdown
+# Daily round
+- Pick out errors and warnings in the previous day's logs and write what they mean.
+- Pick out anything unusual in connections from outside (ssh, Caddy).
+- Check that no service has stopped (systemctl --failed).
+- Check that no listening port has appeared since the previous day (ss -tln).
+- Check free space on the disk and in /tmp.
+- Check that the copies (Chapter 10) ran the previous day.
+- At the top, write one of "look now," "look later," or "as usual."
+```
+
+In Debian 13, `/tmp` is placed in memory from the start (link:https://www.debian.org/releases/trixie/release-notes/issues.en.html[Debian 13 release notes 5.1.6]). Even when the disk has space, `/tmp` can fill first. On machines where the AI works, temporary files from its work tend to stay in `/tmp`. On our work machine, `/tmp` filled and tests failed all at once.
+
+What runs it every day is Chapter 6's timer. Claude Code runs once, without conversing with a person, with `claude -p`. The tools it may use are set with `--allowedTools` (link:https://code.claude.com/docs/en/headless[Claude Code, "Run Claude Code programmatically"]). Limit them to tools that only read.
+
+____
+Write in ~/config a systemd service and timer for doing the daily round in ~/daily.md. Run it with claude -p, and limit --allowedTools to what reads the logs, the services, and free space. Write the report in ~/reports/ under a name with the date. Also hand me the commands to apply them.
+____
+
+The person reads the reports. Anything marked "look now" is looked at that day. If something needs fixing, have the AI write how to fix it. If this machine has been broken into, the reports from this machine's AI cannot be trusted. Then read the logs sent to the receiving machine, from another machine.
+
+=== What You Check
+
+* That you read a report marked "look now" on the day it came.
+
+== Section 4 — Write the Steps for a Break-in on One Page
+
+However much you inspect, it is not 100%. If you think about what to do at the moment of a break-in, you panic and get the order wrong. NIST's guide also places preparation before detecting, responding, and recovering (link:https://csrc.nist.gov/pubs/sp/800/61/r3/final[NIST SP 800-61 Rev. 3]).
+
+If any of the following happens, assume it may have been broken into.
+
+* The daily report showed an unknown listening port or an unknown program.
+* Unknown users or keys have appeared.
+* CPU or traffic is high when you are not using it.
+* An outside service sent a notice of a login you do not know.
+
+Write what to do on one page. If it is kept inside this machine, after a break-in it may be unreadable or rewritten. Write it on paper or keep it on your phone.
+
+____
+Put the steps for when this machine is broken into on one page. Read my-server.md and Chapter 10's rebuild runbook, and fit it to this machine. In this order: stop, take records, change the keys, reinstall and restore from copies, notify people. I will keep it outside the machine.
+____
+
+The steps are these five.
+
+. *Stop*: take it off the network. For a home machine, pull the cable; for a VPS, cut the network in the provider's control screen. Do not cut the power until records are taken.
+. *Take records*: the logs on the receiving machine remain as they were. On the broken-into machine, take the list of running programs and the logs onto a USB stick separate from the one for copies. Find from the logs when the intruder got in.
+. *Change the keys*: change the outside service keys (Chapter 8), the DNS and domain management accounts, the Claude account, and the copy machine's fetching key (Chapter 10), from another machine. Change them from the broken-into machine, and the new ones are read too.
+. *Reinstall and restore from copies*: reinstall following Chapter 10's runbook. Restore the data from copies from before the break-in. Restore code and settings from the git in copies from before the break-in, and read the changes since with `git log -p` before using them. Make the keys anew.
+. *Notify people*: if the data of people using the app may have leaked, tell them. When a case set by Japanese law applies, a report to the Personal Information Protection Commission and notice to the individuals are required (link:https://www.ppc.go.jp/personalinfo/legal/leakAction/[PPC, "Response to leaks"]).
+
+The AI on a broken-into machine cannot be trusted, because the tools and files the AI uses may have been rewritten. Then ask an AI on another machine, or Claude on your phone.
+
+== Section 5 — Rehearse Once
+
+Until you do the steps once, you do not know where you get stuck. Together with Chapter 10's rebuild rehearsal, assume a break-in and do the following.
+
+* Actually do the steps to take it off the network.
+* Read the receiving machine's logs from another machine, and look around a given time.
+* From another machine, change one outside service key.
+* Rebuild on a spare machine from a given day's copies.
+
+Add wherever you got stuck to the page of steps.
+
+=== What You Check
+
+* That the page of steps is in its set place outside the machine.
+
+== Closing — Keeping a Machine of Your Own
+
+In this book, the AI did much of the work on the server. It looked things up, wrote settings, read logs, and made runbooks. What the person did was decide what to protect, read commands that need sudo before typing them, and check what was made. This division does not change as AI grows stronger. The more you leave to the AI, the more it matters to decide what to hand over and what not to.
+
+From here, add what runs on it one at a time. Build new apps in Chapter 8's form and publish them after passing Chapter 9's inspection. Once used to one machine, separate the entrance from the machine holding the data (Chapter 9).
+
+In our view, one person can start, but one person is not enough to keep holding and protecting other people's things. With one person, protection stops when they rest or fall ill. Attacks do not choose their timing around that.
+
+The main series, link:/en/claude-debian/14-continuing/[Chapter 14, "Continuing"], writes the same thing from the desktop side.
+
+== Summary
+
+* Security updates go in automatically, and once a month a person applies the rest. Upgrade to the next release after taking copies.
+* You sent the logs to another machine, so they cannot be erased after a break-in.
+* Every day the AI reads the logs and writes a report. The person looks at "look now" items that day.
+* You wrote the steps for a break-in on one page and kept it outside the machine: stop, take records, change the keys, reinstall and restore from copies, notify people.
+* You rehearsed once and added wherever you got stuck.
+
+'''
+
+The server series can be navigated from link:/en/debian-server/[the Server Edition index]. The main series is at link:/en/claude-debian/[all chapters]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]

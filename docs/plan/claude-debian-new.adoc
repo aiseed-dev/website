@@ -1844,6 +1844,7 @@ AI は、言われた通りの物を、速く作る。言われていない事�
 ## データをどこに置くか
 - この機械の /srv/work/apps/weight/data.csv に置く。
 - クラウドや外のサービスには送らない。
+- data.csv は git に入れない。
 
 ## 誰が見られるか
 - この機械の中からだけ開ける(127.0.0.1 で待ち受ける)。
@@ -1932,6 +1933,7 @@ Write the app that takes care of it on one page.
 ## Where the data goes
 - Keep it at /srv/work/apps/weight/data.csv on this machine.
 - Do not send it to a cloud or outside service.
+- Do not put data.csv in git.
 
 ## Who can see it
 - It opens only from inside this machine (waits on 127.0.0.1).
@@ -2035,7 +2037,7 @@ ifdef::lang-ja[]
 
 == 第一節 アプリを検査する
 
-検査には、アプリの git のリポジトリの写しを渡す。データ(`data.csv`)は git に入れていないので(第8章)、写しには入らない。
+検査には、アプリの git のリポジトリの写しを渡す。データ(`data.csv`)は git に入れていないので(第10章の文)、写しには入らない。
 
 ```bash
 git clone /srv/work/apps/weight /srv/work/inspect/weight
@@ -2107,7 +2109,7 @@ The request for inspection can be short. The AI works out for itself what to loo
 
 == Section 1 — Inspect the App
 
-For inspection, hand over a copy of the app's git repository. The data (`data.csv`) is not in git (Chapter 8), so it is not in the copy.
+For inspection, hand over a copy of the app's git repository. The data (`data.csv`) is not in git (Chapter 10's page), so it is not in the copy.
 
 ```bash
 git clone /srv/work/apps/weight /srv/work/inspect/weight

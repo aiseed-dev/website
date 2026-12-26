@@ -2017,8 +2017,8 @@ title.ja: 第5章 守りの基本
 title.en: Chapter 5 — The Basics of Defense
 subtitle.ja: 攻撃面を減らし、更新を自動化する
 subtitle.en: Shrink the attack surface, automate updates
-description.ja: サーバーを公開した瞬間、世界中のbotが扉を叩き始める。攻撃面という考え方、ufwによる入りも出も既定拒否の最小許可、unattended-upgradesによる更新の自動化、fail2banという番犬——守りの基本を、ログをClaudeに渡しながら一つずつ組み立てる。
-description.en: The moment you expose a server to the internet, bots from all over the world start knocking on the door. The idea of an attack surface, allow-listing with ufw that denies by default in both directions, automated updates with unattended-upgrades, and a watchdog called fail2ban — build up the basics of defense one piece at a time, handing logs to Claude as you go.
+description.ja: サーバーを公開した瞬間、世界中のbotが扉を叩き始める。攻撃面という考え方、ufwによる入りの既定拒否と、公開できない物を持つ機械での出の既定拒否、unattended-upgradesによる更新の自動化、fail2banという番犬——守りの基本を、ログをClaudeに渡しながら一つずつ組み立てる。
+description.en: The moment you expose a server to the internet, bots from all over the world start knocking on the door. The idea of an attack surface, ufw that denies incoming by default, and outgoing too on machines that hold what cannot be published, automated updates with unattended-upgrades, and a watchdog called fail2ban — build up the basics of defense one piece at a time, handing logs to Claude as you go.
 date: 2026.06.10
 label.ja: Claude × Debian サーバー 05
 label.en: Claude × Debian Server 05
@@ -2111,18 +2111,19 @@ ss -tlnp
 
 `disable --now` は「いま止める（stop）」と「次回以降も起動しない（disable）」を一度にやる。攻撃面が一つ減った。
 
-== 第二節 ファイアウォール——入りも出も、既定は拒否
+== 第二節 ファイアウォール——入りは既定で拒否。出は、公開できない物を持つ機械で閉じる
 
 攻撃面を引いたら、次は二つを決める。「残った耳のうち、誰に応答するか」と、「この機械が、外のどこへ話しかけてよいか」だ。これがファイアウォールの仕事だ。Debianでは `ufw`（Uncomplicated Firewall）が扱いやすい。
 
-考え方は一つ。*入ってくる通信も、出ていく通信も、既定はすべて拒否。必要なものだけを名指しで許可する。* 多くの入門書は「入りは拒否、出は許可」で止める。この連載は出も閉じる。理由は 2025〜2026 年の侵入事例にある。入り込んだあとの攻撃者がすることは、盗んだデータを外へ送ることと、外の指令サーバーへ HTTPS で話しかけることだ。出が開いていると、入りをどれだけ固めても、一度入られたら後は素通りになる。出を閉じれば、入られても外へ出る道が無い。米 NIST のファイアウォール指針（SP 800-41 Rev.1、2009年）も、既定の方針は入りも出も拒否とするよう求めている。
+考え方は二つ。*入ってくる通信は、既定はすべて拒否し、必要なものだけを名指しで許可する。* 出ていく通信は、機械の役割で分ける。*公開用のサーバー（公開してよいデータだけを持つ機械）は、出を止めない。公開できない物（利用者のデータ、社内の文書、鍵など）を持つサーバーは、出も既定で拒否し、必要な番号だけを名指しで許可する。* 公開用のサーバーには、外へ送られて困る物が少ない。そこでの守りの芯は、物そのものを強くする事と、すぐ元に戻せる事（第10章）だ。公開できない物を持つサーバーで出も閉じる理由は、2025〜2026 年の侵入事例にある。入り込んだあとの攻撃者がすることは、盗んだデータを外へ送ることと、外の指令サーバーへ HTTPS で話しかけることだ。出を閉じれば、外へ出る道は、名指しした番号だけになる。ただし、apt と証明書の取得のために 443番を開けるので、HTTPS で出て行く物は、ufw だけでは止まらない。443番は、サービスごとに systemd の制限で絞る（この節の後半）。米 NIST のファイアウォール指針（SP 800-41 Rev.1、2009年）も、既定の方針は入りも出も拒否とするよう求めている。
 
-まず決めること。このサーバーが外へ話しかける相手は、普通は五つしかない。
+出を閉じるサーバーでは、まず決めること。このサーバーが外へ話しかける相手は、普通は六つしかない。
 
 * 名前の解決（DNS、53番）
 * 時刻合わせ（NTP、UDP 123番。Debian既定の systemd-timesyncd が使う）
 * パッケージの更新（apt。Debianのミラーは HTTP 80番と HTTPS 443番）
 * 後の章で足すWeb公開と証明書の取得（Caddy。HTTPS 443番と HTTP 80番）
+* このサーバーの上で動かす Claude Code（第4章。HTTPS 443番。動くのにインターネットが要る。出て行く先の一覧は、link:https://code.claude.com/docs/en/network-config[Claude Code の説明書]にある）
 * 番地をもらう要求（DHCP、UDP 67番。第3章でルーターの DHCP 予約を使った場合）
 
 これ以外へ出る必要が生まれたら、足すたびに「何が、どこへ、なぜ」を一行書き残す。
@@ -2134,14 +2135,14 @@ sudo apt install ufw
 ここで*順番を絶対に間違えないこと*。先に「全部拒否」を有効化してから SSH を許可すると、SSH で繋いでいる自分自身が締め出される。*必ず `allow ssh` と出る側の許可を先に書いてから `enable` する。*
 
 ```bash
-# 1. まず方針：入りも出も既定拒否
+# 1. まず方針：入りは既定拒否。出も閉じる機械では、出も既定拒否
 sudo ufw default deny incoming
 sudo ufw default deny outgoing
 
 # 2. 自分が締め出されないよう、SSHを先に許可する（最重要）
 sudo ufw allow ssh
 
-# 3. 出てよい相手を名指しで許可する（DNS・NTP・aptとWeb・DHCP）
+# 3. 出てよい相手を名指しで許可する（DNS・NTP・aptとWeb・DHCP）。出も閉じる機械だけ
 sudo ufw allow out 53
 sudo ufw allow out 123/udp
 sudo ufw allow out 80,443/tcp
@@ -2154,7 +2155,7 @@ sudo ufw enable
 sudo ufw status verbose
 ```
 
-`ufw status verbose` の `Default:` の行に `deny (incoming), deny (outgoing)` と出ていれば、入りも出も既定で拒否になっている。
+`ufw status verbose` の `Default:` の行に `deny (incoming), deny (outgoing)` と出ていれば、入りも出も既定で拒否になっている。公開用のサーバーでは、`default deny outgoing` と `allow out` の四行を打たないので、`deny (incoming), allow (outgoing)` と出る。
 
 DHCP の一行は、第3章でルーターの DHCP 予約を選んだ人には必ず要る。予約でも、サーバーは番地を DHCP でもらい続けているからだ。ufw の既定の規則（`/usr/share/ufw/iptables/before.rules`）を読むと、DHCP の返事を受ける行はあるが、要求を外へ出す行は無い。出を閉じると、番地の期限が来たときのもらい直しの要求が止められる。番地が切れて網から落ちるかは DHCP のクライアントの作りによるので、この行を入れておく。サーバーの側で番地を固定したなら、この行は要らない。
 
@@ -2178,7 +2179,7 @@ sudo journalctl -k --grep UFW
 sudo ss -tnp state established
 ```
 
-入ってきた ssh も並ぶ。手元の番号（左の番地の `:` の後）が大きい（32768 以上）行が、この機械から外へ出ている接続だ。ここに上の五つ以外の相手が出たら、それが何かを確かめ、要る物は先に `allow out` を足す。筆者の机の PC で測ると、22番（git の push）と、ほかに二つの番号へ出ていた。DNS・NTP・80/443 の三行だけで閉じたら、push と外への ssh が止まった。
+入ってきた ssh も並ぶ。手元の番号（左の番地の `:` の後）が大きい（32768 以上）行が、この機械から外へ出ている接続だ。ここに上の六つ以外の相手が出たら、それが何かを確かめ、要る物は先に `allow out` を足す。筆者の机の PC で測ると、22番（git の push）と、ほかに二つの番号へ出ていた。DNS・NTP・80/443 の三行だけで閉じたら、push と外への ssh が止まった。
 
 閉じるときは、戻す仕掛けを先に付ける。第4章の「退路を一本残す」と同じ考え方だ。
 
@@ -2220,7 +2221,7 @@ IPAddressDeny=any
 IPAddressAllow=localhost
 ```
 
-443番を本当に必要とするのは apt と Caddy だけだ。それ以外のサービスには `IPAddressDeny=any` を書き、外へ出る権利を持たせない。ファイアウォールが機械の出入口を守り、unit がサービスごとの出入口を守る。二重に絞る。
+443番を本当に必要とするのは apt と Caddy、それに Claude Code だけだ。それ以外のサービスには `IPAddressDeny=any` を書き、外へ出る権利を持たせない。ファイアウォールが機械の出入口を守り、unit がサービスごとの出入口を守る。二重に絞る。ufw は番地と番号で止めるので、「この名前の相手だけ」とは書けない。443番の相手を名前で絞るには、許す先だけを通す HTTPS のプロキシが要る（Claude Code は `HTTPS_PROXY` の設定に従う）。この章では、そこまではやっていない。
 
 === Claudeに聞いてみよう②：自分の利用形態からufwルール一式を設計させる
 
@@ -2230,8 +2231,9 @@ ____
 * 動かす予定のサービス：〔例：SSH、ファイル共有(Samba)、後でWebサーバー〕
 * 管理する端末のIP帯：〔例：自宅LANは 192.168.1.0/24〕
 * このサーバーが外へ話しかける必要があるもの：〔例：aptの更新、Let's Encryptの証明書、メール送信〕
+* 公開できない物を持つか：〔例：公開のWebだけ / 利用者のデータと社内の文書がある〕
 
-入りも出も既定拒否にした上で、締め出し事故を避ける順番を守り、`ufw` のコマンドを上から順に実行できる形で出してください。
+入りは既定拒否にし、公開できない物を持つなら出も既定拒否にした上で、締め出し事故を避ける順番を守り、`ufw` のコマンドを上から順に実行できる形で出してください。
 各コマンドが何を許可・拒否しているか、一行コメントを添えてください。出る側の許可は「何が、どこへ出るための一行か」をコメントに書いてください。
 ____
 
@@ -2346,12 +2348,12 @@ ____
 
 . 公開前のSSH失敗ログを覗き、「静けさ」を基準として記録した
 . `ss -tlnp` で開いている耳を全部読み、要らないサービスを `disable --now` した
-. ufwを「入りも出も既定拒否」から始め、出てよい四つの相手（DNS・NTP・apt・Web）を名指しで許可し、LAN限定の許可も覚えた
+. ufwで入りを既定拒否にし、公開できない物を持つ機械では出も既定拒否にして出てよい相手（DNS・NTP・apt・Web）を名指しで許可し、LAN限定の許可も覚えた
 . unattended-upgradesでセキュリティ更新を自動化し、再起動要否の見分け方を押さえた
 . fail2banを番犬として置き、鍵認証との優先順位を整理した
 
 手元に残ったもの：
-* 攻撃面を絞り、入りも出も既定拒否の ufw で守られたサーバー
+* 攻撃面を絞り、ufw で守られたサーバー（入りは既定拒否。公開できない物を持つ機械は、出も既定拒否）
 * セキュリティ更新が自動で当たり続ける状態
 * ログを読み、Claudeに渡して点検する作法（本編第8章からの継承）
 * 「公開してよいか」をClaudeに点検させるチェックリスト的な対話
@@ -2433,18 +2435,19 @@ ss -tlnp
 
 `disable --now` does both "stop it now" and "do not start it from now on" at once. One less item on the attack surface.
 
-== Section 2 — Firewall: Deny by Default, In and Out
+== Section 2 — Firewall: Deny Incoming by Default; Close Outgoing on Machines That Hold What Cannot Be Published
 
 Once you have subtracted the attack surface, two things remain to decide: "of the ears that remain, who do we answer?" and "where may this machine speak to, outside?" That is the firewall's job. On Debian, `ufw` (Uncomplicated Firewall) is easy to handle.
 
-The idea is one thing. *Deny everything by default, incoming and outgoing. Allow only what is needed, by name.* Most introductions stop at "deny in, allow out." This series closes outgoing too. The reason lies in the intrusions of 2025–2026. What an attacker does after getting in is send stolen data out, and talk to a command server outside over HTTPS. With outgoing open, however hard you make the way in, once they are in everything after that passes freely. With outgoing closed, even an intruder has no road out. The US NIST firewall guideline (SP 800-41 Rev.1, 2009) likewise asks that the default policy deny both inbound and outbound.
+There are two ideas. *Deny incoming traffic by default, and allow only what is needed, by name.* Outgoing traffic depends on the machine's role. *A public server (a machine holding only data that may be published) does not block outgoing. A server holding what cannot be published (users' data, internal documents, keys, and so on) also denies outgoing by default, and allows only the needed port numbers, by name.* A public server holds little that would hurt if it were sent out. There, the core of protection is making the thing itself strong, and being able to restore it quickly (Chapter 10). The reason to close outgoing too on a server holding what cannot be published lies in the intrusions of 2025–2026. What an attacker does after getting in is send stolen data out, and talk to a command server outside over HTTPS. With outgoing closed, the only roads out are the port numbers you name. Port 443, however, stays open for apt and for getting certificates, so whatever leaves over HTTPS is not stopped by ufw alone. Port 443 is narrowed per service with systemd restrictions (later in this section). The US NIST firewall guideline (SP 800-41 Rev.1, 2009) likewise asks that the default policy deny both inbound and outbound.
 
-Decide first. The parties this server needs to speak to are normally just five.
+On a server that closes outgoing, decide first. The parties this server needs to speak to are normally just six.
 
 * Name resolution (DNS, port 53)
 * Time sync (NTP, UDP 123. Used by Debian's default systemd-timesyncd)
 * Package updates (apt. Debian mirrors on HTTP 80 and HTTPS 443)
 * Web publishing and certificate issuance added in later chapters (Caddy. HTTPS 443 and HTTP 80)
+* Claude Code running on this server (Chapter 4. HTTPS 443. It needs the internet to work; the link:https://code.claude.com/docs/en/network-config[Claude Code documentation] lists where it connects)
 * Asking for an address (DHCP, UDP 67 — if you used a DHCP reservation on the router in Chapter 3)
 
 Whenever a need to reach anything else arises, write down one line — "what, to where, why" — each time you add it.
@@ -2456,14 +2459,14 @@ sudo apt install ufw
 *Never get the order wrong here.* If you enable "deny everything" before allowing SSH, you lock out the very SSH session you are connected with. *Always write `allow ssh` and the outgoing allows first, then `enable`.*
 
 ```bash
-# 1. Policy first: deny by default, incoming and outgoing
+# 1. Policy first: deny incoming by default; on a machine that closes outgoing, deny outgoing too
 sudo ufw default deny incoming
 sudo ufw default deny outgoing
 
 # 2. Allow SSH first so you do not lock yourself out (most important)
 sudo ufw allow ssh
 
-# 3. Allow the outgoing destinations by name (DNS, NTP, apt and the web, DHCP)
+# 3. Allow the outgoing destinations by name (DNS, NTP, apt and the web, DHCP), only on a machine that closes outgoing
 sudo ufw allow out 53
 sudo ufw allow out 123/udp
 sudo ufw allow out 80,443/tcp
@@ -2476,7 +2479,7 @@ sudo ufw enable
 sudo ufw status verbose
 ```
 
-If the `Default:` line of `ufw status verbose` reads `deny (incoming), deny (outgoing)`, both directions are denied by default.
+If the `Default:` line of `ufw status verbose` reads `deny (incoming), deny (outgoing)`, both directions are denied by default. On a public server you do not type `default deny outgoing` or the four `allow out` lines, so it reads `deny (incoming), allow (outgoing)`.
 
 The DHCP line is required if you chose a DHCP reservation on the router in Chapter 3. With a reservation, the server still gets its address over DHCP. Reading ufw's default rules (`/usr/share/ufw/iptables/before.rules`), there is a line that accepts the DHCP reply, but none that lets the request go out. With outgoing closed, the request to renew the address when its lease runs out is blocked. Whether the address then actually lapses and the machine drops off the network depends on how the DHCP client is built, so put this line in. If you fixed the address on the server itself, you do not need this line.
 
@@ -2500,7 +2503,7 @@ Before the second step, count where this machine is talking to right now.
 sudo ss -tnp state established
 ```
 
-Incoming ssh shows up here too. Lines whose local port (after the `:` in the left-hand address) is high — 32768 or more — are connections going out from this machine. If anything other than the five above shows up, find out what it is, and add `allow out` first for what is needed. Measured on the writer's desk PC, it was talking out to port 22 (git push) and two other ports. Closing with only the three lines for DNS, NTP, and 80/443 stopped the push and outgoing ssh.
+Incoming ssh shows up here too. Lines whose local port (after the `:` in the left-hand address) is high — 32768 or more — are connections going out from this machine. If anything other than the six above shows up, find out what it is, and add `allow out` first for what is needed. Measured on the writer's desk PC, it was talking out to port 22 (git push) and two other ports. Closing with only the three lines for DNS, NTP, and 80/443 stopped the push and outgoing ssh.
 
 When you close it, set up the way back first. It is the same idea as Chapter 4's "Leave Yourself One Way Back."
 
@@ -2542,7 +2545,7 @@ IPAddressDeny=any
 IPAddressAllow=localhost
 ```
 
-Only apt and Caddy truly need port 443. Give every other service `IPAddressDeny=any`, and it holds no right to go outside. The firewall guards the machine's doors; the unit guards each service's doors. Narrow twice.
+Only apt, Caddy, and Claude Code truly need port 443. Give every other service `IPAddressDeny=any`, and it holds no right to go outside. The firewall guards the machine's doors; the unit guards each service's doors. Narrow twice. ufw filters by address and port, so it cannot say "only the host with this name." Narrowing port 443 by name takes an HTTPS proxy that passes only the allowed destinations (Claude Code follows the `HTTPS_PROXY` setting). This chapter does not go that far.
 
 === Ask Claude ②: Design a Full ufw Ruleset from Your Use Case
 
@@ -2552,8 +2555,9 @@ I am setting up ufw on my Debian 13 server. My usage is as follows:
 * Services I plan to run: [e.g., SSH, file sharing (Samba), a web server later]
 * IP range of my management devices: [e.g., home LAN is 192.168.1.0/24]
 * What this server needs to reach outside: [e.g., apt updates, Let's Encrypt certificates, sending mail]
+* Whether it holds what cannot be published: [e.g., only the public website / users' data and internal documents]
 
-With deny-by-default for both incoming and outgoing, and keeping the order that avoids a lockout, give me the `ufw` commands to run from top to bottom.
+With deny-by-default for incoming, and for outgoing too if it holds what cannot be published, and keeping the order that avoids a lockout, give me the `ufw` commands to run from top to bottom.
 Add a one-line comment on what each command allows or denies. For each outgoing allow, say in the comment what it lets reach where.
 ____
 
@@ -2668,12 +2672,12 @@ What you did in this chapter:
 
 . Peeked at pre-publication SSH failure logs and recorded the "quiet" as a baseline.
 . Read every open ear with `ss -tlnp` and `disable --now`'d the services you did not need.
-. Started ufw from "deny by default, in and out," allowed the four outgoing destinations (DNS, NTP, apt, web) by name, and learned LAN-restricted allows too.
+. Set ufw to deny incoming by default; on a machine holding what cannot be published, denied outgoing too and allowed the outgoing destinations (DNS, NTP, apt, web) by name; and learned LAN-restricted allows too.
 . Automated security updates with unattended-upgrades and learned to tell when a reboot is needed.
 . Posted fail2ban as a watchdog and sorted out its priority relative to key authentication.
 
 What you hold now:
-* A server with a narrowed attack surface, guarded by ufw that denies by default in both directions.
+* A server with a narrowed attack surface, guarded by ufw (incoming denied by default; outgoing too on a machine holding what cannot be published).
 * A state where security updates keep applying automatically.
 * The craft of reading logs and handing them to Claude for inspection (carried over from Chapter 8 of the main series).
 * A checklist-like dialogue that has Claude inspect "is it OK to go public?"

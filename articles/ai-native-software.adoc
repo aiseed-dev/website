@@ -3082,6 +3082,10 @@ link:/ai-native-software/independence/[2-01] で、Microsoft と Google に束�
 
 守りの初めは、機械を壁で囲む事ではない。物そのものを強くする事である。Web の脆弱性は、開けておくしかない Web の口から届く。壁を足しても、そこは止められない。
 
+この考えは、インターネットの作りと同じである。中央の交換機の無い網の考えは、攻撃を受けた後も通信を残すための研究から出た(link:https://www.rand.org/about/history/baran.html[RAND「Paul Baran and the Origins of the Internet」])。その本「On Distributed Communications」は、1964 年に出た。インターネットは、運用で全体を一か所で制御しない事を基本の決まりの一つにし、下の網の大きな部分を失っても動き続ける事を重く見た(link:https://www.internetsociety.org/internet/history-internet/brief-history-internet/[Internet Society「A Brief History of the Internet」])。機能は、網の中ではなく、両端の機械に置く。暗号による守りも、両端に置く。網に任せると、網に鍵を預ける事になり、届いた先で中身は平文に戻り、本物かどうかはどのみち受け取る側で確かめる事になるからである(link:https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.pdf[Saltzer、Reed、Clark「End-to-End Arguments in System Design」、1984 年])。
+
+だから、サーバーを立てる前に、インターネットの基礎を学ぶ。学ぶには Linux を使う。自分の機械の上で、作りを確かめられるからである。`ip` で住所と経路、`ss` で待ち受けている口、`dig` で名前の引き方、`traceroute` で通る道が見える。`dig` と `traceroute` が無ければ、apt で `bind9-dnsutils` と `traceroute` を入れる。
+
 * 要らない物は入れない。使わない機能とサービスは、止めて外す
 * 待ち受ける口は、役割の口だけにする。ほかは待ち受けさせないか、その機械のファイアウォールで閉じる。これは囲む壁ではなく、その物を強くする事である
 * セキュリティの更新は、自動で当てる(`unattended-upgrades`)。再起動が要る更新(カーネルなど)は、再起動するまで効かないので、人が時刻を決めて再起動する。公表された脆弱性は、すぐ直す。apt の外で入れた物は一覧にし、その機械の AI に公式の告知と突き合わせさせる。版を上げるのは、人の操作にする
@@ -3158,7 +3162,7 @@ AI のエージェントは、作業機だけでなく、立てた機械それ�
 * AI のアカウントが読むのは、その機械の設定とログである。*鍵と秘密の値は読ませない*。鍵のファイルを、それを使うサービスだけが読める様にしておけば、sudo の無い AI のアカウントからは読めない。鍵について AI が確かめる事(ある事、権限、期限)は、値を読まずに確かめられる
 * 利用者のデータは、名前や連絡先を外した、読むだけの見え方か写しで読ませる。データベースをそのまま読ませると、名前や連絡先の入った表まで読める(作り方は 2-03)
 * AI には、ほかの機械に届く鍵を持たせない。一つのアカウントで全部の機械に入れると、そこが全部に届く所になる
-* 出ていく通信は、機械まるごとでは止めない。止めると、その機械の上で AI が動けない。外へ出る用の無いサービスは、systemd の制限で出られなくする
+* 出ていく通信は、機械の役割で分ける。公開用の機械(公開してよいデータだけを持つ)は、出を止めない。公開できない物(利用者のデータ、鍵など)を持つ機械は、その機械の ufw で出も既定を拒否にし、使う番号(名前の解決、時刻、80 と 443 など)だけを開ける(link:/debian-server/05-security-basics/[サーバー編 第5章])。AI は 443 番で話すので、出を閉じた機械の上でも動く。443 番で出て行く物は ufw では止まらないので、外へ出る用の無いサービスは、systemd の制限(`IPAddressDeny=any`)で出られなくする
 * 外から来たデータ(メールの本文、外の頁)を読ませる AI には、道具も秘密も持たせない。読ませた文の中に、AI への指示が紛れ込む事がある(2-17)。外に向く機械のログにも、外から来た文が入る。各機械の AI はログを読むので、その AI の道具は、読む操作だけを自動で動かし、ほかは人が一回ずつ許す設定にする。鍵を読めないので、文に騙されても、持ち出せる物に鍵と、誰の物か分かるデータは無い
 
 仕事の単位はフォルダーである。課題ごとにフォルダーを一つ作り、AI の作業のディレクトリをそこにする。AI は文脈をそのフォルダーから読み、作った物をそこに書く。
@@ -3318,6 +3322,10 @@ link:/en/ai-native-software/independence/[2-01] drew the map for replacing the l
 
 Protection does not begin with a wall around the machines. It begins with making each thing strong. A web vulnerability arrives through the web port, which has to stay open. Adding walls does not stop it there.
 
+This is how the Internet itself was built. The idea of a network with no central switches came from research on keeping communications alive after an attack (link:https://www.rand.org/about/history/baran.html[RAND, "Paul Baran and the Origins of the Internet"]). Its book, "On Distributed Communications," came out in 1964. The Internet made "no global control at the operations level" one of its ground rules, and put weight on keeping working after losing large parts of the underlying networks (link:https://www.internetsociety.org/internet/history-internet/brief-history-internet/[Internet Society, "A Brief History of the Internet"]). Functions go not inside the network but in the machines at the two ends. Protection by encryption goes at the ends too. Leaving it to the network means trusting the network with the keys, the data is back in the clear where it arrives, and the receiving side has to check authenticity anyway (link:https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.pdf[Saltzer, Reed, and Clark, "End-to-End Arguments in System Design," 1984]).
+
+So before standing up a server, learn the basics of the Internet. Use Linux to learn them, because you can check how it works on your own machine. `ip` shows addresses and routes, `ss` the ports that are listening, `dig` how names are looked up, and `traceroute` the path the traffic takes. If `dig` and `traceroute` are missing, install `bind9-dnsutils` and `traceroute` with apt.
+
 * Install nothing you do not need. Stop and remove the features and services you do not use
 * Listen only on the ports of the machine's role. Do not listen on others, or close them with that machine's firewall. This is not a wall around the machines; it makes the thing itself strong
 * Apply security updates automatically (`unattended-upgrades`). An update that needs a restart (the kernel, for example) does not take effect until the restart, so a person picks a time and restarts. Fix published vulnerabilities at once. Keep a list of what was installed outside apt, and have the AI on that machine check it against the official notices. Raising a version is a person's operation
@@ -3394,7 +3402,7 @@ The AI agent runs not only on the workstation but on each machine stood up. It r
 * What the AI's account reads is that machine's configuration and logs. *It does not read the values of keys and secrets*. Make each key file readable only by the service that uses it, and the AI's account, which has no sudo, cannot read it. What the AI checks about keys (that they exist, their permissions, their expiry) can be checked without reading the values
 * User data is read through a read-only view, or a copy, with names and contact details removed. Let the AI read the database directly, and it can read the tables with names and contact details too (how to set this up: 2-03)
 * The AI holds no key that reaches other machines. One account that can enter every machine becomes a point that reaches everything
-* Do not block outbound traffic for the whole machine. Block it, and the AI cannot work on that machine. Services with no need to go out are kept from going out by systemd restrictions
+* Outbound traffic depends on the machine's role. A public machine (holding only data that may be published) does not block outbound. A machine holding what cannot be published (users' data, keys, and so on) also denies outbound by default with its own ufw, and opens only the port numbers in use (name lookups, time, 80 and 443, and so on) (link:/en/debian-server/05-security-basics/[Server series, chapter 5]). The AI talks over port 443, so it still works on a machine with outbound closed. What leaves over 443 is not stopped by ufw, so services with no need to go out are kept from going out by systemd restrictions (`IPAddressDeny=any`)
 * An AI that reads data from outside (mail bodies, outside pages) gets no tools and no secrets. Instructions to the AI can be slipped into the text it reads (2-17). The logs of a public machine also contain text from outside. Because the AI on each machine reads logs, set its tools to run only read operations on their own, with a person allowing anything else each time. It cannot read keys, so even if text deceives it, what it could carry out contains no keys and no data that shows whose it is
 
 The unit of work is a folder. Make one folder per task, and make it the AI's working directory. The AI reads its context from that folder and writes what it makes there.

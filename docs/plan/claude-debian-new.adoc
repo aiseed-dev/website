@@ -1564,9 +1564,10 @@ ____
 /srv/work/config を git のリポジトリにしてください。これから、この機械の設定を変える時は、まずこの中にファイルを書いてコミットし、/etc のどこに当てるかと、当てるコマンドを私に渡してください。
 ____
 
-人は、当てる前に差分を見る。
+人は、当てる前に差分を見る。リポジトリの持ち主は AI の利用者なので、人の利用者で初めて見る時は、git に「この場所は見てよい」と一度だけ伝える(link:https://git-scm.com/docs/git-config#Documentation/git-config.txt-safedirectory[git config の safe.directory])。
 
 ```bash
+git config --global --add safe.directory /srv/work/config
 git -C /srv/work/config log --oneline | head
 git -C /srv/work/config show
 ```
@@ -1618,9 +1619,10 @@ ____
 Make /srv/work/config a git repository. From now on, when changing this machine's settings, first write the files in here and commit them, then hand me where in /etc they go and the commands to apply them.
 ____
 
-The person looks at the diff before applying.
+The person looks at the diff before applying. The repository is owned by the AI's user, so the first time you look as your own user, tell git once that this place may be read (link:https://git-scm.com/docs/git-config#Documentation/git-config.txt-safedirectory[git config safe.directory]).
 
 ```bash
+git config --global --add safe.directory /srv/work/config
 git -C /srv/work/config log --oneline | head
 git -C /srv/work/config show
 ```

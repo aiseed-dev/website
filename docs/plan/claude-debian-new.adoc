@@ -1034,3 +1034,177 @@ ____
 
 The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
 endif::[]
+// ===== article: 05-internet-basics =====
+---
+slug: claude-debian-05-internet-basics
+number: 05
+title.ja: 第5章 インターネットの基礎を、自分の機械で確かめる
+title.en: Chapter 5 — Check the Basics of the Internet on Your Own Machine
+subtitle.ja: データがどこを通り、どこに置かれ、どこから入れるかを、AI と一緒にコマンドで見る
+subtitle.en: Look, with commands and with the AI, at where data travels, where it is kept, and where someone can get in
+description.ja: 守るには、データがどこを通り、どこに置かれ、どこから入れるかを知っている事が要る。自分の Debian の上で、AI にコマンドを打たせ、自分の機械の番地、通る道、名前と番地の引き当て、外に出ている通信、外から入れる口を見る。中央の無いインターネットの作りも知る。
+description.en: To protect anything, you need to know where data travels, where it is kept, and where someone can get in. On your own Debian, have the AI type commands and look at your machine's address, the route traffic takes, how names map to addresses, the connections going out, and the ports someone can come in through. Learn too how the internet was built without a center.
+date: 2026.12.26
+label.ja: Claude × Debian 05
+label.en: Claude × Debian 05
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: 知らない口は、守れない
+cta_title.en: You cannot protect a door you do not know about
+cta_text.ja: 外から入れる口を一覧にし、要らない物を閉じる。どこに出て行っているかを、自分の目で見る。
+cta_text.en: List the ports someone can come in through, and close the ones you do not need. See with your own eyes where traffic goes out.
+cta_btn1_text.ja: 第6章へ進む
+cta_btn1_text.en: Continue to Chapter 6
+cta_btn1_link.ja: /claude-debian/06-desktop/
+cta_btn1_link.en: /en/claude-debian/06-desktop/
+cta_btn2_text.ja: 第4章に戻る
+cta_btn2_text.en: Back to Chapter 4
+cta_btn2_link.ja: /claude-debian/04-claude-code/
+cta_btn2_link.en: /en/claude-debian/04-claude-code/
+---
+ifdef::lang-ja[]
+== なぜインターネットの基礎を学ぶか
+
+AI がアプリを作ると、データは、思った所とは違う所に置かれる事がある。外から誰でも読める口が開いている事もある。それに気付くには、データがどこを通り、どこに置かれ、どこから入れるかを知っている事が要る。
+
+Linux では、これを自分の機械の上で、コマンドで見て確かめられる。この章では、コマンドは AI に打たせ、意味を聞く。覚えなくてよい。見る物が何かを知っていればよい。
+
+== 第一節 データがどこを通るか
+
+自分の機械から外の頁を見る時、データは、自分の機械、家の通信の機械(ルーター)、通信の会社、相手の機械、の順に通る。頁の名前(例 `www.debian.org`)は、DNS という仕組みで、番地(IP アドレス)に引き当てられる。
+
+____
+この機械から www.debian.org までの道を、コマンドで見せてください。この機械の番地、家の通信の機械の番地、名前を番地に引き当てている所(DNS)、途中で通る所を、一つずつ打って、出た物の意味を説明してください。
+____
+
+AI は、`ip addr`(自分の番地)、`ip route`(外への出口)、`/etc/resolv.conf`(名前を引く所)、`getent hosts`(名前から番地を引く)、`tracepath`(通る所)などを使う。
+
+家の中の機械には、`192.168.` で始まる様な、家の中だけで使う番地が付く。外から見えるのは、家の通信の機械の番地である。
+
+== 第二節 どこに置かれ、どこに出て行くか
+
+データは、この機械のディスクか、外のサービスに置かれる。外のサービスに置いた物は、その会社の機械にある。
+
+この機械から、今どこに通信が出ているかを見る。
+
+____
+この機械から、今、外に出ている通信を一覧にしてください。どのプログラムが、どこの番地の何番の口とつながっているかを、分かる範囲で説明してください。プログラムの名前を見るのに root が要るなら、コマンドを書いて私に渡してください。
+____
+
+AI は `ss -tunp` を使う。多くは、ブラウザが開いている頁との通信である。頁の多くは HTTPS で、途中で中身は読めない。ただ、どの名前の所とつながっているかは、途中の機械にも分かる。
+
+== 第三節 どこから入れるか
+
+外から入れる口は、この機械で待ち受けているプログラムの口である。待ち受けている物を一覧にする。
+
+____
+この機械で、外からの通信を待ち受けている口を一覧にしてください。それぞれ、何のプログラムで、この機械の中だけで待っているのか、家の中の網からも入れるのかを説明してください。要らない物があれば、止め方をコマンドで書いて私に渡してください。
+____
+
+AI は `ss -tlnp` を使う(プログラムの名前を見るには root が要るので、人が打つ)。`127.0.0.1` や `::1` で待っている物は、この機械の中からしか入れない。`0.0.0.0` や `*` で待っている物は、家の中の網からも入れる。
+
+外から入って来る通信を、初めから断る設定も入れておく。
+
+```bash
+sudo apt install ufw
+sudo ufw default deny incoming
+sudo ufw enable
+```
+
+`default deny incoming` は、外から入って来る通信を、許した物の外は全部断る。この機械から外に出る通信は止めない。
+
+=== 人が確かめる事
+
+* 外から入れる口の一覧を見て、何のための物か分からない物が無い事。分からない物は、AI に聞いてから、止めるかを決める。
+
+== 第四節 中央の無い網
+
+インターネットには、全体を一か所で動かす所が無い。中央の交換機の無い網の考えは、攻撃を受けた後も通信を残すための研究から出た(link:https://www.rand.org/about/history/baran.html[RAND「Paul Baran and the Origins of the Internet」])。インターネットは、運用で全体を一か所で制御しない事を基本の決まりの一つにした(link:https://www.internetsociety.org/internet/history-internet/brief-history-internet/[Internet Society「A Brief History of the Internet」])。
+
+機能は、網の中ではなく、両端の機械に置く(link:https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.pdf[Saltzer、Reed、Clark「End-to-End Arguments in System Design」、1984 年])。だから、守るのも、両端の機械である。この本で、自分の機械そのものを強くし、その機械の上で AI を動かすのは、この作りと同じ考えである(私たちの考え)。
+
+== まとめ
+
+* データが、自分の機械、家の通信の機械、通信の会社、相手の機械、の順に通る事を、コマンドで見た。
+* 今どこに通信が出ているかを見た。HTTPS でも、つながる先の名前は途中に分かる。
+* 外から入れる口を一覧にし、外から入る通信を初めから断る設定を入れた。
+* インターネットは、中央が無く、両端の機械に機能を置く作りである。
+* 次の第6章では、この機械を毎日使う形に整える。
+
+'''
+
+シリーズ全体はlink:/claude-debian/[全章一覧]から辿れる。サーバーはlink:/debian-server/[サーバー編]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why Learn the Basics of the Internet
+
+When AI builds an app, data is sometimes kept somewhere other than where you thought. A door anyone outside can read through is sometimes left open. To notice this, you need to know where data travels, where it is kept, and where someone can get in.
+
+On Linux, you can look at this and check it on your own machine with commands. In this chapter, have the AI type the commands and ask what they mean. You do not need to memorize them. It is enough to know what to look at.
+
+== Section 1 — Where Data Travels
+
+When you view a page outside from your machine, the data passes through your machine, your home network equipment (the router), the communications company, and the other side's machine, in that order. A page's name (e.g. `www.debian.org`) is mapped to an address (IP address) by a system called DNS.
+
+____
+Show me, with commands, the route from this machine to www.debian.org. Type them one at a time and explain what comes out: this machine's address, the address of the home network equipment, the place that maps names to addresses (DNS), and the places along the way.
+____
+
+The AI uses `ip addr` (your address), `ip route` (the exit to the outside), `/etc/resolv.conf` (where names are looked up), `getent hosts` (looking up an address from a name), `tracepath` (the places traffic passes), and so on.
+
+Machines in the home get addresses used only inside the home, such as ones starting with `192.168.`. What the outside sees is the address of the home network equipment.
+
+== Section 2 — Where Data Is Kept, and Where It Goes Out
+
+Data is kept on this machine's disk or in outside services. What you keep in an outside service is on that company's machines.
+
+See where traffic is going out from this machine right now.
+
+____
+List the connections going out from this machine right now. Explain, as far as you can tell, which program is connected to which port at which address. If seeing program names needs root, write the command and hand it to me.
+____
+
+The AI uses `ss -tunp`. Most of it is the browser talking to the pages it has open. Most pages use HTTPS, so the contents cannot be read along the way. But the machines along the way can still tell which named place you are connected to.
+
+== Section 3 — Where Someone Can Get In
+
+The doors in from the outside are the ports of programs waiting for connections on this machine. List what is waiting.
+
+____
+List the ports on this machine that are waiting for connections from outside. For each, explain what program it is, and whether it waits only inside this machine or can also be reached from the home network. If any are not needed, write how to stop them as commands and hand them to me.
+____
+
+The AI uses `ss -tlnp` (seeing program names needs root, so a person types it). Anything waiting on `127.0.0.1` or `::1` can be reached only from inside this machine. Anything waiting on `0.0.0.0` or `*` can also be reached from the home network.
+
+Also put in a setting that refuses incoming connections from the start.
+
+```bash
+sudo apt install ufw
+sudo ufw default deny incoming
+sudo ufw enable
+```
+
+`default deny incoming` refuses every incoming connection except those you allow. It does not stop connections going out from this machine.
+
+=== What You Check
+
+* Looking at the list of doors in from the outside, that nothing is there whose purpose you do not know. For anything unclear, ask the AI before deciding whether to stop it.
+
+== Section 4 — A Network Without a Center
+
+The internet has no single place that runs the whole. The idea of a network with no central switches came from research on keeping communications alive after an attack (link:https://www.rand.org/about/history/baran.html[RAND, "Paul Baran and the Origins of the Internet"]). The internet made "no global control at the operations level" one of its ground rules (link:https://www.internetsociety.org/internet/history-internet/brief-history-internet/[Internet Society, "A Brief History of the Internet"]).
+
+Functions go not inside the network but in the machines at the two ends (link:https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.pdf[Saltzer, Reed, and Clark, "End-to-End Arguments in System Design," 1984]). So protection, too, is done by the machines at the ends. That this book strengthens your own machine itself and runs the AI on that machine follows the same idea (our view).
+
+== Summary
+
+* You saw with commands that data passes through your machine, the home network equipment, the communications company, and the other side's machine, in that order.
+* You saw where traffic is going out right now. Even with HTTPS, the name you connect to is visible along the way.
+* You listed the doors in from the outside, and put in a setting that refuses incoming connections from the start.
+* The internet is built without a center, with functions in the machines at the ends.
+* In the next chapter, Chapter 6, you set this machine up for daily use.
+
+'''
+
+The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]

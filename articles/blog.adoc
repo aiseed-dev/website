@@ -19832,7 +19832,7 @@ category.en: Structural Analysis Notes
 ifdef::lang-ja[]
 = SSH の鍵を、Ed25519 から ECDSA の P-384 に替えた
 
-2026 年 12 月 20 日、aiseed.dev の Debian の手引きで、SSH の鍵の作り方を替えた。`ssh-keygen -t ed25519` を、`ssh-keygen -t ecdsa -b 384` にした。直したのは、link:/debian-server/04-ssh/[サーバー編 第4章]と、link:/claude-debian/14-dev-tools/[本編 第14章]の GitHub 用の鍵である。
+2026 年 12 月 20 日、aiseed.dev の Debian の手引きで、SSH の鍵の作り方を替えた。`ssh-keygen -t ed25519` を、`ssh-keygen -t ecdsa -b 384` にした。直したのは、link:/debian-server/04-ssh/[サーバー編 第4章]と、link:/claude-debian/[本編]の当時の第14章の GitHub 用の鍵である。
 
 == 替えた元は、四つの事実である
 
@@ -19872,7 +19872,7 @@ SSH の鍵は、つないで来たのが誰かを確かめる物である。通�
 == 関連
 
 * link:/debian-server/04-ssh/[サーバー編 第4章 SSHという玄関]
-* link:/claude-debian/14-dev-tools/[本編 第14章 開発ツールの構築]
+* link:/claude-debian/09-dev-tools/[本編 第9章 作る道具を整える]
 
 == 参考
 
@@ -19885,7 +19885,7 @@ endif::[]
 ifdef::lang-en[]
 = We Switched Our SSH Keys from Ed25519 to ECDSA P-384
 
-On December 20, 2026, aiseed.dev's Debian guides changed how they make SSH keys. `ssh-keygen -t ed25519` became `ssh-keygen -t ecdsa -b 384`. The pages changed were link:/en/debian-server/04-ssh/[Chapter 4 of the server edition] and the GitHub key in link:/en/claude-debian/14-dev-tools/[Chapter 14 of the main series].
+On December 20, 2026, aiseed.dev's Debian guides changed how they make SSH keys. `ssh-keygen -t ed25519` became `ssh-keygen -t ecdsa -b 384`. The pages changed were link:/en/debian-server/04-ssh/[Chapter 4 of the server edition] and the GitHub key in what was then Chapter 14 of link:/en/claude-debian/[the main series].
 
 == The change rests on four facts
 
@@ -19925,7 +19925,7 @@ There is no rush. Ed25519 keys still work. When you replace one, make a new key,
 == Related
 
 * link:/en/debian-server/04-ssh/[Server edition, Chapter 4 — SSH, the Front Door]
-* link:/en/claude-debian/14-dev-tools/[Main series, Chapter 14 — Building the Development Tools]
+* link:/en/claude-debian/09-dev-tools/[Main series, Chapter 9 — Set Up the Tools for Making]
 
 == References
 

@@ -1578,9 +1578,9 @@ flowchart TB
 
 人から AI へ渡す物がある。AI が読めるのは、書かれている物だけである(1-01)。
 組織の事情、何のために作るか、いま何が動いていて誰が使っているか ── 書かれて
-いない事は、人が書いて渡す。このサイトの Debian の連載も、早い章で、自分の環境を
-Claude に伝える方法を扱っている
-(link:/claude-debian/03-telling-environment/[第 3 章])。
+いない事は、人が書いて渡す。このサイトの Debian の連載も、初めの章で、守る物を人が
+書いて AI に渡す事を扱っている
+(link:/claude-debian/01-what-to-protect/[第 1 章])。
 
 AI から人へ返す物もある。何が分かって、何が分からないか。どんな案があり、
 どこに違いがあるか。作った物が何をし、なぜそう作ったか。消す、止める、外に
@@ -1807,8 +1807,8 @@ understand each other.
 There is what people hand to the AI. The AI can read only what is written (1-01).
 The organization's circumstances, what the thing is for, what is running now and
 who uses it — what is not written, people write down and hand over. This site's
-Debian series, too, covers early on how to tell Claude about your own environment
-(link:/en/claude-debian/03-telling-environment/[chapter 3]).
+Debian series, too, covers in its first chapter how people write down what to
+protect and hand it to the AI (link:/en/claude-debian/01-what-to-protect/[chapter 1]).
 
 There is what the AI returns to people. What it understood and what it did not.
 What options there are and where they differ. What the thing it built does, and why

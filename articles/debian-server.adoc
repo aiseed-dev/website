@@ -153,7 +153,7 @@ ____
 
 === 本編の作法をそのまま持ち込む
 
-本編を読んだ人は、二つのファイルを手元に持っているはずだ。link:/claude-debian/03-telling-environment/[第3章]で作った `my-system.md`（自分のハード・ソフトの要約）と、第2章で作った `my-claude-profile.md`（自分の状況・好みをClaudeに伝えるプロフィール）だ。
+本編を読んだ人は、二つのファイルを手元に持っているはずだ。link:/claude-debian/04-claude-code/[第4章]で作った `my-system.md`（自分のハード・ソフトの要約）と、第2章で作った `my-claude-profile.md`（自分の状況・好みをClaudeに伝えるプロフィール）だ。
 
 サーバー編では、この作法をそのまま引き継ぐ。サーバー用には、新しく `my-server.md` を一枚作る。
 
@@ -336,7 +336,7 @@ You do not need to self-host everything. The smart move is to pick only what is 
 
 === Carry the Main Edition's Craft Over Unchanged
 
-If you read the main edition, you should hold two files on your desk: the `my-system.md` (a summary of your hardware and software) you made in link:/en/claude-debian/03-telling-environment/[Chapter 3], and the `my-claude-profile.md` (a profile conveying your situation and preferences to Claude) you made in Chapter 2.
+If you read the main edition, you should hold two files on your desk: the `my-system.md` (a summary of your hardware and software) you made in link:/en/claude-debian/04-claude-code/[Chapter 4], and the `my-claude-profile.md` (a profile conveying your situation and preferences to Claude) you made in Chapter 2.
 
 In the server edition, we carry this craft over unchanged. For the server, make one new file, `my-server.md`.
 
@@ -867,7 +867,7 @@ ifdef::lang-ja[]
 
 *三、把握コストが減る。* 「このサーバーには何が入っているか」を頭の中に保てる量に抑えると、トラブルのとき原因の見当がつく。デスクトップのように「いつ何を入れたか忘れた」状態は、サーバーでは避けたい。
 
-この章は、デスクトップ編のlink:/claude-debian/07-installation-execution/[第7章「インストール実行の対話」]を一から繰り返さない。*UEFIブート、ディスク選択、暗号化パスフレーズ、ユーザー作成、GRUBといった共通部分は本編第7章がそのまま使える。* ここで扱うのは、サーバー特有の「差分」——ソフトウェア選択をどう削るか、デスクトップが無い環境にどうログインするか、IPアドレスをどう固定するか——だけだ。本編第7章を脇に開いて読んでほしい。
+この章は、デスクトップ編のlink:/claude-debian/03-installation/[第3章「Debian を入れる」]を一から繰り返さない。*UEFIブート、ディスク選択、暗号化パスフレーズ、ユーザー作成、GRUBといった共通部分は本編第7章がそのまま使える。* ここで扱うのは、サーバー特有の「差分」——ソフトウェア選択をどう削るか、デスクトップが無い環境にどうログインするか、IPアドレスをどう固定するか——だけだ。本編第7章を脇に開いて読んでほしい。
 
 == 第一節 インストーラでの分岐点
 
@@ -973,7 +973,7 @@ ____
 このサーバーのIPアドレスはどれですか。インターフェース名（eth0 / enp3s0 など）は何で、有線・無線のどちらですか。家のLANの中でこのサーバーがどう繋がっているか、初心者向けに説明してください。
 ____
 
-`ip a` の出力は最初は記号の羅列に見える。Claudeに貼れば、どの行が何を意味するか、自分の構成に即して解説が返る。本編link:/claude-debian/03-telling-environment/[第3章「自分の環境を Claude に伝える方法」]で身につけた「出力を貼って読ませる」作法が、ここでも効く。
+`ip a` の出力は最初は記号の羅列に見える。Claudeに貼れば、どの行が何を意味するか、自分の構成に即して解説が返る。本編link:/claude-debian/04-claude-code/[第4章「Claude Code を入れる」]で身につけた「出力を貼って読ませる」作法が、ここでも効く。
 
 == 第三節 IPアドレスを固定する
 
@@ -1057,7 +1057,7 @@ There are three reasons.
 
 *Three: the cost of grasping it shrinks.* Keep "what is on this server" small enough to hold in your head, and when trouble comes you can guess at the cause. The desktop state of "I forget when I installed what" is exactly what you want to avoid on a server.
 
-This chapter does not repeat the desktop edition's link:/en/claude-debian/07-installation-execution/[Chapter 7, "The Install Dialogue"] from scratch. *The shared parts — UEFI boot, disk selection, the encryption passphrase, creating a user, GRUB — apply as-is from the main edition's Chapter 7.* What we cover here is only the server-specific delta: how to trim the software selection, how to log in to a desktop-less environment, and how to fix the IP address. Keep the main edition's Chapter 7 open beside you as you read.
+This chapter does not repeat the desktop edition's link:/en/claude-debian/03-installation/[Chapter 3, "Install Debian"] from scratch. *The shared parts — UEFI boot, disk selection, the encryption passphrase, creating a user, GRUB — apply as-is from the main edition's Chapter 7.* What we cover here is only the server-specific delta: how to trim the software selection, how to log in to a desktop-less environment, and how to fix the IP address. Keep the main edition's Chapter 7 open beside you as you read.
 
 == Section 1 — The Fork in the Installer
 
@@ -1163,7 +1163,7 @@ I ran `ip a` on the server and got this:
 Which is this server's IP address? What is the interface name (eth0 / enp3s0, etc.), and is it wired or wireless? Explain, for a beginner, how this server is connected inside my home LAN.
 ____
 
-The output of `ip a` looks like a wall of symbols at first. Paste it to Claude and you get back, in terms of your own setup, what each line means. The "paste the output and have it read" craft you picked up in the main edition's link:/en/claude-debian/03-telling-environment/[Chapter 3, "How to Tell Claude About Your Environment"] works here too.
+The output of `ip a` looks like a wall of symbols at first. Paste it to Claude and you get back, in terms of your own setup, what each line means. The "paste the output and have it read" craft you picked up in the main edition's link:/en/claude-debian/04-claude-code/[Chapter 4, "Install Claude Code"] works here too.
 
 == Section 3 — Fixing the IP Address
 
@@ -1557,7 +1557,7 @@ rsync -av ./website/ home:~/website/
 
 === エラーはそのままClaudeへ
 
-接続が切れる、やたら遅い、`Permission denied` で弾かれる——SSH周りのエラーメッセージは、解釈しようとせず*そのままClaudeに貼る。* これは本編link:/claude-debian/08-first-troubleshooting/[第8章「最初のトラブルシューティング」]で身につけた作法そのままだ。エラー文には原因の手がかりが必ず含まれる。前章で英語ロケールにしておいたのも、この瞬間のためだ。
+接続が切れる、やたら遅い、`Permission denied` で弾かれる——SSH周りのエラーメッセージは、解釈しようとせず*そのままClaudeに貼る。* これは本編link:/claude-debian/04-claude-code/[第4章「Claude Code を入れる」]で身につけた作法そのままだ。エラー文には原因の手がかりが必ず含まれる。前章で英語ロケールにしておいたのも、この瞬間のためだ。
 
 === Claudeに聞いてみよう③：自分の構成に合った config を書かせる
 
@@ -1928,7 +1928,7 @@ rsync -av ./website/ home:~/website/
 
 === Paste Errors Straight to Claude
 
-The connection drops, it is absurdly slow, you are rejected with `Permission denied` — do not try to interpret SSH-related error messages; *paste them to Claude as-is.* This is exactly the craft you picked up in the main edition's link:/en/claude-debian/08-first-troubleshooting/[Chapter 8, "Your First Troubleshooting"]. An error string always contains a clue to the cause. Setting the English locale last chapter was for this very moment.
+The connection drops, it is absurdly slow, you are rejected with `Permission denied` — do not try to interpret SSH-related error messages; *paste them to Claude as-is.* This is exactly the craft you picked up in the main edition's link:/en/claude-debian/04-claude-code/[Chapter 4, "Install Claude Code"]. An error string always contains a clue to the cause. Setting the English locale last chapter was for this very moment.
 
 === Ask Claude ③: Have It Write a Config for Your Setup
 
@@ -2282,7 +2282,7 @@ ____
 いま私が取るべき対応があれば、危険度の高い順に教えてください。
 ____
 
-本編link:/claude-debian/08-first-troubleshooting/[第8章のトラブルシュート]で身につけた「ログをそのままClaudeに渡す」作法が、ここでセキュリティの文脈に移る。*読めない行を恐れず貼る。* Claudeはそれを「ただのbotの雑音」か「気にすべき兆候」かに腑分けしてくれる。
+本編link:/claude-debian/04-claude-code/[第4章]で身につけた「ログをそのままClaudeに渡す」作法が、ここでセキュリティの文脈に移る。*読めない行を恐れず貼る。* Claudeはそれを「ただのbotの雑音」か「気にすべき兆候」かに腑分けしてくれる。
 
 == 第四節 fail2ban という番犬
 
@@ -2606,7 +2606,7 @@ Line by line, explain what each means (source, attempted username, reason for fa
 If there is action I should take now, tell me in order of severity.
 ____
 
-The "hand the log to Claude as-is" craft you picked up in the main series' link:/en/claude-debian/08-first-troubleshooting/[Chapter 8 troubleshooting] moves here into a security context. *Do not fear lines you cannot read — paste them.* Claude sorts them into "just bot noise" versus "a sign worth caring about."
+The "hand the log to Claude as-is" craft you picked up in the main series' link:/en/claude-debian/04-claude-code/[Chapter 4] moves here into a security context. *Do not fear lines you cannot read — paste them.* Claude sorts them into "just bot noise" versus "a sign worth caring about."
 
 == Section 4 — fail2ban, the Watchdog
 
@@ -2816,7 +2816,7 @@ journalctl -p err -b
 
 `-u` でサービスを絞り、`--since` で時間を絞り、`-p err -b` で重大度と起動回を絞る。長いログをいきなり全部読まず、*こうやって絞ってから読む・渡す*のがコツだ。
 
-そして、これが本章で最も大事な一行だ。*ログをそのままClaudeに貼るのが、サーバー運用の基本動作になる。* これは本編link:/claude-debian/08-first-troubleshooting/[第8章のトラブルシュート]で身につけた「ログをそのまま渡す」作法の、サーバー版の継承だ。デスクトップでは画面やWi-Fiのログだったものが、サーバーではサービスのジャーナルになる。やることは同じ——*読めない行を恐れず、絞って、貼る。*
+そして、これが本章で最も大事な一行だ。*ログをそのままClaudeに貼るのが、サーバー運用の基本動作になる。* これは本編link:/claude-debian/04-claude-code/[第4章]で身につけた「ログをそのまま渡す」作法の、サーバー版の継承だ。デスクトップでは画面やWi-Fiのログだったものが、サーバーではサービスのジャーナルになる。やることは同じ——*読めない行を恐れず、絞って、貼る。*
 
 ログが長すぎてClaudeに渡しにくいときは、絞ってから渡す。
 
@@ -3075,7 +3075,7 @@ journalctl -p err -b
 
 Narrow by service with `-u`, by time with `--since`, by severity and boot with `-p err -b`. Rather than reading a long log whole, *narrow it like this before you read or hand it over* — that is the trick.
 
-And here is the most important single line of this chapter. *Pasting the log to Claude as-is becomes the basic operating motion of running a server.* This is the server-edition carryover of the "hand the log over as-is" craft you picked up in the main series' link:/en/claude-debian/08-first-troubleshooting/[Chapter 8 troubleshooting]. What was screen or Wi-Fi logs on the desktop becomes a service's journal on the server. The action is the same — *do not fear lines you cannot read; narrow, and paste.*
+And here is the most important single line of this chapter. *Pasting the log to Claude as-is becomes the basic operating motion of running a server.* This is the server-edition carryover of the "hand the log over as-is" craft you picked up in the main series' link:/en/claude-debian/04-claude-code/[Chapter 4]. What was screen or Wi-Fi logs on the desktop becomes a service's journal on the server. The action is the same — *do not fear lines you cannot read; narrow, and paste.*
 
 When the log is too long to hand to Claude easily, narrow it before handing it over.
 
@@ -3516,7 +3516,7 @@ PostgreSQL の命令も覚えておく。
 
 毎月の帳票から表に入れる小さなスクリプトは、Claude に書かせる。表が壊れても、帳票から入れ直せばよい。表は、原本から作り直せる索引である。
 
-SQL の書き方も、覚えなくてよい。`\d kakeibo` の出力を Claude に貼り、「品目ごとの月の合計を出す SQL を書いて、各句の意味も説明して」と頼む。返ってきた SQL は、各句の意味を一度は読む。エラーが出たら、エラーの文をそのまま貼る(本編link:/claude-debian/08-first-troubleshooting/[第8章])。
+SQL の書き方も、覚えなくてよい。`\d kakeibo` の出力を Claude に貼り、「品目ごとの月の合計を出す SQL を書いて、各句の意味も説明して」と頼む。返ってきた SQL は、各句の意味を一度は読む。エラーが出たら、エラーの文をそのまま貼る(本編link:/claude-debian/04-claude-code/[第4章])。
 
 === Claudeに聞いてみよう④：自分のデータの表を設計させる
 
@@ -3836,7 +3836,7 @@ Learn a few PostgreSQL commands too.
 
 Have Claude write the small script that loads each month's form into the table. If the table breaks, load it again from the forms. The table is an index you can rebuild from the original.
 
-You do not need to memorize SQL either. Paste the output of `\d kakeibo` to Claude and ask, "write SQL that gives the monthly total per item, and explain what each clause means." Read the meaning of each clause in what comes back at least once. When an error appears, paste the error text as it is (main series link:/en/claude-debian/08-first-troubleshooting/[Chapter 8]).
+You do not need to memorize SQL either. Paste the output of `\d kakeibo` to Claude and ask, "write SQL that gives the monthly total per item, and explain what each clause means." Read the meaning of each clause in what comes back at least once. When an error appears, paste the error text as it is (main series link:/en/claude-debian/04-claude-code/[Chapter 4]).
 
 === Ask Claude #4: Have it design a table for your data
 
@@ -3951,7 +3951,7 @@ ifdef::lang-ja[]
 
 ただし、コンテナを使わないということは、コンテナが代わりにやってくれていた「整理」を、自分でやるということでもある。どこにコードを置き、どこに秘密を置き、何をgitで管理し、何をバックアップするか。*コンテナの代わりに秩序を作るのは、ディレクトリ構成の規約だ。* この章は、まずその規約を決めることから始める。
 
-そしてもう一つ。*2026年、アプリのコードはClaudeが書く。* あなたが一行ずつタイプするのではない。本編link:/claude-debian/16-claude-development/[第16章「Claudeとの開発」]で身につけた開発の作法——仕様を言葉にし、書かせ、レビューし、動かして直す——を、今度はサーバーの上で実践する。コードを書くのはClaudeの仕事で、*構成を決め、動かして守るのが、あなたの仕事*だ。
+そしてもう一つ。*2026年、アプリのコードはClaudeが書く。* あなたが一行ずつタイプするのではない。本編link:/claude-debian/10-small-app/[第10章「小さなアプリを一つ作る」]で身につけた開発の作法——仕様を言葉にし、書かせ、レビューし、動かして直す——を、今度はサーバーの上で実践する。コードを書くのはClaudeの仕事で、*構成を決め、動かして守るのが、あなたの仕事*だ。
 
 == 第一節 ディレクトリ構成を決める
 
@@ -4278,7 +4278,7 @@ ____
 
 == 第四節 Claudeと開発を回す
 
-ここまでで、アプリ・データベース・サービスが繋がった。最後に、この先ずっと使う*開発のループ*を型として確認する。本編link:/claude-debian/16-claude-development/[第16章]で身につけた作法の、サーバー版だ。
+ここまでで、アプリ・データベース・サービスが繋がった。最後に、この先ずっと使う*開発のループ*を型として確認する。本編link:/claude-debian/10-small-app/[第10章]で身につけた作法の、サーバー版だ。
 
 ループはこうだ。*仕様を言葉で伝える → Claudeがコードを書く → あなたがレビューして動かす → エラーをそのまま貼る → 直す。* この輪を回し続けるのが、2026年の開発だ。あなたが一行ずつ書くのではなく、何を作りたいかを正確に伝え、出てきたものを動かして守る。
 
@@ -4375,7 +4375,7 @@ This book never uses containers. There is no Docker, no Kubernetes. *Apps run as
 
 But not using containers means you take on the "tidying" a container would otherwise have done for you. Where the code goes, where the secrets go, what is tracked in git, what gets backed up. *What creates order in place of a container is the convention for your directory layout.* This chapter starts by deciding that convention.
 
-And one more thing. *In 2026, the app's code is written by Claude.* You do not type it out line by line. The development craft you picked up in the main series, link:/en/claude-debian/16-claude-development/[Chapter 16 "Developing with Claude"] — put the spec into words, have it written, review it, run it and fix it — you now practice on a server. Writing the code is Claude's job; *deciding the structure, running it, and protecting it is yours.*
+And one more thing. *In 2026, the app's code is written by Claude.* You do not type it out line by line. The development craft you picked up in the main series, link:/en/claude-debian/10-small-app/[Chapter 10, "Make One Small App"] — put the spec into words, have it written, review it, run it and fix it — you now practice on a server. Writing the code is Claude's job; *deciding the structure, running it, and protecting it is yours.*
 
 == Section 1 — Deciding the Directory Layout
 
@@ -4703,7 +4703,7 @@ As in Chapter 6, the trick is to paste *both the unit file and the error log*. W
 
 == Section 4 — Running the Development Loop with Claude
 
-By now the app, the database, and the service are connected. Finally, confirm as a pattern the *development loop* you will use from here on. It is the server version of the craft you picked up in the main series, link:/en/claude-debian/16-claude-development/[Chapter 16].
+By now the app, the database, and the service are connected. Finally, confirm as a pattern the *development loop* you will use from here on. It is the server version of the craft you picked up in the main series, link:/en/claude-debian/10-small-app/[Chapter 10].
 
 The loop is this. *Put the spec into words → Claude writes the code → you review and run it → paste the error as-is → fix.* Keeping that circle turning is development in 2026. You don't write line by line; you convey accurately what you want to make, then run and protect what comes out.
 
@@ -5336,7 +5336,7 @@ OS そのもの(`/usr` や `/bin`、パッケージで入ったファイル)は�
 
 === 設定は git に、データは restic に
 
-*設定(テキストのファイル)は、git で管理する。* 本編link:/claude-debian/13-config-management/[第13章「設定管理の作法」]のサーバー版である。`Caddyfile` も自作の unit もテキストなので、変えた履歴が残り、いつ、なぜその設定にしたかを後から辿れる。
+*設定(テキストのファイル)は、git で管理する。* 本編link:/claude-debian/08-config-management/[第8章「設定を git に残す」]のサーバー版である。`Caddyfile` も自作の unit もテキストなので、変えた履歴が残り、いつ、なぜその設定にしたかを後から辿れる。
 
 *データ(写真やデータベース)は、restic で取る。* テキストではなく、量が大きく、よく変わるので、git には向かない。adoc の帳票や CSV の様なテキストのデータは、git に記録したうえで、restic でも取る(第7章)。
 
@@ -5727,7 +5727,7 @@ Keep the data to protect together under the server's `/srv` (the app in Chapter 
 
 === Configuration in git, data in restic
 
-*Configuration (text files) is managed in git.* This is the server version of link:/en/claude-debian/13-config-management/[Chapter 13, "The Craft of Configuration Management"] in the main series. The `Caddyfile` and your home-grown units are text, so the history of changes stays, and you can trace later when and why you set things that way.
+*Configuration (text files) is managed in git.* This is the server version of link:/en/claude-debian/08-config-management/[Chapter 8, "Keep Settings in git"] in the main series. The `Caddyfile` and your home-grown units are text, so the history of changes stays, and you can trace later when and why you set things that way.
 
 *Data (photos, databases) is taken with restic.* It is not text; it is large and changes often, so it does not suit git. Text data such as adoc forms and CSV is recorded in git and also taken with restic (Chapter 7).
 
@@ -6222,7 +6222,7 @@ sudo needrestart
 
 ここで、Debianという土台の性格を一段深く理解しておきたい。Debianの安定版（あなたが入れた trixie）は、*約2年ごとにメジャーリリース*が出る。その間は、機能を大きく変えず、セキュリティ修正とバグ修正だけを当て続ける（これがポイントリリース）。だから日々の `full-upgrade` で、いきなり世界が変わることはまずない。*「安定して、予測可能で、退屈」——これがサーバー向けDebianの最大の美点だ。*
 
-数年に一度、次のメジャーリリースへ上げる日が来る。これは日々の更新とは別物で、心構えが要る作業だ。本編link:/claude-debian/18-updates-maintenance/[第18章「アップデートとメンテナンス」]でデスクトップ向けに書いた作法——更新前にバックアップ、リリースノートを読む、一気にやらず段階を踏む——が、サーバーでもそのまま効く。そしてサーバーには第10章のバックアップと復元演習があるから、メジャーアップグレードに踏み切る不安はずっと小さい。最悪でも、バックアップから戻せる。
+数年に一度、次のメジャーリリースへ上げる日が来る。これは日々の更新とは別物で、心構えが要る作業だ。本編link:/claude-debian/12-operations/[第12章「動かし続ける」]でデスクトップ向けに書いた作法——更新前にバックアップ、リリースノートを読む、一気にやらず段階を踏む——が、サーバーでもそのまま効く。そしてサーバーには第10章のバックアップと復元演習があるから、メジャーアップグレードに踏み切る不安はずっと小さい。最悪でも、バックアップから戻せる。
 
 === Claudeに聞いてみよう②：定例チェックの出力で健康診断
 
@@ -6244,7 +6244,7 @@ ____
 
 === デスクトップ編の作法は、サーバーでもそのまま効く
 
-サーバーも、いつかは壊れる。あるいは、設定をいじって動かなくなる。そのとき頼りになるのは、本編link:/claude-debian/19-when-things-break/[第19章「問題が起きた時の対処」]で身につけた作法だ。*焦って再インストールしない。症状を切り分ける。ログを取る。Claudeに渡す。* この型は、デスクトップでもサーバーでも変わらない。
+サーバーも、いつかは壊れる。あるいは、設定をいじって動かなくなる。そのとき頼りになるのは、本編link:/claude-debian/13-when-breached/[第13章「破られた時に備える」]で身につけた作法だ。*焦って再インストールしない。症状を切り分ける。ログを取る。Claudeに渡す。* この型は、デスクトップでもサーバーでも変わらない。
 
 ただし、一つだけ決定的な違いがある。*サーバーには画面がない。* デスクトップなら、最悪その場の画面を見て操作できた。サーバーは普段リモートから入っているから、SSHが死ぬと「入る手段そのもの」を失う。
 
@@ -6284,7 +6284,7 @@ ____
 
 今のサーバーに、新しいサービスを足していく。写真サーバーの次はメモ同期、その次は家計簿、その次は——と、自前化したいものを一つずつ増やす。第6章のサービスの作法、第7章のデータベース、第8章のFastAPIの型があれば、新しいサービスを足すのは難しくない。
 
-そして最も面白いのは、*自分で作ったアプリを載せること*だ。本編link:/claude-debian/16-claude-development/[第16章「Claudeとの開発」]で、Claudeと一緒に小さなアプリを作る話をした。そこで作ったアプリを、このサーバーに載せて、いつでもどこからでも使えるようにする。「Claudeと作って、自分のサーバーで動かす」——これは、個人が持てる最も完結した循環だ。
+そして最も面白いのは、*自分で作ったアプリを載せること*だ。本編link:/claude-debian/10-small-app/[第10章「小さなアプリを一つ作る」]で、Claudeと一緒に小さなアプリを作る話をした。そこで作ったアプリを、このサーバーに載せて、いつでもどこからでも使えるようにする。「Claudeと作って、自分のサーバーで動かす」——これは、個人が持てる最も完結した循環だ。
 
 === 二. 役割で機械を分ける
 
@@ -6294,7 +6294,7 @@ ____
 
 これが最も本質的な「次の一手」だ。今あなたがやっているセットアップ手順——どのパッケージを入れ、どう設定し、どのサービスを動かすか——を、頭の中やバラバラのメモから、*一つのスクリプトとドキュメント*にまとめ、git に置く。
 
-なぜこれが本質的か。*手順がテキストになっていれば、Claudeと一緒に何度でも再現できるからだ。* 新しいサーバーを立てるとき、スクリプトを流せば同じ環境ができる。手順を変えたくなったら、Claudeに相談して書き換える。第10章の再構築演習で見つけた「抜けていた手順」を、ここに埋めていく。サーバーが「自分の頭の中にしかない属人的なもの」から、「テキストで再現できる資産」に変わる。これは、本編link:/claude-debian/13-config-management/[第13章]の設定管理を、サーバー全体に押し広げることに他ならない。
+なぜこれが本質的か。*手順がテキストになっていれば、Claudeと一緒に何度でも再現できるからだ。* 新しいサーバーを立てるとき、スクリプトを流せば同じ環境ができる。手順を変えたくなったら、Claudeに相談して書き換える。第10章の再構築演習で見つけた「抜けていた手順」を、ここに埋めていく。サーバーが「自分の頭の中にしかない属人的なもの」から、「テキストで再現できる資産」に変わる。これは、本編link:/claude-debian/08-config-management/[第8章]の設定管理を、サーバー全体に押し広げることに他ならない。
 
 === Claudeに聞いてみよう④：次の一手を相談する
 
@@ -6324,7 +6324,7 @@ ____
 
 === あなたの問いの立て方とともに、サーバーは育つ
 
-最後に、本編の結章（link:/claude-debian/24-passing-on/[第24章「次世代への継承」]）と同じことを、サーバーの言葉で書いておく。
+最後に、本編の結章（link:/claude-debian/14-continuing/[第14章「続ける」]）と同じことを、サーバーの言葉で書いておく。
 
 Claudeは進化し続ける。数年後には、もっと強いClaudeが出ているだろう。だが、*「自分の状況をテキストにして渡し、返った答えを吟味して、自分で判断する」という基本は変わらない。* あなたのサーバーは、性能の良いハードや高価なソフトでではなく、*あなたの問いの立て方とともに育っていく。* 何を載せるか、何を守るか、どこで止めるか——それを決めるのは、最後まであなただ。
 
@@ -6454,7 +6454,7 @@ When the kernel is updated, a reboot is needed. As written in Chapter 1, a serve
 
 Here, let us understand the character of the Debian foundation one level more deeply. Debian stable (trixie, which you installed) gets a *major release roughly every two years*. In between, it keeps applying only security and bug fixes without changing functionality much (these are the point releases). So a daily `full-upgrade` will almost never make the world suddenly change on you. *"Stable, predictable, and boring" — this is the greatest virtue of Debian for servers.*
 
-Once every few years, the day comes to move up to the next major release. This is a different beast from the daily updates, and it takes a frame of mind. The craft written for the desktop in link:/en/claude-debian/18-updates-maintenance/[Chapter 18, "Updates and Maintenance"] of the main series — back up before updating, read the release notes, take it in stages rather than all at once — works as-is on a server too. And because a server has the backup and restore rehearsal of Chapter 10, the anxiety of committing to a major upgrade is far smaller. At worst, you can come back from a backup.
+Once every few years, the day comes to move up to the next major release. This is a different beast from the daily updates, and it takes a frame of mind. The craft written for the desktop in link:/en/claude-debian/12-operations/[Chapter 12, "Keep It Running"] of the main series — back up before updating, read the release notes, take it in stages rather than all at once — works as-is on a server too. And because a server has the backup and restore rehearsal of Chapter 10, the anxiety of committing to a major upgrade is far smaller. At worst, you can come back from a backup.
 
 === Ask Claude ②: Health-Check the Routine Output
 
@@ -6476,7 +6476,7 @@ Do this every week and Claude picks up changes like "the disk grew 2% from last 
 
 === The Desktop Edition's Craft Works on a Server As-Is
 
-A server, too, will break someday. Or you tinker with the config and it stops working. What you rely on then is the craft you picked up in link:/en/claude-debian/19-when-things-break/[Chapter 19, "Dealing with Problems When They Arise"] of the main series. *Do not panic-reinstall. Isolate the symptom. Capture the logs. Hand them to Claude.* This pattern is the same on desktop and on server.
+A server, too, will break someday. Or you tinker with the config and it stops working. What you rely on then is the craft you picked up in link:/en/claude-debian/13-when-breached/[Chapter 13, "Prepare for a Break-In"] of the main series. *Do not panic-reinstall. Isolate the symptom. Capture the logs. Hand them to Claude.* This pattern is the same on desktop and on server.
 
 But there is one decisive difference. *A server has no screen.* On a desktop, at worst you could look at the screen in front of you and operate. Since you normally enter a server remotely, when SSH dies you lose "the very means of getting in."
 
@@ -6516,7 +6516,7 @@ By now you can operate a single server. Assemble, publish, protect, watch, maint
 
 Add new services onto your current server. After the photo server, note sync; after that, household accounts; after that — adding things you want to self-host, one at a time. With the service craft of Chapter 6, the database of Chapter 7, and the FastAPI pattern of Chapter 8, adding a new service is not hard.
 
-And the most interesting of all is to *carry an app you built yourself.* In link:/en/claude-debian/16-claude-development/[Chapter 16, "Development with Claude"] of the main series, we talked about building a small app together with Claude. Take the app you built there, carry it on this server, and make it usable anytime, anywhere. "Build with Claude, run on your own server" — this is the most self-contained loop an individual can hold.
+And the most interesting of all is to *carry an app you built yourself.* In link:/en/claude-debian/10-small-app/[Chapter 10, "Make One Small App"] of the main series, we talked about building a small app together with Claude. Take the app you built there, carry it on this server, and make it usable anytime, anywhere. "Build with Claude, run on your own server" — this is the most self-contained loop an individual can hold.
 
 === 2. Split the Machines by Role
 
@@ -6526,7 +6526,7 @@ Once you can run one machine, *split the machines by role*. Separate the machine
 
 This is the most essential "next move." Take the setup steps you now perform — which packages to install, how to configure them, which services to run — and consolidate them from your head and scattered notes into *a single script and document*, and put it in git.
 
-Why is this essential? *Because once the steps are text, you can reproduce them any number of times together with Claude.* When you set up a new server, run the script and the same environment comes up. When you want to change a step, consult Claude and rewrite it. Fill in here the "missing steps" you found in the Chapter 10 rebuild rehearsal. The server changes from "something personal that exists only in your head" into "an asset reproducible as text." This is nothing other than spreading the config management of link:/en/claude-debian/13-config-management/[Chapter 13] of the main series across the whole server.
+Why is this essential? *Because once the steps are text, you can reproduce them any number of times together with Claude.* When you set up a new server, run the script and the same environment comes up. When you want to change a step, consult Claude and rewrite it. Fill in here the "missing steps" you found in the Chapter 10 rebuild rehearsal. The server changes from "something personal that exists only in your head" into "an asset reproducible as text." This is nothing other than spreading the config management of link:/en/claude-debian/08-config-management/[Chapter 8] of the main series across the whole server.
 
 === Ask Claude ④: Consult on the Next Move
 
@@ -6556,7 +6556,7 @@ But while an individual can do the starting, holding other people's things and k
 
 === The Server Grows Along with How You Frame Your Questions
 
-Finally, let me write, in the language of servers, the same thing as the closing chapter of the main series (link:/en/claude-debian/24-passing-on/[Chapter 24, "Passing It On"]).
+Finally, let me write, in the language of servers, the same thing as the closing chapter of the main series (link:/en/claude-debian/14-continuing/[Chapter 14, "Keep Going"]).
 
 Claude keeps evolving. In a few years a stronger Claude will be out. But *the basics — "put your situation into text and hand it over, weigh the answer that comes back, decide for yourself" — do not change.* Your server grows not on high-performance hardware or expensive software, but *along with how you frame your questions.* What to carry, what to protect, where to stop — to the very end, it is you who decides.
 

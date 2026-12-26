@@ -567,47 +567,47 @@ def book_index_vars(lang, chapter_list_html, has_translation=False, subseries=""
         "asset_version": config.asset_version(),
         "img_path": f"{rel}images/IMG_3285.jpg",
         "meta_description": _text(is_en,
-            "A new kind of textbook you read with Claude beside you. Learn the migration to Debian through dialogue, tailored to your own situation.",
-            "Claudeを横に置いて読む新しい形の教科書。Debianへの移行を、対話を通じて自分の状況に合わせて学ぶ。"),
+            "AI writes the commands. People decide what to protect, write it in words, and check the results. Learn this with AI on your own Debian machine.",
+            "コマンドは AI が書く。人は、何を守るかを決め、言葉で書き、結果を確かめる。自分の Debian の機械で、AI と一緒にそれを学ぶ。"),
         "structural_analysis_label": book_title,
         "page_title": book_title,
         "page_subtitle": _text(is_en,
-            "A textbook you dialogue with, not just read",
-            "読むのではなく、対話する教科書"),
+            "AI does the work; people decide and check",
+            "作業は AI、決めて確かめるのは人"),
         "other_lang_link": _book_base("ja" if is_en else "en", subseries) + "/",
         "other_lang_text": _text(is_en, "日本語版はこちら →", "English version available →") if has_translation else "",
         "lang_switch_label": "日本語" if is_en else "EN",
         "lang_switch_hreflang": "ja" if is_en else "en",
         "lang_switch_aria": "日本語版を表示" if is_en else "View in English",
-        "series_title": _text(is_en, "All 24 chapters", "全24章"),
+        "series_title": _text(is_en, "Prologue and 14 chapters", "序章と全14章"),
         "series_description": _text(is_en,
-            "From the prologue through Chapter 23. At the end of each chapter, you type your own situation into Claude before moving on.",
-            "序章から第23章まで。各章の末尾で、Claudeに自分の状況を打ち込んでから次に進む。"),
+            "From the prologue through Chapter 14. Up to Chapter 3, proceed while asking Claude on your phone. From Chapter 4 on, the AI on the machine does the work, and people decide and check.",
+            "序章から第14章まで。第3章までは、スマホの Claude に聞きながら進める。第4章から後は、機械の上の AI が作業し、人が決めて確かめる。"),
         "article_list_html": chapter_list_html,
         "intro_html": _text(is_en,
-            "Open Claude beside the textbook as you read.<br>\n                    "
-            "Type in your situation, get answers fitted to you.<br>\n                    "
-            "The same book becomes different learning for every reader — that is the premise of this book.",
-            "教科書を読みながら、横でClaudeを開く。<br>\n                    "
-            "あなたの状況を打ち込み、自分専用の答えを得る。<br>\n                    "
-            "同じ本でも、人によって学びが変わる——それがこの本の前提だ。"),
+            "AI can now write most commands and code.<br>\n                    "
+            "This is not a book for memorizing commands.<br>\n                    "
+            "It is a book for learning what would hurt, how to prevent it, how to check it is fixed, and how to recover if broken into.",
+            "コマンドとコードの多くは、AI が書ける様になった。<br>\n                    "
+            "この本は、コマンドを覚える本ではない。<br>\n                    "
+            "何が起きると困るか、どう防ぐか、直ったかをどう確かめるか、破られたらどう戻すかを学ぶ本である。"),
         "method_title": _text(is_en, "How to read", "読み方"),
         "method_html": _text(is_en,
-            "At the end of each chapter, type your own situation into Claude before moving on.<br>\n                    "
-            "Reading abstractions alone doesn't stick. Only once you translate them into your own words do they become knowledge.",
-            "各章の末尾で、自分の状況を Claude に打ち込んでから次に進む。<br>\n                    "
-            "抽象論を読むだけでは身につかない。自分の言葉に翻訳して初めて知識になる。"),
+            "The requests to hand to the AI are set in the text as quotations. They are short, so hand them over as they are.<br>\n                    "
+            "\"What You Check\" at the end of a section is for the person to look at themselves, not to leave to the AI.",
+            "AI に渡す文は、本文の中に引用の形で置いた。短いので、そのまま渡してよい。<br>\n                    "
+            "節の終わりの「人が確かめる事」は、AI に任せず、人が自分で見る。"),
         "quote_html": _text(is_en,
-            "Instead of handing over answers, hand over the craft of asking questions.<br>\n"
-            "In the era of learning with Claude, that is the longest-lasting gift.",
-            "答えを渡すのではなく、問いを立てる作法を渡す。<br>\n"
-            "それがClaudeと一緒に学ぶ時代の、最も長く残るギフトになる。"),
+            "Even as AI changes, people deciding what to protect, writing it in words,<br>\n"
+            "and checking the results does not change.",
+            "AI が変わっても、人が何を守るかを決め、言葉で書き、<br>\n"
+            "結果を確かめる事は変わらない。"),
         "cta_title": _text(is_en, "Start reading", "始める"),
         "cta_html": _text(is_en,
-            "Start from the prologue and read together.<br>\n"
-            'When you\'re stuck, just ask Claude: "Given what I\'ve read so far, what should I do?"',
-            "序章から、一緒に読み始めよう。<br>\n"
-            "迷ったら、Claude に「ここまで読んで、自分はどうすべきか」と聞けばいい。"),
+            "Start reading from the prologue.<br>\n"
+            "First, decide what you protect.",
+            "序章から読み始める。<br>\n"
+            "初めに、自分が何を守るのかを決める。"),
         "footer_about": _text(is_en,
             "AI changes how we work, farm, and live. Structural analysis of fossil resources, "
             "food, energy, AI, healthcare, and pensions — every structure connects.",

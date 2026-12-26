@@ -11,7 +11,8 @@
 - 連載の見直しの決まりと、どこまで済んだかは `docs/plan/rensai-minaoshi-hikitsugi.md` にあります。連載を直す前に読みます。
 - ビルド: `./.venv/bin/python tools/build_article.py --all`
   - `tools/serve.py` が動いている間は、ビルドしません(どちらも `.build/` を消すので、片方が止まります)。確かめ方: `ps -eo cmd | grep "serve\.py" | grep -v grep | grep -c python` が 0 なら動いていません。
-- コミットの前に、ビルドが書き換えた物を戻します: `git checkout -- html/sitemap.xml html/index.html html/en/index.html`
+- `html/sitemap.xml` はビルドが作る物で、git に入れていません。
+- トップの頁(`html/index.html`、`html/en/index.html`)は、手で書く頁で、ビルドが「新しいブログ」の欄だけを書き換えます。ビルドの結果は毎回同じなので、ブログの記事を足した時だけ変わります。その時は、記事と一緒にコミットします。
 - 作業は `main` で、コミットして push します。push してもサイトは変わりません。サイトに出すのは、本人が `tools/deploy.py` を走らせた時です。エージェントは `deploy.py` を走らせません。
 - サイトに出たかは、HTTP の 200 ではなく、頁の `<title>` で確かめます。
 - 自分が触っていないファイルの、まだコミットされていない変更は、ほかの人かほかのエージェントの作業です。戻さず、コミットにも入れません。

@@ -1,0 +1,426 @@
+// claude-debian — シリーズ全記事(このファイル1つで管理)
+// 記事の区切り: // ===== article: <記事ID> =====
+// フロントマター: 日英共通は裸キー、異なる値は key.ja / key.en
+// 本文: ifdef::lang-ja[] / ifdef::lang-en[] で言語別
+// prev/next 連鎖は書かない(記事の並び順から自動導出)
+// 立て直しの下書き(2026-12-26〜)。決め事は docs/plan/debian-ai-to-hataraku.md
+// ===== article: 00-prologue =====
+---
+slug: claude-debian-prologue
+number: 00
+title.ja: 序章 なぜ今、AI と Debian を学ぶか
+title.en: Prologue — Why Learn AI and Debian Now
+subtitle.ja: コマンドは AI が書く。人が学ぶのは、自分の物の守り方である
+subtitle.en: AI writes the commands. What people learn is how to protect what is theirs
+description.ja: コマンドとコードの多くは、AI が書ける様になった。この本は、コマンドを覚える本ではない。何が起きると困るか、どう防ぐか、直ったかをどう確かめるか、破られたらどう戻すかを、自分の Debian の機械で学ぶ本である。AI がする事と人がする事、この本の並びを、序章で決める。
+description.en: AI can now write most commands and code. This book is not a book for memorizing commands. It is a book for learning, on your own Debian machine, what would cause trouble, how to prevent it, how to check that a fix worked, and how to recover if you are broken into. The prologue settles what AI does, what people do, and the order of this book.
+date: 2026.12.26
+label.ja: Claude × Debian 序章
+label.en: Claude × Debian Prologue
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: 作業は AI、決めて確かめるのは人
+cta_title.en: AI does the work; people decide and check
+cta_text.ja: 初めに、自分が何を守るのかを決める。そこから、機械を選び、Debian を入れ、その上で AI に作業させる。
+cta_text.en: First, decide what you protect. From there, choose a machine, install Debian, and have AI do the work on it.
+cta_btn1_text.ja: 第1章へ進む
+cta_btn1_text.en: Continue to Chapter 1
+cta_btn1_link.ja: /claude-debian/01-what-to-protect/
+cta_btn1_link.en: /en/claude-debian/01-what-to-protect/
+cta_btn2_text.ja: 全章一覧
+cta_btn2_text.en: All chapters
+cta_btn2_link.ja: /claude-debian/
+cta_btn2_link.en: /en/claude-debian/
+---
+ifdef::lang-ja[]
+== なぜ今、AI と Debian を学ぶか
+
+コマンドとコードの多くは、AI が書ける様になった。だから、この本はコマンドを覚える本ではない。
+
+AI が書いても、それで困る事が起きないかを決めるのは人である。個人情報が誰にでも読める様になっていないか。止まった時に戻せるか。破られた時に気付けるか。この本で学ぶのは、次の四つである。
+
+. 何が起きると困るか
+. どう防ぐか
+. 直ったかを、どう確かめるか
+. 破られたら、どう戻すか
+
+そのために、インターネットの基礎を学ぶ。データがどこを通り、どこに置かれ、どこから入れるかである。これを知らないと、守れない。
+
+基礎を学ぶには、Linux がよい。通信と置き場所を、自分の機械の上で、コマンドで見て確かめられる。中の作りも公開されている。Linux の中でも、この本は Debian を使う。Debian は 30 年以上続き、参加する世界中の人たちが保っている。2025年8月に出た Debian 13 は、5年間、安全のための直しが出る(link:https://www.debian.org/News/2025/20250809[Debian 13 の告知])。
+
+もう一つの理由は、手元の古い PC である。Windows 10 は、2025年10月14日で支えが終わった(link:https://www.microsoft.com/en-us/windows/end-of-support[Microsoft の告知])。Windows 11 に上げられない PC でも、Debian は動く。
+
+== 第一節 AI がする事と、人がする事
+
+この本では、AI がする事と、人がする事を分けて書く。
+
+|===
+| する事 | 誰が
+| 何をするか、何を守るかを決める | 人
+| 作りたい物、したい事を言葉で書く | 人
+| 今の状態を読む、手順を考える、コマンドを打つ、設定とテストを書く | AI
+| root の権限が要る操作 | 人(AI がコマンドを書き、人が読んでから打つ)
+| 検査する | 書いたのとは別の AI
+| 結果を確かめる | 人(AI の説明ではなく、結果で見る)
+| 止める、戻す、を決める | 人
+|===
+
+AI は、人とは別の利用者で動かし、sudo を渡さない(第4章)。sudo が無ければ、root だけが読める鍵は、何も設定しなくても AI から読めない。
+
+== 第二節 この本の読み方
+
+第3章までは、まだ機械の上に AI が無い。Debian を入れるまでは、スマホや今の PC の Claude に聞きながら進める。
+
+第4章で、入れた Debian の上に Claude Code を入れる。そこから後は、機械の上の AI が作業し、人が決めて確かめる。
+
+本文には、AI に渡す文を、引用の形で置く。そのまま渡してよい。〔 〕の所は、自分の状況に替える。各節の終わりには、*人が確かめる事* を置く。AI が多くの事を出来る様になったので、人が確かめるのは、その節で一番大事な一つか二つだけにする。
+
+== 第三節 この本の並び
+
+この本は、守る方から始める。何を作るかを考えるのは難しいが、何を守るかは、AI と書き出せば難しくない。
+
+. 守る物を決める(第1章)
+. 機械を選び、Debian を入れる(第2・3章)
+. 入れた機械に、Claude Code を入れる(第4章)
+. インターネットの基礎を、自分の機械で確かめる(第5章)
+. 毎日使う形に整える(第6〜8章)
+. 小さなアプリを一つ作る(第9・10章)
+. 検査して直す(第11章)
+. 運用する(第12章)
+. 破られた時に備える(第13章)
+. 続ける(第14章)
+
+サーバーを持つ人は、この本の後に、link:/debian-server/[サーバー編]に進む。
+
+=== 人が確かめる事
+
+* 自分が持っている PC の中に、Windows 11 に上げられない物があるか。あれば、それを Debian の練習の機械にできる。
+
+== まとめ
+
+* この本は、コマンドを覚える本ではない。困る事、防ぎ方、確かめ方、戻し方を学ぶ本である。
+* そのための基礎はインターネットの基礎で、Linux はそれを自分の機械で見て確かめられる。
+* 作業は AI がし、人は決めて確かめる。AI に sudo は渡さない。
+* 次の第1章では、自分が何を守るのかを決める。
+
+'''
+
+シリーズ全体はlink:/claude-debian/[全章一覧]から辿れる。サーバーはlink:/debian-server/[サーバー編]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why Learn AI and Debian Now
+
+AI can now write most commands and code. So this is not a book for memorizing commands.
+
+Even when AI writes them, it is people who decide whether they cause trouble. Is personal information readable by anyone? Can you recover when something stops? Will you notice when you are broken into? What this book teaches is these four things.
+
+. What would cause trouble
+. How to prevent it
+. How to check that a fix worked
+. How to recover if you are broken into
+
+For that, you learn the basics of the internet: where data travels, where it is kept, and where someone can get in. Without knowing this, you cannot protect anything.
+
+Linux suits learning these basics. You can look at traffic and storage on your own machine with commands and check them yourself. Its insides are public too. Among Linux systems, this book uses Debian. Debian has lasted more than 30 years and is kept up by people around the world who take part in it. Debian 13, released in August 2025, gets security fixes for five years (link:https://www.debian.org/News/2025/20250809[Debian 13 announcement]).
+
+The other reason is the old PC at hand. Windows 10 reached end of support on October 14, 2025 (link:https://www.microsoft.com/en-us/windows/end-of-support[Microsoft's notice]). Debian runs even on PCs that cannot move up to Windows 11.
+
+== Section 1 — What AI Does and What People Do
+
+This book writes what AI does and what people do separately.
+
+|===
+| Task | Who
+| Decide what to do and what to protect | People
+| Write in words what you want to make or do | People
+| Read the current state, work out steps, type commands, write settings and tests | AI
+| Operations that need root | People (the AI writes the command; a person reads it, then types it)
+| Inspect | An AI other than the one that wrote it
+| Check the result | People (look at the result, not the AI's explanation)
+| Decide to stop or to restore | People
+|===
+
+The AI runs as a user separate from the person and is not given sudo (Chapter 4). Without sudo, keys that only root can read cannot be read by the AI, with no setting at all.
+
+== Section 2 — How to Read This Book
+
+Up to Chapter 3, there is no AI on the machine yet. Until Debian is installed, you proceed by asking Claude on your phone or your current PC.
+
+In Chapter 4, you install Claude Code on the Debian you installed. From then on, the AI on the machine does the work, and people decide and check.
+
+The text places the words to hand to the AI as quotations. You may hand them over as they are. Replace the [ ] parts with your own situation. At the end of each section is *What You Check*. AI can now do many things, so people check only the one or two things that matter most in that section.
+
+== Section 3 — The Order of This Book
+
+This book starts from protecting. Thinking about what to make is hard, but writing out what to protect, with AI, is not.
+
+. Decide what to protect (Chapter 1)
+. Choose a machine and install Debian (Chapters 2 and 3)
+. Install Claude Code on the machine (Chapter 4)
+. Check the basics of the internet on your own machine (Chapter 5)
+. Set it up for daily use (Chapters 6 to 8)
+. Make one small app (Chapters 9 and 10)
+. Inspect and fix (Chapter 11)
+. Operate (Chapter 12)
+. Prepare for being broken into (Chapter 13)
+. Keep going (Chapter 14)
+
+Those who run a server go on, after this book, to the link:/en/debian-server/[Server Edition].
+
+=== What You Check
+
+* Whether any of your PCs cannot move up to Windows 11. If one cannot, it can become your practice machine for Debian.
+
+== Summary
+
+* This is not a book for memorizing commands. It teaches what causes trouble, how to prevent it, how to check, and how to recover.
+* The foundation is the basics of the internet, and Linux lets you look at them and check them on your own machine.
+* AI does the work, and people decide and check. The AI is not given sudo.
+* In the next chapter, Chapter 1, you decide what you protect.
+
+'''
+
+The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]
+// ===== article: 01-what-to-protect =====
+---
+slug: claude-debian-01-what-to-protect
+number: 01
+title.ja: 第1章 守る物を決める
+title.en: Chapter 1 — Decide What to Protect
+subtitle.ja: 持ち物を AI と書き出し、漏れたら困る物、止まったら困る物、持たなくてよい物に分ける
+subtitle.en: Write out what you own with AI, and sort it into what must not leak, what must not stop, and what you need not keep
+description.ja: 機械を選ぶ前に、何を守るかを決める。機械、アカウント、ファイル、毎日使うソフトを AI と書き出し、漏れたら困る物、止まったら困る物、持たなくてよい物に分ける。Debian に移せない物も、ここで見つける。この一覧が、後の章の選び方を決める。
+description.en: Before choosing a machine, decide what to protect. Write out your machines, accounts, files, and daily software with AI, and sort them into what must not leak, what must not stop, and what you need not keep. Find what cannot move to Debian here too. This list decides the choices in later chapters.
+date: 2026.12.26
+label.ja: Claude × Debian 01
+label.en: Claude × Debian 01
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: 持っていない物は、盗まれない
+cta_title.en: What you do not keep cannot be stolen
+cta_text.ja: 守る物の一覧を作る。要らない物は持たない。移せない物は、移さない形を先に決める。
+cta_text.en: Make a list of what to protect. Do not keep what you do not need. For what cannot move, decide first how to leave it where it is.
+cta_btn1_text.ja: 第2章へ進む
+cta_btn1_text.en: Continue to Chapter 2
+cta_btn1_link.ja: /claude-debian/02-choosing-hardware/
+cta_btn1_link.en: /en/claude-debian/02-choosing-hardware/
+cta_btn2_text.ja: 序章に戻る
+cta_btn2_text.en: Back to the Prologue
+cta_btn2_link.ja: /claude-debian/prologue/
+cta_btn2_link.en: /en/claude-debian/prologue/
+---
+ifdef::lang-ja[]
+== なぜ守る物から決めるか
+
+機械を選ぶ前に、何を守るかを決める。守る物が決まれば、後の選び方が決まる。何を Debian に移すか。何を Windows に残すか。何の写しを取るか。何を AI に見せないか。
+
+この章では、まだ Debian は無い。スマホか今の PC の Claude に聞きながら進める。
+
+== 第一節 持ち物を書き出す
+
+持ち物を、五つに分けて書き出す。
+
+. *機械*:PC、スマホ、タブレット、プリンター、家の通信の機械
+. *アカウント*:メール、銀行、買い物、クラウドの保存先、仕事の道具
+. *ファイル*:写真、仕事の文書、帳簿、連絡先
+. *毎日使うソフト*:何に使っているか
+. *人とのつながり*:ファイルをやり取りする相手、その形(Word、Excel など)
+
+一人で思い出すと、抜けが出る。AI に質問させて、書き出す。
+
+____
+私の持ち物を、守る物の一覧にしたいです。機械、アカウント、ファイル、毎日使うソフト、人とのつながり、の五つに分けて、私に一つずつ質問してください。答えが揃ったら、表にしてください。
+
+パスワード、口座番号、カードの番号、ほかの人の名前は、私は書きません。質問でも聞かないでください。
+____
+
+=== 人が確かめる事
+
+* 一覧に、パスワード、口座番号、カードの番号を書いていない事。一覧そのものが、盗まれて困る物にならない様にする。
+
+== 第二節 三つに分ける
+
+書き出した物を、三つに分ける。
+
+|===
+| 分け方 | 例 | この後どうするか
+| 漏れたら困る物 | 帳簿、連絡先、メールのアカウント | 置く所を限る。AI には見せない(第4章)
+| 止まったら困る物 | 仕事の文書、毎日使うソフト | 写しを取る(第12章)。動かない時の代わりを決める
+| 持たなくてよい物 | 使っていないアカウント、古い写し | 消す
+|===
+
+一つの物が、二つに入ってもよい。帳簿は、漏れても困るし、止まっても困る。
+
+持っていない物は、盗まれない。だから、三つ目の「持たなくてよい物」を先に減らす。使っていないアカウントは閉じる。要らないファイルは消す。
+
+____
+さっきの表を、「漏れたら困る」「止まったら困る」「持たなくてよい」の三つに分けてください。一つの物が二つに入ってもかまいません。「持たなくてよい」に入れた物は、なぜそう考えたかも書いてください。
+____
+
+=== 人が確かめる事
+
+* 「持たなくてよい」に入った物を、本当に消してよいか。決めるのは人である。消す前に、要る物だけ写しを取る。
+
+== 第三節 Debian に移せない物を見つける
+
+Debian に移す前に、移せない物を見つけておく。
+
+* *Windows でしか動かないソフト*:業務のソフト、一部の機械の道具など。代わりのソフトを探すか、Windows を仮想マシンに入れて使うか(第7章)、古い Windows の PC を残す。
+* *Windows に保存したパスキーとパスワード*:それが無くなっても、各アカウントに入れるかを、移す前に確かめる。入れない物は、移す前に、スマホなどほかの機械でも入れる様にしておく。
+* *Word と Excel でやり取りする相手*:相手の形は変えられない。開いて直せるソフトを、第7章で選ぶ。
+
+____
+次のソフトとアカウントを、Debian に移した時に使えるかを調べてください。使えない物は、代わりのソフト、Windows を仮想マシンで動かす、古い Windows の PC を残す、のどれが合うかを、理由と一緒に書いてください。
+〔第一節の表から、毎日使うソフトとアカウントを貼る〕
+____
+
+AI の答えは、確かめてから使う。代わりのソフトの名前が出たら、その公式の頁を開いて、Debian で動くと書いてあるかを見る。
+
+=== 人が確かめる事
+
+* 移す前に、Windows に保存したパスキーやパスワードが無くても、大事なアカウント(メール、銀行)に入れるか。
+
+== 第四節 一覧を残す
+
+ここまでの一覧を、`my-protect.md` という名前のテキストのファイルにして残す。
+
+```markdown
+# 守る物の一覧(2026-12-26)
+
+## 漏れたら困る物
+- 帳簿(今の PC の 書類/帳簿)
+- メールのアカウント
+
+## 止まったら困る物
+- 仕事の文書(今の PC の 書類/仕事)
+- 写真(スマホと今の PC)
+
+## 持たなくてよい物(消した)
+- 使っていない買い物のアカウント
+
+## Debian に移せない物
+- 〔ソフトの名前〕:仮想マシンの Windows で使う(第7章)
+```
+
+この一覧は、後の章で何度も使う。第3章では、Debian を入れる前に、どの写しを取るかを決める。第4章では、機械の上の Claude Code に渡し、AI が守る物を知った上で作業する様にする。第12・13章では、写しと、破られた時の手順を決める。
+
+== まとめ
+
+* 機械を選ぶ前に、何を守るかを決めた。
+* 持ち物を書き出し、漏れたら困る物、止まったら困る物、持たなくてよい物に分けた。
+* 持たなくてよい物は消した。持っていない物は、盗まれない。
+* Debian に移せない物を見つけ、残し方を決めた。
+* 次の第2章では、この一覧を元に、Debian を入れる機械を選ぶ。
+
+'''
+
+シリーズ全体はlink:/claude-debian/[全章一覧]から辿れる。サーバーはlink:/debian-server/[サーバー編]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why Decide What to Protect First
+
+Before choosing a machine, decide what to protect. Once that is decided, the later choices follow. What to move to Debian. What to leave on Windows. What to keep copies of. What not to show the AI.
+
+In this chapter there is no Debian yet. You proceed by asking Claude on your phone or your current PC.
+
+== Section 1 — Write Out What You Own
+
+Write out what you own in five groups.
+
+. *Machines*: PCs, phones, tablets, printers, the home network equipment
+. *Accounts*: email, banking, shopping, cloud storage, work tools
+. *Files*: photos, work documents, account books, contacts
+. *Daily software*: and what you use it for
+. *Connections with people*: the people you exchange files with, and the format (Word, Excel, and so on)
+
+Recalling alone, you miss things. Have the AI ask you questions as you write them out.
+
+____
+I want to turn what I own into a list of what to protect. Split it into five groups — machines, accounts, files, daily software, and connections with people — and ask me questions one at a time. When the answers are in, make a table.
+
+I will not write passwords, account numbers, card numbers, or other people's names. Do not ask for them in your questions either.
+____
+
+=== What You Check
+
+* That the list contains no passwords, account numbers, or card numbers. Keep the list itself from becoming something whose theft would hurt.
+
+== Section 2 — Sort Into Three
+
+Sort what you wrote out into three.
+
+|===
+| Group | Example | What happens next
+| What must not leak | Account books, contacts, the email account | Limit where it is kept. Do not show it to the AI (Chapter 4)
+| What must not stop | Work documents, daily software | Keep copies (Chapter 12). Decide a substitute for when it does not work
+| What you need not keep | Unused accounts, old copies | Delete
+|===
+
+One thing may go into two groups. Account books must not leak, and must not stop either.
+
+What you do not keep cannot be stolen. So shrink the third group, "what you need not keep," first. Close accounts you do not use. Delete files you do not need.
+
+____
+Sort the table from before into three: "must not leak," "must not stop," and "need not keep." One thing may go into two. For what you put in "need not keep," also write why you think so.
+____
+
+=== What You Check
+
+* Whether what went into "need not keep" can really be deleted. A person decides. Before deleting, copy only what you need.
+
+== Section 3 — Find What Cannot Move to Debian
+
+Before moving to Debian, find what cannot move.
+
+* *Software that runs only on Windows*: business software, some tools for particular machines, and so on. Look for substitute software, use Windows inside a virtual machine (Chapter 7), or keep an old Windows PC.
+* *Passkeys and passwords saved in Windows*: before moving, check that you can get into each account without them. For the ones you cannot, make it possible to get in from another machine, such as your phone, before moving.
+* *People you exchange Word and Excel files with*: you cannot change their format. In Chapter 7, choose software that can open and edit those files.
+
+____
+Find out whether the following software and accounts can be used after moving to Debian. For those that cannot, write which fits — substitute software, running Windows in a virtual machine, or keeping an old Windows PC — together with the reason.
+[paste the daily software and accounts from the Section 1 table]
+____
+
+Check the AI's answer before using it. When a substitute's name comes up, open its official page and see whether it says it runs on Debian.
+
+=== What You Check
+
+* Before moving, whether you can get into your important accounts (email, banking) without the passkeys and passwords saved in Windows.
+
+== Section 4 — Keep the List
+
+Keep the list so far as a text file named `my-protect.md`.
+
+```markdown
+# What to protect (2026-12-26)
+
+## Must not leak
+- Account books (Documents/Accounts on the current PC)
+- The email account
+
+## Must not stop
+- Work documents (Documents/Work on the current PC)
+- Photos (phone and current PC)
+
+## Need not keep (deleted)
+- An unused shopping account
+
+## Cannot move to Debian
+- [software name]: use it on Windows in a virtual machine (Chapter 7)
+```
+
+This list is used many times in later chapters. In Chapter 3, you decide which copies to take before installing Debian. In Chapter 4, you hand it to Claude Code on the machine, so the AI works knowing what is to be protected. In Chapters 12 and 13, you decide the copies and the steps for when you are broken into.
+
+== Summary
+
+* You decided what to protect before choosing a machine.
+* You wrote out what you own and sorted it into what must not leak, what must not stop, and what you need not keep.
+* You deleted what you need not keep. What you do not keep cannot be stolen.
+* You found what cannot move to Debian and decided how to leave it.
+* In the next chapter, Chapter 2, you choose the machine to install Debian on, based on this list.
+
+'''
+
+The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]

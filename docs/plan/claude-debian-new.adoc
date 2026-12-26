@@ -424,3 +424,195 @@ This list is used many times in later chapters. In Chapter 3, you decide which c
 
 The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
 endif::[]
+// ===== article: 02-choosing-hardware =====
+---
+slug: claude-debian-02-choosing-hardware
+number: 02
+title.ja: 第2章 機械を選ぶ
+title.en: Chapter 2 — Choose the Machine
+subtitle.ja: 練習の機械を一台決め、画面の種類と、ディスクを暗号化するかを決める
+subtitle.en: Pick one practice machine, then decide the kind of desktop and whether to encrypt the disk
+description.ja: Debian を入れる機械を一台決める。初めは、毎日使う PC ではなく、壊してもよい機械にする。メモリは 4 GB 以上にする。画面の種類(デスクトップ環境)を選び、持ち出す機械ならディスクを暗号化する。決めた事を一枚にまとめ、第3章のインストールに持って行く。
+description.en: Pick one machine to install Debian on. At first, use not your everyday PC but a machine you can afford to break. Give it 4 GB of memory or more. Choose the kind of desktop, and if the machine leaves the house, encrypt the disk. Gather the decisions on one page and take it to the installation in Chapter 3.
+date: 2026.12.26
+label.ja: Claude × Debian 02
+label.en: Claude × Debian 02
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: 初めの一台は、壊してよい機械に
+cta_title.en: Make the first machine one you can afford to break
+cta_text.ja: 練習の機械なら、何度入れ直してもよい。持ち出す機械は、盗まれても読まれない様に、ディスクを暗号化する。
+cta_text.en: A practice machine can be reinstalled any number of times. A machine that leaves the house gets an encrypted disk, so it cannot be read if stolen.
+cta_btn1_text.ja: 第3章へ進む
+cta_btn1_text.en: Continue to Chapter 3
+cta_btn1_link.ja: /claude-debian/03-installation/
+cta_btn1_link.en: /en/claude-debian/03-installation/
+cta_btn2_text.ja: 第1章に戻る
+cta_btn2_text.en: Back to Chapter 1
+cta_btn2_link.ja: /claude-debian/01-what-to-protect/
+cta_btn2_link.en: /en/claude-debian/01-what-to-protect/
+---
+ifdef::lang-ja[]
+== なぜ機械を選ぶ章か
+
+Debian を入れると、その機械の中は全部消える。だから、入れる機械を先に決める。決める事は三つである。どの機械に入れるか。画面の種類をどれにするか。ディスクを暗号化するか。
+
+この章でも、まだ Debian は無い。スマホか今の PC の Claude に聞きながら進める。
+
+== 第一節 練習の機械を一台決める
+
+初めの一台は、毎日使う PC ではなく、壊してもよい機械にする。練習の機械なら、失敗しても入れ直せばよい。Windows 11 に上げられない古い PC は、ちょうどよい。
+
+機械には、二つの条件がある。
+
+* *64 ビットの PC である事*:この本は、amd64 版の Debian を使う。
+* *メモリが 4 GB 以上ある事*:第4章で入れる Claude Code は、4 GB 以上のメモリを求めている(link:https://code.claude.com/docs/en/setup[Claude Code の説明書])。
+
+機械の型番と中身は、Windows の「設定」の「システム」の「バージョン情報」で見られる。それを AI に渡して、合うかを聞く。
+
+____
+次の PC に、Debian 13 を入れて練習の機械にしたいです。Windows の「バージョン情報」に出た内容を貼ります。64 ビットか、メモリは 4 GB 以上か、Debian 13 で動かない部品(Wi-Fi など)がありそうか、を教えてください。
+〔バージョン情報の内容を貼る。シリアル番号やプロダクト ID は消す〕
+____
+
+Wi-Fi などの部品を動かすためのファームウェアは、Debian 12 から、公式のインストールのイメージに入っている(link:https://www.debian.org/releases/bookworm/amd64/release-notes/ch-whats-new.en.html[Debian 12 の変更点])。
+
+=== 人が確かめる事
+
+* メモリが 4 GB 以上ある事。
+
+== 第二節 画面の種類を選ぶ
+
+Debian では、画面の種類(デスクトップ環境)を選べる。Debian 13 には、GNOME 48、KDE Plasma 6.3、Xfce 4.20 などが入っている(link:https://www.debian.org/News/2025/20250809[Debian 13 の告知])。
+
+|===
+| 種類 | 向く機械
+| GNOME | Debian が初めに勧める物。メモリに余裕がある機械
+| KDE Plasma | Windows に近い操作がよい人
+| Xfce | メモリが少ない機械、古い機械
+|===
+
+この本では、作業の多くを AI が端末(ターミナル)でする。だから、画面の種類で困る事は少ない。迷ったら GNOME にし、メモリが少なくて重い時は Xfce にする。後から変える事もできる(第6章)。
+
+== 第三節 ディスクを暗号化するか
+
+第1章で「漏れたら困る物」に入れた物を、この機械に置くかを見る。
+
+* *持ち出す機械(ノート PC)に置くなら、暗号化する。* 暗号化していないと、盗んだ人がディスクを外して、別の PC で中身を全部読める。
+* *家から動かさない機械なら、どちらでもよい。* ただ、捨てる時や人に渡す時に、暗号化してあれば中身を読まれない。
+
+暗号化は、インストールの時に、ディスクの分け方で「ディスク全体を使い、暗号化した LVM を作る」を選ぶ(link:https://www.debian.org/releases/trixie/amd64/ch06s03.en.html[Debian のインストールの手引き])。起動の時に、パスフレーズを一度打つ。
+
+この本は、パスワードを作らない形を勧める(第4章)。ただ、ディスクの暗号化のパスフレーズは、機械が起動する前に打つ物なので、人が覚えて持つしかない。長くし(単語を五つほど並べる)、紙に書いて、機械とは別の所に置く。忘れると、中のデータは取り出せない。だから、写しを別に取る(第12章)。
+
+=== 人が確かめる事
+
+* 暗号化するなら、パスフレーズを紙に書き、機械とは別の所に置いた事。
+
+== 第四節 決めた事を一枚にまとめる
+
+決めた事を、第3章のインストールに持って行く一枚にする。
+
+```markdown
+# Debian を入れる機械(2026-12-26)
+
+- 機械:〔型番〕(練習の機械。中身は消してよい)
+- メモリ:〔8 GB など〕
+- 画面の種類:GNOME
+- ディスクの暗号化:する(パスフレーズは紙に書き、〔置き場所〕に置いた)
+- 入れる前に取る写し:第1章の my-protect.md の「止まったら困る物」のうち、この機械にある物
+```
+
+== まとめ
+
+* 初めの一台は、壊してもよい練習の機械にした。64 ビットで、メモリは 4 GB 以上である。
+* 画面の種類を選んだ。迷ったら GNOME、重ければ Xfce。
+* 持ち出す機械は、ディスクを暗号化する。パスフレーズは紙に書き、別の所に置く。
+* 次の第3章では、この一枚を持って、Debian を入れる。
+
+'''
+
+シリーズ全体はlink:/claude-debian/[全章一覧]から辿れる。サーバーはlink:/debian-server/[サーバー編]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why a Chapter on Choosing the Machine
+
+Installing Debian erases everything on that machine. So decide first which machine to install it on. There are three decisions. Which machine. Which kind of desktop. Whether to encrypt the disk.
+
+In this chapter too, there is no Debian yet. You proceed by asking Claude on your phone or your current PC.
+
+== Section 1 — Pick One Practice Machine
+
+Make the first machine not your everyday PC but one you can afford to break. On a practice machine, a failure just means reinstalling. An old PC that cannot move up to Windows 11 is just right.
+
+The machine has two conditions.
+
+* *It is a 64-bit PC*: this book uses the amd64 version of Debian.
+* *It has 4 GB of memory or more*: Claude Code, installed in Chapter 4, asks for 4 GB of memory or more (link:https://code.claude.com/docs/en/setup[Claude Code documentation]).
+
+The machine's model and contents can be seen in Windows under Settings, System, About. Hand that to the AI and ask whether it fits.
+
+____
+I want to install Debian 13 on the following PC and make it a practice machine. I am pasting what Windows "About" shows. Tell me whether it is 64-bit, whether it has 4 GB of memory or more, and whether any part (Wi-Fi and so on) looks unlikely to work on Debian 13.
+[paste the contents of About; delete the serial number and product ID]
+____
+
+Since Debian 12, the firmware needed to run parts such as Wi-Fi is included in the official installation images (link:https://www.debian.org/releases/bookworm/amd64/release-notes/ch-whats-new.en.html[What's new in Debian 12]).
+
+=== What You Check
+
+* That it has 4 GB of memory or more.
+
+== Section 2 — Choose the Kind of Desktop
+
+Debian lets you choose the kind of desktop (desktop environment). Debian 13 includes GNOME 48, KDE Plasma 6.3, Xfce 4.20, and others (link:https://www.debian.org/News/2025/20250809[Debian 13 announcement]).
+
+|===
+| Kind | Suits
+| GNOME | The one Debian offers first. Machines with memory to spare
+| KDE Plasma | People who want operation close to Windows
+| Xfce | Machines with little memory, old machines
+|===
+
+In this book, the AI does much of the work in the terminal. So the kind of desktop rarely causes trouble. If unsure, choose GNOME; if memory is short and it feels heavy, choose Xfce. You can change later too (Chapter 6).
+
+== Section 3 — Whether to Encrypt the Disk
+
+See whether anything you put under "must not leak" in Chapter 1 will be kept on this machine.
+
+* *If it will be kept on a machine that leaves the house (a laptop), encrypt.* Without encryption, a thief can take out the disk and read everything on another PC.
+* *On a machine that stays at home, either way is fine.* But when you throw it away or give it to someone, an encrypted disk cannot be read.
+
+To encrypt, choose "use the entire disk and set up encrypted LVM" in disk partitioning during installation (link:https://www.debian.org/releases/trixie/amd64/ch06s03.en.html[Debian installation guide]). At startup, you type a passphrase once.
+
+This book recommends not creating passwords (Chapter 4). But the disk encryption passphrase is typed before the machine starts, so a person has no choice but to remember and hold it. Make it long (about five words in a row), write it on paper, and keep it somewhere other than the machine. If you forget it, the data inside cannot be retrieved. So take copies separately (Chapter 12).
+
+=== What You Check
+
+* If you encrypt, that you wrote the passphrase on paper and keep it somewhere other than the machine.
+
+== Section 4 — Gather the Decisions on One Page
+
+Make the decisions into one page to take to the installation in Chapter 3.
+
+```markdown
+# The machine to install Debian on (2026-12-26)
+
+- Machine: [model] (practice machine; its contents may be erased)
+- Memory: [8 GB, etc.]
+- Kind of desktop: GNOME
+- Disk encryption: yes (passphrase written on paper, kept at [place])
+- Copies to take before installing: what is on this machine among the "must not stop" items in Chapter 1's my-protect.md
+```
+
+== Summary
+
+* You made the first machine a practice machine you can afford to break. It is 64-bit with 4 GB of memory or more.
+* You chose the kind of desktop. If unsure, GNOME; if heavy, Xfce.
+* A machine that leaves the house gets an encrypted disk. The passphrase is written on paper and kept elsewhere.
+* In the next chapter, Chapter 3, you take this page and install Debian.
+
+'''
+
+The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]

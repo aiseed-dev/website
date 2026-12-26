@@ -1360,3 +1360,155 @@ After installing, choose the kind of desktop to use on the login screen.
 
 The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
 endif::[]
+// ===== article: 07-applications =====
+---
+slug: claude-debian-07-applications
+number: 07
+title.ja: 第7章 アプリを選び、Windows を仮想マシンに入れる
+title.en: Chapter 7 — Choose Apps, and Put Windows in a Virtual Machine
+subtitle.ja: アプリは出どころを確かめて入れ、Windows でしか動かない物は仮想マシンの中で使う
+subtitle.en: Install apps after checking where they come from, and use what runs only on Windows inside a virtual machine
+description.ja: アプリは、どこから入れるかで守りが変わる。まず Debian の物、無ければ Flathub の確かめられたアプリから入れる。Word と Excel のファイルは、開いて直せるアプリを選ぶ。第1章で見つけた Windows でしか動かない物は、仮想マシンの中の Windows で使う。
+description.en: Where you install apps from changes how well you are protected. First use Debian's own packages; if none, install verified apps from Flathub. For Word and Excel files, choose apps that can open and edit them. What runs only on Windows, found in Chapter 1, is used on Windows inside a virtual machine.
+date: 2026.12.26
+label.ja: Claude × Debian 07
+label.en: Claude × Debian 07
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: 入れる前に、出どころを見る
+cta_title.en: Look at where it comes from before installing
+cta_text.ja: Debian の物を先に使う。無い物は、作った人が確かめられたアプリにする。Windows は、仮想マシンの中に入れる。
+cta_text.en: Use Debian's own first. For what is missing, choose apps confirmed to come from their makers. Put Windows inside a virtual machine.
+cta_btn1_text.ja: 第8章へ進む
+cta_btn1_text.en: Continue to Chapter 8
+cta_btn1_link.ja: /claude-debian/08-config-management/
+cta_btn1_link.en: /en/claude-debian/08-config-management/
+cta_btn2_text.ja: 第6章に戻る
+cta_btn2_text.en: Back to Chapter 6
+cta_btn2_link.ja: /claude-debian/06-desktop/
+cta_btn2_link.en: /en/claude-debian/06-desktop/
+---
+ifdef::lang-ja[]
+== なぜ出どころから考えるか
+
+アプリは、機械の中で、自分と同じ権限で動く。悪い物が混ざったアプリを入れると、自分のファイルが読まれる。だから、何を入れるかの前に、どこから入れるかを決める。
+
+== 第一節 アプリは、どこから入れるか
+
+入れる所は、次の順に選ぶ。
+
+. *Debian の物(`apt`)*:Debian が作り、署名して配っている。更新も `apt` で一緒に来る。
+. *Flathub の確かめられたアプリ*:Debian に無い物は、Flathub から入れる。Flathub で「確かめられた」と印の付いたアプリは、作った人が、そのアプリの名前を持つ事を確かめた物である(link:https://docs.flathub.org/docs/for-users/verification[Flathub の説明])。
+. *それ以外*:頁から取ってきた `.deb` や、貼り付けて打つ命令は、出どころを確かめられる時だけにする。
+
+____
+次のアプリを、この機械に入れたいです。それぞれ、Debian のパッケージにあるか、無ければ Flathub に確かめられたアプリとしてあるかを調べてください。入れるコマンドを書いて私に渡してください。
+〔第1章の my-protect.md の「毎日使うソフト」から貼る〕
+____
+
+=== 人が確かめる事
+
+* Flathub から入れるアプリに、確かめられた印が付いている事。付いていない物は、作った人の頁を見てから決める。
+
+== 第二節 Word と Excel のファイル
+
+人とやり取りする Word と Excel のファイルは、相手の形を変えられない。開いて直せるアプリを選ぶ。
+
+* *LibreOffice*:Debian の物として入る。
+* *ONLYOFFICE*:Flathub から入る。画面が Microsoft Office に近い。
+
+マクロ(VBA)の入ったファイルは、開く時にマクロを動かさない。どこから来たファイルかを確かめてから扱う。
+
+____
+取引先から来る Excel のファイルを、この機械で開いて直したいです。LibreOffice と ONLYOFFICE のどちらが合うかを、ファイルの形(関数、表、マクロの有無)から教えてください。マクロが入ったファイルを、マクロを動かさずに開く設定も教えてください。
+____
+
+== 第三節 Windows を仮想マシンに入れる
+
+第1章で「Debian に移せない物」に入れたソフトは、仮想マシンの中の Windows で使う。仮想マシンは、機械の中に作るもう一つの PC である。Debian 13 では、`virt-manager` で作れる(link:https://packages.debian.org/trixie/virt-manager[virt-manager])。
+
+仮想マシンの中の Windows には、Windows の使用許諾が要る。仮想マシンの中でも、Windows は Windows として更新が要る。
+
+____
+Windows でしか動かない〔ソフトの名前〕を使うために、この機械に virt-manager で Windows 11 の仮想マシンを作りたいです。入れるコマンドと、仮想マシンを作る手順を書いてください。root が要るコマンドは、私に渡してください。仮想マシンと Debian の間で、ファイルをやり取りする所は一つに限りたいです。
+____
+
+仮想マシンとの間でやり取りするフォルダーは、一つに限る。Debian のホームを全部見せると、仮想マシンの中で何かが起きた時に、ホームの全部に届く。
+
+=== 人が確かめる事
+
+* 仮想マシンの中の Windows が、更新を受け取っている事。
+
+== まとめ
+
+* アプリは、Debian の物を先に、無ければ Flathub の確かめられたアプリから入れた。
+* Word と Excel のファイルは、LibreOffice か ONLYOFFICE で開いて直す。マクロは動かさない。
+* Windows でしか動かない物は、仮想マシンの中の Windows で使う。やり取りするフォルダーは一つに限った。
+* 次の第8章では、この機械の設定を git に残す。
+
+'''
+
+シリーズ全体はlink:/claude-debian/[全章一覧]から辿れる。サーバーはlink:/debian-server/[サーバー編]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why Start from Where Apps Come From
+
+Apps run on the machine with the same permissions as you. Install an app with something bad mixed in, and your files can be read. So before deciding what to install, decide where to install it from.
+
+== Section 1 — Where to Install Apps From
+
+Choose the source in this order.
+
+. *Debian's own (`apt`)*: made, signed, and distributed by Debian. Updates come with `apt` too.
+. *Verified apps on Flathub*: install what Debian lacks from Flathub. An app marked "verified" on Flathub is one whose developer has confirmed owning the app's name (link:https://docs.flathub.org/docs/for-users/verification[Flathub's explanation]).
+. *Anything else*: a `.deb` downloaded from a page, or a command you paste and type, only when you can confirm where it comes from.
+
+____
+I want to install the following apps on this machine. For each, find out whether it is in Debian's packages, and if not, whether it is on Flathub as a verified app. Write the commands to install them and hand them to me.
+[paste from "daily software" in Chapter 1's my-protect.md]
+____
+
+=== What You Check
+
+* That apps installed from Flathub carry the verified mark. For those without it, look at the maker's page before deciding.
+
+== Section 2 — Word and Excel Files
+
+For Word and Excel files exchanged with others, you cannot change their format. Choose apps that can open and edit them.
+
+* *LibreOffice*: installs as Debian's own.
+* *ONLYOFFICE*: installs from Flathub. Its screens are close to Microsoft Office.
+
+For files containing macros (VBA), do not run the macros when opening. Confirm where the file came from before handling it.
+
+____
+I want to open and edit, on this machine, the Excel files that come from a business partner. Based on the files' form (functions, tables, whether there are macros), tell me whether LibreOffice or ONLYOFFICE fits. Also tell me the setting for opening a file with macros without running them.
+____
+
+== Section 3 — Put Windows in a Virtual Machine
+
+Software you put under "cannot move to Debian" in Chapter 1 is used on Windows inside a virtual machine. A virtual machine is another PC made inside the machine. On Debian 13, you can make one with `virt-manager` (link:https://packages.debian.org/trixie/virt-manager[virt-manager]).
+
+Windows inside a virtual machine needs a Windows license. Even inside a virtual machine, Windows needs updates as Windows.
+
+____
+To use [software name], which runs only on Windows, I want to make a Windows 11 virtual machine on this machine with virt-manager. Write the commands to install it and the steps to create the virtual machine. Hand me the commands that need root. I want to limit the place where files are exchanged between the virtual machine and Debian to one.
+____
+
+Limit the folder exchanged with the virtual machine to one. Show it your whole Debian home, and if something happens inside the virtual machine, it reaches all of your home.
+
+=== What You Check
+
+* That Windows inside the virtual machine is receiving updates.
+
+== Summary
+
+* You installed apps from Debian's own first, and if missing, from verified apps on Flathub.
+* Word and Excel files are opened and edited with LibreOffice or ONLYOFFICE. Macros are not run.
+* What runs only on Windows is used on Windows inside a virtual machine. The folder exchanged with it is limited to one.
+* In the next chapter, Chapter 8, you keep this machine's settings in git.
+
+'''
+
+The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]

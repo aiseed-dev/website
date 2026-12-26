@@ -57,8 +57,8 @@
         "url_base": "/debian-server",
         "subtitle": "自宅サーバーかVPSで、データも自分で管理する ── Claudeと一緒に自分のインフラを持つ",
         "subtitle_en": "A server at home or on a VPS, your data in your own hands — own your infrastructure with Claude",
-        "description": "前提は「自宅サーバーかVPSで、データも自分で管理する」── 本体は自分が root を持つ機械、データは自分のデータベースに。画面のない Debian を SSH で操り、守りを固め、データベースと自作アプリを動かし、公開し、データを守り、育てていく。Claude と学ぶ方式が最も深く効く領域を、11 章で歩く。",
-        "description_en": "The premise: a home server or a VPS, with your data managed by you — apps and data live on a machine where you hold root, in your own databases. Drive a screenless Debian over SSH, harden it, run databases and your own apps, publish them, protect your data, and grow it — 11 chapters in the domain where learning with Claude works best."
+        "description": "前提は「自宅サーバーかVPSで、データも自分で管理する」。画面の無い Debian の上で、AI が sudo の無い利用者として働き、設定を書き、記録を読む。人は守る物を決め、root の要るコマンドを読んでから打ち、出来た物を確かめる。SSH、守り、サービス、データの置き場所、自作アプリ、検査と公開、写し、破られた時の備えを、11 章で扱う。",
+        "description_en": "The premise: a home server or a VPS, with your data managed by you. On a screenless Debian, the AI works as a user without sudo, writes settings, and reads logs. The person decides what to protect, reads commands that need root before typing them, and checks what was made. SSH, protection, services, where data lives, your own app, inspection and publishing, copies, and preparing for a break-in, in 11 chapters."
       },
       {
         "file": "phosphorus-and-farming.adoc",

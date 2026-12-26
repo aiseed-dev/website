@@ -2337,3 +2337,458 @@ Without gathering in the center, there are more places to take copies from. Deci
 
 The server series can be navigated from link:/en/debian-server/[the Server Edition index]. The main series is at link:/en/claude-debian/[all chapters]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
 endif::[]
+// ===== article: 08-fastapi =====
+////
+slug: 08-fastapi
+number: 08
+title.ja: 第8章 自作アプリを動かす
+title.en: Chapter 8 — Run Your Own App
+subtitle.ja: 人が仕様を書き、AI がコードを書き、アプリは専用の利用者と systemd の制限の中で動かす
+subtitle.en: People write the spec, the AI writes the code, and the app runs as its own user within systemd's restrictions
+description.ja: コンテナは使わず、フォルダーと venv と systemd でアプリを動かす。AI の利用者、アプリの利用者、人の三つを分ける。コードは AI の持ち物、データと設定はアプリの持ち物にする。人は仕様を書き、出来た物を使って確かめ、サービスを動かし直す前に変更を読む。外のサービスの鍵は、systemd からそのサービスにだけ渡す。
+description.en: No containers: run the app with a folder, a venv, and systemd. Separate three users: the AI's user, the app's user, and the person. The code belongs to the AI; the data and settings belong to the app. The person writes the spec, checks the result by using it, and reads changes before restarting the service. Keys for outside services are handed by systemd only to that service.
+date: 2026.12.27
+label.ja: Claude × Debian サーバー 08
+label.en: Claude × Debian Server 08
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: コードは AI が、動かし直すのは人が
+cta_title.en: The AI writes code; the person restarts
+cta_text.ja: AI が直したコードは、次に動かし直した後に鍵を持って動く。だから、restart の前に人が git log -p を読む。
+cta_text.en: Code the AI changed runs with the keys after the next restart. So before restarting, a person reads git log -p.
+cta_btn1_text.ja: 第9章へ進む
+cta_btn1_text.en: Continue to Chapter 9
+cta_btn1_link.ja: /debian-server/09-publishing/
+cta_btn1_link.en: /en/debian-server/09-publishing/
+cta_btn2_text.ja: 第7章に戻る
+cta_btn2_text.en: Back to Chapter 7
+cta_btn2_link.ja: /debian-server/07-database/
+cta_btn2_link.en: /en/debian-server/07-database/
+////
+ifdef::env-github[]
+= 第8章 自作アプリを動かす
+endif::[]
+ifdef::lang-ja[]
+== なぜコンテナを使わずに動かすか
+
+この本は、コンテナを使わない。アプリは、ふつうのフォルダーと Python の venv と systemd で動かす。コンテナは便利だが、その下で何が起きているかを覆う。この本は、覆いを外し、自分で直せる所を広げる。
+
+コンテナを使わない時、コンテナがしていた分け方を自分でする。どこにコードを置き、どこに秘密を置き、何を git に入れ、何の写しを取るか。それを、置き場所の決まりと、Linux の利用者と権限と、systemd の制限で決める。
+
+コードは AI が書く。人は、何を作るかを言葉で書き、出来た物を使って確かめる(本編のlink:/claude-debian/10-small-app/[第10章「小さなアプリを一つ作る」]と同じ形)。
+
+== 第一節 三つの利用者と、置き場所
+
+AI の利用者に sudo を渡さないので、利用者は三つになる。誰が何をするかを先に決める。
+
+|===
+| 利用者 | する事 | 読めない物
+
+| AI の利用者(`claude`) | コードを書いて置く(`git`、`pip install`)。テストを書いて動かす | 鍵、`.env`、本物のデータ
+| アプリの利用者(`myapp`。ログインしない) | サービスを動かし、`data/` に書く。コードは読むだけ | 鍵のファイルそのもの(systemd が渡した物だけ読める)
+| 人(sudo を持つ) | 利用者を作る、鍵を置く、サービスの設定を当てる、動かし直す | ──
+|===
+
+コードと venv は AI の持ち物にして `/opt/myapp` に、設定とデータはアプリの持ち物にして `/srv/myapp` に置く。
+
+|===
+| 何を | どこに | git | 戻し方
+
+| コード | `/opt/myapp/app/` | 入れる | git から戻す
+| venv | `/opt/myapp/.venv/` | 入れない | 作り直す
+| 設定(接続先) | `/srv/myapp/.env` | 入れない | 書き直す(秘密は入っていない)
+| アプリが書くファイル | `/srv/myapp/data/` | 入れない | 写し(第10章)
+| データ | PostgreSQL の `myappdb` | 入れない | `pg_dump`(第7章)
+|===
+
+コードは git で戻せる。venv と `.env` は作り直せる。戻せないのはデータだけである。だから、写しで守る物はデータに絞られる。
+
+人が、置き場所を作る。`myapp` の利用者は、第7章で作った。
+
+```bash
+sudo install -d -o claude -g claude /opt/myapp
+sudo install -d -o myapp -g myapp -m 750 /srv/myapp
+sudo install -d -o myapp -g myapp -m 750 /srv/myapp/data
+```
+
+AI には、本物のデータの無い、自分のデータベースを渡す。AI はそれで作って試す。
+
+```bash
+sudo -u postgres createuser claude
+sudo -u postgres createdb -O claude claudedev
+```
+
+== 第二節 仕様を書き、AI に作らせる
+
+作る物を、一枚に書く。何をするか、データをどこに置くか、誰が見られるか、の三つである。
+
+```markdown
+# メモのアプリ
+
+## 何をするか
+- メモを足す。メモを新しい順に一覧で見る。
+
+## データをどこに置くか
+- PostgreSQL の myappdb の notes の表。外のサービスには送らない。
+
+## 誰が見られるか
+- この機械の中だけ(127.0.0.1 の 8000 番)。外に出すのは第9章。
+```
+
+Debian 13 の Python(3.13)は、OS が使う物として印が付いていて、`pip install` を直に打つと断られる(`externally-managed-environment`)。OS の Python と、アプリの Python を混ぜないための決まりである(link:https://peps.python.org/pep-0668/[PEP 668])。だから、アプリ専用の venv を作る。venv を作る道具は、人が入れる(`sudo apt install python3-venv`)。
+
+____
+/opt/myapp に、spec.md の通りのアプリを FastAPI で作ってください。git のリポジトリにし、.venv に fastapi[standard] と psycopg[binary] を入れ、requirements.txt に書いてください。接続先はコードに書かず、環境変数 DATABASE_URL から読んでください。試すのは、あなたのデータベース claudedev でしてください。文に無い事をする時は、先に私に聞いてください。
+____
+
+AI が書くコードで、人が見る所は三つである。接続先をコードに書かず環境変数から受け取っている事。SQL に値を渡す時に、文字をつなげず `%s` で渡している事(おかしな入力で SQL が変わるのを防ぐ)。入力の形を決めている事(FastAPI では pydantic のモデル)。
+
+アプリの接続先を、人が `.env` に書く。パスワードは書かない。同じ機械の中のソケットに、OS の利用者 `myapp` としてつなぐ(peer、第7章)。
+
+```bash
+echo 'DATABASE_URL=postgresql:///myappdb?host=/var/run/postgresql' | sudo -u myapp tee /srv/myapp/.env
+sudo chmod 600 /srv/myapp/.env
+```
+
+FastAPI は、`/docs` に、口の一覧と試すための形を自動で作る。サーバーには画面が無いので、手元から SSH のポートの転送で見る。
+
+```bash
+# 手元の PC で:サーバーの 8000 番を、手元の 8000 番につなぐ
+ssh -L 8000:127.0.0.1:8000 home
+# つないだまま、手元のブラウザで http://127.0.0.1:8000/docs を開く
+```
+
+=== 人が確かめる事
+
+* 仕様の一行ずつについて、`/docs` から使ってみて、その通りに動いた事。
+
+== 第三節 サービスにする
+
+手で動かすのは、試す時だけである。第6章の形で、サービスにする。AI がサービスの設定を `~/config` に書き、人が差分を見てから当てる。
+
+```ini
+[Unit]
+Description=My FastAPI app
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=myapp
+Group=myapp
+WorkingDirectory=/opt/myapp
+EnvironmentFile=/srv/myapp/.env
+ExecStart=/opt/myapp/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+# systemd の制限
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/srv/myapp/data
+# 外に話しかけない(第5章)
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target
+```
+
+`After=...postgresql.service` は、データベースが立ち上がってからアプリを動かす。`EnvironmentFile=` は、`.env` を読んで環境変数にする。`ExecStart` は、venv の中の uvicorn を名指しする。`--host 127.0.0.1` は、この機械の中だけで待つ事である。
+
+制限の行は、上から、動いている間に権限を上げられない、OS の所(`/usr`、`/etc`)を読むだけにする、ほかの人のホーム(`/home`)を見えなくする、`/tmp` をこのサービス専用にする、書けるのは `data/` だけにする、である。コンテナの分け方は、Linux のカーネルの機能(名前空間、cgroups、権限の制限)を包んだ物である。systemd は、同じ機能を、サービスの設定の数行で使える(link:https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html[systemd.exec の説明書])。`systemd-analyze security myapp` を打つと、守りの足りない所が項目ごとに出る。AI にその出力を読ませ、足すとよい行と、足すと壊れる行を挙げさせる。
+
+当てて、動かす。
+
+```bash
+sudo -iu claude git -C config show
+sudo install -m 644 /home/claude/config/myapp.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now myapp
+```
+
+*コードを直した後。* AI がコードと依存を新しくし、人がサービスを動かし直す。AI が直したコードは、次に動かし直した後に、鍵とデータを持って動く。だから、動かし直す前に、人が変更を読む。
+
+```bash
+# 人が:前に動かした所から後の変更を読む
+sudo -iu claude git -C /opt/myapp log -p
+# 人が:動かし直す
+sudo systemctl restart myapp
+```
+
+依存が増えたのに `pip install` を飛ばすと、動かし直した後にサービスが起きない。サービスの設定を変えた時は、`daemon-reload` も要る。
+
+=== 人が確かめる事
+
+* 動かし直す前に、`git log -p` で変更を読んだ事。
+
+== 第四節 外のサービスの鍵は、そのサービスにだけ渡す
+
+`.env` に置くのは、データベースの接続先の様な、この機械の中で閉じた設定である。外のサービスの鍵(AI の API の鍵、地図や決済の鍵)は違う。漏れると、他人が自分のお金で使える。こういう鍵は、もう一段奥に置く。
+
+systemd には、鍵を root だけが読めるファイルに置き、サービスが動いている間だけ、そのサービスにだけ渡す仕組みがある。置き場は `/etc/credstore` である。鍵を置くのは人である。AI には渡さない。
+
+```bash
+# 鍵の置き場を作る(root だけが入れる)
+sudo install -d -o root -g root -m 700 /etc/credstore
+# 鍵を一つ置く。打つと入力を待つので、鍵を貼って Enter、Ctrl-D
+sudo sh -c 'umask 077; cat > /etc/credstore/myapp.apikey'
+```
+
+この打ち方なら、鍵はシェルの履歴に残らない。ただし貼った鍵は画面に出るので、人に見られない所で打ち、終わったら `clear` で画面を消す。サービスの設定の `[Service]` に一行足す。
+
+```ini
+ImportCredential=myapp.apikey
+```
+
+サービスが動くと、鍵は `$CREDENTIALS_DIRECTORY/myapp.apikey` というファイルとして、そのサービスの中にだけ現れる。アプリはこのファイルを読む。`myapp` の利用者でも、サービスの外からは `/etc/credstore` を読めない。環境変数に入れないのは、環境変数が子のプロセスに受け継がれ、エラーの報告やデバッグの出力に写りやすいからである。
+
+鍵の渡し方には二つの書き方があり、鍵が無い時の動きが違う。
+
+|===
+| 書き方 | 鍵のファイルが無い時 | 向く鍵
+
+| `LoadCredential=名前:/etc/myapp/鍵のファイル` | サービスが起きない(`status=243/CREDENTIALS`) | 無いと動けない鍵(記録の署名の鍵など)
+| `ImportCredential=名前` | 飛ばして起きる | 後から置いてよい鍵(外の API の鍵)
+|===
+
+`ImportCredential=` は systemd 254 からの機能で(link:https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html[systemd.exec の説明書])、Debian 13 は 257 である(`systemctl --version` の一行目で見る)。これを使うと、鍵がまだ無くてもサービスは起きる。アプリの側は、鍵の要る口だけ 503 で「準備中です」と返し、ほかの口は普通に出す。私たちが畑の記録のアプリ(link:https://github.com/aiseed-dev/seed[seed])を自分の機械に置いた時は、この形で、鍵を置く前に紹介の頁だけを先に公開できた。
+
+鍵が届いたかは、鍵の値ではなく、在るか無いかで確かめる。アプリに `/health` という口を作り、鍵ごとに `true` か `false` だけを返させる(例 `{"db":true,"apikey":false}`)。
+
+ログに秘密が残る道も塞ぐ。uvicorn は、受けた要求を一行ずつジャーナルに書く。URL の `?` の後ろに招待のコードや token を載せる口があると、それがそのままジャーナルに残る。秘密は URL に載せず、ヘッダーで受ける。どうしても載せる口が残るなら、uvicorn に `--no-access-log` を付けて、その一行を書かせない。
+
+== 第五節 外に出す前の点検
+
+アプリが動いたら、第9章で外に出す前に、次の四つを確かめる。調べる所は AI に任せ、人は結果を見る。
+
+____
+myapp を外に出す前に、次の四つを点検してください。接続先にパスワードが無く、秘密がコードと git に無いか。待ち受けが 127.0.0.1 だけか。myapp の利用者で動いているか。外のサービスの鍵の値が、ジャーナルにも /health にも出ていないか。root が要る調べ物は、コマンドを書いて私に渡してください。
+____
+
+この四つは、第5章の守りと第一節の置き場所が、アプリの上で効いているかの確かめである。この後、第9章で、書いたのとは別の AI に検査させる。
+
+== まとめ
+
+* コンテナを使わず、フォルダーと venv と systemd でアプリを動かす。
+* AI の利用者、アプリの利用者、人の三つを分けた。コードは AI の持ち物(`/opt/myapp`)、設定とデータはアプリの持ち物(`/srv/myapp`)。AI は本物のデータの無い自分のデータベースで試す。
+* 人が仕様を書き、AI が作り、人が使って確かめた。
+* systemd の制限の中で、サービスとして動かした。動かし直す前に、人が変更を読む。
+* 外のサービスの鍵は、`/etc/credstore` から、そのサービスにだけ渡す。値ではなく、在るか無いかで確かめる。
+* 次の第9章では、検査してから、このアプリを外に出す。
+
+'''
+
+シリーズ全体はlink:/debian-server/[サーバー編 一覧]から辿れる。本編はlink:/claude-debian/[全章一覧]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why Run It Without Containers
+
+This book does not use containers. Apps run with an ordinary folder, a Python venv, and systemd. Containers are convenient, but they cover what happens underneath. This book removes the cover and widens what you can fix yourself.
+
+Without containers, you do the separating that containers did. Where to put the code, where to put secrets, what to put in git, and what to copy. Decide it with rules for locations, Linux users and permissions, and systemd's restrictions.
+
+The AI writes the code. The person writes in words what to make and checks the result by using it (the same form as the main series, link:/en/claude-debian/10-small-app/[Chapter 10, "Make One Small App"]).
+
+== Section 1 — Three Users, and Locations
+
+The AI's user gets no sudo, so there are three users. Decide first who does what.
+
+|===
+| User | What it does | What it cannot read
+
+| AI's user (`claude`) | Writes and places code (`git`, `pip install`); writes and runs tests | Keys, `.env`, real data
+| App's user (`myapp`; no login) | Runs the service and writes to `data/`; only reads the code | The key files themselves (it can read only what systemd hands it)
+| Person (has sudo) | Creates users, places keys, applies service settings, restarts | ──
+|===
+
+The code and venv belong to the AI and go in `/opt/myapp`; the settings and data belong to the app and go in `/srv/myapp`.
+
+|===
+| What | Where | git | How to restore
+
+| Code | `/opt/myapp/app/` | In | Restore from git
+| venv | `/opt/myapp/.venv/` | Not in | Rebuild
+| Settings (connection) | `/srv/myapp/.env` | Not in | Rewrite (no secrets in it)
+| Files the app writes | `/srv/myapp/data/` | Not in | Copies (Chapter 10)
+| Data | PostgreSQL `myappdb` | Not in | `pg_dump` (Chapter 7)
+|===
+
+Code can be restored from git. The venv and `.env` can be rebuilt. Only data cannot be restored. So what copies protect narrows to the data.
+
+The person creates the locations. The `myapp` user was created in Chapter 7.
+
+```bash
+sudo install -d -o claude -g claude /opt/myapp
+sudo install -d -o myapp -g myapp -m 750 /srv/myapp
+sudo install -d -o myapp -g myapp -m 750 /srv/myapp/data
+```
+
+Give the AI a database of its own with no real data. The AI builds and tests with it.
+
+```bash
+sudo -u postgres createuser claude
+sudo -u postgres createdb -O claude claudedev
+```
+
+== Section 2 — Write the Spec and Have the AI Build It
+
+Write what to build on one page: what it does, where the data goes, and who can see it.
+
+```markdown
+# Notes app
+
+## What it does
+- Add a note. See notes as a list, newest first.
+
+## Where the data goes
+- The notes table in PostgreSQL's myappdb. Not sent to outside services.
+
+## Who can see it
+- Only inside this machine (127.0.0.1, port 8000). Publishing is Chapter 9.
+```
+
+Debian 13's Python (3.13) is marked as something the OS uses, and typing `pip install` directly is refused (`externally-managed-environment`). It is a rule to keep the OS's Python and the app's Python from mixing (link:https://peps.python.org/pep-0668/[PEP 668]). So make a venv just for the app. The person installs the tool for making venvs (`sudo apt install python3-venv`).
+
+____
+In /opt/myapp, build the app described in spec.md with FastAPI. Make it a git repository, install fastapi[standard] and psycopg[binary] into .venv, and list them in requirements.txt. Do not write the connection in the code; read it from the environment variable DATABASE_URL. Test with your database claudedev. Before doing anything not on the page, ask me first.
+____
+
+In the code the AI writes, there are three things the person looks at. That the connection is not written in the code but taken from an environment variable. That values passed to SQL are passed with `%s`, not by joining strings (this keeps odd input from changing the SQL). That the input's shape is defined (in FastAPI, a pydantic model).
+
+The person writes the app's connection in `.env`. No password goes in. It connects to the socket within the same machine as the OS user `myapp` (peer, Chapter 7).
+
+```bash
+echo 'DATABASE_URL=postgresql:///myappdb?host=/var/run/postgresql' | sudo -u myapp tee /srv/myapp/.env
+sudo chmod 600 /srv/myapp/.env
+```
+
+FastAPI automatically makes, at `/docs`, a list of the endpoints and forms for trying them. The server has no screen, so view it from your machine with SSH port forwarding.
+
+```bash
+# on your PC: connect the server's port 8000 to your port 8000
+ssh -L 8000:127.0.0.1:8000 home
+# keep it connected and open http://127.0.0.1:8000/docs in your browser
+```
+
+=== What You Check
+
+* That for each line of the spec, you used it from `/docs` and it worked as written.
+
+== Section 3 — Make It a Service
+
+Running it by hand is only for trying. Make it a service in Chapter 6's form. The AI writes the service settings in `~/config`, and the person looks at the diff before applying.
+
+```ini
+[Unit]
+Description=My FastAPI app
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=myapp
+Group=myapp
+WorkingDirectory=/opt/myapp
+EnvironmentFile=/srv/myapp/.env
+ExecStart=/opt/myapp/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+# systemd restrictions
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/srv/myapp/data
+# do not talk to the outside (Chapter 5)
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target
+```
+
+`After=...postgresql.service` starts the app after the database is up. `EnvironmentFile=` reads `.env` into environment variables. `ExecStart` names the uvicorn inside the venv. `--host 127.0.0.1` means it waits only inside this machine.
+
+The restriction lines, from the top: it cannot raise its privileges while running; the OS areas (`/usr`, `/etc`) are read-only; other people's homes (`/home`) are hidden; `/tmp` is private to this service; it can write only to `data/`. Container separation is a wrapping of Linux kernel features (namespaces, cgroups, privilege restrictions). systemd can use the same features with a few lines of service settings (link:https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html[systemd.exec manual]). Type `systemd-analyze security myapp`, and the weak points in protection come out item by item. Have the AI read that output and list the lines worth adding and the lines that would break things if added.
+
+Apply and start it.
+
+```bash
+sudo -iu claude git -C config show
+sudo install -m 644 /home/claude/config/myapp.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now myapp
+```
+
+*After changing the code.* The AI updates the code and dependencies, and the person restarts the service. Code the AI changed runs with the keys and data after the next restart. So before restarting, the person reads the changes.
+
+```bash
+# person: read the changes since the last run
+sudo -iu claude git -C /opt/myapp log -p
+# person: restart
+sudo systemctl restart myapp
+```
+
+Skip `pip install` when dependencies were added, and the service does not start after the restart. When the service settings change, `daemon-reload` is needed too.
+
+=== What You Check
+
+* That before restarting, you read the changes with `git log -p`.
+
+== Section 4 — Hand Outside Service Keys Only to That Service
+
+What goes in `.env` is settings closed within this machine, such as the database connection. Keys for outside services (an AI API key, map or payment keys) are different. If leaked, others can use them with your money. Put such keys one layer deeper.
+
+systemd has a mechanism that keeps a key in a file only root can read and hands it only to that service, only while it runs. The place is `/etc/credstore`. The person places the keys. They are not handed to the AI.
+
+```bash
+# make the key store (only root can enter)
+sudo install -d -o root -g root -m 700 /etc/credstore
+# place one key; it waits for input, so paste the key, Enter, Ctrl-D
+sudo sh -c 'umask 077; cat > /etc/credstore/myapp.apikey'
+```
+
+Typed this way, the key does not stay in the shell history. But the pasted key shows on screen, so type it where no one can see, and clear the screen with `clear` afterwards. Add one line to `[Service]` in the service settings.
+
+```ini
+ImportCredential=myapp.apikey
+```
+
+When the service runs, the key appears only inside that service, as the file `$CREDENTIALS_DIRECTORY/myapp.apikey`. The app reads this file. Even the `myapp` user cannot read `/etc/credstore` from outside the service. It is not put in an environment variable because environment variables are inherited by child processes and easily show up in error reports and debug output.
+
+There are two ways to hand over keys, and they behave differently when the key is missing.
+
+|===
+| Form | When the key file is missing | Suited to
+
+| `LoadCredential=name:/etc/myapp/keyfile` | The service does not start (`status=243/CREDENTIALS`) | Keys it cannot run without (such as a key for signing records)
+| `ImportCredential=name` | Skipped; it starts | Keys that may be placed later (outside API keys)
+|===
+
+`ImportCredential=` is a feature from systemd 254 (link:https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html[systemd.exec manual]), and Debian 13 has 257 (see the first line of `systemctl --version`). With it, the service starts even if the key is not there yet. On the app's side, only the endpoints needing the key return 503 "not ready yet," and the others work normally. When we put our farm-records app (link:https://github.com/aiseed-dev/seed[seed]) on our own machine, this form let us publish just the introduction page before placing the key.
+
+Check whether a key arrived not by its value but by whether it exists. Make an endpoint `/health` in the app and have it return only `true` or `false` per key (e.g. `{"db":true,"apikey":false}`).
+
+Also close the path by which secrets stay in the logs. uvicorn writes each request it receives as a line in the journal. If an endpoint puts an invitation code or token after the `?` in the URL, it stays in the journal as is. Do not put secrets in the URL; receive them in headers. If an endpoint that must carry one remains, add `--no-access-log` to uvicorn so that line is not written.
+
+== Section 5 — The Check Before Publishing
+
+Once the app runs, before publishing it in Chapter 9, check these four. Leave the looking to the AI; the person looks at the results.
+
+____
+Before publishing myapp, check these four. Is there no password in the connection, and are there no secrets in the code or git? Does it wait only on 127.0.0.1? Does it run as the myapp user? Do the values of outside service keys appear neither in the journal nor in /health? For checks that need root, write the commands and hand them to me.
+____
+
+These four check that Chapter 5's protection and Section 1's locations take effect on the app. After this, in Chapter 9, an AI separate from the one that wrote it inspects it.
+
+== Summary
+
+* Without containers, run the app with a folder, a venv, and systemd.
+* You separated three users: the AI's, the app's, and the person. The code belongs to the AI (`/opt/myapp`); settings and data belong to the app (`/srv/myapp`). The AI tests with its own database with no real data.
+* The person wrote the spec, the AI built it, and the person checked it by using it.
+* It runs as a service within systemd's restrictions. Before restarting, a person reads the changes.
+* Outside service keys are handed from `/etc/credstore` only to that service. Check by whether they exist, not by their values.
+* In the next chapter, Chapter 9, you inspect this app and then publish it.
+
+'''
+
+The server series can be navigated from link:/en/debian-server/[the Server Edition index]. The main series is at link:/en/claude-debian/[all chapters]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]

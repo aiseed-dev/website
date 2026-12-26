@@ -1936,3 +1936,404 @@ WantedBy=timers.target
 
 The server series can be navigated from link:/en/debian-server/[the Server Edition index]. The main series is at link:/en/claude-debian/[all chapters]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
 endif::[]
+// ===== article: 07-database =====
+////
+slug: 07-database
+number: 07
+title.ja: 第7章 データの置き場所
+title.en: Chapter 7 — Where the Data Lives
+subtitle.ja: 原本を一つに決め、帳票は adoc で作り、データベースは作り直せる索引にする
+subtitle.en: Decide one original, make records in adoc, and make databases indexes you can rebuild
+description.ja: サーバーは作り直せるが、データは作り直せない。だから、データの置き場所を先に決める。暮らしと仕事の記録は、帳票(adoc のテキスト)を原本にし、git に置く。データベースは、原本から作り直せる索引にする。全部を一つのデータベースに集めない。PostgreSQL にはパスワードを作らず、OS の利用者の名前でつなぐ。データは /srv の下にまとめる。
+description.en: A server can be rebuilt, but data cannot. So decide where the data lives first. Records of daily life and work use records (adoc text) as the original, kept in git. Databases are indexes you can rebuild from the original. Do not gather everything in one database. PostgreSQL gets no passwords; connect by OS user name. Data is gathered under /srv.
+date: 2026.12.27
+label.ja: Claude × Debian サーバー 07
+label.en: Claude × Debian Server 07
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: 原本は一つ、データベースは索引
+cta_title.en: One original; databases are indexes
+cta_text.ja: 帳票は adoc で git に。データベースが壊れても、原本から入れ直せる。パスワードは作らない。
+cta_text.en: Records in adoc, in git. If a database breaks, reload from the original. Make no passwords.
+cta_btn1_text.ja: 第8章へ進む
+cta_btn1_text.en: Continue to Chapter 8
+cta_btn1_link.ja: /debian-server/08-fastapi/
+cta_btn1_link.en: /en/debian-server/08-fastapi/
+cta_btn2_text.ja: 第6章に戻る
+cta_btn2_text.en: Back to Chapter 6
+cta_btn2_link.ja: /debian-server/06-systemd-services/
+cta_btn2_link.en: /en/debian-server/06-systemd-services/
+////
+ifdef::env-github[]
+= 第7章 データの置き場所
+endif::[]
+ifdef::lang-ja[]
+== なぜデータの置き場所から決めるか
+
+サーバーそのものは作り直せる。OS も、設定も、アプリも入れ直せる。作り直せないのは、データである。何年も貯めた家計の記録、家族の写真、仕事のメモは、一度失えば戻らない。だから、データの置き場所を先に決める。写しの取り方は第10章で扱う。
+
+この章の芯は一つである。*原本を一つに決める。暮らしと仕事の記録は、帳票(adoc のテキスト)を原本にする。データベースは、原本から作り直せる索引にする。* データベースが壊れても、原本から読み込み直せば済む。第8章のアプリが受け付けるデータの様に、データベースにしか無い物は、データベースが原本になる。その時は、写しで守る。
+
+全部を一つのデータベースに集めない。理由は二つある。
+
+* 形の合わない物を入れると、手間が増える。写真や文書をデータベースに入れると、見るにも直すにも、データベースを通す事になる。
+* 一か所に集めると、そこが破られた時に全部に届く。分けておけば、一つが破られても、そのアプリのデータで止まる。
+
+二つ目は、中央を持たない作りの考えである。大きな一つに頼る形は、それを失うと全部を失う(link:/insights/drone-defense/[構造分析「ドローン＋AIと中堅国防衛」])。データの置き場所も、同じ考えで決める。
+
+守るデータは、サーバーの `/srv` の下にまとめる。第10章で、写しの機械に読ませる所を `/srv` 一つに絞れるからである。
+
+== 第一節 データの形で、置き場所を選ぶ
+
+|===
+| データの形 | 置き場所 | 写し
+
+| 文、メモ、記録の文章 | adoc のテキスト。git に置く | git と restic
+| 帳票(人が読む物、刷る物) | adoc の様式と記録。git に置く | git と restic
+| 写真、音声、PDF | ファイルのまま。フォルダーと名前で分ける | restic
+| 数える・探す行の記録(少ない) | CSV。git に置く | git と restic
+| 数える・探す行の記録(集計や検索が要る) | SQLite | `.backup` してから restic
+| いくつもの機械からつなぐ物、利用者ごとに見える物を分ける物 | PostgreSQL | `pg_dump` してから restic
+|===
+
+テキスト(adoc と CSV)は、git に置くと、誰がいつ何を変えたかが残る。AI も、そのまま読んで書ける。
+
+SQLite は、データベース全体が一つのファイルになる。サーバーのプロセスは要らない。WAL という書き方にすると、読む人と書く人が同時に動ける。ただし、書くのは一度に一人で、使う物は全部同じ機械の上に無ければならない(link:https://www.sqlite.org/wal.html[SQLite「Write-Ahead Logging」])。
+
+PostgreSQL は、サービスとして動き続けるデータベースである。いくつもの機械からつなぐ時と、利用者ごとに見える物を分ける時に使う。第8章のアプリは、PostgreSQL を使う。後で別の機械からつなぐ時も、同じ形のまま使えるからである。
+
+____
+このサーバーに置きたいデータは〔思いつくままに〕です。それぞれ、上の表から置き場所を選び、理由を書いて、my-server.md に足してください。原本はどれか、データベースに入れる物は原本から作り直せるかも書いてください。
+____
+
+== 第二節 帳票は adoc で作る
+
+帳票は、人が読む物、刷る物である。月の家計の記録、請求書、在庫の一覧がそうである。帳票は adoc で作る。
+
+adoc(AsciiDoc)は、見出しと表を書けるテキストである。テキストなので、git で違いが見え、AI が読んで書ける。同じファイルから、HTML も PDF も作れる。このサイトも adoc で書いている。
+
+家計の記録を、一月に一つの帳票にする例である。
+
+```
+= 家計の記録 2026年6月
+:author: 作った人の名前
+:reviewer: 確かめた人の名前
+:revdate: 2026-07-01
+
+|===
+| 日付 | 品目 | 金額
+
+| 2026-06-01 | 米 | 2800
+| 2026-06-02 | 野菜 | 650
+| 2026-06-03 | 本 | 1980
+|===
+```
+
+帳票の扱いは、四つを決めておく。
+
+* 様式(ひな形の adoc)を一つ決め、項目の名前は様式の名前をそのまま使う。AI に書かせても、名前がぶれない。
+* 締めた帳票は書き換えない。直す時は、訂正の帳票を足す。git に、誰がいつ何を足したかが残る。
+* 作った人と確かめた人の欄を付ける(上の `:author:` と `:reviewer:`)。AI が書いた下書きを人が確かめた事も残る。
+* 表計算の形が要る時は、帳票から xlsx を作る。xlsx を原本にして直さない。
+
+帳票は、AI の利用者が持つ git のリポジトリに置く。人は、作る所だけを root で用意する。
+
+```bash
+sudo install -d -o claude -g claude /srv/kakei
+sudo apt install asciidoctor ruby-asciidoctor-pdf
+```
+
+HTML と PDF を作る道具は、Debian 13 の apt にある(link:https://packages.debian.org/trixie/asciidoctor[asciidoctor]、link:https://packages.debian.org/trixie/ruby-asciidoctor-pdf[ruby-asciidoctor-pdf])。日本語の PDF には、字の入ったテーマと、字の間で行を折る指定を付ける(`-a scripts=cjk --theme default-with-font-fallbacks`。link:https://docs.asciidoctor.org/pdf-converter/latest/theme/font-support/[Asciidoctor PDF「Font support」])。
+
+____
+/srv/kakei を git のリポジトリにして、家計の記録の様式を adoc で作ってください。項目は日付、品目、金額です。作った人と確かめた人の欄と、締めた後に直す時の訂正の帳票の形も作ってください。6 月の記録を、私が渡すレシートの書き起こしから下書きし、HTML と日本語の PDF にしてください。
+____
+
+=== 人が確かめる事
+
+* 締める帳票の合計を自分で確かめ、`:reviewer:` に自分の名前を書く事。
+
+== 第三節 SQLite と PostgreSQL を入れる
+
+*SQLite。* 道具を apt で入れる(`sudo apt install sqlite3`)。データベースは一つのファイルなので、AI の利用者が持つフォルダーに作れば、AI がそのまま扱える。
+
+```bash
+sudo install -d -o claude -g claude /srv/notes
+```
+
+*PostgreSQL。* Debian 13 で入る PostgreSQL は 17 である。入れるとすぐにサービスとして動く。設定のファイルは `/etc/postgresql/17/main/` にある。
+
+```bash
+sudo apt install postgresql
+systemctl status postgresql
+```
+
+*パスワードを作らない。* Debian の PostgreSQL は、初めから、同じ機械の中の接続を *peer* という方式で受ける。peer は、つないで来た OS の利用者の名前をカーネルから受け取り、同じ名前のデータベースの利用者として入れる。同じ機械の中の接続だけで使える(link:https://www.postgresql.org/docs/17/auth-peer.html[PostgreSQL「Peer Authentication」])。だから、管理の利用者 `postgres` には、`sudo -u postgres psql` で入れる。
+
+この本では、データベースの利用者にパスワードを作らない。人が作るパスワードは弱くなりがちで、書いておく所が増えれば、守る秘密も増える。peer なら、秘密の値はどこにも無い。
+
+アプリの利用者を、OS とデータベースに同じ名前で作る。アプリ専用の利用者とデータベースにし、要る権限だけを渡す。
+
+```bash
+# アプリの利用者を OS に作る(ログインさせない。/srv/myapp を家とする)
+sudo adduser --system --group --home /srv/myapp myapp
+# 同じ名前の利用者をデータベースに作る(パスワードは作らない)
+sudo -u postgres createuser myapp
+# myapp が持つ myappdb というデータベースを作る
+sudo -u postgres createdb -O myapp myappdb
+# myapp としてつなぐ
+sudo -u myapp psql -d myappdb
+```
+
+パスワードが無いので、`-h localhost` の様に網を通るつなぎ方では入れない。入れるのは、同じ機械の中の OS の `myapp` だけである。AI の利用者 `claude` も入れない。AI は、アプリのデータを直には読まない。
+
+*どこで待ち受けているか。* AI に `ss -tln` を見させる。`127.0.0.1:5432` なら、同じ機械の中からしかつなげない。これが Debian の PostgreSQL の初めの状態である。別の機械からつなぐ様になっても、パスワードは作らない。TLS の証明書でつなぐ(link:https://www.postgresql.org/docs/17/auth-cert.html[PostgreSQL「Certificate Authentication」])。データベースを外に開けるのは重い決めなので、開ける前に、何を守るかを決める。
+
+=== 人が確かめる事
+
+* PostgreSQL の待ち受けが `127.0.0.1:5432` だけである事。
+
+== 第四節 帳票から、数える表を作る
+
+第二節の帳票を原本にし、数えるための表をデータベースに作る。表を作る SQL と、帳票から表に入れる小さなスクリプトは、AI が書く。AI は `myappdb` に入れないので、人が `myapp` として流す。
+
+____
+/srv/kakei の帳票から、家計の表 kakeibo を myappdb に作る SQL と、毎月の帳票から表に入れるスクリプトを書いて、~/config にコミットしてください。列の型を選んだ理由と、空を許さない列の理由も書いてください。私が myapp として流すコマンドも渡してください。
+____
+
+AI が書く表は、次の形になる。
+
+```sql
+CREATE TABLE kakeibo (
+    id      SERIAL PRIMARY KEY,
+    hizuke  DATE    NOT NULL,
+    himmoku TEXT    NOT NULL,
+    kingaku INTEGER NOT NULL
+);
+```
+
+`SERIAL` は自動で番号を振る型、`DATE` は日付、`INTEGER` は整数である。`NOT NULL` は空を許さない決まりで、金額の無い記録が混ざらない。人は、`sudo -u myapp psql -d myappdb -f ファイル` で流す。
+
+表が壊れても、帳票から入れ直せばよい。表は、原本から作り直せる索引である。データが少なく、CSV か SQLite で足りるなら、PostgreSQL は使わない。
+
+== 第五節 写しを取る入口
+
+写しの取り方は、置き場所で違う。
+
+```bash
+# adoc と CSV:git に記録する
+git -C /srv/kakei add . && git -C /srv/kakei commit -m "2026年6月の記録"
+# PostgreSQL:SQL のテキストに書き出す(peer で、postgres の利用者として)
+sudo -u postgres pg_dump myappdb > myappdb-backup.sql
+# SQLite:動いている間でも壊れない専用の命令で写す
+sqlite3 /srv/notes/notes.db ".backup /srv/notes/notes-backup.db"
+```
+
+動いているデータベースのファイルを、`cp` でそのまま写さない。書いている途中の形が写り、戻そうとしても壊れている事がある。データベースには、写し用の形で書き出させる。`pg_dump` が書き出すのは SQL のテキストで、人も AI も読める。
+
+中央に集めないと、写しを取る所が増える。次の事を決めておく。
+
+* 写しは、写しの機械が各機械に取りに行く形にする。取りに行く鍵は、読むだけにする。各機械から写し先へ送る形だと、一台を破られた時に、写しも消される(第10章)。
+* 時々、写しから実際に戻して確かめる。
+* どの機械に何があり、どの鍵がどこにあるかを、台帳(adoc)に書く。
+* 個人の情報は、要る所にだけ置く。集めない事が、そのまま守りになる。
+
+== まとめ
+
+* 原本を一つに決めた。暮らしと仕事の記録は帳票(adoc)を原本にし、データベースは作り直せる索引にした。
+* 全部を一つのデータベースに集めない。形が合わず、一か所が破られると全部に届くからである。
+* データの形で置き場所を選び、`/srv` の下にまとめた。
+* 帳票は AI が下書きし、人が確かめて名前を書く。
+* SQLite と PostgreSQL 17 を入れた。PostgreSQL はパスワードを作らず、peer でつなぐ。AI はアプリのデータに直には入らない。
+* 写しの入口(git、`pg_dump`、`.backup`)を確かめた。
+* 次の第8章では、この上に、Python と FastAPI で自分のアプリを建てる。
+
+'''
+
+シリーズ全体はlink:/debian-server/[サーバー編 一覧]から辿れる。本編はlink:/claude-debian/[全章一覧]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why Decide Where the Data Lives First
+
+The server itself can be rebuilt. The OS, settings, and apps can all be reinstalled. What cannot be rebuilt is the data. Household records kept for years, family photos, and work notes do not come back once lost. So decide where the data lives first. How to take copies is covered in Chapter 10.
+
+The core of this chapter is one thing. *Decide one original. Records of daily life and work use records (adoc text) as the original. Databases are indexes you can rebuild from the original.* If a database breaks, reload from the original and you are done. For things that exist only in a database, such as the data Chapter 8's app accepts, the database is the original. Then protect it with copies.
+
+Do not gather everything in one database. There are two reasons.
+
+* Putting in things whose form does not fit adds work. Put photos and documents in a database, and you go through the database to view or edit them.
+* Gather in one place, and when it is broken into, everything is reached. Keep things apart, and if one is broken into, it stops at that app's data.
+
+The second is the idea of building without a center. A form that relies on one big thing loses everything when it loses that (link:/en/insights/drone-defense/[Structural Analysis, "Drones, AI, and Middle Power Defense"]). Decide where data lives on the same idea.
+
+Gather the data to protect under `/srv` on the server. In Chapter 10, that lets you narrow what the copy machine reads to `/srv` alone.
+
+== Section 1 — Choose the Location by the Data's Form
+
+|===
+| Form of data | Location | Copies
+
+| Text, notes, written records | adoc text, in git | git and restic
+| Records (things people read or print) | adoc templates and records, in git | git and restic
+| Photos, audio, PDF | As files, split by folder and name | restic
+| Rows to count or search (few) | CSV, in git | git and restic
+| Rows to count or search (needing totals or search) | SQLite | `.backup`, then restic
+| Things several machines connect to, or that separate what each user sees | PostgreSQL | `pg_dump`, then restic
+|===
+
+Text (adoc and CSV) kept in git records who changed what, when. The AI can read and write it as it is.
+
+SQLite makes the whole database one file. No server process is needed. With the write method called WAL, readers and a writer can work at the same time. But only one writes at a time, and everything using it must be on the same machine (link:https://www.sqlite.org/wal.html[SQLite, "Write-Ahead Logging"]).
+
+PostgreSQL is a database that keeps running as a service. Use it when several machines connect and when separating what each user sees. Chapter 8's app uses PostgreSQL, because it can be used in the same form later when another machine connects.
+
+____
+The data I want to keep on this server is [whatever comes to mind]. For each, choose a location from the table above, write the reason, and add it to my-server.md. Also write which is the original and whether what goes in a database can be rebuilt from the original.
+____
+
+== Section 2 — Make Records in adoc
+
+Records are things people read or print: a month's household record, an invoice, an inventory list. Make them in adoc.
+
+adoc (AsciiDoc) is text that can hold headings and tables. Being text, differences show in git, and the AI can read and write it. HTML and PDF can both be made from the same file. This site is written in adoc too.
+
+An example making the household record one record per month.
+
+```
+= Household record, June 2026
+:author: name of the person who made it
+:reviewer: name of the person who checked it
+:revdate: 2026-07-01
+
+|===
+| Date | Item | Amount
+
+| 2026-06-01 | Rice | 2800
+| 2026-06-02 | Vegetables | 650
+| 2026-06-03 | Book | 1980
+|===
+```
+
+Decide four things about handling records.
+
+* Decide one template (an adoc model) and use the template's item names as they are. Even when the AI writes it, the names do not drift.
+* Do not rewrite a closed record. To correct it, add a correction record. git keeps who added what, when.
+* Add fields for the person who made it and the person who checked it (`:author:` and `:reviewer:` above). That the person checked a draft the AI wrote is kept too.
+* When a spreadsheet form is needed, make an xlsx from the record. Do not make the xlsx the original and edit it.
+
+Records go in a git repository owned by the AI's user. The person only prepares the place, as root.
+
+```bash
+sudo install -d -o claude -g claude /srv/kakei
+sudo apt install asciidoctor ruby-asciidoctor-pdf
+```
+
+The tools for making HTML and PDF are in Debian 13's apt (link:https://packages.debian.org/trixie/asciidoctor[asciidoctor], link:https://packages.debian.org/trixie/ruby-asciidoctor-pdf[ruby-asciidoctor-pdf]). For Japanese PDF, add a theme with the characters and the setting to break lines between characters (`-a scripts=cjk --theme default-with-font-fallbacks`; link:https://docs.asciidoctor.org/pdf-converter/latest/theme/font-support/[Asciidoctor PDF, "Font support"]).
+
+____
+Make /srv/kakei a git repository and make a template for the household record in adoc. The items are date, item, and amount. Also make the fields for the person who made it and the person who checked it, and the form of a correction record for fixing it after closing. Draft June's record from the receipt transcriptions I give you, and make HTML and a Japanese PDF.
+____
+
+=== What You Check
+
+* That you check the total of the record being closed yourself and write your name in `:reviewer:`.
+
+== Section 3 — Install SQLite and PostgreSQL
+
+*SQLite.* Install the tool with apt (`sudo apt install sqlite3`). The database is one file, so make it in a folder owned by the AI's user and the AI can handle it directly.
+
+```bash
+sudo install -d -o claude -g claude /srv/notes
+```
+
+*PostgreSQL.* The PostgreSQL that comes with Debian 13 is 17. It runs as a service as soon as it is installed. Its settings files are in `/etc/postgresql/17/main/`.
+
+```bash
+sudo apt install postgresql
+systemctl status postgresql
+```
+
+*Make no passwords.* Debian's PostgreSQL accepts connections within the same machine with a method called *peer* from the start. peer receives the name of the connecting OS user from the kernel and lets it in as the database user of the same name. It works only for connections within the same machine (link:https://www.postgresql.org/docs/17/auth-peer.html[PostgreSQL, "Peer Authentication"]). So you get into the admin user `postgres` with `sudo -u postgres psql`.
+
+This book makes no passwords for database users. Passwords people make tend to be weak, and more places to write them down means more secrets to protect. With peer, the secret value exists nowhere.
+
+Create the app's user in the OS and in the database with the same name. Make a user and database just for the app, and give only the rights needed.
+
+```bash
+# create the app's user in the OS (no login; /srv/myapp as home)
+sudo adduser --system --group --home /srv/myapp myapp
+# create a database user of the same name (no password)
+sudo -u postgres createuser myapp
+# create a database myappdb owned by myapp
+sudo -u postgres createdb -O myapp myappdb
+# connect as myapp
+sudo -u myapp psql -d myappdb
+```
+
+Without a password, connecting over the network, as with `-h localhost`, does not get in. Only the OS user `myapp` on the same machine gets in. The AI's user `claude` cannot get in either. The AI does not read the app's data directly.
+
+*Where it waits.* Have the AI look at `ss -tln`. If it is `127.0.0.1:5432`, only the same machine can connect. This is Debian PostgreSQL's starting state. Even when another machine comes to connect, make no password. Connect with TLS certificates (link:https://www.postgresql.org/docs/17/auth-cert.html[PostgreSQL, "Certificate Authentication"]). Opening a database to the outside is a heavy decision, so before opening it, decide what to protect.
+
+=== What You Check
+
+* That PostgreSQL waits only on `127.0.0.1:5432`.
+
+== Section 4 — Make a Counting Table from the Records
+
+With Section 2's records as the original, make a table for counting in the database. The SQL to make the table and a small script to load the records into it are written by the AI. The AI cannot get into `myappdb`, so a person runs them as `myapp`.
+
+____
+Write the SQL to make a household table kakeibo in myappdb from the records in /srv/kakei, and a script to load each month's record into the table, and commit them to ~/config. Also write why you chose each column's type and why some columns must not be empty. Hand me the commands to run them as myapp.
+____
+
+The table the AI writes takes the following form.
+
+```sql
+CREATE TABLE kakeibo (
+    id      SERIAL PRIMARY KEY,
+    hizuke  DATE    NOT NULL,
+    himmoku TEXT    NOT NULL,
+    kingaku INTEGER NOT NULL
+);
+```
+
+`SERIAL` is a type that numbers automatically, `DATE` is a date, and `INTEGER` is an integer. `NOT NULL` is the rule that forbids empty values, so records without an amount do not get mixed in. The person runs it with `sudo -u myapp psql -d myappdb -f file`.
+
+If the table breaks, reload it from the records. The table is an index you can rebuild from the original. If the data is small and CSV or SQLite is enough, do not use PostgreSQL.
+
+== Section 5 — The Entrance to Taking Copies
+
+How to take copies differs by location.
+
+```bash
+# adoc and CSV: record in git
+git -C /srv/kakei add . && git -C /srv/kakei commit -m "June 2026 record"
+# PostgreSQL: write out as SQL text (via peer, as the postgres user)
+sudo -u postgres pg_dump myappdb > myappdb-backup.sql
+# SQLite: copy with the dedicated command that does not break it while running
+sqlite3 /srv/notes/notes.db ".backup /srv/notes/notes-backup.db"
+```
+
+Do not copy a running database's file as it is with `cp`. A half-written state gets copied, and it may be broken when you try to restore. Have the database write itself out in a form for copying. What `pg_dump` writes out is SQL text, readable by people and the AI.
+
+Without gathering in the center, there are more places to take copies from. Decide the following.
+
+* Copies are fetched by the copy machine going to each machine. The key it uses to fetch can only read. If each machine sends to the copy destination, then when one is broken into, the copies are erased too (Chapter 10).
+* Now and then, actually restore from the copies to check.
+* Write in a ledger (adoc) which machine has what and where each key is.
+* Keep personal information only where it is needed. Not gathering it is itself protection.
+
+== Summary
+
+* You decided one original. Records of daily life and work use records (adoc) as the original, and databases are rebuildable indexes.
+* Do not gather everything in one database: the forms do not fit, and breaking into one place reaches everything.
+* You chose locations by the data's form and gathered them under `/srv`.
+* The AI drafts records, and a person checks them and writes their name.
+* You installed SQLite and PostgreSQL 17. PostgreSQL gets no passwords and connects via peer. The AI does not get into the app's data directly.
+* You checked the entrance to copies (git, `pg_dump`, `.backup`).
+* In the next chapter, Chapter 8, you build your own app on this with Python and FastAPI.
+
+'''
+
+The server series can be navigated from link:/en/debian-server/[the Server Edition index]. The main series is at link:/en/claude-debian/[all chapters]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]

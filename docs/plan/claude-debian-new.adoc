@@ -1512,3 +1512,139 @@ Limit the folder exchanged with the virtual machine to one. Show it your whole D
 
 The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
 endif::[]
+// ===== article: 08-config-management =====
+---
+slug: claude-debian-08-config-management
+number: 08
+title.ja: 第8章 設定を git に残す
+title.en: Chapter 8 — Keep Settings in git
+subtitle.ja: 何を変えたかを、AI の説明ではなく、git の差分で見る
+subtitle.en: See what changed in git's diff, not in the AI's explanation
+description.ja: AI が設定を変える様になると、何を変えたかを人が確かめる手段が要る。/etc の変更は etckeeper で git に残す。AI が書く設定は、一緒に使うフォルダーの git に置き、人が差分を見てから当てる。鍵とパスワードは git に入れない。
+description.en: Once AI changes settings, a person needs a way to check what changed. Keep changes to /etc in git with etckeeper. Settings the AI writes go in a git repository in the shared folder, and a person looks at the diff before applying them. Keys and passwords do not go into git.
+date: 2026.12.26
+label.ja: Claude × Debian 08
+label.en: Claude × Debian 08
+cta_label.ja: Claudeと学ぶ
+cta_label.en: Learn with Claude
+cta_title.ja: 何を変えたかは、差分で見る
+cta_title.en: See what changed in the diff
+cta_text.ja: AI の「出来ました」ではなく、git の差分を見てから当てる。いつ何を変えたかが残れば、戻せる。
+cta_text.en: Apply only after looking at git's diff, not the AI's "done." If when and what changed is kept, you can go back.
+cta_btn1_text.ja: 第9章へ進む
+cta_btn1_text.en: Continue to Chapter 9
+cta_btn1_link.ja: /claude-debian/09-dev-tools/
+cta_btn1_link.en: /en/claude-debian/09-dev-tools/
+cta_btn2_text.ja: 第7章に戻る
+cta_btn2_text.en: Back to Chapter 7
+cta_btn2_link.ja: /claude-debian/07-applications/
+cta_btn2_link.en: /en/claude-debian/07-applications/
+---
+ifdef::lang-ja[]
+== なぜ設定を git に残すか
+
+AI が設定を書く様になると、作業は速くなる。その代わり、何を変えたかを人が確かめる手段が要る。AI の説明は、変えた物の全部とは限らない。git に残せば、変わった所が差分(diff)として、一行ずつ見える。いつ何を変えたかが残れば、前の形に戻せる。
+
+== 第一節 /etc の変更を記録する
+
+機械全体の設定は、`/etc` にある。`etckeeper` を入れると、`/etc` が git で記録される。`apt` でパッケージを入れたり更新したりした時の変更も、自動で記録される(link:https://packages.debian.org/trixie/etckeeper[etckeeper])。
+
+```bash
+sudo apt install etckeeper
+sudo git -C /etc log --oneline | head
+```
+
+`/etc` には、`/etc/shadow` の様な秘密のファイルもある。etckeeper は、作った記録を root の外は読めない様にする(link:https://etckeeper.branchable.com/README/[etckeeper の説明])。だから、記録を見るのも root で、人が打つ。記録を別の所に写す時は、ほかの人に読まれない様にする。
+
+== 第二節 AI が書く設定は、一緒に使うフォルダーの git に置く
+
+AI は root になれないので、`/etc` を直接は変えられない。そこで、AI は設定のファイルを、一緒に使うフォルダー(第4章の `/srv/work`)の git に書く。人は差分を見てから、自分で `/etc` に当てる。
+
+____
+/srv/work/config を git のリポジトリにしてください。これから、この機械の設定を変える時は、まずこの中にファイルを書いてコミットし、/etc のどこに当てるかと、当てるコマンドを私に渡してください。
+____
+
+人は、当てる前に差分を見る。
+
+```bash
+git -C /srv/work/config log --oneline | head
+git -C /srv/work/config show
+```
+
+=== 人が確かめる事
+
+* 当てる前に、`git show` で、変わる所を一行ずつ見る事。分からない行は、当てる前に AI に聞く。
+
+== 第三節 鍵とパスワードは git に入れない
+
+git に入れた物は、履歴に残る。後で消しても、前のコミットに残る。だから、鍵、パスワード、トークンは、初めから git に入れない。
+
+____
+/srv/work/config に、鍵、パスワード、トークンの様な秘密が入っていないかを調べてください。入っていたら、どのファイルのどこかを教えてください。秘密のファイルを git に入れない設定(.gitignore)も作ってください。
+____
+
+== まとめ
+
+* /etc の変更を、etckeeper で git に残した。記録は root の外は読めない。
+* AI が書く設定は、一緒に使うフォルダーの git に置き、人が差分を見てから当てる。
+* 鍵とパスワードは、git に入れない。
+* 次の第9章では、小さなアプリを作るための道具を整える。
+
+'''
+
+シリーズ全体はlink:/claude-debian/[全章一覧]から辿れる。サーバーはlink:/debian-server/[サーバー編]へ。コメント・議論は Facebook グループへ：https://www.facebook.com/groups/vegitage[AISeed — 生物多様性・食料・AIと暮らし]
+endif::[]
+ifdef::lang-en[]
+== Why Keep Settings in git
+
+Once AI writes settings, the work goes faster. In exchange, a person needs a way to check what changed. The AI's explanation does not always cover everything it changed. Keep it in git, and the changed parts show up line by line as a diff. If when and what changed is kept, you can go back to the earlier form.
+
+== Section 1 — Record Changes to /etc
+
+Machine-wide settings are in `/etc`. Install `etckeeper`, and `/etc` is recorded in git. Changes made when installing or updating packages with `apt` are recorded automatically too (link:https://packages.debian.org/trixie/etckeeper[etckeeper]).
+
+```bash
+sudo apt install etckeeper
+sudo git -C /etc log --oneline | head
+```
+
+`/etc` also holds secret files such as `/etc/shadow`. etckeeper makes the records it creates readable by no one but root (link:https://etckeeper.branchable.com/README/[etckeeper's explanation]). So looking at the records is done as root, typed by a person. When copying the records elsewhere, keep others from reading them.
+
+== Section 2 — Settings the AI Writes Go in git in the Shared Folder
+
+The AI cannot become root, so it cannot change `/etc` directly. Instead, the AI writes settings files into git in the shared folder (Chapter 4's `/srv/work`). The person looks at the diff and applies them to `/etc` themselves.
+
+____
+Make /srv/work/config a git repository. From now on, when changing this machine's settings, first write the files in here and commit them, then hand me where in /etc they go and the commands to apply them.
+____
+
+The person looks at the diff before applying.
+
+```bash
+git -C /srv/work/config log --oneline | head
+git -C /srv/work/config show
+```
+
+=== What You Check
+
+* That before applying, you look line by line at what changes with `git show`. Ask the AI about any unclear line before applying.
+
+== Section 3 — Keys and Passwords Do Not Go into git
+
+What goes into git stays in the history. Even if deleted later, it remains in earlier commits. So keys, passwords, and tokens never go into git in the first place.
+
+____
+Check whether /srv/work/config contains secrets such as keys, passwords, or tokens. If it does, tell me which file and where. Also create the setting that keeps secret files out of git (.gitignore).
+____
+
+== Summary
+
+* You kept changes to /etc in git with etckeeper. The records are readable by no one but root.
+* Settings the AI writes go in git in the shared folder, and a person looks at the diff before applying them.
+* Keys and passwords do not go into git.
+* In the next chapter, Chapter 9, you set up the tools for making a small app.
+
+'''
+
+The whole series can be navigated from link:/en/claude-debian/[all chapters]. For servers, see the link:/en/debian-server/[Server Edition]. Comments and discussion go to the Facebook group: https://www.facebook.com/groups/vegitage[AISeed — Biodiversity, Food, AI and Life].
+endif::[]

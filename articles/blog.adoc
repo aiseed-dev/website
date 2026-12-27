@@ -20485,7 +20485,7 @@ ifdef::lang-ja[]
 | link:https://www.economist.com/graphic-detail/2026/12/15/cyber-attacks-surged-in-black-october-november-was-blacker[The Economist]。世界の報道を数えた。数は図から読んだ概数である
 
 | 一つの組織が 1 週間に受けた攻撃
-| 11 月は 2,332 件で、1.16 倍。一番多かったのは 9 月の 2,803 件で、そこから毎月減った
+| 11 月は 2,332 件で、1.16 倍。9 月は 2,803 件で(link:https://blog.checkpoint.com/research/september-2026-cyber-threat-landscape-global-attacks-jump-48-as-phishing-and-genai-data-exposure-rise/[9 月の報告])、そこから 2 か月続けて減った
 | link:https://blog.checkpoint.com/security/november-2026-cyber-threat-landscape-record-ransomware-rising-genai-risk-and-n0n-taking-the-top-spot/[Check Point]。自社の製品を使う組織で観測した
 
 | ランサムウェアの被害として晒された組織
@@ -20503,7 +20503,7 @@ ifdef::lang-ja[]
 
 == 確かに増えたのは、直す穴の数である
 
-穴の数は、攻撃の数より確かに数えられる。米国の政府が、一件ずつ番号を付けて公開しているからである。私たちは、2026 年 12 月 27 日に、次の二つを月ごとに数えた。
+穴の数は、攻撃の数より確かに数えられる。見つかった穴には、製品の作り手などの決まった組織が一件ずつ番号(CVE)を付け、米国の政府の機関がそれを一覧にして公開しているからである。ただし、これは見つかって届けられた穴の数で、世の中にある穴の全部の数ではない。私たちは、2026 年 12 月 27 日に、次の二つを月ごとに数えた。
 
 * *新しく見つかった脆弱性。* 米国の NIST の脆弱性のデータベース(NVD)に載った件数を、載った月ごとに、NVD の API で数えた(link:https://nvd.nist.gov/developers/vulnerabilities[NVD の API])。
 * *実際に攻撃に使われた脆弱性。* 米国の CISA が、攻撃に使われたと認めて載せる一覧(KEV)の件数を、載せた月ごとに数えた(link:https://www.cisa.gov/known-exploited-vulnerabilities-catalog[CISA の KEV])。
@@ -20598,7 +20598,7 @@ The table below compares the number of attacks in autumn 2026 with a year earlie
 | link:https://www.economist.com/graphic-detail/2026/12/15/cyber-attacks-surged-in-black-october-november-was-blacker[The Economist]. Counted news reports worldwide. The numbers are approximate, read from the chart
 
 | Attacks on one organization in one week
-| 2,332 in November, 1.16 times. The peak was 2,803 in September, and it fell every month after
+| 2,332 in November, 1.16 times. September had 2,803 (link:https://blog.checkpoint.com/research/september-2026-cyber-threat-landscape-global-attacks-jump-48-as-phishing-and-genai-data-exposure-rise/[September report]), and it fell for two months in a row after that
 | link:https://blog.checkpoint.com/security/november-2026-cyber-threat-landscape-record-ransomware-rising-genai-risk-and-n0n-taking-the-top-spot/[Check Point]. Observed at organizations using its products
 
 | Organizations exposed as ransomware victims
@@ -20616,7 +20616,7 @@ All of them rose. But no single figure can be used as the rate at which attacks 
 
 == What clearly grew is the number of holes to fix
 
-Holes can be counted more reliably than attacks, because the US government numbers and publishes them one by one. On December 27, 2026, we counted the following two by month.
+Holes can be counted more reliably than attacks, because designated organizations, such as the makers of the products, give each hole that is found a number (CVE), and US government agencies publish them as lists. This is the number of holes found and reported, though, not the number of all holes that exist. On December 27, 2026, we counted the following two by month.
 
 * *Newly found vulnerabilities.* We counted entries in the US NIST vulnerability database (NVD) by the month they were published, using the NVD API (link:https://nvd.nist.gov/developers/vulnerabilities[NVD API]).
 * *Vulnerabilities actually used in attacks.* We counted entries in the list that the US CISA keeps of vulnerabilities it has confirmed as used in attacks (KEV), by the month they were added (link:https://www.cisa.gov/known-exploited-vulnerabilities-catalog[CISA KEV]).

@@ -289,7 +289,7 @@ ifdef::lang-ja[]
 
 大事なのは、下の二行である。自宅は、直すのは全部自分だが、データは自分の家にある。VPS とクラウドは、機械と回線は事業者が見るが、データは事業者のデータセンターにある。
 
-デスクトップとして使わなくなった古い PC は、サーバーに向く。サーバーは画面を使わないので、多くの物を動かさない限り、古い PC でも足りる。
+デスクトップとして使わなくなった古い PC は、サーバーに向く。サーバーは画面を使わないので、多くの物を動かさない限り、古い PC でも足りる。ただし、この本ではサーバーの上で AI(Claude Code)を動かすので、メモリは 4 GB 以上にする(第4章)。VPS も、メモリが 4 GB 以上のプランを選ぶ。
 
 == 第二節 自宅に置く時
 
@@ -366,7 +366,7 @@ Before choosing a machine, decide the location. The location decides three thing
 
 The important rows are the bottom two. At home, you fix everything, but the data is in your home. With a VPS or cloud, the provider looks after the machine and line, but the data is in the provider's data center.
 
-An old PC no longer used as a desktop suits a server. A server does not use a screen, so unless you run many things, an old PC is enough.
+An old PC no longer used as a desktop suits a server. A server does not use a screen, so unless you run many things, an old PC is enough. In this book, though, the AI (Claude Code) runs on the server, so give it 4 GB of memory or more (Chapter 4). For a VPS too, choose a plan with 4 GB of memory or more.
 
 == Section 2 — When Putting It at Home
 
@@ -488,7 +488,7 @@ ifdef::lang-ja[]
 
 == 第二節 初めて入った後
 
-画面の無い黒い画面に、ログインの促しが出る。作った利用者で入る。
+文字だけの黒い画面に、ログインの促しが出る。作った利用者で入る。
 
 まず更新する。
 
@@ -507,6 +507,8 @@ hostnamectl
 `ip a` の中で、`127.0.0.1` ではない `inet` の行(家の中なら `192.168.` か `10.` で始まる事が多い)が、家の網の中でのこのサーバーの番地である。名前は、役の分かる物にする(例 `home-server`)。人の名前や会社の名前は使わない。変えるには `sudo hostnamectl set-hostname 名前` と打つ。
 
 == 第三節 番地を変わらない様にする
+
+VPS では、番地は事業者が決めていて変わらないので、この節は飛ばす。
 
 家の網では、番地はルーターが配る(DHCP)。配られる番地が変わると、次の章で SSH で入る先が変わってしまう。だから、サーバーの番地は変わらない様にする。
 
@@ -594,6 +596,8 @@ hostnamectl
 In `ip a`, the `inet` line that is not `127.0.0.1` (at home, often starting with `192.168.` or `10.`) is this server's address on the home network. Make the name one that shows the role (e.g. `home-server`). Do not use a person's or company's name. To change it, type `sudo hostnamectl set-hostname name`.
 
 == Section 3 — Keep the Address from Changing
+
+On a VPS, the provider fixes the address and it does not change, so skip this section.
 
 On a home network, the router hands out addresses (DHCP). If the address handed out changes, the place you SSH into in the next chapter changes. So keep the server's address from changing.
 
@@ -885,7 +889,7 @@ sudo -iu claude
 claude --version
 ```
 
-入れた物は `~/.local/bin/claude` から動き、裏で自分を新しくする(link:https://code.claude.com/docs/en/setup[Claude Code の入れ方])。一度 `exit` して入り直すのは、`~/.local/bin` を道に足すためである。Claude Code の説明書は、4 GB 以上のメモリを求めている。
+入れた物は `~/.local/bin/claude` から動き、裏で自分を新しくする(link:https://code.claude.com/docs/en/setup[Claude Code の入れ方])。一度 `exit` して入り直すのは、`~/.local/bin` を道に足すためである。Claude Code の説明書は、4 GB 以上のメモリを求めている。使うには、Claude の有料のプラン(Pro、Max など)か、Anthropic の Console のアカウントが要る。無料のプランでは使えない。
 
 *ログインする。* `claude` を打つと、ブラウザを開こうとする。サーバーには画面が無いので、`c` を押してログインの URL を写し、手元の PC のブラウザで開く。サインインの後、ブラウザにコードが出たら、端末の `Paste code here if prompted` に貼る(link:https://code.claude.com/docs/en/authentication[Claude Code のログイン])。ログインの情報は、AI の利用者のホームの `~/.claude/.credentials.json` に、本人だけが読める権限で置かれる。
 
@@ -1159,7 +1163,7 @@ sudo -iu claude
 claude --version
 ```
 
-What is installed runs from `~/.local/bin/claude` and updates itself in the background (link:https://code.claude.com/docs/en/setup[Claude Code setup]). You `exit` and come back in once to add `~/.local/bin` to the path. The Claude Code documentation asks for 4 GB or more of memory.
+What is installed runs from `~/.local/bin/claude` and updates itself in the background (link:https://code.claude.com/docs/en/setup[Claude Code setup]). You `exit` and come back in once to add `~/.local/bin` to the path. The Claude Code documentation asks for 4 GB or more of memory. Using it needs a paid Claude plan (Pro, Max and so on) or an Anthropic Console account. It cannot be used on the free plan.
 
 *Log in.* Type `claude` and it tries to open a browser. The server has no screen, so press `c` to copy the login URL and open it in the browser on the PC at hand. After signing in, if the browser shows a code, paste it at the terminal's `Paste code here if prompted` (link:https://code.claude.com/docs/en/authentication[Claude Code authentication]). The login information is placed in `~/.claude/.credentials.json` in the AI user's home, with permissions only its owner can read.
 
@@ -1708,7 +1712,7 @@ journalctl -p err -b                  # 今の起動から後の、エラーか�
 
 `-u` でサービスを、`--since` で時を、`-p err -b` で重さと起動の回を絞る。長い記録は、絞ってから読む。
 
-前は、人がこの記録をチャットの AI に貼っていた。今は、サーバーの上の AI が自分で読む。人は、何を調べてほしいかを言う。
+記録を写して AI に貼らなくてよい。サーバーの上の AI が自分で読む。人は、何を調べてほしいかを言う。
 
 == 第三節 自分のサービスを書く
 
@@ -1844,7 +1848,7 @@ journalctl -p err -b                  # since this boot, errors and above only
 
 Narrow by service with `-u`, by time with `--since`, and by severity and boot with `-p err -b`. Narrow long records before reading.
 
-Before, people pasted these records into a chat AI. Now the AI on the server reads them itself. The person says what to look into.
+There is no need to copy the records and paste them to an AI. The AI on the server reads them itself. The person says what to look into.
 
 == Section 3 — Write Your Own Service
 
@@ -2111,7 +2115,7 @@ CREATE TABLE kakeibo (
 );
 ```
 
-`SERIAL` は自動で番号を振る型、`DATE` は日付、`INTEGER` は整数である。`NOT NULL` は空を許さない決まりで、金額の無い記録が混ざらない。人は、`sudo -u myapp psql -d myappdb -f ファイル` で流す。
+`SERIAL` は自動で番号を振る型、`DATE` は日付、`INTEGER` は整数である。`NOT NULL` は空を許さない決まりで、金額の無い記録が混ざらない。AI のホームは、本人しか入れない(Debian 13 の `adduser` は、ホームを `700` で作る。link:https://manpages.debian.org/trixie/adduser/adduser.conf.5.en.html[adduser.conf の説明書])。だから `myapp` からは、AI が書いたファイルを `-f` で読めない。人は、root で読んで `myapp` に渡す(`sudo cat /home/claude/config/ファイル | sudo -u myapp psql -d myappdb`)。
 
 表が壊れても、帳票から入れ直せばよい。表は、原本から作り直せる索引である。データが少なく、CSV か SQLite で足りるなら、PostgreSQL は使わない。
 
@@ -2296,7 +2300,7 @@ CREATE TABLE kakeibo (
 );
 ```
 
-`SERIAL` is a type that numbers automatically, `DATE` is a date, and `INTEGER` is an integer. `NOT NULL` is the rule that forbids empty values, so records without an amount do not get mixed in. The person runs it with `sudo -u myapp psql -d myappdb -f file`.
+`SERIAL` is a type that numbers automatically, `DATE` is a date, and `INTEGER` is an integer. `NOT NULL` is the rule that forbids empty values, so records without an amount do not get mixed in. Only the AI's user can enter its home (Debian 13's `adduser` makes homes with mode `700`; link:https://manpages.debian.org/trixie/adduser/adduser.conf.5.en.html[adduser.conf manual]). So `myapp` cannot read the AI's file with `-f`. The person reads it as root and passes it to `myapp` (`sudo cat /home/claude/config/file | sudo -u myapp psql -d myappdb`).
 
 If the table breaks, reload it from the records. The table is an index you can rebuild from the original. If the data is small and CSV or SQLite is enough, do not use PostgreSQL.
 
@@ -2448,6 +2452,12 @@ AI が書くコードで、人が見る所は三つである。接続先をコ�
 echo 'DATABASE_URL=postgresql:///myappdb?host=/var/run/postgresql' | sudo -u myapp tee /srv/myapp/.env
 sudo chmod 600 /srv/myapp/.env
 ```
+
+試しに動かすのは、AI である。AI は自分の利用者で、自分のデータベースにつなぐ。
+
+____
+claudedev につないで、127.0.0.1 の 8000 番でアプリを試しに動かしてください。私が確かめ終えたら止めてください。
+____
 
 FastAPI は、`/docs` に、口の一覧と試すための形を自動で作る。サーバーには画面が無いので、手元から SSH のポートの転送で見る。
 
@@ -2660,6 +2670,12 @@ The person writes the app's connection in `.env`. No password goes in. It connec
 echo 'DATABASE_URL=postgresql:///myappdb?host=/var/run/postgresql' | sudo -u myapp tee /srv/myapp/.env
 sudo chmod 600 /srv/myapp/.env
 ```
+
+The AI runs it for the trial. The AI connects as its own user to its own database.
+
+____
+Connect to claudedev and run the app for a trial on port 8000 of 127.0.0.1. Stop it when I have finished checking.
+____
 
 FastAPI automatically makes, at `/docs`, a list of the endpoints and forms for trying them. The server has no screen, so view it from your machine with SSH port forwarding.
 
@@ -2907,6 +2923,8 @@ sudo systemctl reload caddy
 
 *ポートの開放。* 家のルーターは、外から来る接続を初めは全部断っている。出すには、ルーターで「443 番に来た接続を、この機械へ通す」と決める(ポートフォワーディング)。開けた時から、世界中の探るプログラムがそこを叩く。だから、第5章の守りが先に要る。
 
+*ufw も開ける。* 第5章で、入る通信を既定で断った。ポートの開放か VPS の入口で出す時は、入口の機械の ufw で 80 番と 443 番を開ける(`sudo ufw allow 80,443/tcp`)。Caddy が証明書を自動で取るには、外から 80 番と 443 番に届く事が要る(link:https://caddyserver.com/docs/automatic-https[Caddy「Automatic HTTPS」])。下の Cloudflare Tunnel と Tailscale Funnel は、出る向きの接続だけを使うので、入る口を開けなくてよい。
+
 *CGNAT。* 回線によっては、契約者ごとの IPv4 のグローバルアドレスが無く、何人もで一つを分けている。この時は、外から自分を指す番地が無いので、ポートを開けても届かない。自分の回線がそうかは、第2章で確かめた(RFC 6598 の範囲)。
 
 回り道は三つある。
@@ -3047,6 +3065,8 @@ sudo systemctl reload caddy
 Publishing from a home line has two walls.
 
 *Opening a port.* A home router starts out refusing every connection from outside. To publish, decide on the router that "connections arriving at port 443 pass to this machine" (port forwarding). From the moment it opens, probing programs from around the world knock on it. So Chapter 5's protection comes first.
+
+*Open ufw too.* In Chapter 5, you refused incoming traffic by default. When publishing with port forwarding or a VPS entrance, open ports 80 and 443 in the entrance machine's ufw (`sudo ufw allow 80,443/tcp`). For Caddy to get certificates automatically, ports 80 and 443 must be reachable from outside (link:https://caddyserver.com/docs/automatic-https[Caddy, "Automatic HTTPS"]). Cloudflare Tunnel and Tailscale Funnel below use only outgoing connections, so no incoming port needs to be opened.
 
 *CGNAT.* On some lines, there is no global IPv4 address per subscriber; many share one. Then there is no address pointing to you from outside, so opening a port does not reach you. Whether your line is like this was checked in Chapter 2 (the RFC 6598 range).
 
@@ -3207,6 +3227,8 @@ ____
 |===
 
 この本は、*写しの機械が取りに行く形*にする。サーバーは、写しに書ける鍵も、写しを開ける鍵も持たない。写しの機械は、ほかの用に使わず、外から届かない所に置く一台である。
+
+写しの機械には、AI を置かない。Claude Code は、動くのに外への通信が要る。写しの機械は、外へ出る通信も閉じておきたいからである。写しの機械の設定は、手元の PC かスマホの Claude に案を書かせ、人が読んでから打つ。
 
 === サーバーの側 ── 読むだけの利用者を作る
 
@@ -3568,6 +3590,8 @@ Copies can be taken in two directions.
 
 This book uses *the form where the copy machine fetches*. The servers hold neither a key that can write to the copies nor a key that can open them. The copy machine is one machine used for nothing else, placed where the outside cannot reach it.
 
+Do not put an AI on the copy machine. Claude Code needs outgoing traffic to work, and the copy machine should keep its outgoing traffic closed too. For the copy machine's settings, have Claude on your PC or phone write a draft, and the person types it after reading it.
+
 === On the server — create a read-only user
 
 On the server, create a user `pull` for the copy machine to come in as. Debian already has a user named `backup`, so use a different name.
@@ -3916,7 +3940,7 @@ ____
 
 systemd には、記録を網の上で送る道具と受ける道具がある。送る側の `systemd-journal-upload` は、記録を読んで決めた URL に送り、その後も新しい記録を送り続ける。どこまで送ったかを覚えているので、つながらない間の分も後で送る(link:https://manpages.debian.org/trixie/systemd-journal-remote/systemd-journal-upload.8.en.html[systemd-journal-upload の説明書])。受ける側の `systemd-journal-remote` は、初めは 19532 番で待つ(link:https://manpages.debian.org/trixie/systemd-journal-remote/systemd-journal-remote.8.en.html[systemd-journal-remote の説明書])。どちらも Debian 13 の `systemd-journal-remote` のパッケージに入っている。
 
-受ける機械は、写しの機械とは別にする。写しの機械には、サーバーから届かない様にしてあるからである(第10章)。つなぐ時は、パスワードではなく、両方の側の鍵の証明書で確かめ合う。
+受ける機械は、写しの機械とは別にする。写しの機械には、サーバーから届かない様にしてあるからである(第10章)。つなぐ時は、パスワードではなく、両方の側の鍵の証明書で確かめ合う。第5章で出る通信も閉じた機械では、受ける機械の 19532 番へ出る事を ufw で許す。受ける機械の側でも、この機械から 19532 番に入る事を許す。
 
 ____
 この機械の記録を、記録を受ける機械に systemd-journal-upload で送る設定を書いてください。受ける機械の systemd-journal-remote の設定も書いてください。両方の側を鍵の証明書で確かめ合う形にし、証明書を作る手順も書いてください。設定は ~/config に置き、root が要るコマンドは私に渡してください。
@@ -3939,9 +3963,11 @@ ____
 - 止まっているサービスが無いかを見る(systemctl --failed)。
 - 待ち受けの口が、前の日から増えていないかを見る(ss -tln)。
 - ディスクと /tmp の空きを見る。
-- 写し(第10章)が、前の日に動いたかを見る。
+- 写しのための書き出し(第10章の backup-dump)が前の夜に済み、写しの機械が取りに来た(sshd の記録)かを見る。
 - 初めに「すぐ見る」「後で見る」「いつもの通り」のどれかを書く。
 ```
+
+写しの機械には、サーバーから届かない。写しが出来たかは、写しの機械からの毎朝の知らせ(第10章)で、人が見る。
 
 Debian 13 では、`/tmp` が初めからメモリの上に置かれる(link:https://www.debian.org/releases/trixie/release-notes/issues.en.html[Debian 13 のリリースノート 5.1.6])。ディスクに空きがあっても、`/tmp` が先に埋まる事がある。AI が動く機械では、作業の一時ファイルが `/tmp` に残りやすい。私たちの作業の機械では `/tmp` が埋まり、テストがまとめて落ちた事がある。
 
@@ -4051,7 +4077,7 @@ An intruder tries to erase their tracks and erases the logs. If the logs exist o
 
 systemd has a tool to send logs over the network and a tool to receive them. The sending side, `systemd-journal-upload`, reads the logs, sends them to a set URL, and keeps sending new entries after that. It remembers how far it has sent, so entries from while it could not connect are sent later (link:https://manpages.debian.org/trixie/systemd-journal-remote/systemd-journal-upload.8.en.html[systemd-journal-upload manual]). The receiving side, `systemd-journal-remote`, waits on port 19532 by default (link:https://manpages.debian.org/trixie/systemd-journal-remote/systemd-journal-remote.8.en.html[systemd-journal-remote manual]). Both are in Debian 13's `systemd-journal-remote` package.
 
-Make the receiving machine separate from the copy machine, because the copy machine is kept out of the server's reach (Chapter 10). To connect, the two sides confirm each other not with passwords but with key certificates on both sides.
+Make the receiving machine separate from the copy machine, because the copy machine is kept out of the server's reach (Chapter 10). To connect, the two sides confirm each other not with passwords but with key certificates on both sides. On a machine that also closed outgoing traffic in Chapter 5, allow in ufw going out to port 19532 on the receiving machine. On the receiving machine too, allow this machine in to port 19532.
 
 ____
 Write the settings to send this machine's logs to the log-receiving machine with systemd-journal-upload. Also write the systemd-journal-remote settings for the receiving machine. Make both sides confirm each other with key certificates, and write the steps to make the certificates. Put the settings in ~/config, and hand me the commands that need root.
@@ -4074,9 +4100,11 @@ Write what to look at in a file once.
 - Check that no service has stopped (systemctl --failed).
 - Check that no listening port has appeared since the previous day (ss -tln).
 - Check free space on the disk and in /tmp.
-- Check that the copies (Chapter 10) ran the previous day.
+- Check that the dump for the copies (Chapter 10's backup-dump) finished the previous night, and that the copy machine came to fetch it (the sshd log).
 - At the top, write one of "look now," "look later," or "as usual."
 ```
+
+The server cannot reach the copy machine. Whether the copies were made, the person sees from the copy machine's morning notice (Chapter 10).
 
 In Debian 13, `/tmp` is placed in memory from the start (link:https://www.debian.org/releases/trixie/release-notes/issues.en.html[Debian 13 release notes 5.1.6]). Even when the disk has space, `/tmp` can fill first. On machines where the AI works, temporary files from its work tend to stay in `/tmp`. On our work machine, `/tmp` filled and tests failed all at once.
 

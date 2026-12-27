@@ -289,7 +289,7 @@ ifdef::lang-ja[]
 
 大事なのは、下の二行である。自宅は、直すのは全部自分だが、データは自分の家にある。VPS とクラウドは、機械と回線は事業者が見るが、データは事業者のデータセンターにある。
 
-デスクトップとして使わなくなった古い PC は、サーバーに向く。サーバーは画面を使わないので、多くの物を動かさない限り、古い PC でも足りる。ただし、この本ではサーバーの上で AI(Claude Code)を動かすので、メモリは 4 GB 以上にする(第4章)。VPS も、メモリが 4 GB 以上のプランを選ぶ。
+デスクトップとして使わなくなった古い PC は、サーバーに向く。サーバーは画面を使わないので、多くの物を動かさない限り、古い PC でも足りる。ただし、この本ではサーバーの上で AI(Claude Code)を動かす。Claude Code の説明書が示す 4 GB は最低の数で、一つのセッションで 2.5 GB まで使う事がある(第4章)。メモリは多めにし、VPS も 4 GB より多いプランを選ぶ。
 
 == 第二節 自宅に置く時
 
@@ -366,7 +366,7 @@ Before choosing a machine, decide the location. The location decides three thing
 
 The important rows are the bottom two. At home, you fix everything, but the data is in your home. With a VPS or cloud, the provider looks after the machine and line, but the data is in the provider's data center.
 
-An old PC no longer used as a desktop suits a server. A server does not use a screen, so unless you run many things, an old PC is enough. In this book, though, the AI (Claude Code) runs on the server, so give it 4 GB of memory or more (Chapter 4). For a VPS too, choose a plan with 4 GB of memory or more.
+An old PC no longer used as a desktop suits a server. A server does not use a screen, so unless you run many things, an old PC is enough. In this book, though, the AI (Claude Code) runs on the server. The 4 GB in the Claude Code documentation is the minimum, and one session can use up to 2.5 GB (Chapter 4). Give it plenty of memory, and for a VPS too, choose a plan with more than 4 GB.
 
 == Section 2 — When Putting It at Home
 
@@ -889,7 +889,7 @@ sudo -iu claude
 claude --version
 ```
 
-入れた物は `~/.local/bin/claude` から動き、裏で自分を新しくする(link:https://code.claude.com/docs/en/setup[Claude Code の入れ方])。一度 `exit` して入り直すのは、`~/.local/bin` を道に足すためである。Claude Code の説明書は、4 GB 以上のメモリを求めている。使うには、Claude の有料のプラン(Pro、Max など)か、Anthropic の Console のアカウントが要る。無料のプランでは使えない。
+入れた物は `~/.local/bin/claude` から動き、裏で自分を新しくする(link:https://code.claude.com/docs/en/setup[Claude Code の入れ方])。一度 `exit` して入り直すのは、`~/.local/bin` を道に足すためである。Claude Code の説明書は、4 GB を最低のメモリとしている。同じ説明書は、一つのセッションが 2.5 GB を超えると警告を出す、と書いている(link:https://code.claude.com/docs/en/troubleshooting[Claude Code のトラブルの説明書])。足りるかは、使い始めてから `free -h` で見る。使うには、Claude の有料のプラン(Pro、Max など)か、Anthropic の Console のアカウントが要る。無料のプランでは使えない。
 
 *ログインする。* `claude` を打つと、ブラウザを開こうとする。サーバーには画面が無いので、`c` を押してログインの URL を写し、手元の PC のブラウザで開く。サインインの後、ブラウザにコードが出たら、端末の `Paste code here if prompted` に貼る(link:https://code.claude.com/docs/en/authentication[Claude Code のログイン])。ログインの情報は、AI の利用者のホームの `~/.claude/.credentials.json` に、本人だけが読める権限で置かれる。
 
@@ -1163,7 +1163,7 @@ sudo -iu claude
 claude --version
 ```
 
-What is installed runs from `~/.local/bin/claude` and updates itself in the background (link:https://code.claude.com/docs/en/setup[Claude Code setup]). You `exit` and come back in once to add `~/.local/bin` to the path. The Claude Code documentation asks for 4 GB or more of memory. Using it needs a paid Claude plan (Pro, Max and so on) or an Anthropic Console account. It cannot be used on the free plan.
+What is installed runs from `~/.local/bin/claude` and updates itself in the background (link:https://code.claude.com/docs/en/setup[Claude Code setup]). You `exit` and come back in once to add `~/.local/bin` to the path. The Claude Code documentation gives 4 GB as the minimum memory. The same documentation says a warning appears when one session passes 2.5 GB (link:https://code.claude.com/docs/en/troubleshooting[Claude Code troubleshooting]). Whether it is enough, check with `free -h` once you start using it. Using it needs a paid Claude plan (Pro, Max and so on) or an Anthropic Console account. It cannot be used on the free plan.
 
 *Log in.* Type `claude` and it tries to open a browser. The server has no screen, so press `c` to copy the login URL and open it in the browser on the PC at hand. After signing in, if the browser shows a code, paste it at the terminal's `Paste code here if prompted` (link:https://code.claude.com/docs/en/authentication[Claude Code authentication]). The login information is placed in `~/.claude/.credentials.json` in the AI user's home, with permissions only its owner can read.
 

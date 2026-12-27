@@ -431,8 +431,8 @@ title.ja: 第2章 機械を選ぶ
 title.en: Chapter 2 — Choose the Machine
 subtitle.ja: 練習の機械を一台決め、画面の種類と、ディスクを暗号化するかを決める
 subtitle.en: Pick one practice machine, then decide the kind of desktop and whether to encrypt the disk
-description.ja: Debian を入れる機械を一台決める。初めは、毎日使う PC ではなく、壊してもよい機械にする。メモリは 4 GB 以上にする。画面の種類(デスクトップ環境)を選び、持ち出す機械ならディスクを暗号化する。決めた事を一枚にまとめ、第3章のインストールに持って行く。
-description.en: Pick one machine to install Debian on. At first, use not your everyday PC but a machine you can afford to break. Give it 4 GB of memory or more. Choose the kind of desktop, and if the machine leaves the house, encrypt the disk. Gather the decisions on one page and take it to the installation in Chapter 3.
+description.ja: Debian を入れる機械を一台決める。初めは、毎日使う PC ではなく、壊してもよい機械にする。メモリは多めにする。画面の種類(デスクトップ環境)を選び、持ち出す機械ならディスクを暗号化する。決めた事を一枚にまとめ、第3章のインストールに持って行く。
+description.en: Pick one machine to install Debian on. At first, use not your everyday PC but a machine you can afford to break. Give it plenty of memory. Choose the kind of desktop, and if the machine leaves the house, encrypt the disk. Gather the decisions on one page and take it to the installation in Chapter 3.
 date: 2026.12.26
 label.ja: Claude × Debian 02
 label.en: Claude × Debian 02
@@ -465,12 +465,12 @@ Debian を入れると、その機械の中は全部消える。だから、入�
 機械には、二つの条件がある。
 
 * *64 ビットの PC である事*:この本は、amd64 版の Debian を使う。
-* *メモリが 4 GB 以上ある事*:第4章で入れる Claude Code は、4 GB 以上のメモリを求めている(link:https://code.claude.com/docs/en/setup[Claude Code の説明書])。第7章で Windows を仮想マシンに入れるなら、もっと要る(第7章)。
+* *メモリに余裕がある事*:第4章で入れる Claude Code の説明書は、4 GB を最低のメモリとしている(link:https://code.claude.com/docs/en/setup[Claude Code の説明書])。同じ説明書は、一つのセッションが 2.5 GB を超えると警告を出す、とも書いている(link:https://code.claude.com/docs/en/troubleshooting[Claude Code のトラブルの説明書])。画面とブラウザの分も要るので、4 GB では足りなくなる事がある。足りるかは、使い始めてから `free -h` で見る。第7章で Windows を仮想マシンに入れるなら、もっと要る(第7章)。
 
 機械の型番と中身は、Windows の「設定」の「システム」の「バージョン情報」で見られる。それを AI に渡して、合うかを聞く。
 
 ____
-次の PC に、Debian 13 を入れて練習の機械にしたいです。Windows の「バージョン情報」に出た内容を貼ります。64 ビットか、メモリは 4 GB 以上か、Debian 13 で動かない部品(Wi-Fi など)がありそうか、を教えてください。
+次の PC に、Debian 13 を入れて練習の機械にしたいです。Windows の「バージョン情報」に出た内容を貼ります。64 ビットか、メモリはどれだけで、画面とブラウザと Claude Code を一緒に動かして足りそうか、Debian 13 で動かない部品(Wi-Fi など)がありそうか、を教えてください。
 〔バージョン情報の内容を貼る。シリアル番号やプロダクト ID は消す〕
 ____
 
@@ -478,7 +478,7 @@ Wi-Fi などの部品を動かすためのファームウェアは、Debian 12 �
 
 === 人が確かめる事
 
-* メモリが 4 GB 以上ある事。
+* メモリが、Claude Code の説明書の最低の 4 GB より多い事。
 
 == 第二節 画面の種類を選ぶ
 
@@ -524,7 +524,7 @@ Debian では、画面の種類(デスクトップ環境)を選べる。Debian 1
 
 == まとめ
 
-* 初めの一台は、壊してもよい練習の機械にした。64 ビットで、メモリは 4 GB 以上である。
+* 初めの一台は、壊してもよい練習の機械にした。64 ビットで、メモリは説明書の最低の 4 GB より多い。
 * 画面の種類を選んだ。迷ったら GNOME、重ければ Xfce。
 * 持ち出す機械は、ディスクを暗号化する。パスフレーズは紙に書き、別の所に置く。
 * 次の第3章では、この一枚を持って、Debian を入れる。
@@ -547,12 +547,12 @@ Make the first machine not your everyday PC but one you can afford to break. On 
 The machine has two conditions.
 
 * *It is a 64-bit PC*: this book uses the amd64 version of Debian.
-* *It has 4 GB of memory or more*: Claude Code, installed in Chapter 4, asks for 4 GB of memory or more (link:https://code.claude.com/docs/en/setup[Claude Code documentation]). If you put Windows in a virtual machine in Chapter 7, you need more (Chapter 7).
+* *It has memory to spare*: the documentation of Claude Code, installed in Chapter 4, gives 4 GB as the minimum memory (link:https://code.claude.com/docs/en/setup[Claude Code documentation]). The same documentation also says a warning appears when one session passes 2.5 GB (link:https://code.claude.com/docs/en/troubleshooting[Claude Code troubleshooting]). The desktop and browser need their share too, so 4 GB can run short. Whether it is enough, check with `free -h` once you start using it. If you put Windows in a virtual machine in Chapter 7, you need more (Chapter 7).
 
 The machine's model and contents can be seen in Windows under Settings, System, About. Hand that to the AI and ask whether it fits.
 
 ____
-I want to install Debian 13 on the following PC and make it a practice machine. I am pasting what Windows "About" shows. Tell me whether it is 64-bit, whether it has 4 GB of memory or more, and whether any part (Wi-Fi and so on) looks unlikely to work on Debian 13.
+I want to install Debian 13 on the following PC and make it a practice machine. I am pasting what Windows "About" shows. Tell me whether it is 64-bit, how much memory it has and whether that looks enough to run the desktop, a browser and Claude Code together, and whether any part (Wi-Fi and so on) looks unlikely to work on Debian 13.
 [paste the contents of About; delete the serial number and product ID]
 ____
 
@@ -560,7 +560,7 @@ Since Debian 12, the firmware needed to run parts such as Wi-Fi is included in t
 
 === What You Check
 
-* That it has 4 GB of memory or more.
+* That it has more memory than the 4 GB minimum in the Claude Code documentation.
 
 == Section 2 — Choose the Kind of Desktop
 
@@ -606,7 +606,7 @@ Make the decisions into one page to take to the installation in Chapter 3.
 
 == Summary
 
-* You made the first machine a practice machine you can afford to break. It is 64-bit with 4 GB of memory or more.
+* You made the first machine a practice machine you can afford to break. It is 64-bit, with more memory than the 4 GB minimum in the documentation.
 * You chose the kind of desktop. If unsure, GNOME; if heavy, Xfce.
 * A machine that leaves the house gets an encrypted disk. The passphrase is written on paper and kept elsewhere.
 * In the next chapter, Chapter 3, you take this page and install Debian.
@@ -1428,7 +1428,7 @@ ____
 
 仮想マシンの中の Windows には、Windows の使用許諾が要る。仮想マシンの中でも、Windows は Windows として更新が要る。
 
-仮想マシンには、Debian と Claude Code の分とは別に、Windows が動く分のメモリとディスクを渡す。第2章の 4 GB は Claude Code が求める分なので、4 GB の機械には仮想マシンに渡す分が残らない。その時は、仮想マシンを使わず、古い Windows の PC を残す(第1章)。どれだけ要るかは、使うソフトを伝えて AI に聞く。
+仮想マシンには、Debian と Claude Code の分とは別に、Windows が動く分のメモリとディスクを渡す。4 GB は Claude Code の説明書の最低の数なので、4 GB の機械では、Debian と画面と Claude Code で使い切り、仮想マシンに渡す分が残らない。その時は、仮想マシンを使わず、古い Windows の PC を残す(第1章)。どれだけ要るかは、使うソフトを伝えて AI に聞く。
 
 ____
 Windows でしか動かない〔ソフトの名前〕を使うために、この機械に virt-manager で Windows 11 の仮想マシンを作りたいです。入れるコマンドと、仮想マシンを作る手順を書いてください。root が要るコマンドは、私に渡してください。仮想マシンと Debian の間で、ファイルをやり取りする所は一つに限りたいです。
@@ -1492,7 +1492,7 @@ Software you put under "cannot move to Debian" in Chapter 1 is used on Windows i
 
 Windows inside a virtual machine needs a Windows license. Even inside a virtual machine, Windows needs updates as Windows.
 
-A virtual machine needs memory and disk for Windows to run, apart from what Debian and Claude Code use. The 4 GB in Chapter 2 is what Claude Code asks for, so a 4 GB machine has nothing left to give a virtual machine. In that case, do not use a virtual machine; keep an old Windows PC (Chapter 1). How much is needed, ask the AI, telling it the software you use.
+A virtual machine needs memory and disk for Windows to run, apart from what Debian and Claude Code use. 4 GB is the minimum in the Claude Code documentation, so on a 4 GB machine Debian, the desktop and Claude Code use it up, leaving nothing to give a virtual machine. In that case, do not use a virtual machine; keep an old Windows PC (Chapter 1). How much is needed, ask the AI, telling it the software you use.
 
 ____
 To use [software name], which runs only on Windows, I want to make a Windows 11 virtual machine on this machine with virt-manager. Write the commands to install it and the steps to create the virtual machine. Hand me the commands that need root. I want to limit the place where files are exchanged between the virtual machine and Debian to one.

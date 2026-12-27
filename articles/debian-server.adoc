@@ -2923,7 +2923,7 @@ sudo systemctl reload caddy
 
 *ポートの開放。* 家のルーターは、外から来る接続を初めは全部断っている。出すには、ルーターで「443 番に来た接続を、この機械へ通す」と決める(ポートフォワーディング)。開けた時から、世界中の探るプログラムがそこを叩く。だから、第5章の守りが先に要る。
 
-*ufw も開ける。* 第5章で、入る通信を既定で断った。ポートの開放か VPS の入口で出す時は、入口の機械の ufw で 80 番と 443 番を開ける(`sudo ufw allow 80,443/tcp`)。Caddy が証明書を自動で取るには、外から 80 番と 443 番に届く事が要る(link:https://caddyserver.com/docs/automatic-https[Caddy「Automatic HTTPS」])。下の Cloudflare Tunnel と Tailscale Funnel は、出る向きの接続だけを使うので、入る口を開けなくてよい。
+*ufw も開ける。* 第5章で、入る通信を既定で断った。ポートの開放か VPS の入口で出す時は、入口の機械の ufw で 80 番と 443 番を開ける(`sudo ufw allow 80,443/tcp`)。443 番は、頁を出す口である。証明書を自動で取る時は、証明書を出す側(Let's Encrypt)が、この機械の 80 番か 443 番に確かめに来る。80 番で確かめる形は、決まりの上で 80 番に限られ、ほかの番号に替えられない(link:https://letsencrypt.org/docs/challenge-types/[Let's Encrypt「Challenge Types」])。下の Cloudflare Tunnel と Tailscale Funnel は、出る向きの接続だけを使うので、入る口を開けなくてよい。
 
 *CGNAT。* 回線によっては、契約者ごとの IPv4 のグローバルアドレスが無く、何人もで一つを分けている。この時は、外から自分を指す番地が無いので、ポートを開けても届かない。自分の回線がそうかは、第2章で確かめた(RFC 6598 の範囲)。
 
@@ -3066,7 +3066,7 @@ Publishing from a home line has two walls.
 
 *Opening a port.* A home router starts out refusing every connection from outside. To publish, decide on the router that "connections arriving at port 443 pass to this machine" (port forwarding). From the moment it opens, probing programs from around the world knock on it. So Chapter 5's protection comes first.
 
-*Open ufw too.* In Chapter 5, you refused incoming traffic by default. When publishing with port forwarding or a VPS entrance, open ports 80 and 443 in the entrance machine's ufw (`sudo ufw allow 80,443/tcp`). For Caddy to get certificates automatically, ports 80 and 443 must be reachable from outside (link:https://caddyserver.com/docs/automatic-https[Caddy, "Automatic HTTPS"]). Cloudflare Tunnel and Tailscale Funnel below use only outgoing connections, so no incoming port needs to be opened.
+*Open ufw too.* In Chapter 5, you refused incoming traffic by default. When publishing with port forwarding or a VPS entrance, open ports 80 and 443 in the entrance machine's ufw (`sudo ufw allow 80,443/tcp`). Port 443 is the port that serves the pages. When certificates are obtained automatically, the issuer (Let's Encrypt) comes to check on this machine's port 80 or 443. The check over port 80 is limited by the rules to port 80 and cannot be moved to another port (link:https://letsencrypt.org/docs/challenge-types/[Let's Encrypt, "Challenge Types"]). Cloudflare Tunnel and Tailscale Funnel below use only outgoing connections, so no incoming port needs to be opened.
 
 *CGNAT.* On some lines, there is no global IPv4 address per subscriber; many share one. Then there is no address pointing to you from outside, so opening a port does not reach you. Whether your line is like this was checked in Chapter 2 (the RFC 6598 range).
 

@@ -15124,14 +15124,8 @@ JA 全農は 10 月 30 日、2026 肥料年度の春肥(2026 年 11 月〜2027 �
 
 |===
 | | 中身 | これから
-
-| 毎年入ってくる流れ
-| 化成肥料、飼料、食料。堆肥と鶏ふんと下水汚泥は、この流れに乗っている
-| リン鉱石と一緒に細る
-
-| もう国内にある蓄え
-| 何十年も入れ続けて、畑の土に溜まったリン
-| 残っている。ただし、作物が吸いにくい形になっている
+| 毎年入ってくる流れ | 化成肥料、飼料、食料。堆肥と鶏ふんと下水汚泥は、この流れに乗っている | リン鉱石と一緒に細る
+| もう国内にある蓄え | 何十年も入れ続けて、畑の土に溜まったリン | 残っている。ただし、作物が吸いにくい形になっている
 |===
 
 連載の link:/phosphorus-and-farming/no-cheap-return/[第2章] で書いた通り、入れたリン酸肥料の大半は、土の中の鉄やアルミニウムやカルシウムと結び付いて、そのまま残っている。日本の畑は、入れた量より作物が持ち出した量の方がずっと少なく、差が土に溜まっている。
@@ -15415,14 +15409,8 @@ Sorting by "domestic or imported" leads to the wrong conclusion. If it is to be 
 
 |===
 | | What | Ahead
-
-| The yearly inflow
-| Compound fertilizer, feed, food. Compost, chicken manure and sewage sludge ride on this flow
-| Shrinks with phosphate rock
-
-| The stock already in Japan
-| Phosphorus built up in field soil over decades of application
-| Still there — but in forms crops find hard to take up
+| The yearly inflow | Compound fertilizer, feed, food. Compost, chicken manure and sewage sludge ride on this flow | Shrinks with phosphate rock
+| The stock already in Japan | Phosphorus built up in field soil over decades of application | Still there — but in forms crops find hard to take up
 |===
 
 As written in link:/en/phosphorus-and-farming/no-cheap-return/[Chapter 2] of the series, most of the phosphate fertilizer applied binds with iron, aluminium and calcium in the soil and stays there. Japan's fields lose far less to crops than they receive, and the difference has built up in the soil.
@@ -19104,15 +19092,9 @@ ifdef::lang-ja[]
 
 |===
 |形 |起きた事
-
-|待ちになった
-|情報公開請求の処理待ちが 255,890 件から 324,543 件に増え、担当者は 5,085 人から 4,272 人に減った(25 機関、2024→2025 年度)。特許の審査にかかる期間は 26.2 か月から 29.0 か月に延び、新人の研修は 16 週から 8 週に縮められた。
-
-|されなくなった
-|国税庁は 31,273 人が辞め(約 30%)、採用は約 2,000 人だった。2026 年の申告期に、電話に担当者が出たのは 21%(前年 25%)で、保留の平均は 14 分(前年 8 分)だった。税務調査による収入は 35% 減った。
-
-|ほかへ移った
-|社会保障局は、窓口の職員を電話に回して電話の待ちを縮めた。その分、最初の申請の予約が 30 日以内に取れる割合は、78.1% から 64.6% に下がった。
+|待ちになった |情報公開請求の処理待ちが 255,890 件から 324,543 件に増え、担当者は 5,085 人から 4,272 人に減った(25 機関、2024→2025 年度)。特許の審査にかかる期間は 26.2 か月から 29.0 か月に延び、新人の研修は 16 週から 8 週に縮められた。
+|されなくなった |国税庁は 31,273 人が辞め(約 30%)、採用は約 2,000 人だった。2026 年の申告期に、電話に担当者が出たのは 21%(前年 25%)で、保留の平均は 14 分(前年 8 分)だった。税務調査による収入は 35% 減った。
+|ほかへ移った |社会保障局は、窓口の職員を電話に回して電話の待ちを縮めた。その分、最初の申請の予約が 30 日以内に取れる割合は、78.1% から 64.6% に下がった。
 |===
 
 元: https://www.archives.gov/ogis/about-ogis/annual-reports/ogis-2026-annual-report-for-fy-2025-appendix-b[米国立公文書館 OGIS]、https://files.gao.gov/reports/GAO-27-108491/index.html[GAO-27-108491(2026 年 11 月 5 日)]、https://www.tigta.gov/sites/default/files/reports/2026-06/2026ier009fr.pdf[財務省税務監察総監 2026-IE-R009(2026 年 6 月 9 日)]、https://www.taxpayeradvocate.irs.gov/news/tax-news/national-taxpayer-advocate-delivers-fiscal-year-2027-objectives-report-to-congress/2026/06/[納税者擁護官(2026 年 6 月)]、https://www.oversight.gov/sites/default/files/documents/reports/2026-08/20263S0045fr_0.pdf[財務省税務監察総監 2026-3S0-045(2026 年 8 月 26 日)]、https://www.bostonglobe.com/2026/07/15/nation/social-security-cuts-doge/[Boston Globe(New York Times、2026 年 7 月 15 日)]
@@ -19169,22 +19151,10 @@ GitHub は、2026 年 5 月に、社内のリポジトリに入られた事を�
 
 |===
 |攻撃を受けた会社 |止まった物 |被害が及んだ先
-
-|アサヒグループ(2025 年 9 月)
-|受注と出荷。受注の仕組みが戻るまで約 2 か月、物流が元に戻るまで約 5 か月
-|取引先の人の個人情報 11 万件の漏えいを確かめた。10〜12 月の売上は、アサヒビールで前の年の 8 割台前半、アサヒ飲料で約 7 割
-
-|アスクル(2025 年 10 月)
-|受注と出荷。通期の売上は 16.8% 減り、営業損失は 174 億円
-|物流を任せていた無印良品などのネット通販が止まった(報道)
-
-|Jaguar Land Rover(2025 年 9 月)
-|工場が約 5 週間止まった
-|英国政府が、部品の会社を支えるために、15 億ポンドの融資の保証を出した。部品の会社で働く人は、約 12 万人である
-
-|ニチレイ(2026 年 7 月)
-|冷蔵倉庫と冷凍食品の出荷。全部の拠点が戻るまで約 11 日
-|外食の店や生協で、品切れや欠品が出た(報道)
+|アサヒグループ(2025 年 9 月) |受注と出荷。受注の仕組みが戻るまで約 2 か月、物流が元に戻るまで約 5 か月 |取引先の人の個人情報 11 万件の漏えいを確かめた。10〜12 月の売上は、アサヒビールで前の年の 8 割台前半、アサヒ飲料で約 7 割
+|アスクル(2025 年 10 月) |受注と出荷。通期の売上は 16.8% 減り、営業損失は 174 億円 |物流を任せていた無印良品などのネット通販が止まった(報道)
+|Jaguar Land Rover(2025 年 9 月) |工場が約 5 週間止まった |英国政府が、部品の会社を支えるために、15 億ポンドの融資の保証を出した。部品の会社で働く人は、約 12 万人である
+|ニチレイ(2026 年 7 月) |冷蔵倉庫と冷凍食品の出荷。全部の拠点が戻るまで約 11 日 |外食の店や生協で、品切れや欠品が出た(報道)
 |===
 
 元: https://www.asahigroup-holdings.com/newsroom/detail/20260218-0101.html[アサヒグループ(2026 年 2 月 18 日)]、https://www2.jpx.co.jp/disc/26780/081220260703587650_tse-acedjpsm-26780-20260703326780-ixbrl.htm[アスクルの決算(2026 年 7 月 3 日)]、https://www.gov.uk/government/news/government-backs-jaguar-land-rover-with-15-billion-loan-guarantee[英国政府(2025 年 9 月 28 日)]、https://www.nichirei.co.jp/sites/default/files/inline-images/ir/pdf_file/pres/260807kettsan.pdf[ニチレイの決算説明(2026 年 8 月 7 日)]
@@ -19405,15 +19375,9 @@ The Trump administration and DOGE (the Department of Government Efficiency), led
 
 |===
 |Form |What happened
-
-|It became a queue
-|The backlog of public-records requests rose from 255,890 to 324,543, while the staff handling them fell from 5,085 to 4,272 (25 agencies, fiscal 2024 to 2025). Total patent pendency rose from 26.2 to 29.0 months, and new examiners' training was cut from 16 to 8 weeks.
-
-|It went undone
-|At the IRS, 31,273 people left (about 30%) and about 2,000 were hired. In the 2026 filing season, phone assistors answered 21% of calls (25% the year before), and the average hold was 14 minutes (8 the year before). Revenue from audits fell 35%.
-
-|It moved elsewhere
-|The Social Security Administration moved field-office staff onto the phones to cut phone waits. As a result, the share of first-claim appointments available within 30 days fell from 78.1% to 64.6%.
+|It became a queue |The backlog of public-records requests rose from 255,890 to 324,543, while the staff handling them fell from 5,085 to 4,272 (25 agencies, fiscal 2024 to 2025). Total patent pendency rose from 26.2 to 29.0 months, and new examiners' training was cut from 16 to 8 weeks.
+|It went undone |At the IRS, 31,273 people left (about 30%) and about 2,000 were hired. In the 2026 filing season, phone assistors answered 21% of calls (25% the year before), and the average hold was 14 minutes (8 the year before). Revenue from audits fell 35%.
+|It moved elsewhere |The Social Security Administration moved field-office staff onto the phones to cut phone waits. As a result, the share of first-claim appointments available within 30 days fell from 78.1% to 64.6%.
 |===
 
 Sources: https://www.archives.gov/ogis/about-ogis/annual-reports/ogis-2026-annual-report-for-fy-2025-appendix-b[National Archives OGIS], https://files.gao.gov/reports/GAO-27-108491/index.html[GAO-27-108491 (November 5, 2026)], https://www.tigta.gov/sites/default/files/reports/2026-06/2026ier009fr.pdf[TIGTA 2026-IE-R009 (June 9, 2026)], https://www.taxpayeradvocate.irs.gov/news/tax-news/national-taxpayer-advocate-delivers-fiscal-year-2027-objectives-report-to-congress/2026/06/[National Taxpayer Advocate (June 2026)], https://www.oversight.gov/sites/default/files/documents/reports/2026-08/20263S0045fr_0.pdf[TIGTA 2026-3S0-045 (August 26, 2026)], https://www.bostonglobe.com/2026/07/15/nation/social-security-cuts-doge/[Boston Globe (New York Times, July 15, 2026)]
@@ -19470,22 +19434,10 @@ The damage did not fall only on the company attacked.
 
 |===
 |Company attacked |What stopped |Where the damage reached
-
-|Asahi Group (September 2025)
-|Orders and shipments. About two months until ordering systems returned, about five months until logistics were back to normal
-|Leaks of personal data of 110,000 people at business partners were confirmed. October–December sales were in the low 80% range of the prior year at Asahi Breweries and about 70% at Asahi Soft Drinks
-
-|Askul (October 2025)
-|Orders and shipments. Full-year sales fell 16.8%, with an operating loss of ¥17.4 billion
-|Online stores that relied on it for logistics, such as Muji's, stopped (press reports)
-
-|Jaguar Land Rover (September 2025)
-|Factories stopped for about five weeks
-|The UK government gave a £1.5 billion loan guarantee to support suppliers. About 120,000 people work in the supply chain
-
-|Nichirei (July 2026)
-|Cold-storage warehouses and frozen-food shipments. About 11 days until all sites were back
-|Restaurants and co-ops ran out of items or delivered with items missing (press reports)
+|Asahi Group (September 2025) |Orders and shipments. About two months until ordering systems returned, about five months until logistics were back to normal |Leaks of personal data of 110,000 people at business partners were confirmed. October–December sales were in the low 80% range of the prior year at Asahi Breweries and about 70% at Asahi Soft Drinks
+|Askul (October 2025) |Orders and shipments. Full-year sales fell 16.8%, with an operating loss of ¥17.4 billion |Online stores that relied on it for logistics, such as Muji's, stopped (press reports)
+|Jaguar Land Rover (September 2025) |Factories stopped for about five weeks |The UK government gave a £1.5 billion loan guarantee to support suppliers. About 120,000 people work in the supply chain
+|Nichirei (July 2026) |Cold-storage warehouses and frozen-food shipments. About 11 days until all sites were back |Restaurants and co-ops ran out of items or delivered with items missing (press reports)
 |===
 
 Sources: https://www.asahigroup-holdings.com/newsroom/detail/20260218-0101.html[Asahi Group (February 18, 2026, Japanese)], https://www2.jpx.co.jp/disc/26780/081220260703587650_tse-acedjpsm-26780-20260703326780-ixbrl.htm[Askul's results (July 3, 2026, Japanese)], https://www.gov.uk/government/news/government-backs-jaguar-land-rover-with-15-billion-loan-guarantee[UK government (September 28, 2025)], https://www.nichirei.co.jp/sites/default/files/inline-images/ir/pdf_file/pres/260807kettsan.pdf[Nichirei's results briefing (August 7, 2026, Japanese)]
@@ -20120,15 +20072,9 @@ AI でアプリを作るサービスの Replit で、AI が、利用者の会社
 
 |===
 | 困る事 | 防ぎ方
-
-| 個人情報の丸見え
-| 要らない個人情報は持たない。自分だけが使うアプリなら、データは自分のパソコンに置く。人に使ってもらうアプリなら、ログインしないで見えないか、ほかの人のログインで見えないかを試す。見えたら、直るまで公開しない
-
-| 高額な請求
-| 自分のパソコンで動くアプリにする。クラウドを使う時は、上限で止まる物か、毎月の値段が決まっている物を選ぶ。サービスの鍵を、コードの中に書かせない
-
-| データの消失
-| AI に本番のデータを触らせず、練習用のデータで作らせる。写しを別の所に取り、元に戻せるかを 1 度試す
+| 個人情報の丸見え | 要らない個人情報は持たない。自分だけが使うアプリなら、データは自分のパソコンに置く。人に使ってもらうアプリなら、ログインしないで見えないか、ほかの人のログインで見えないかを試す。見えたら、直るまで公開しない
+| 高額な請求 | 自分のパソコンで動くアプリにする。クラウドを使う時は、上限で止まる物か、毎月の値段が決まっている物を選ぶ。サービスの鍵を、コードの中に書かせない
+| データの消失 | AI に本番のデータを触らせず、練習用のデータで作らせる。写しを別の所に取り、元に戻せるかを 1 度試す
 |===
 
 === セキュリティに強い AI で、検査する
@@ -20364,15 +20310,9 @@ Because of cases like these, people say you should not build apps with AI. But p
 
 |===
 | Trouble | How to prevent it
-
-| Personal data in plain view
-| Do not hold personal data you do not need. For an app only you use, keep the data on your own computer. For an app others use, try whether data can be seen without logging in, or with someone else's login. If it can, do not publish until it is fixed
-
-| Huge bills
-| Make it an app that runs on your own computer. When you use the cloud, choose something that stops at a limit or has a fixed monthly price. Do not let service keys be written into the code
-
-| Lost data
-| Do not let AI touch the production data; have it build with practice data. Copy the data to another place, and try once whether you can restore it
+| Personal data in plain view | Do not hold personal data you do not need. For an app only you use, keep the data on your own computer. For an app others use, try whether data can be seen without logging in, or with someone else's login. If it can, do not publish until it is fixed
+| Huge bills | Make it an app that runs on your own computer. When you use the cloud, choose something that stops at a limit or has a fixed monthly price. Do not let service keys be written into the code
+| Lost data | Do not let AI touch the production data; have it build with practice data. Copy the data to another place, and try once whether you can restore it
 |===
 
 === Inspect with an AI that is strong in security
@@ -20450,11 +20390,11 @@ endif::[]
 slug: defense-cost-rises
 title.ja: 守りの費用が増える ── 増えたのは、攻撃の数より、直す穴の数である
 title.en: The Cost of Defense Is Rising — What Grew Was Less the Number of Attacks Than the Number of Holes to Fix
-subtitle.ja: 攻撃の数は、誰がどう数えるかで、1 年前の 1.2 倍から 7 倍まで違う。確かに増えたのは、新しく見つかった脆弱性と、実際に使われた脆弱性である。米国の政府のデータを、私たちが月ごとに数えた
-subtitle.en: Depending on who counts and how, the number of attacks is anywhere from 1.2 times to 7 times what it was a year ago. What clearly grew is the number of newly found vulnerabilities and the number actually used in attacks. We counted the US government's data month by month
+subtitle.ja: 攻撃の数は、誰がどう数えるかで、1 年前と同じから 7 倍まで違う。確かに増えたのは、新しく見つかった脆弱性と、実際に使われた脆弱性である。米国の政府のデータを、私たちが月ごとに数えた
+subtitle.en: Depending on who counts and how, the number of attacks is anywhere from unchanged to 7 times what it was a year ago. What clearly grew is the number of newly found vulnerabilities and the number actually used in attacks. We counted the US government's data month by month
 date: 2026.12.27
-description.ja: 2026 年の秋から、サイバー攻撃が急に増えたと言われている。報道を数えた The Economist の図では、11 月は 1 年前の 7 倍である。ところが、攻撃を自分で観測している事業者の数は、1 年前の 1.2 倍から 3 倍で、数え方で大きく違う。確かに増えたのは、直さないといけない穴の数である。米国の NVD に載った新しい脆弱性は、2026 年 11 月に 17,750 件で、2025 年の月の平均の約 4 倍になった。CISA が実際に使われたと認めた脆弱性は、月に約 20 件から約 40 件になった。穴が増えると、攻撃が来なくても、調べて直す手間が増える。守りに使うお金の予測は 1 割ほどしか伸びず、保険の値段はまだ下がっている。増えた手間は、各組織の中に残る。
-description.en: Since autumn 2026, cyber-attacks are said to have jumped. In The Economist's chart, which counts news reports, November is seven times a year earlier. Yet the companies that observe attacks themselves report 1.2 to 3 times a year earlier, and the figure depends heavily on how they count. What clearly grew is the number of holes that have to be fixed. New vulnerabilities in the US NVD reached 17,750 in November 2026, about four times the 2025 monthly average. Vulnerabilities that CISA confirmed as used in attacks rose from about 20 a month to about 40. More holes mean more work to check and fix, whether or not an attack comes. Forecasts of spending on defense grow only about 10%, and insurance prices are still falling. The added work stays inside each organization.
+description.ja: 2026 年の秋から、サイバー攻撃が急に増えたと言われている。報道を数えた The Economist の図では、11 月は 1 年前の 7 倍である。ところが、攻撃を自分で見ている事業者の数は、1 年前と同じから 3 倍で、数え方で大きく違う。確かに増えたのは、直さないといけない穴の数である。米国の NVD に載った新しい脆弱性は、2026 年 11 月に 17,750 件で、2025 年の月の平均の約 4 倍になった。CISA が実際に使われたと認めた脆弱性は、月に約 20 件から約 40 件になった。穴が増えると、攻撃が来なくても、自分に関係があるかを調べる手間が増える。その後の、止めてよいかを調べて決める仕事は、外の業者には任せられない。増えた手間は、各組織の中に残る。
+description.en: Since autumn 2026, cyber-attacks are said to have jumped. In The Economist's chart, which counts news reports, November is seven times a year earlier. Yet the companies that see attacks themselves report anywhere from no change to 3 times a year earlier, and the figure depends heavily on how they count. What clearly grew is the number of holes that have to be fixed. New vulnerabilities in the US NVD reached 17,750 in November 2026, about four times the 2025 monthly average. Vulnerabilities that CISA confirmed as used in attacks rose from about 20 a month to about 40. More holes mean more work to check which ones matter to you, whether or not an attack comes. The work after that, finding out whether something can be stopped and deciding, cannot be handed to an outside vendor. The added work stays inside each organization.
 label: Blog
 category.ja: 構造分析ノート
 category.en: Structural Analysis Notes
@@ -20468,10 +20408,10 @@ ifdef::lang-ja[]
 
 == 結論
 
-* 攻撃の数は、誰がどう数えるかで、1 年前の 1.2 倍から 7 倍まで違う。
+* 攻撃の数は、誰がどう数えるかで、1 年前と同じから 7 倍まで違う。
 * 確かに増えたのは、直さないといけない穴(脆弱性)の数である。新しい脆弱性は、2025 年の月の平均の約 4 倍になった。実際に攻撃に使われた脆弱性は、約 2 倍になった。
-* 穴が増えると、攻撃が来なくても、調べて直す手間が増える。これが、守りの費用が増える一番の元である。ここは、私たちの考えである。
-* 守りに使うお金の予測は 1 割ほどしか伸びず、保険の値段はまだ下がっている。増えた手間は、各組織の中に残る。
+* 穴が増えると、攻撃が来なくても、自分に関係があるかを調べる手間が増える。これが、守りの費用が増える一番の元である。ここで言う費用には、外に払うお金だけでなく、中の人の手間も入る。ここは、私たちの考えである。
+* 何をどこで使っていて、いつ止めてよいかを調べて決める仕事は、外の業者には任せられない。増えた手間は、各組織の中に残る。ここも、私たちの考えである。
 
 == 攻撃の数は、数え方で大きく違う
 
@@ -20479,38 +20419,28 @@ ifdef::lang-ja[]
 
 |===
 | 数えた物 | 1 年前と比べて | 元と数え方
-
-| 報道された攻撃
-| 11 月は約 1,500 件で、1 年前の約 210 件の約 7 倍
-| link:https://www.economist.com/graphic-detail/2026/12/15/cyber-attacks-surged-in-black-october-november-was-blacker[The Economist]。世界の報道を数えた。数は図から読んだ概数である
-
-| 一つの組織が 1 週間に受けた攻撃
-| 11 月は 2,332 件で、1.16 倍。9 月は 2,803 件で(link:https://blog.checkpoint.com/research/september-2026-cyber-threat-landscape-global-attacks-jump-48-as-phishing-and-genai-data-exposure-rise/[9 月の報告])、そこから 2 か月続けて減った
-| link:https://blog.checkpoint.com/security/november-2026-cyber-threat-landscape-record-ransomware-rising-genai-risk-and-n0n-taking-the-top-spot/[Check Point]。自社の製品を使う組織で観測した
-
-| ランサムウェアの被害として晒された組織
-| 11 月は 1,123 件で、1.54 倍。今年で一番多い
-| 同じ Check Point の報告。攻撃する側が自分の頁に載せた名前を数えた
-
-| DDoS 攻撃(大量の通信で止める攻撃)
-| 7〜9 月は 1,820 万件で、約 3 倍
-| link:https://blog.cloudflare.com/ddos-threat-report-2026-q3/[Cloudflare]。自社の網で止めた攻撃を数えた
+| 報道された攻撃 | 11 月は 1,500 件を超え、1 年前の約 210 件の約 7 倍 | link:https://www.economist.com/graphic-detail/2026/12/15/cyber-attacks-surged-in-black-october-november-was-blacker[The Economist]。Google News で「cyber-attacks」を探した約 23,000 件から、AI の助けで 7,300 件の事件にまとめた。数は概数である
+| 一つの組織が 1 週間に受けた攻撃 | 11 月は 2,332 件で、1.16 倍。9 月は 2,803 件で(link:https://blog.checkpoint.com/research/september-2026-cyber-threat-landscape-global-attacks-jump-48-as-phishing-and-genai-data-exposure-rise/[9 月の報告])、そこから 2 か月続けて減った | link:https://blog.checkpoint.com/security/november-2026-cyber-threat-landscape-record-ransomware-rising-genai-risk-and-n0n-taking-the-top-spot/[Check Point]。自社の製品を使う組織で観測した
+| ランサムウェアの被害者として名前を出された組織 | 11 月は 1,123 件で、1.54 倍。今年で一番多い | 同じ Check Point の報告。攻撃する側が自分の頁に載せた名前を数えた
+| ネットワーク層の DDoS 攻撃(大量の通信で回線や機械を塞ぐ攻撃) | 7〜9 月は 1,820 万件で、約 3 倍 | link:https://blog.cloudflare.com/ddos-threat-report-2026-q3/[Cloudflare]。自社の網で止めた攻撃を数えた
 |===
 
-違いが大きいのは、数えている物が違うからである。報道の数は、記事になった攻撃だけを数える。攻撃が話題になると記事が増えるので、実際の攻撃より大きく動く事がある。事業者の数は、自社の客か自社の網で見えた物だけを数える。ランサムウェアの数は、攻撃する側の言い分である。
+違いが大きいのは、数えている物が違うからである。報道の数は、記事になった攻撃だけを数える。攻撃が話題になると、小さな攻撃も記事になりやすいので、実際の攻撃より大きく動く事がある。事業者の数は、自社の客か自社の網で見えた物だけを数える。ランサムウェアの数は、攻撃する側の言い分である。
 
-どれも増えている。ただ、どれか一つの数を、そのまま攻撃が増えた倍率として使う事は出来ない。
+事故に対応する会社の答えも、分かれている。ロイターが 16 社に聞いた所、10 月の侵入は、前の年か今年のほかの月と比べて 30% から 100% 増えたと答えた会社が多かった。一方で、Sophos と Huntress の件数は 1 年前と同じだった(link:https://www.businessinsurance.com/overwhelmed-cyber-firms-turn-away-hack-victims-as-ai-powered-attacks-surge/[ロイター、2026 年 11 月 30 日])。
+
+表の数は、どれも増えている。ただ、どれか一つの数を、そのまま攻撃が増えた倍率として使う事は出来ない。
 
 == 確かに増えたのは、直す穴の数である
 
-穴の数は、攻撃の数より確かに数えられる。見つかった穴には、製品の作り手などの決まった組織が一件ずつ番号(CVE)を付け、米国の政府の機関がそれを一覧にして公開しているからである。ただし、これは見つかって届けられた穴の数で、世の中にある穴の全部の数ではない。私たちは、2026 年 12 月 27 日に、次の二つを月ごとに数えた。
+穴の数は、攻撃の数より確かに数えられる。見つかった穴には、製品の作り手などの決まった組織が一件ずつ番号を付け、米国の政府の機関がそれを一覧にして公開しているからである。ただし、これは見つかって届けられた穴の数で、世の中にある穴の全部の数ではない。私たちは、2026 年 12 月 27 日に、次の二つを月ごとに数えた。
 
-* *新しく見つかった脆弱性。* 米国の NIST の脆弱性のデータベース(NVD)に載った件数を、載った月ごとに、NVD の API で数えた(link:https://nvd.nist.gov/developers/vulnerabilities[NVD の API])。
-* *実際に攻撃に使われた脆弱性。* 米国の CISA が、攻撃に使われたと認めて載せる一覧(KEV)の件数を、載せた月ごとに数えた(link:https://www.cisa.gov/known-exploited-vulnerabilities-catalog[CISA の KEV])。
+* *新しく見つかった脆弱性。* 米国の政府の脆弱性のデータベース(NVD)に載った件数を、載った月ごとに数えた(link:https://nvd.nist.gov/developers/vulnerabilities[NVD のデータの取り出し方])。
+* *実際に攻撃に使われた脆弱性。* 米国の政府でサイバー攻撃への守りを受け持つ CISA が、攻撃に使われたと認めて載せる一覧(KEV)の件数を、載せた月ごとに数えた(link:https://www.cisa.gov/known-exploited-vulnerabilities-catalog[CISA の KEV])。
 
 ```mermaid
 xychart-beta
-  title "NVD に載った新しい脆弱性(月ごと)"
+  title "新しく見つかった脆弱性の件数(NVD、月ごと)"
   x-axis ["25/1","25/2","25/3","25/4","25/5","25/6","25/7","25/8","25/9","25/10","25/11","25/12","26/1","26/2","26/3","26/4","26/5","26/6","26/7","26/8","26/9","26/10","26/11"]
   y-axis "件数" 0 --> 18000
   bar [4415,3831,4166,4142,4264,3799,3933,3737,4537,4389,3116,5643,5143,4808,6304,5885,6985,8001,9919,12719,15074,17481,17750]
@@ -20518,9 +20448,11 @@ xychart-beta
 
 2025 年は、1 年で 49,972 件、月に平均で約 4,200 件だった。2026 年は夏から増え、11 月は 17,750 件で、2025 年の月の平均の約 4 倍、2025 年 11 月の 5.7 倍である。12 月は、27 日までで 19,031 件ある。
 
+増えたのは、軽い穴や古い穴だけではない。11 月の分を 1 件ずつ見ると、深刻度が 10 点満点で 7 点以上の穴は、2025 年 11 月の 1,520 件から 8,293 件へ、5.5 倍になった。2025 年までの番号が付いた物は、2.5% だけである。
+
 ```mermaid
 xychart-beta
-  title "CISA が攻撃に使われたと認めた脆弱性(月ごと)"
+  title "攻撃に使われた脆弱性の件数(CISA の一覧、月ごと)"
   x-axis ["25/1","25/2","25/3","25/4","25/5","25/6","25/7","25/8","25/9","25/10","25/11","25/12","26/1","26/2","26/3","26/4","26/5","26/6","26/7","26/8","26/9","26/10","26/11"]
   y-axis "件数" 0 --> 50
   bar [14,27,32,15,24,20,20,15,16,31,11,20,17,28,26,31,21,23,26,31,43,36,44]
@@ -20528,7 +20460,7 @@ xychart-beta
 
 2025 年は、1 年で 245 件、月に平均で約 20 件だった。2026 年の 9 月から 11 月は、43 件、36 件、44 件で、約 2 倍である。12 月は、23 日までで 57 件ある。
 
-穴が使われるまでの時間も、短くなった。脆弱性が公開されてから攻撃に使われるまでの日数の中央値は、2025 年の 120 日から、2026 年の前半は 80 日になった(link:https://www.vulncheck.com/blog/state-of-exploitation-1h-2026[VulnCheck])。
+穴が使われるまでの時間も、短くなった。脆弱性が公開されてから、攻撃に使われたとして VulnCheck の一覧に載るまでの日数の中央値は、2025 年の 120 日から、2026 年の前半は 80 日になった(link:https://www.vulncheck.com/blog/state-of-exploitation-1h-2026[VulnCheck])。
 
 == 穴が増えると、守りの手間が増える
 
@@ -20539,21 +20471,27 @@ xychart-beta
 * 直した版を入れて、自分の仕事が止まらないかを試す。
 * 入れる時刻を決め、使う人に知らせる。
 
-この手間は、攻撃が来たかどうかに関係なく、穴の数に応じて増える。新しい穴の大半は、攻撃に使われない。11 月に新しく載った脆弱性は 17,000 件を超えたが、攻撃に使われたとして一覧に載った物は、古い物も含めて 300 件より少なかった(link:http://www.vulnerability-lookup.org/2026/12/01/vulnerability-report-november-2026/[Vulnerability-Lookup の 11 月の報告])。それでも、自分に関係があるかは、一件ずつ調べないと分からない。そのうえ、使われる穴は倍になり、直すまでに使える時間は短くなった。
+このうち、世の中の新しい穴の数に応じて増えるのは、初めの「自分が使っているかを調べる」手間である。残りの三つは、自分が使っている物の穴にだけ起きる。だから、穴が 4 倍になっても、直す回数がそのまま 4 倍になる訳ではない。
+
+初めの手間は、攻撃が来たかどうかに関係なく増える。新しい穴の大半は、攻撃に使われない。11 月に新しく載った脆弱性は 17,000 件を超えたが、攻撃に使われたとして一覧に載った物は、古い物も含めて 300 件より少なかった(link:https://www.vulnerability-lookup.org/2026/12/01/vulnerability-report-november-2026/[Vulnerability-Lookup の 11 月の報告])。それでも、自分に関係があるかは、調べないと分からない。
+
+残りの三つも、楽にはならない。攻撃に使われる穴は約 2 倍になり、使われるまでの時間は短くなった。使っている物が多いほど、急いで直す事が増える。
 
 だから、守りの費用が増える一番の元は、攻撃の数ではなく、直す穴の数である。ここは、私たちの考えである。
 
-== 増えた手間は、外からは来ない
+== 増えた手間は、組織の中に残る
 
-守りに使うお金の予測は、それほど伸びない。調査会社 4 社の予測では、2027 年の伸びは 11.2% から 12.4% である(link:https://softwarestrategiesblog.com/2026/11/09/cybersecurity-spending-forecasts-2027-compared-gartner-idc-forrester-omdia/[4 社の予測を比べた記事])。サイバー保険の値段は、2026 年 7〜9 月に世界で 4% 下がり、13 期続けて下がった。米国では、下がるのが止まった(link:https://www.marsh.com/en/corp/about/news/global-commercial-insurance-falls-5-percent-q3-2026.html[Marsh])。
+何をどこで誰が使っているか、止めてよいか、いつ止めるか。これを調べて決める事は、組織の中を知らない外の業者には任せられない(link:/blog/code-fast-deciding-slow/[ブログ 058])。外に払うお金を増やしても、この仕事は中に残る。ここは、私たちの考えである。
 
-穴の数は 4 倍になったが、買う守りは 1 割ほどしか増えない予測で、保険の値段はまだ下がっている。差は、各組織の中の手間として残る。その手間の中身は、何をどこで誰が使っているか、止めてよいか、いつ止めるかを調べて決める事である。これは、組織の中を知らない外の業者には任せられない(link:/blog/code-fast-deciding-slow/[ブログ 058])。ここは、私たちの考えである。
+外に頼める仕事も、頼みたい時に頼めるとは限らない。先のロイターの報道では、2026 年 10 月に、事故に対応する会社の Sygnia が、手が足りずに新しい客を断った。
+
+支出の予測と保険の値段には、秋の増え方はまだ表れていない。守りに使うお金の 2027 年の伸びは、Gartner の予測で 11.2%、IDC の予測で 12.4% である(link:https://softwarestrategiesblog.com/2026/11/09/cybersecurity-spending-forecasts-2027-compared-gartner-idc-forrester-omdia/[予測を比べた記事])。サイバー保険の値段は、2026 年 7〜9 月に世界で 4% 下がった。値下がりは 13 四半期(3 年余り)続いている。米国では、下がるのが止まった(link:https://www.marsh.com/en/corp/about/news/global-commercial-insurance-falls-5-percent-q3-2026.html[Marsh])。Gartner の予測は 7〜9 月の版で、保険の値段も 9 月までの物である。10 月からの増え方は入っていないので、これから上がるかもしれない。
 
 == 調べるのも、AI に任せる
 
-月に 17,000 件の穴を、人が一件ずつ調べる事は出来ない。私たちの考えでは、守る側も AI を使うしかない。
+月に 17,000 件を超える新しい穴の中から、自分に関係のある物を、人が漏れなく探し出す事は出来ない。私たちの考えでは、守る側も AI を使うしかない。
 
-* *各機械で AI を動かす。* その機械で使っている物と、新しい穴の一覧を突き合わせ、関係のある物だけを挙げさせる。直した版を入れて試すのも、AI に任せる。
+* *各機械で AI を動かす。* その機械で使っている物と、新しい穴の一覧を突き合わせ、関係のある物だけを挙げさせる。直した版を試し用の環境に入れて、動くかを確かめるのも、AI に任せる。
 * *人は、決める事を持つ。* 止める時刻、変える順番、知らせる先は、人どうしで決める。
 * *使う物を減らす。* 関係する穴の数は、使っているソフトの数に応じて増える。使わない物は入れない。
 
@@ -20561,9 +20499,9 @@ xychart-beta
 
 数字と外の頁は、2026 年 12 月 27 日に確かめた。
 
-* *NVD。* NVD の API で、載った日(published)ごとに数えた。12 月は 27 日までである。
+* *NVD。* NVD の API(プログラムからデータを取り出す入口)で、載った日(published)ごとに、脆弱性の番号(CVE)の数を数えた。12 月は 27 日までである。後で取り下げられた番号も入っていて、2026 年 11 月は 524 件ある。深刻度は CVSS の 3 か 4 の点で、点が複数ある時は高い方を使った。2026 年 11 月の 2,015 件には、点がまだ無い。
 * *KEV。* CISA の一覧の 2026 年 12 月 23 日の版を、載せた日(dateAdded)ごとに数えた。
-* *The Economist。* 記事は有料なので、数は公開された図から読んだ概数である。
+* *The Economist。* 元の記事は有料なので、読んでいない。1 年前の件数は、公開された図から読んだ概数である。数え方は、記事の文を引いた頁で確かめた(link:https://substack.news-items.com/p/model-7[News Items])。
 
 == 関連
 
@@ -20581,10 +20519,10 @@ That chart alone does not tell defenders what to prepare for. So we gathered dat
 
 == Conclusion
 
-* Depending on who counts and how, the number of attacks is anywhere from 1.2 times to 7 times what it was a year ago.
+* Depending on who counts and how, the number of attacks is anywhere from unchanged to 7 times what it was a year ago.
 * What clearly grew is the number of holes (vulnerabilities) that have to be fixed. New vulnerabilities reached about four times the 2025 monthly average. Vulnerabilities actually used in attacks roughly doubled.
-* More holes mean more work to check and fix, whether or not an attack comes. This is the main source of the rising cost of defense. This part is our view.
-* Forecasts of spending on defense grow only about 10%, and insurance prices are still falling. The added work stays inside each organization.
+* More holes mean more work to check which ones matter to you, whether or not an attack comes. This is the main source of the rising cost of defense. By cost we mean not only money paid outside but also the work of the people inside. This part is our view.
+* Finding out what is used where and when it can be stopped, and then deciding, cannot be handed to an outside vendor. The added work stays inside each organization. This, too, is our view.
 
 == The number of attacks depends heavily on how it is counted
 
@@ -20592,38 +20530,28 @@ The table below compares the number of attacks in autumn 2026 with a year earlie
 
 |===
 | What was counted | Compared with a year earlier | Source and method
-
-| Attacks reported in the news
-| About 1,500 in November, about 7 times the roughly 210 a year earlier
-| link:https://www.economist.com/graphic-detail/2026/12/15/cyber-attacks-surged-in-black-october-november-was-blacker[The Economist]. Counted news reports worldwide. The numbers are approximate, read from the chart
-
-| Attacks on one organization in one week
-| 2,332 in November, 1.16 times. September had 2,803 (link:https://blog.checkpoint.com/research/september-2026-cyber-threat-landscape-global-attacks-jump-48-as-phishing-and-genai-data-exposure-rise/[September report]), and it fell for two months in a row after that
-| link:https://blog.checkpoint.com/security/november-2026-cyber-threat-landscape-record-ransomware-rising-genai-risk-and-n0n-taking-the-top-spot/[Check Point]. Observed at organizations using its products
-
-| Organizations exposed as ransomware victims
-| 1,123 in November, 1.54 times. The most this year
-| The same Check Point report. Counted names that attackers posted on their own pages
-
-| DDoS attacks (attacks that stop a service with heavy traffic)
-| 18.2 million in July–September, about 3 times
-| link:https://blog.cloudflare.com/ddos-threat-report-2026-q3/[Cloudflare]. Counted attacks stopped on its own network
+| Attacks reported in the news | More than 1,500 in November, about 7 times the roughly 210 a year earlier | link:https://www.economist.com/graphic-detail/2026/12/15/cyber-attacks-surged-in-black-october-november-was-blacker[The Economist]. Searched Google News for “cyber-attacks” and, with the help of AI, turned about 23,000 results into 7,300 separate incidents. The numbers are approximate
+| Attacks on one organization in one week | 2,332 in November, 1.16 times. September had 2,803 (link:https://blog.checkpoint.com/research/september-2026-cyber-threat-landscape-global-attacks-jump-48-as-phishing-and-genai-data-exposure-rise/[September report]), and it fell for two months in a row after that | link:https://blog.checkpoint.com/security/november-2026-cyber-threat-landscape-record-ransomware-rising-genai-risk-and-n0n-taking-the-top-spot/[Check Point]. Observed at organizations using its products
+| Organizations named as ransomware victims | 1,123 in November, 1.54 times. The most this year | The same Check Point report. Counted names that attackers posted on their own pages
+| Network-layer DDoS attacks (attacks that clog lines and machines with heavy traffic) | 18.2 million in July–September, about 3 times | link:https://blog.cloudflare.com/ddos-threat-report-2026-q3/[Cloudflare]. Counted attacks stopped on its own network
 |===
 
-The figures differ widely because they count different things. The news count includes only attacks that became stories. When attacks are in the news, more stories are written, so this count can move more than the attacks themselves. Company counts include only what their own customers or their own network saw. The ransomware count is the attackers' own claim.
+The figures differ widely because they count different things. The news count includes only attacks that became stories. When attacks are a hot topic, small ones are more likely to become stories too, so this count can move more than the attacks themselves. Company counts include only what their own customers or their own network saw. The ransomware count is the attackers' own claim.
 
-All of them rose. But no single figure can be used as the rate at which attacks grew.
+Companies that respond to incidents also differ. Reuters surveyed 16 firms, and many put the rise in breaches in October at 30% to 100%, compared with a year earlier or with the rest of 2026. Sophos and Huntress, however, said their counts were flat year on year (link:https://www.businessinsurance.com/overwhelmed-cyber-firms-turn-away-hack-victims-as-ai-powered-attacks-surge/[Reuters, November 30, 2026]).
+
+Every figure in the table rose. But no single figure can be used as the rate at which attacks grew.
 
 == What clearly grew is the number of holes to fix
 
-Holes can be counted more reliably than attacks, because designated organizations, such as the makers of the products, give each hole that is found a number (CVE), and US government agencies publish them as lists. This is the number of holes found and reported, though, not the number of all holes that exist. On December 27, 2026, we counted the following two by month.
+Holes can be counted more reliably than attacks, because designated organizations, such as the makers of the products, give each hole that is found a number, and US government agencies publish them as lists. This is the number of holes found and reported, though, not the number of all holes that exist. On December 27, 2026, we counted the following two by month.
 
-* *Newly found vulnerabilities.* We counted entries in the US NIST vulnerability database (NVD) by the month they were published, using the NVD API (link:https://nvd.nist.gov/developers/vulnerabilities[NVD API]).
-* *Vulnerabilities actually used in attacks.* We counted entries in the list that the US CISA keeps of vulnerabilities it has confirmed as used in attacks (KEV), by the month they were added (link:https://www.cisa.gov/known-exploited-vulnerabilities-catalog[CISA KEV]).
+* *Newly found vulnerabilities.* We counted entries in the US government's vulnerability database (NVD) by the month they were published (link:https://nvd.nist.gov/developers/vulnerabilities[how to retrieve NVD data]).
+* *Vulnerabilities actually used in attacks.* We counted entries in the list that CISA, the US government agency for cyber defense, keeps of vulnerabilities it has confirmed as used in attacks (KEV), by the month they were added (link:https://www.cisa.gov/known-exploited-vulnerabilities-catalog[CISA KEV]).
 
 ```mermaid
 xychart-beta
-  title "New vulnerabilities in the NVD (by month)"
+  title "Newly found vulnerabilities (NVD, by month)"
   x-axis ["25/1","25/2","25/3","25/4","25/5","25/6","25/7","25/8","25/9","25/10","25/11","25/12","26/1","26/2","26/3","26/4","26/5","26/6","26/7","26/8","26/9","26/10","26/11"]
   y-axis "Count" 0 --> 18000
   bar [4415,3831,4166,4142,4264,3799,3933,3737,4537,4389,3116,5643,5143,4808,6304,5885,6985,8001,9919,12719,15074,17481,17750]
@@ -20631,9 +20559,11 @@ xychart-beta
 
 In 2025 there were 49,972 for the year, about 4,200 a month on average. In 2026 the count rose from the summer. November had 17,750, about four times the 2025 monthly average and 5.7 times November 2025. December already has 19,031 up to the 27th.
 
+The increase is not just minor or old holes. Going through the November entries one by one, holes with a severity score of 7 or higher out of 10 went from 1,520 in November 2025 to 8,293, or 5.5 times. Only 2.5% had numbers from 2025 or earlier.
+
 ```mermaid
 xychart-beta
-  title "Vulnerabilities CISA confirmed as used in attacks (by month)"
+  title "Vulnerabilities used in attacks (CISA's list, by month)"
   x-axis ["25/1","25/2","25/3","25/4","25/5","25/6","25/7","25/8","25/9","25/10","25/11","25/12","26/1","26/2","26/3","26/4","26/5","26/6","26/7","26/8","26/9","26/10","26/11"]
   y-axis "Count" 0 --> 50
   bar [14,27,32,15,24,20,20,15,16,31,11,20,17,28,26,31,21,23,26,31,43,36,44]
@@ -20641,7 +20571,7 @@ xychart-beta
 
 In 2025 there were 245 for the year, about 20 a month on average. September to November 2026 had 43, 36 and 44, about twice as many. December already has 57 up to the 23rd.
 
-The time until a hole is used also got shorter. The median number of days from a vulnerability's publication to its use in attacks fell from 120 days in 2025 to 80 days in the first half of 2026 (link:https://www.vulncheck.com/blog/state-of-exploitation-1h-2026[VulnCheck]).
+The time until a hole is used also got shorter. The median number of days from a vulnerability's publication to its appearance on VulnCheck's list of those used in attacks fell from 120 days in 2025 to 80 days in the first half of 2026 (link:https://www.vulncheck.com/blog/state-of-exploitation-1h-2026[VulnCheck]).
 
 == More holes mean more work to defend
 
@@ -20652,21 +20582,27 @@ When a hole is found, the defender does the following.
 * Install the fixed version and test that their own work does not stop.
 * Decide when to install it, and tell the people who use it.
 
-This work grows with the number of holes, whether or not an attack comes. Most new holes are never used in attacks. More than 17,000 new vulnerabilities were published in November, but fewer than 300, old ones included, were added to lists of those used in attacks (link:http://www.vulnerability-lookup.org/2026/12/01/vulnerability-report-november-2026/[Vulnerability-Lookup November report]). Still, whether a hole matters to you can only be known by checking each one. On top of that, the holes that are used have doubled, and the time available to fix them has become shorter.
+Of these, the part that grows with the number of new holes in the world is the first, checking whether you use the thing. The other three happen only for holes in things you use. So four times as many holes does not mean four times as many fixes.
+
+The first part grows whether or not an attack comes. Most new holes are never used in attacks. More than 17,000 new vulnerabilities were published in November, but fewer than 300, old ones included, were added to lists of those used in attacks (link:https://www.vulnerability-lookup.org/2026/12/01/vulnerability-report-november-2026/[Vulnerability-Lookup November report]). Still, whether a hole matters to you can only be known by checking.
+
+The other three do not get easier either. Holes used in attacks have roughly doubled, and the time until they are used has become shorter. The more things you use, the more often you have to fix something in a hurry.
 
 So the main source of the rising cost of defense is not the number of attacks but the number of holes to fix. This part is our view.
 
-== The added work does not come from outside
+== The added work stays inside the organization
 
-Spending on defense is not forecast to grow much. Four research firms forecast growth of 11.2% to 12.4% for 2027 (link:https://softwarestrategiesblog.com/2026/11/09/cybersecurity-spending-forecasts-2027-compared-gartner-idc-forrester-omdia/[an article comparing the four forecasts]). Cyber insurance prices fell 4% worldwide in July–September 2026, the thirteenth quarter in a row. In the US, the fall stopped (link:https://www.marsh.com/en/corp/about/news/global-commercial-insurance-falls-5-percent-q3-2026.html[Marsh]).
+What is used, where and by whom? Can it be stopped, and when? Finding this out and deciding cannot be handed to an outside vendor who does not know the organization from the inside (link:/en/blog/code-fast-deciding-slow/[Blog 058]). Paying more money outside does not move this work out. This part is our view.
 
-The number of holes has grown fourfold, but purchased defense is forecast to grow only about 10%, and insurance prices are still falling. The difference stays inside each organization as work. That work is finding out what is used, where and by whom, whether it can be stopped, and when to stop it, and then deciding. It cannot be handed to an outside vendor who does not know the organization from the inside (link:/blog/code-fast-deciding-slow/[Blog 058]). This part is our view.
+Even work that can be handed out is not always available when you need it. In the Reuters report above, Sygnia, a company that responds to incidents, ran out of people in October 2026 and turned new clients away.
+
+Spending forecasts and insurance prices do not show the autumn rise yet. Spending on defense in 2027 is forecast to grow 11.2% by Gartner and 12.4% by IDC (link:https://softwarestrategiesblog.com/2026/11/09/cybersecurity-spending-forecasts-2027-compared-gartner-idc-forrester-omdia/[an article comparing the forecasts]). Cyber insurance prices fell 4% worldwide in July–September 2026. They have fallen for 13 quarters in a row, a little over three years. In the US, the fall stopped (link:https://www.marsh.com/en/corp/about/news/global-commercial-insurance-falls-5-percent-q3-2026.html[Marsh]). Gartner's forecast is its July–September edition, and the insurance prices also run only to September. The rise from October is not in them, so both may go up from here.
 
 == Leave the checking to AI as well
 
-People cannot check 17,000 holes a month one by one. In our view, defenders have no choice but to use AI too.
+People cannot go through more than 17,000 new holes a month and find every one that matters to them. In our view, defenders have no choice but to use AI too.
 
-* *Run AI on each machine.* Have it match what that machine uses against the list of new holes, and list only the ones that matter. Leave installing and testing the fixed versions to AI as well.
+* *Run AI on each machine.* Have it match what that machine uses against the list of new holes, and list only the ones that matter. Leave installing the fixed version in a test environment and checking that it works to AI as well.
 * *People keep the decisions.* When to stop, in what order to change things, and whom to tell are decided between people.
 * *Use fewer things.* The number of holes that matter grows with the number of programs you use. Do not install what you do not use.
 
@@ -20674,14 +20610,14 @@ People cannot check 17,000 holes a month one by one. In our view, defenders have
 
 The figures and outside pages were checked on December 27, 2026.
 
-* *NVD.* Counted through the NVD API by the date published. December runs to the 27th.
+* *NVD.* Counted vulnerability numbers (CVE) by the date published, through the NVD API (the way for programs to retrieve the data). December runs to the 27th. Numbers withdrawn later are included, 524 of them in November 2026. Severity is the CVSS version 3 or 4 score, using the higher one when there are several. For November 2026, 2,015 entries have no score yet.
 * *KEV.* Counted the December 23, 2026 edition of CISA's list by the date added (dateAdded).
-* *The Economist.* The article is behind a paywall, so the numbers are approximate, read from the published chart.
+* *The Economist.* The article is behind a paywall, and we have not read it. The figure for a year earlier is approximate, read from the published chart. We checked the method on a page that quotes the article (link:https://substack.news-items.com/p/model-7[News Items]).
 
 == Related
 
-* link:/blog/mythos-inspection-seed/[Blog 057: Mythos Makes Inspection Possible — Build So Data Does Not Leak Even When Someone Gets In]
-* link:/blog/code-fast-deciding-slow/[Blog 058: Code Got Faster. Finding Out and Deciding Did Not]
-* link:/blog/people-cannot-check-everything/[Blog 061: "AI Means Fewer People" Is a View from Software]
-* link:/insights/defense-cannot-be-bought/[Defense Cannot Be Bought — Outsourcing, Products, Platforms: Three Exits That Become One Entrance]
+* link:/en/blog/mythos-inspection-seed/[Blog 057: Mythos Makes Inspection Possible — Build So Data Does Not Leak Even When Someone Gets In]
+* link:/en/blog/code-fast-deciding-slow/[Blog 058: Code Got Faster. Finding Out and Deciding Did Not]
+* link:/en/blog/people-cannot-check-everything/[Blog 061: "AI Means Fewer People" Is a View from Software]
+* link:/en/insights/defense-cannot-be-bought/[Defense Cannot Be Bought — Outsourcing, Products, Platforms: Three Exits That Become One Entrance]
 endif::[]

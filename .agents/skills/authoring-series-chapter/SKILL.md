@@ -192,7 +192,7 @@ PY
 | `'''` | `◆ ◆ ◆` | once, before `== 関連記事` |
 | `link:/path/[text]` | link | internal links; always `/ai-native-software/…` or `/en/ai-native-software/…` |
 | ```` ```python ```` … ```` ``` ```` fences | code | the series uses backtick fences, not `----`; keep short (see writing-series-voice) |
-| `\|===` table | table | the first row is the header |
+| `\|===` table | table | the first row is the header. Write all cells of a row on one line (`\| a \| b \| c`); with one cell per line the converter makes each cell its own row. `[cols=...]` is not supported |
 
 ## Where to look in the code
 

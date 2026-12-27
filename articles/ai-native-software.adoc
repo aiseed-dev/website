@@ -36,37 +36,12 @@ AI がどこまで届いたかを、確かめられた事実で置く。届い�
 
 |===
 | 問題 | いつ | どう確かめられたか | まだの所
-
-| 国際数学オリンピック(Google DeepMind の AI)
-| 2025 年 7 月
-| 大会の採点者が、人の参加者と同じ基準で採点し、金メダルの水準と認めた
-| ─
-
-| エルデシュの問題(数学者エルデシュが残した、未解決の問題の集まり)
-| 2026 年 1〜6 月
-| 先に解いた文献の無い問題を、AI が解いた例が十数問ある。多くは Lean で確かめられた
-| 記録をまとめた Tao 自身が、成果を選んで載せた偏りがあると断っている
-
-| エルデシュの単位距離予想を否定(OpenAI の AI)
-| 2026 年 5 月
-| 名前を出した数学者たちが確かめた
-| 形式化と学術誌への掲載は、まだ
-
-| ヤコビアン予想を 3 次元以上で否定(Alpöge と Claude)
-| 2026 年 7 月
-| 別の証明検査器 Isabelle で確かめた
-| 2 次元は、まだ未解決
-
-| リーマン予想(Alpöge と Claude)
-| 2026 年 11 月
-| 約 1,700 万行の Lean。Lean と Mathlib の側が、独立した検査器を何本も使い、主張と証明が正しいと声明を出した
-| 人が読める証明、査読、クレイ研究所の認定は、まだ。少数の異論がある
-
-| ナビエ–ストークス方程式の解の爆発(OpenAI の AI)
-| 2026 年 9 月
-| クレイ研究所の問題文が認める選択肢のうち、外力を許す C と D を証明したと発表した。発表の前に第三者が Lean に書いていた主張に対して、Lean の証明が通る
-| 論文の査読と、クレイ研究所の判定は、まだ。Lean と論文の議論が一か所で違うと指摘された。誰が先かの争いもある。外力の無い問題は、未解決
-
+| 国際数学オリンピック(Google DeepMind の AI) | 2025 年 7 月 | 大会の採点者が、人の参加者と同じ基準で採点し、金メダルの水準と認めた | ─
+| エルデシュの問題(数学者エルデシュが残した、未解決の問題の集まり) | 2026 年 1〜6 月 | 先に解いた文献の無い問題を、AI が解いた例が十数問ある。多くは Lean で確かめられた | 記録をまとめた Tao 自身が、成果を選んで載せた偏りがあると断っている
+| エルデシュの単位距離予想を否定(OpenAI の AI) | 2026 年 5 月 | 名前を出した数学者たちが確かめた | 形式化と学術誌への掲載は、まだ
+| ヤコビアン予想を 3 次元以上で否定(Alpöge と Claude) | 2026 年 7 月 | 別の証明検査器 Isabelle で確かめた | 2 次元は、まだ未解決
+| リーマン予想(Alpöge と Claude) | 2026 年 11 月 | 約 1,700 万行の Lean。Lean と Mathlib の側が、独立した検査器を何本も使い、主張と証明が正しいと声明を出した | 人が読める証明、査読、クレイ研究所の認定は、まだ。少数の異論がある
+| ナビエ–ストークス方程式の解の爆発(OpenAI の AI) | 2026 年 9 月 | クレイ研究所の問題文が認める選択肢のうち、外力を許す C と D を証明したと発表した。発表の前に第三者が Lean に書いていた主張に対して、Lean の証明が通る | 論文の査読と、クレイ研究所の判定は、まだ。Lean と論文の議論が一か所で違うと指摘された。誰が先かの争いもある。外力の無い問題は、未解決
 |===
 
 元:
@@ -344,36 +319,12 @@ We checked the facts and dates on the source pages on December 12, 2026.
 
 |===
 | Problem | When | How it was checked | What is not done yet
-
-| International Mathematical Olympiad (Google DeepMind's AI)
-| July 2025
-| The competition's graders marked it by the same criteria as human contestants and confirmed gold-medal standard
-| —
-
-| Erdős problems (a collection of open problems left by the mathematician Erdős)
-| January–June 2026
-| AI has solved a dozen or more problems for which no earlier solution was found in the literature. Many were checked in Lean
-| Tao, who keeps the record, notes himself that it is biased by which results were chosen
-
-| Erdős unit-distance conjecture disproved (OpenAI's AI)
-| May 2026
-| Checked by named mathematicians
-| No formalization and no journal publication yet
-
-| Jacobian conjecture disproved in dimension 3 and above (Alpöge with Claude)
-| July 2026
-| Checked with a different proof checker, Isabelle
-| Dimension 2 is still open
-
-| Riemann hypothesis (Alpöge with Claude)
-| November 2026
-| About 17 million lines of Lean. The Lean and Mathlib side used several independent checkers and stated that the statement and the proof are correct
-| No human-readable proof, no peer review, no Clay Institute recognition yet. A minority disputes it
-
-| Blow-up of Navier–Stokes solutions (OpenAI's AI)
-| September 2026
-| Announced as a proof of alternatives C and D of the Clay problem statement, the ones that allow an external force. The Lean proof checks against a statement a third party had written in Lean before the announcement
-| No peer review of the paper and no Clay ruling yet. A preprint points out one place where the Lean argument and the paper differ. Priority is disputed. The problem without a force is still open
+| International Mathematical Olympiad (Google DeepMind's AI) | July 2025 | The competition's graders marked it by the same criteria as human contestants and confirmed gold-medal standard | —
+| Erdős problems (a collection of open problems left by the mathematician Erdős) | January–June 2026 | AI has solved a dozen or more problems for which no earlier solution was found in the literature. Many were checked in Lean | Tao, who keeps the record, notes himself that it is biased by which results were chosen
+| Erdős unit-distance conjecture disproved (OpenAI's AI) | May 2026 | Checked by named mathematicians | No formalization and no journal publication yet
+| Jacobian conjecture disproved in dimension 3 and above (Alpöge with Claude) | July 2026 | Checked with a different proof checker, Isabelle | Dimension 2 is still open
+| Riemann hypothesis (Alpöge with Claude) | November 2026 | About 17 million lines of Lean. The Lean and Mathlib side used several independent checkers and stated that the statement and the proof are correct | No human-readable proof, no peer review, no Clay Institute recognition yet. A minority disputes it
+| Blow-up of Navier–Stokes solutions (OpenAI's AI) | September 2026 | Announced as a proof of alternatives C and D of the Clay problem statement, the ones that allow an external force. The Lean proof checks against a statement a third party had written in Lean before the announcement | No peer review of the paper and no Clay ruling yet. A preprint points out one place where the Lean argument and the paper differ. Priority is disputed. The problem without a force is still open
 |===
 
 Sources:
@@ -1151,22 +1102,10 @@ C のコンパイラには、書かれた規格があった。組織のシステ
 
 |===
 | SE の仕事 | 行き先 | 根拠
-
-| 設計する、コードを書く
-| AI
-| C のコンパイラ
-
-| 検査する
-| 決まりを書いた試験と、作った AI とは別の AI
-| C のコンパイラ、ブログ 057・061
-
-| 試験と検査の決まりを書く
-| 人
-| C のコンパイラを作った研究者の手間の大半
-
-| 組織の中を調べる、人どうしで調整する
-| 組織の中の人(速くならない)
-| ブログ 058
+| 設計する、コードを書く | AI | C のコンパイラ
+| 検査する | 決まりを書いた試験と、作った AI とは別の AI | C のコンパイラ、ブログ 057・061
+| 試験と検査の決まりを書く | 人 | C のコンパイラを作った研究者の手間の大半
+| 組織の中を調べる、人どうしで調整する | 組織の中の人(速くならない) | ブログ 058
 |===
 
 設計とコードを書く事は、AI に移る。検査も、AI と試験がする。人の仕事は、組織の
@@ -1375,22 +1314,10 @@ Laid out by each part of the SE's work:
 
 |===
 | SE's work | Where it goes | Basis
-
-| Designing, writing code
-| AI
-| The C compiler
-
-| Inspecting
-| Tests that encode the rules, and an AI other than the one that built it
-| The C compiler; blogs 057 and 061
-
-| Writing the rules for tests and inspection
-| People
-| Most of the effort of the researcher who built the C compiler
-
-| Finding out inside the organization, coordinating between people
-| People inside the organization (does not get faster)
-| Blog 058
+| Designing, writing code | AI | The C compiler
+| Inspecting | Tests that encode the rules, and an AI other than the one that built it | The C compiler; blogs 057 and 061
+| Writing the rules for tests and inspection | People | Most of the effort of the researcher who built the C compiler
+| Finding out inside the organization, coordinating between people | People inside the organization (does not get faster) | Blog 058
 |===
 
 Designing and writing code move to AI. Inspection, too, is done by AI and tests.

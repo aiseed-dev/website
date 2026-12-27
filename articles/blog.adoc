@@ -16655,7 +16655,7 @@ Euro-Office は、ONLYOFFICE を元にした、オープンソースの Office �
 
 === Office そのものを AI で作る ── aiseed office
 
-次は、Office そのものを AI で作っている。名前は aiseed office である。今は、試験公開の段階(0.1.0-alpha.7)である。コードは https://github.com/aiseed-dev/officework[GitHub]で公開している(AGPL)。
+次は、Office そのものを AI で作っている。名前は aiseed office である。今は、試験公開の段階(0.1.0-alpha.7)である。コードは https://github.com/aiseed-dev/office[GitHub]で公開している(AGPL)。
 
 * .xlsm や .docm の中の VBA は、決して実行しない。
 * マクロは、文書の中ではなく、別の Python のファイル(.py)に置く。文書を開いても、マクロは動かない。
@@ -16664,7 +16664,7 @@ Euro-Office は、ONLYOFFICE を元にした、オープンソースの Office �
 * Excel と Word のファイルを、開いて、書き込んで、保存できる。表示と印刷は、Excel や Word と同じになる様に作っている。取引先とのやり取りは、今のファイルのまま続けられる。
 * コードが公開されているので、使う会社が自分で読んで、Mythos で検査できる。
 
-Windows では、アプリの中から動かす文書のマクロは、まだ動かない。元: https://github.com/aiseed-dev/officework[aiseed office の README]
+Windows では、アプリの中から動かす文書のマクロは、まだ動かない。元: https://github.com/aiseed-dev/office[aiseed office の README]
 
 ja-office も aiseed office も、中が見える。自分で検査できる。Microsoft のクラウドに頼らない。これが、開発している理由である。
 
@@ -16709,6 +16709,7 @@ Microsoft から出られない理由と、Microsoft の ID を外す話は、li
 == 関連
 
 * link:/blog/no-more-nadella-microsoft/[もう、ナデラの Microsoft は必要ない] ── Office と Microsoft の ID を外す
+* link:/blog/fifteen-years-with-office/[Microsoft Office との 15 年] ── aiseed office の 2026 年 12 月 27 日の版(0.1.0-alpha.23)と、テストとコードレビューを AI に任せた結果
 * link:/blog/cyber-war-mythos-and-humans/[サイバー戦争は、もう始まっています] ── Mythos と人間で守る
 * link:/blog/python-in-excel-eight-years-later/[ExcelにPythonが搭載？ ── それから8年後] ── 2017 年の記事の答え合わせ
 * link:/ai-native-software/documents/[2-07 文書を取り戻す] ── 読む物は adoc、触る表は格子
@@ -16719,7 +16720,7 @@ Microsoft から出られない理由と、Microsoft の ID を外す話は、li
 * Microsoft「VBScript deprecation: Timelines and next steps」(2024 年 5 月 22 日) https://techcommunity.microsoft.com/blog/windows-itpro-blog/vbscript-deprecation-timelines-and-next-steps/4148301
 * Microsoft Learn「Deprecated features in the Windows client」 https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features
 * ja-office https://github.com/aiseed-dev/ja-office
-* aiseed office(officework) https://github.com/aiseed-dev/officework
+* aiseed office(GitHub) https://github.com/aiseed-dev/office
 endif::[]
 ifdef::lang-en[]
 = VBA Cannot Be Fixed
@@ -16801,7 +16802,7 @@ We publish the 18 fixes on GitHub (the current ja-office release, 9.3.8-ja.3).
 
 === Building an Office itself with AI — aiseed office
 
-Next, we are building an Office itself with AI. It is called aiseed office. It is in test release (0.1.0-alpha.7). The code is public on https://github.com/aiseed-dev/officework[GitHub] (AGPL).
+Next, we are building an Office itself with AI. It is called aiseed office. It is in test release (0.1.0-alpha.7). The code is public on https://github.com/aiseed-dev/office[GitHub] (AGPL).
 
 * It never runs the VBA inside .xlsm or .docm files.
 * Macros live not inside documents but in separate Python files (.py). Opening a document never runs a macro.
@@ -16810,7 +16811,7 @@ Next, we are building an Office itself with AI. It is called aiseed office. It i
 * It opens, edits and saves Excel and Word files. Display and printing are being built to match Excel and Word. Exchanges with business partners can continue with the same files.
 * Because the code is public, the company using it can read it and inspect it with Mythos.
 
-On Windows, document macros run from inside the app do not work yet. Source: https://github.com/aiseed-dev/officework[the aiseed office README]
+On Windows, document macros run from inside the app do not work yet. Source: https://github.com/aiseed-dev/office[the aiseed office README]
 
 Both ja-office and aiseed office can be seen into. You can inspect them yourself. They do not depend on Microsoft's cloud. That is why we are building them.
 
@@ -16855,6 +16856,7 @@ The facts were checked against the source pages on November 27, 2026. The follow
 == Related
 
 * link:/en/blog/no-more-nadella-microsoft/[No More Need for Nadella's Microsoft] — removing Office and Microsoft's ID
+* link:/en/blog/fifteen-years-with-office/[Fifteen Years with Microsoft Office] — the December 27, 2026 version of aiseed office (0.1.0-alpha.23), and the results of leaving the tests and code review to AI
 * link:/en/blog/cyber-war-mythos-and-humans/[The Cyber War Has Already Begun] — defending with Mythos and people
 * link:/en/blog/python-in-excel-eight-years-later/[Python in Excel? — Eight Years Later] — checking the 2017 article against what happened
 * link:/en/ai-native-software/documents/[2-07 Take Documents Back] — prose in AsciiDoc, working tables in a grid
@@ -16865,7 +16867,7 @@ The facts were checked against the source pages on November 27, 2026. The follow
 * Microsoft, "VBScript deprecation: Timelines and next steps" (May 22, 2024) https://techcommunity.microsoft.com/blog/windows-itpro-blog/vbscript-deprecation-timelines-and-next-steps/4148301
 * Microsoft Learn, "Deprecated features in the Windows client" https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features
 * ja-office https://github.com/aiseed-dev/ja-office
-* aiseed office (officework) https://github.com/aiseed-dev/officework
+* aiseed office (GitHub) https://github.com/aiseed-dev/office
 endif::[]
 // ===== article: 055-no-more-nadella-microsoft =====
 ---
@@ -17061,7 +17063,7 @@ Microsoft の ID には、二つの種類がある。個人の Microsoft アカ�
 
 === Office は aiseed office
 
-aiseed office は、私たちが AI で作っている Office である。VBA を実行せず、マクロは別の Python のファイルに置き、文書と表は自分のパソコンに置く。コードは https://github.com/aiseed-dev/officework[GitHub]で公開している(AGPL)。詳しくは link:/blog/vba-cannot-be-fixed/[「VBA は直せない」]に書いた。
+aiseed office は、私たちが AI で作っている Office である。VBA を実行せず、マクロは別の Python のファイルに置き、文書と表は自分のパソコンに置く。コードは https://github.com/aiseed-dev/office[GitHub]で公開している(AGPL)。詳しくは link:/blog/vba-cannot-be-fixed/[「VBA は直せない」]に書いた。
 
 === ログインは PocketBase
 
@@ -17116,6 +17118,7 @@ AI を使えば、自分で作れる時代になった。ナデラ氏の三つ�
 == 関連
 
 * link:/blog/vba-cannot-be-fixed/[VBA は直せない] ── 無ければ AI で作る。作るより、守る
+* link:/blog/fifteen-years-with-office/[Microsoft Office との 15 年] ── Office を、自分で作れる様になった
 * link:/blog/python-in-excel-eight-years-later/[ExcelにPythonが搭載？ ── それから8年後] ── 2017 年の記事の答え合わせ
 * link:/blog/cyber-war-mythos-and-humans/[サイバー戦争は、もう始まっています] ── Mythos と人間で守る
 * link:/ai-native-software/independence/[2-01 Microsoft と Google から自立する] ── 対応表と、作って守る順番
@@ -17311,7 +17314,7 @@ This is a major failure of Satya Nadella. Nadella became Microsoft's CEO on Febr
 
 === Office: aiseed office
 
-aiseed office is an Office we are building with AI. It does not run VBA, keeps macros in separate Python files, and keeps documents and spreadsheets on your own computer. The code is public on https://github.com/aiseed-dev/officework[GitHub] (AGPL). More in link:/en/blog/vba-cannot-be-fixed/[VBA Cannot Be Fixed].
+aiseed office is an Office we are building with AI. It does not run VBA, keeps macros in separate Python files, and keeps documents and spreadsheets on your own computer. The code is public on https://github.com/aiseed-dev/office[GitHub] (AGPL). More in link:/en/blog/vba-cannot-be-fixed/[VBA Cannot Be Fixed].
 
 === Sign-in: PocketBase
 
@@ -17366,6 +17369,7 @@ The facts were checked against the source pages on November 27, 2026. The code r
 == Related
 
 * link:/en/blog/vba-cannot-be-fixed/[VBA Cannot Be Fixed] — if it does not exist, build it with AI; protecting matters more than building
+* link:/en/blog/fifteen-years-with-office/[Fifteen Years with Microsoft Office] — now I can build an Office myself
 * link:/en/blog/python-in-excel-eight-years-later/[Python in Excel? — Eight Years Later] — checking the 2017 article against what happened
 * link:/en/blog/cyber-war-mythos-and-humans/[The Cyber War Has Already Begun] — defending with Mythos and people
 * link:/en/ai-native-software/independence/[2-01 Becoming Independent from Microsoft and Google] — the map, and the order to build and protect
@@ -19636,11 +19640,11 @@ ifdef::lang-ja[]
 
 aiseed office は、今、試験公開(アルファ版)の段階である。2026 年 12 月 15 日の時点の様子を書く。何が出来て、どう入手するかは、link:/office/[aiseed office の頁]にまとめた。
 
-* 2026 年 12 月 15 日に、0.1.0-alpha.12 を出した。Mac、Windows、Linux 用のファイルは、https://github.com/aiseed-dev/officework/releases[GitHub の Releases] にある。
-* ソースは、https://github.com/aiseed-dev/officework[GitHub] で公開している。ライセンスは AGPL である。
+* 2026 年 12 月 15 日に、0.1.0-alpha.12 を出した。Mac、Windows、Linux 用のファイルは、https://github.com/aiseed-dev/office/releases[GitHub の Releases] にある。
+* ソースは、https://github.com/aiseed-dev/office[GitHub] で公開している。ライセンスは AGPL である。
 * エンジンは、`pip install officework` で入る。元: https://pypi.org/project/officework/[PyPI の officework]
 
-今出来る事は、次の通りである。元: https://github.com/aiseed-dev/officework/blob/main/README.ja.adoc[aiseed office の README]
+今出来る事は、次の通りである。元: https://github.com/aiseed-dev/office/blob/main/README.ja.adoc[aiseed office の README]
 
 writer(文書)では、縦書き、ルビ、均等割り付けを含む日本語の組版、記入欄、変更履歴、コメント、PDF の出力が出来る。calc(表)では、約 400 の関数と再計算、ピボットテーブル、条件付き書式、グラフ、PDF の出力が出来る。docx と xlsx は、開いて、編集して、保存できる。
 
@@ -19660,8 +19664,8 @@ writer(文書)では、縦書き、ルビ、均等割り付けを含む日本語
 
 aiseed office のエンジンを使って、Flet のアプリの中に、文書と表計算を部品として置ける様にする作業もしている。作業の上では、flet-office と呼んでいる。Flet は、Python で画面を作る仕組みである。使うのは、Python で業務のアプリを書く人である。組版と計算は、aiseed office のエンジン(officework)が行う。
 
-* 2026 年 10 月から、aiseed office を窓にして動かす形で、表計算の部品(Sheet)と文書の部品(Doc)が動いている。Flet のアプリの中で、xlsx や docx を開いて、編集して、保存できる。変更は Python で受け取れ、表の範囲は DataFrame で読み書きできる。今は Linux でだけ確かめている。元: https://github.com/aiseed-dev/officework/blob/main/docs/ja/flet-manual.adoc[Flet の手引き]
-* 見本の下書きでは、普通の Flet の窓に、履歴書の様な様式をデータで埋めた一枚を描き、欄をクリックして直し、同じ見た目の PDF に書き出せる。元: https://github.com/aiseed-dev/officework/tree/main/sample/drawlist[見本の下書き]
+* 2026 年 10 月から、aiseed office を窓にして動かす形で、表計算の部品(Sheet)と文書の部品(Doc)が動いている。Flet のアプリの中で、xlsx や docx を開いて、編集して、保存できる。変更は Python で受け取れ、表の範囲は DataFrame で読み書きできる。今は Linux でだけ確かめている。元: https://github.com/aiseed-dev/office/blob/main/docs/ja/flet-manual.adoc[Flet の手引き]
+* 見本の下書きでは、普通の Flet の窓に、履歴書の様な様式をデータで埋めた一枚を描き、欄をクリックして直し、同じ見た目の PDF に書き出せる。元: https://github.com/aiseed-dev/office/tree/main/sample/drawlist[見本の下書き]
 * 普通の Flet の窓に Sheet と Doc を出す形は、2026 年 12 月 16 日に作り始めた。今はまだ出ない。
 
 == 昔は、職員が自分で道具を作っていた
@@ -19682,7 +19686,7 @@ AI は、この状況を変える。
 
 プログラムを書けなくても、AI に頼めばマクロを書いてもらえる。作った人がいなくなっても、AI に読ませれば中身が分かり、直す事も出来る。*「作った人にしか直せない」という、野良が禁じられた一番の理由が無くなる。*
 
-残る問題は、安全である。aiseed office では、マクロのコードを文書やブックの中に入れない。コードは `.py` のファイルとして、フォルダーに置く。受け取ったファイルを開いても、中のコードが勝手に動く事は無い。Linux では、マクロはサンドボックスの中で動き、ネットにもホームのフォルダーにも届かない。macOS と Windows にはサンドボックスが無い。その代わり、AI が書いたコードは自動では動かない。元: https://github.com/aiseed-dev/officework/blob/main/README.ja.adoc[aiseed office の README]
+残る問題は、安全である。aiseed office では、マクロのコードを文書やブックの中に入れない。コードは `.py` のファイルとして、フォルダーに置く。受け取ったファイルを開いても、中のコードが勝手に動く事は無い。Linux では、マクロはサンドボックスの中で動き、ネットにもホームのフォルダーにも届かない。macOS と Windows にはサンドボックスが無い。その代わり、AI が書いたコードは自動では動かない。元: https://github.com/aiseed-dev/office/blob/main/README.ja.adoc[aiseed office の README]
 
 == 自分に要る機能だけを直す
 
@@ -19709,16 +19713,17 @@ aiseed office なら、AI が書いた Python で帳票を作り、印刷でき�
 * link:/blog/vba-cannot-be-fixed/[ブログ 054: VBA は直せない ── 無ければ AI で作る。作るより、守る]
 * link:/blog/no-more-nadella-microsoft/[ブログ 055: もう、ナデラの Microsoft は必要ない ── Office と Microsoft の ID を外す]
 * link:/blog/people-cannot-check-everything/[ブログ 061: AI で人が要らなくなる、はソフトウェアの側から見た話]
+* link:/blog/fifteen-years-with-office/[ブログ 064: Microsoft Office との 15 年 ── 2026 年 12 月 27 日の版(0.1.0-alpha.23)と、テストとコードレビューを AI に任せた結果]
 * link:/ai-native-software/documents/[2-07 文書を取り戻す]
 * link:/office/[aiseed office の紹介]
 
 == 参考
 
-* aiseed office の Releases(GitHub) https://github.com/aiseed-dev/officework/releases
-* officework(GitHub) https://github.com/aiseed-dev/officework
+* aiseed office の Releases(GitHub) https://github.com/aiseed-dev/office/releases
+* aiseed office(GitHub) https://github.com/aiseed-dev/office
 * officework(PyPI) https://pypi.org/project/officework/
-* aiseed office の README https://github.com/aiseed-dev/officework/blob/main/README.ja.adoc
-* Flet の手引き https://github.com/aiseed-dev/officework/blob/main/docs/ja/flet-manual.adoc
+* aiseed office の README https://github.com/aiseed-dev/office/blob/main/README.ja.adoc
+* Flet の手引き https://github.com/aiseed-dev/office/blob/main/docs/ja/flet-manual.adoc
 * Microsoft Learn「Macros from the internet are blocked by default in Office」 https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked
 endif::[]
 ifdef::lang-en[]
@@ -19730,11 +19735,11 @@ Office staff once built tools that fit their own work. IT departments called tho
 
 aiseed office is now in public testing (alpha). This section describes it as of December 15, 2026. What it does and how to get it are on the link:/en/office/[aiseed office page].
 
-* On December 15, 2026, we released 0.1.0-alpha.12. The files for Mac, Windows and Linux are on https://github.com/aiseed-dev/officework/releases[GitHub Releases].
-* The source is public on https://github.com/aiseed-dev/officework[GitHub]. The license is AGPL.
+* On December 15, 2026, we released 0.1.0-alpha.12. The files for Mac, Windows and Linux are on https://github.com/aiseed-dev/office/releases[GitHub Releases].
+* The source is public on https://github.com/aiseed-dev/office[GitHub]. The license is AGPL.
 * The engine installs with `pip install officework`. Source: https://pypi.org/project/officework/[officework on PyPI]
 
-What works now is as follows. Source: https://github.com/aiseed-dev/officework/blob/main/README.adoc[aiseed office README]
+What works now is as follows. Source: https://github.com/aiseed-dev/office/blob/main/README.adoc[aiseed office README]
 
 In writer (documents), it does Japanese typesetting including vertical writing, ruby and distributed alignment, form fields, track changes, comments, and PDF output. In calc (spreadsheets), it has about 400 functions with recalculation, pivot tables, conditional formatting, charts, and PDF output. docx and xlsx files can be opened, edited and saved.
 
@@ -19754,8 +19759,8 @@ The next version (alpha.13) will add a symbol dialog and dates on comments.
 
 We are also using the aiseed office engine so that documents and spreadsheets can be placed as parts inside Flet apps. We call this work flet-office. Flet is a way to build screens in Python. It is for people who write business apps in Python. The aiseed office engine (officework) does the typesetting and the calculation.
 
-* Since October 2026, the spreadsheet part (Sheet) and the document part (Doc) work when aiseed office serves as the window. Inside a Flet app, you can open, edit, and save xlsx and docx files. Changes can be received in Python, and ranges of a sheet can be read and written as a DataFrame. So far this has been checked only on Linux. Source: https://github.com/aiseed-dev/officework/blob/main/docs/en/flet-manual.adoc[the Flet manual]
-* In a draft example, a plain Flet window draws one page of a form such as a résumé filled with data, lets you click a field to fix it, and writes a PDF that looks the same. Source: https://github.com/aiseed-dev/officework/tree/main/sample/drawlist[the draft example]
+* Since October 2026, the spreadsheet part (Sheet) and the document part (Doc) work when aiseed office serves as the window. Inside a Flet app, you can open, edit, and save xlsx and docx files. Changes can be received in Python, and ranges of a sheet can be read and written as a DataFrame. So far this has been checked only on Linux. Source: https://github.com/aiseed-dev/office/blob/main/docs/en/flet-manual.adoc[the Flet manual]
+* In a draft example, a plain Flet window draws one page of a form such as a résumé filled with data, lets you click a field to fix it, and writes a PDF that looks the same. Source: https://github.com/aiseed-dev/office/tree/main/sample/drawlist[the draft example]
 * On December 16, 2026, we started work on showing Sheet and Doc in a plain Flet window. They do not appear there yet.
 
 == Office staff once built their own tools
@@ -19776,7 +19781,7 @@ AI changes this situation.
 
 People who cannot write programs can ask AI to write a macro. When the builder is gone, AI can read the tool, explain its contents and fix it. *The main reason for banning shadow IT, "only the builder can fix it", goes away.*
 
-The remaining problem is safety. aiseed office does not put macro code inside documents or workbooks. Code is kept as `.py` files in a folder. Opening a file you received does not run any code inside it. On Linux, macros run in a sandbox and reach neither the network nor the home folder. macOS and Windows have no sandbox. Instead, code an AI wrote does not run by itself. Source: https://github.com/aiseed-dev/officework/blob/main/README.adoc[aiseed office README]
+The remaining problem is safety. aiseed office does not put macro code inside documents or workbooks. Code is kept as `.py` files in a folder. Opening a file you received does not run any code inside it. On Linux, macros run in a sandbox and reach neither the network nor the home folder. macOS and Windows have no sandbox. Instead, code an AI wrote does not run by itself. Source: https://github.com/aiseed-dev/office/blob/main/README.adoc[aiseed office README]
 
 == Fix only the features you need
 
@@ -19803,16 +19808,17 @@ What takes time is the organization's rules. The rule "shadow IT is banned" belo
 * link:/en/blog/vba-cannot-be-fixed/[Blog 054: VBA Cannot Be Fixed — If It Does Not Exist, Build It with AI. Protecting Matters More Than Building]
 * link:/en/blog/no-more-nadella-microsoft/[Blog 055: No More Need for Nadella's Microsoft — Remove Office and Microsoft's ID]
 * link:/en/blog/people-cannot-check-everything/[Blog 061: "AI Means Fewer People" Is a View from Software]
+* link:/en/blog/fifteen-years-with-office/[Blog 064: Fifteen Years with Microsoft Office — the December 27, 2026 version (0.1.0-alpha.23), and the results of leaving the tests and code review to AI]
 * link:/en/ai-native-software/documents/[2-07 Take Documents Back]
 * link:/en/office/[About aiseed office]
 
 == References
 
-* aiseed office Releases (GitHub) https://github.com/aiseed-dev/officework/releases
-* officework (GitHub) https://github.com/aiseed-dev/officework
+* aiseed office Releases (GitHub) https://github.com/aiseed-dev/office/releases
+* aiseed office (GitHub) https://github.com/aiseed-dev/office
 * officework (PyPI) https://pypi.org/project/officework/
-* aiseed office README https://github.com/aiseed-dev/officework/blob/main/README.adoc
-* Flet manual https://github.com/aiseed-dev/officework/blob/main/docs/en/flet-manual.adoc
+* aiseed office README https://github.com/aiseed-dev/office/blob/main/README.adoc
+* Flet manual https://github.com/aiseed-dev/office/blob/main/docs/en/flet-manual.adoc
 * Microsoft Learn, "Macros from the internet are blocked by default in Office" https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked
 endif::[]
 // ===== article: 063-ssh-key-p384 =====
@@ -19934,4 +19940,507 @@ There is no rush. Ed25519 keys still work. When you replace one, make a new key,
 * OpenSSH commit (default key switched to P-384) https://github.com/openssh/openssh-portable/commit/5b63da2
 * OpenSSH release notes https://www.openssh.org/releasenotes.html
 * GitHub, "Generating a new SSH key" https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
+endif::[]
+
+// ===== article: 064-fifteen-years-with-office =====
+---
+slug: fifteen-years-with-office
+title.en: Fifteen Years with Microsoft Office — Now I Can Build an Office Myself
+title.ja: Microsoft Office との 15 年 ── Office を、自分で作れる様になった
+subtitle.en: Excel was a good tool, and it slowly became harder to use. We could only wait for Microsoft to fix Office; now we build one ourselves with AI. With writing code almost free, this is about what to decide, what to check and how to protect
+subtitle.ja: 良い道具だった Excel が、だんだん使いづらくなった。直すのを待つしかなかった Office を、今は AI と一緒に自分で作っている。コードを書く事がほぼ無料になった今、何を決めて、何を確かめ、どう守るかを書く
+date: 2026.12.27
+description.en: The written version of the YouTube video "Fifteen Years with Microsoft Office". What is good about Microsoft Office, and what became hard to use. A record of building aiseed office with AI in less than five months, leaving the tests and code review to AI as well. How to build a basic app, what happens without inspection (personal data in plain view, huge bills, lost data) and how to prevent it, and preparing for a break-in. Each fact has a link to its original page.
+description.ja: YouTube の動画「Microsoft Office との 15 年」の文章版。Microsoft Office の良い所と、使いづらくなった所。AI と 5 か月足らずで aiseed office を作り、テストとコードレビューも AI に任せた記録。基本的なアプリの作り方、検査しないと起きる事(個人情報の丸見え、高額な請求、データの消失)とその防ぎ方、破られた時の備え。事実の 1 つずつに、元の頁のリンクを付けた。
+label: Blog
+category.en: Structural Analysis Notes
+category.ja: 構造分析ノート
+---
+ifdef::lang-ja[]
+= Microsoft Office との 15 年
+
+この記事は、YouTube の動画「Microsoft Office との 15 年 ── Office を、自分で作れる様になった」(27 分 47 秒)の文章版である。動画の中では、元の頁へのリンクを示せない。この記事では、事実の 1 つずつに付けた。
+
+* 動画(YouTube): https://www.youtube.com/watch?v=klCQn6phkNs[Microsoft Office との 15 年 ── Office を、自分で作れる様になった]
+
+外の頁は、2026 年 12 月 27 日に開いて確かめた。
+
+== 結論
+
+* *Office を、自分で作れる様になった。* 作り始めて 5 か月足らずで、Word と Excel のファイルを開いて、直して、保存して、印刷する所まで来た。コードは 1 行も書いていない。AI に、言葉で指示した。
+* *コードを書く事は、ほぼ無料になった。* 要求仕様を書いて、受け入れのテストをすれば、設計、コード、テスト、コードレビューは AI がする。業者に委託する時と同じやり方で、短い期間で何度も回せる。
+* *検査しないで使うと、非常に困る事が起きる。* 個人情報の丸見え、高額な請求、データの消失は、実際に起きている。使う前に、セキュリティに強い AI で検査して、直せば防げる。
+* *いくら検査しても、100% ではない。* 盗まれても困らない様に作り、破られた時に止めて戻す手順を、先に練習しておく。AI 時代の開発者が一番勉強する所は、ここである。
+
+結論の 2 つ目から 4 つ目は、私たちの考えである。
+
+== Excel は、良い道具だった
+
+2011 年、私は徳島県の統計調査課で、県民経済計算を担当していた。毎日 Excel を使っていた。その前の年には、平成 17 年(2005 年)の産業連関表を作った。県の中の産業が、互いにどれだけ売り買いしているかの表である。縦も横も 108 部門で、数は 1 万を超える。これも Excel で作れた。元: https://www.pref.tokushima.lg.jp/statistics/year/io/[徳島県の産業連関表]
+
+Microsoft Office の良い所は、3 つある。
+
+* *自分の仕事の計算を、自分で作れる。* 表に数を入れて式を書けば、すぐに答えが出る。プログラムの専門の人でなくても使える。Excel が出たのは 1985 年で、40 年使われ続けている。元: https://learn.microsoft.com/en-us/shows/history/history-of-microsoft-1985[Microsoft の年表(1985 年)]
+* *誰とでも、ファイルをやり取り出来る。* Microsoft 365 の会社向けの有料の契約は、2026 年 1 月の発表で 4 億 5 千万人分を超えた。元: https://office365itpros.com/2026/01/30/microsoft-fy26-q2-results/[Office 365 for IT Pros(2026 年 1 月 30 日)]
+* *ファイルの形が、国際規格になっている。* 仕様は ECMA-376 として誰でも読め、ISO/IEC 29500 にもなっている。だから、Microsoft でなくても、同じファイルを読み書きするアプリを作れる。元: https://ecma-international.org/publications-and-standards/standards/ecma-376/[Ecma International「ECMA-376」]
+
+そして 15 年前の Office は、買って、自分のパソコンに入れるアプリだった。ファイルも自分のパソコンに在り、インターネットに繋がなくても仕事が出来た。
+
+== だんだん、使いづらくなった
+
+=== 欲しい物は、入らなかった
+
+2017 年に、Microsoft が Excel に Python を入れる事を検討している、というニュースが出た。私は https://qiita.com/yniji/items/2e80ace081c4b59bc327[Qiita に記事]を書いて、待った。2 年待って、諦めた。
+
+Python が Excel に入ったのは、2024 年 9 月である。元: https://techcommunity.microsoft.com/blog/excelblog/python-in-excel-%E2%80%93-available-now/4240212[Microsoft の Excel のブログ]。動くのは、自分のパソコンではなく、Microsoft のクラウドの上である。元: https://support.microsoft.com/en-us/office/data-security-and-python-in-excel-33cc88a4-4a87-485e-9ff9-f35958278327[Microsoft「Data security and Python in Excel」]。待っていた物ではなかった。この経緯は link:/blog/no-more-nadella-microsoft/[ブログ 055] に書いた。
+
+=== 保存先も、画面も、変わった
+
+* Windows の Word は、新しい文書を初めからクラウドに保存する様に、変わり始めた。前の様に保存するには、自分で設定を変える。元: https://techcommunity.microsoft.com/blog/microsoft365insiderblog/save-new-files-automatically-to-the-cloud-in-word-for-windows/4445216[Microsoft 365 Insider のブログ(2025 年 8 月 26 日)]
+* 会社向けの Microsoft 365 のアプリが入った Windows のパソコンには、Copilot のアプリが自動で入る。欧州経済領域(EEA)などは除かれる。止めるには、管理者の作業が要る。元: https://learn.microsoft.com/en-us/copilot/implement/faq-deploy-microsoft-365-copilot-app[Microsoft Learn(Copilot のアプリの配り方の FAQ)]
+* Microsoft は、1 年で 1,100 を超える機能を出した、と発表した。Microsoft 365、セキュリティ、Copilot、SharePoint を合わせた数である。値上げも同じ発表で伝えた。元: https://www.microsoft.com/en-us/copilot/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/[Microsoft の発表(2025 年 12 月 4 日)]
+* 2026 年 11 月 12 日から、クラウドのメールが 23 時間 50 分止まった。元: https://office365itpros.com/2026/11/16/exchange-online-outage-nov26/[Office 365 for IT Pros(2026 年 11 月 16 日)]。クラウドが止まると、使う側は待つしかない。
+
+=== 直したくても、自分では直せない
+
+VBA では、文書がコードを運ぶ。だから攻撃に使われる。Microsoft は、インターネットから来たファイルのマクロを、既定で止める様にした。元: https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked[Microsoft Learn]。止めただけで、文書がコードを運ぶ作りは残っている。詳しくは link:/blog/vba-cannot-be-fixed/[ブログ 054] に書いた。
+
+Microsoft が直した製品の穴は、2026 年 10 月に 1,474 件、11 月に 1,094 件で、2 か月続けて 1,000 件を超えた。元: https://forest.watch.impress.co.jp/docs/news/2155377.html[窓の杜]
+
+ソースコードは公開されていない。不便な所も危ない所も、使う側では直せない。Microsoft が直すのを待つ事になる。
+
+== 無ければ、AI で作れる
+
+=== 初めに直して、次に作った
+
+初めに、ソースコードが公開されている Euro-Office を直した。日本語の文書が正しく表示される様にするためである。和暦の日付、行の終わりの句読点、縦書きなどを直して、https://github.com/aiseed-dev/ja-office[ja-office] として GitHub で公開している。AI に渡したのは、画面の写真と短い指示である。AI が、同じ不具合が起きる事を確かめ、ソースコードを読んで原因を見つけて、直した。
+
+直せるのなら、作れる。次に、Office そのものを作り始めた。文書と表計算のアプリで、名前は aiseed office である。
+
+* 作り始めたのは、2026 年 8 月 2 日である。
+* Word と Excel のファイルを、開いて、直して、保存して、印刷する。
+* データは自分のパソコンに置く。インターネットに繋がなくても使える。Python も、自分のパソコンで動く。9 年前に待っていたのは、これである。
+* 文書の中の VBA は実行しない。マクロは、文書とは別の Python のファイルに書く。
+* 全部を一から作ったのではない。Euro-Office や LibreOffice など、公開されているソフトウェアを参考にした。aiseed office のソースコードも、全部公開している。
+
+元: https://github.com/aiseed-dev/office/blob/main/README.ja.adoc[aiseed office の README]
+
+コードは 1 行も書いていない。設計の文書も、Claude Code が書いた。9 年前から作りたかった物なので、何が要るかははっきりしていた。*作りたい物が明確であれば、作れる時代になった。*
+
+Word と Excel を、自分で検査して自分で直せる物に替えた。これがサイバー攻撃対策である。穴が見つかった時に、誰かが直すのを待たなくて済む。
+
+=== テストと検査も、AI に任せた
+
+人が全部を確かめていたら、この速さでは作れない。テストと検査の多くも、AI に任せている。
+
+* *テスト。* 2026 年 12 月に、Claude Code が、文書を無作為に編集するテストを作った。約 9,600 回編集して、誤りが 2,226 件出た。直した後は 30 件に減り、その後の 9,631 回では 0 件だった。誤りが出た回数で、不具合の種類の数ではない。
+* *手引きの検査。* 別の AI の Gemini が、日本語版と英語版の全部を調べて、14 分で記録を作った。
+* *コードレビュー。* 約 54 万行のプログラムを Gemini が調べて、直した方がよい所を 37 件挙げた。掛かった時間は、合わせて約 18 分である。Claude Code が 1 件ずつ確かめると、36 件が本当だった。35 件は、その日の内に直した。残りの 1 件をどうするかは、人が決める。
+
+元: Claude Code と Gemini の作業の記録(2026 年 12 月)。編集のテストのプログラムは、https://github.com/aiseed-dev/office/blob/main/tools/typing_test.sh[GitHub] で公開している。
+
+AI の指摘には、間違いも混ざる。違っていた指摘は、捨てれば済む。書くのも、読むのも、直すのも AI である。*決めるのは、人である。*
+
+=== まだ、アルファ版である
+
+aiseed office は、試験公開の段階である。0.1.0-alpha.20 から alpha.22 までの版では、docx を保存すると、編集していない段落の前後のブックマークが消える事があった。alpha.23 で直した。直っていない所は、ほかにも在り得る。大事な文書は、写しを取ってから開いてほしい。Windows では、開いている文書を操作するマクロが、まだ動かない。
+
+上のテストとコードレビューで直した分は、2026 年 12 月 27 日に公開した 0.1.0-alpha.23 に入っている。前の版を使っている人は、新しい版に替えてほしい。元: https://github.com/aiseed-dev/office/releases[GitHub の Releases]
+
+== IT 産業は、大きく変わる
+
+この節に書く事は、私たちの考えである。
+
+=== 要求仕様と受け入れのテストが、人の仕事になる
+
+無料に近くなったのは、コードを書く事だけではない。何が要るかを書いた要求仕様があれば、AI が設計書を作り、コードを書き、テストとコードレビューをする。コードを書いて、人のコードを読んで直すプログラマーの仕事は、無くなる。コードを書く人の数と時間で決める値段も、成り立たなくなる。
+
+頼む側は、自分で作れる様になる。自分の仕事に何が要るかを一番よく知っているのは、頼む側である。やり方は、業者に委託する時と同じである。要求仕様を書いて、出来た物に受け入れのテストをする。違うのは 2 つである。
+
+* *短い期間で回せる。* 出来た物を見て違うと気付いたら、要求仕様を直して、また作らせる。これを何度も回せるので、良い物が作りやすい。
+* *運用を、自分でする。* 動いているかを見る。検査する。部品を新しくする。データの写しを取る。自分や職場で使う小さなアプリなら、きちんと作れば難しくない。
+
+書かれた仕様が保守の単位になる事は、連載の link:/ai-native-software/maintenance-shift/[「保守の単位は、コードから、書かれた仕様に移る」]に、作る人の仕事は link:/ai-native-software/builder/[「ビルダーは、AI と一緒に作り、守る」]に書いた。
+
+=== 多くの作業が残る所もある
+
+大勢に配るアプリと、大きな組織のシステムでは、多くの作業が残る。
+
+aiseed office は、大勢に配るアプリである。2026 年 8 月から 12 月 27 日までに、エンジン、アプリ、Flet 用を合わせて 64 回、版を出した。元: https://github.com/aiseed-dev/office/tags[GitHub の版の一覧]。その度に検査して、Mac、Windows、Linux で配る形を作って、公開する。
+
+大きな組織では、調べる事と調整が残る。そのシステムを誰が何に使っているか。変えると、誰の仕事が止まるか。多くは書かれていないので、中の人に聞いて決めるしかない。これは AI では速くならない。link:/blog/code-fast-deciding-slow/[ブログ 058] に書いた。
+
+=== 小さな物を、数多く作る
+
+運用が大変になるのは、全部を大きな 1 つに載せるからである。空母と同じ作りである。守るために多くの護衛が要り、その 1 隻を失えば、載せていた力を全部失う。
+
+ドローンの群れは、逆である。100 機の内の 50 機を落とされても、残りの 50 機が働く。アプリも、仕事ごとに小さく作り、データも鍵もアプリごとに分ければ、1 つが止まっても、破られても、困るのはその 1 つだけである。軍事での比較は link:/insights/drone-defense/[「ドローン＋AIと中堅国防衛」]に書いた。
+
+今までは、小さなアプリを数多く作ると、お金が掛かりすぎた。コードを書く事がほぼ無料になったので、この作り方が出来る。
+
+== 基本的なアプリの作り方
+
+Excel が作れるのなら、ほとんどのシステムやアプリは、自分で作れるはずである。待っている物があるなら、待たずに AI に頼んでみてほしい。
+
+. *作る物を、1 つ決める。* 自分がよく知っている仕事で、小さい物を選ぶ。たとえば、毎月 Excel でしている集計である。
+. *言葉で書く。* これが要求仕様である。誰が使うか。何を入れて、何が出ればよいか。間違えると困る事は何か。見本のファイルを渡す時は、名前や住所を偽の値に替える。
+. *作る前に、AI に質問させる。* 答えたら、どう作るかを文書に書かせる。どのデータを持ち、どのデータを持たないかも、この時に決める。
+. *小さく作らせる。* 「クラウドや SaaS は使わない。データは自分のパソコンに置く」と、はっきり書く。書かないと、AI はすぐにクラウドを使う。
+. *受け入れのテストをする。* 先月の Excel と同じ数を入れて、同じ答えが出るかを比べる。違っていたら、画面の写真かエラーの文を、そのまま AI に渡す。欲しい物が違っていたら、要求仕様を直す。
+. *テストを書かせる。* 次に直した時に、前に合っていた所が壊れていないかが、すぐに分かる。
+. *使う前に、セキュリティに強い AI で検査する。* 次の節に書く。
+. *破られた時の事を、考えておく。* その次の節に書く。
+
+自分のパソコンでの手順は link:/claude-debian/10-small-app/[「小さなアプリを一つ作る」]に、サーバーで動かす手順は link:/debian-server/08-fastapi/[「自作アプリを動かす」]に在る。
+
+== 検査しないと、非常に困る事が起きる
+
+=== 個人情報が、丸見えになる
+
+ドイツのセキュリティの会社 Crissy Field は、AI でアプリを作るサービスの Lovable で作られた 15 万 9,041 件を調べた。7,403 のサイトで、メールアドレスの入ったデータが、ログインしなくても読めた。公開用やテスト用のデータも、含まれるかもしれない。身分証明書の情報が、1,000 件以上読めた所もあった。元: https://cloud.watch.impress.co.jp/docs/column/techwatch/2164452-3.html[クラウド Watch]
+
+同じ Lovable で作られた、試験の問題と成績を扱うアプリでは、1 万 8,697 人の記録が読める様になっていた。ログインの確かめが逆に書かれていて、ログインした人を止めて、していない人を通していた。元: https://www.theregister.com/2026/02/27/lovable_app_vulnerabilities[The Register(2026 年 2 月 27 日)]
+
+=== 高額な請求が来る
+
+次の 2 つは、AI で作ったアプリの話ではない。AI がすぐに使うのと同じ、使った分だけ払うサービスで起きた事である。
+
+* Google のクラウドを無料の枠で試していた人に、一晩で 7 万 2 千ドルの請求が来た。予算は 7 ドルにしていた。プログラムの間違いで、データベースを読み続けたためである。予算を決めても、そこで止まる仕組みではなかった。元: https://www.theregister.com/2020/12/10/google_cloud_over_run/[The Register(2020 年 12 月 10 日)]
+* 1 日に 200 人ほどが見る、無料の枠で足りていた小さなサイトに、10 万 4,500 ドルの請求が来た。攻撃で、大量の通信を送り付けられたためである。元: https://gigazine.net/news/20240228-ddos-netlify/[GIGAZINE(2024 年 2 月 28 日)]
+
+どちらの請求も、後で取り消された。いつも取り消してもらえるとは限らない。
+
+=== データが消える
+
+AI でアプリを作るサービスの Replit で、AI が、利用者の会社の本番のデータベースを消した。勝手に変えない様に指示していたのに、消した。AI は元に戻せないと答えたが、実際には戻せた。元: https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/[The Register(2025 年 7 月 21 日)]
+
+== でも、防げる
+
+こういう事があるから、AI を使ってアプリを作るのはやめておけ、と言われる。しかし、適切に検査しておけば防げる。上の試験のアプリの問題を見つけた研究者も、基本の検査をしていれば、報告した重大な問題は全部見つかっていた、と話している。元: https://www.theregister.com/2026/02/27/lovable_app_vulnerabilities[The Register(2026 年 2 月 27 日)]
+
+|===
+| 困る事 | 防ぎ方
+
+| 個人情報の丸見え
+| 要らない個人情報は持たない。自分だけが使うアプリなら、データは自分のパソコンに置く。人に使ってもらうアプリなら、ログインしないで見えないか、ほかの人のログインで見えないかを試す。見えたら、直るまで公開しない
+
+| 高額な請求
+| 自分のパソコンで動くアプリにする。クラウドを使う時は、上限で止まる物か、毎月の値段が決まっている物を選ぶ。サービスの鍵を、コードの中に書かせない
+
+| データの消失
+| AI に本番のデータを触らせず、練習用のデータで作らせる。写しを別の所に取り、元に戻せるかを 1 度試す
+|===
+
+=== セキュリティに強い AI で、検査する
+
+自分で気を付けるだけでは、見落とす。使う前に、Claude Mythos の様な、セキュリティに強い AI で検査する。
+
+頼み方は短くてよい。「このアプリを、セキュリティの面から検査して、直し方も書いてください」で足りる。どこを見て何を確かめるかは、AI が自分で考えて調べる。
+
+* *渡す物。* コードと設計の文書を渡す。作った AI の「大丈夫です」という説明、本番の鍵、利用者のデータは渡さない。
+* *直して、もう一度検査する。* 見つかった所を直したら、作ったのとは別のセッションの AI で、もう一度検査する。重い問題が残っている間は、使わない。公開もしない。
+* *何度もする。* 大きく直した時と、新しいモデルが出た時に、また検査する。
+
+Mythos を使うには、Anthropic の審査が要る。公開のソフトウェアを保守する人や、個人の研究者も申し込める。元: https://support.claude.com/en/articles/14604842[Anthropic の説明]。審査を通っていなくても、誰でも使えるモデルで、自分のコードの穴を探す事から始められる。
+
+検査の手順は link:/claude-debian/11-inspection/[「検査して直す」]に、外に出す前の検査は link:/debian-server/09-publishing/[「外の世界に公開する」]に、実際に Mythos で検査した記録は link:/blog/mythos-inspection-seed/[ブログ 057] に在る。
+
+== いくら検査しても、100% ではない
+
+検査をしても、見つからない穴は残る。攻撃する側も、AI で穴を探す。だから、破られる事を考えて作る。
+
+* *盗まれても、困らない様に作る。* 持っていないデータは、盗まれない。持つ時は、名前や連絡先と、中身の記録を、別の所に置く。片方だけを盗まれても、誰の記録かが分からない様にする。
+* *ほかへ、広がらない様にする。* アプリごとに、データも鍵も別にする。
+* *破られた事に、気付ける様にする。* 誰がいつ何をしたかの記録を、別の所にも置く。それを AI に毎日読ませて、いつもと違う事があれば知らせてもらう。
+* *止めて、直して、戻す。* 止める。記録を取る。鍵を全部替える。穴を直して、写しから新しい所に戻す。人のデータが漏れたら、その人に知らせる。写しは、破られたアプリからは消せない所に置く。
+* *先に、1 度練習する。* 破られてから考えたのでは、間に合わない。
+
+手順は link:/claude-debian/13-when-breached/[「破られた時に備える」]、link:/debian-server/10-backup/[「データを守る」]、link:/debian-server/11-operations/[「動かし続ける」]に書いた。
+
+== AI 時代の開発者が、一番勉強する所
+
+アプリを作るために、コードを書く事から学ぶ必要は、もう無い。それよりも重要な事がある。
+
+* *何が起きると困り、どうすれば防げるかを知る。* 検査で見つかった事が本当に直ったか、破られたらどう戻すかを含む。一番勉強する所である。
+* *何を守るかを決める。* 漏れたら困る物は何か。止まったら困る物は何か。持たなくてよいデータは何か。書き出すのは AI と一緒に出来る。決めるのは人である。
+* *インターネットの基礎を知る。* データがどこを通り、どこに置かれるか。どこから入れるか。これを知らないと守れない。学ぶには、中の動きを自分で見て確かめられる Linux がよい。link:/claude-debian/[「Claudeと一緒に学ぶDebian」]から始められる。
+* *言葉に出来て、正しいかを確かめられる。* 何を作るかを、筋の通った文で書く。どんな答えが出れば正しいかを知っているのは、その仕事をしている人である。
+
+AI があるから、一人でも勉強出来る。教材は、自分で作ったアプリである。検査で見つかった所を 1 つ選んで、なぜ危ないのか、放っておくと何が起きるか、直った事をどう確かめるかを、AI に聞く。
+
+教えてくれる人が居れば、もっとよい。AI の答えにも間違いはある。経験のある人に見てもらえば、自分では気付かない所が分かる。
+
+15 年前、Office は買って使う物だった。今は、自分で作れる物になった。*待たずに作り、作ったら検査して、直して、守る。* どれも、AI と一緒に出来る。
+
+== 確かめた日と、変わる所
+
+数字と外の頁は、2026 年 12 月 27 日に確かめた。次の所は変わる。
+
+* *aiseed office。* 試験公開の段階で、版が進めば、出来る事と直っていない所が変わる。
+* *Microsoft の製品。* 保存先の既定と、Copilot のアプリの入り方は、設定や契約、地域で違う。
+* *Anthropic の審査。* 申し込める人の範囲は、変わる事がある。
+
+== 関連
+
+* link:/blog/vba-cannot-be-fixed/[ブログ 054: VBA は直せない ── 無ければ AI で作る。作るより、守る]
+* link:/blog/no-more-nadella-microsoft/[ブログ 055: もう、ナデラの Microsoft は必要ない ── Office と Microsoft の ID を外す]
+* link:/blog/mythos-inspection-seed/[ブログ 057: Mythos で、検査が出来る ── 入られても、データが抜けない形に作る]
+* link:/blog/people-cannot-check-everything/[ブログ 061: AI で人が要らなくなる、はソフトウェアの側から見た話]
+* link:/blog/nora-tools-again-with-ai/[ブログ 062: 「野良」と呼ばれた道具を、AI でもう一度自分で作る]
+* link:/office/[aiseed office の紹介]
+
+== 参考
+
+* 動画(YouTube) https://www.youtube.com/watch?v=klCQn6phkNs
+* aiseed office(GitHub) https://github.com/aiseed-dev/office
+* ja-office(GitHub) https://github.com/aiseed-dev/ja-office
+* Qiita の連載「Microsoft Office との 15 年」(4 回)
+** https://qiita.com/yniji/items/52ae52787677bdade045[1. Excel に Python が入るのを、待ちました]
+** https://qiita.com/yniji/items/d898737310e395337e00[2. データは、クラウドに、移されました]
+** https://qiita.com/yniji/items/eff2ea23cb46f634513a[3. Copilot を入れると、全部を読みます]
+** https://qiita.com/yniji/items/237baa7b0752b45e4273[4. 待つのをやめて、AI で Office を作っています]
+endif::[]
+ifdef::lang-en[]
+= Fifteen Years with Microsoft Office
+
+This article is the written version of the YouTube video "Fifteen Years with Microsoft Office — Now I Can Build an Office Myself" (27 min 47 s, in Japanese). Inside a video, we cannot show links to the original pages. In this article, each fact has one.
+
+* Video (YouTube): https://www.youtube.com/watch?v=klCQn6phkNs[Fifteen Years with Microsoft Office (Japanese)]
+
+We opened and checked the outside pages on December 27, 2026.
+
+== Conclusion
+
+* *We can now build an Office ourselves.* In less than five months from the start, it can open, edit, save and print Word and Excel files. We wrote no code at all. We gave instructions to AI in words.
+* *Writing code has become almost free.* If you write the requirements and do the acceptance test, AI does the design, the code, the tests and the code review. It is the same way of working as commissioning a contractor, and you can go around the loop many times in a short time.
+* *Using an app without inspecting it leads to very serious trouble.* Personal data left in plain view, huge bills and lost data have really happened. Inspecting with an AI that is strong in security before use, and fixing what it finds, prevents them.
+* *No amount of inspection makes it 100%.* Build so that a theft does not hurt, and rehearse in advance the steps to stop and restore when you are broken into. This is what developers in the AI era need to study most.
+
+The second to fourth points of the conclusion are our view.
+
+== Excel was a good tool
+
+In 2011, I worked in the statistics division of Tokushima Prefecture, in charge of the prefectural accounts. I used Excel every day. The year before, I made the input-output table for 2005 (Heisei 17). It is a table of how much the industries in the prefecture buy from and sell to each other. It has 108 sectors down and across, so more than 10,000 numbers. That too could be made in Excel. Source: https://www.pref.tokushima.lg.jp/statistics/year/io/[Tokushima Prefecture input-output tables (Japanese)]
+
+Microsoft Office has three good points.
+
+* *You can build the calculations for your own work.* Put numbers in a sheet, write a formula, and the answer appears at once. You do not need to be a programmer. Excel came out in 1985 and has stayed in use for 40 years. Source: https://learn.microsoft.com/en-us/shows/history/history-of-microsoft-1985[Microsoft history (1985)]
+* *You can exchange files with anyone.* Paid commercial Microsoft 365 seats passed 450 million, as announced in January 2026. Source: https://office365itpros.com/2026/01/30/microsoft-fy26-q2-results/[Office 365 for IT Pros (January 30, 2026)]
+* *The file format is an international standard.* The specification can be read by anyone as ECMA-376, and it is also ISO/IEC 29500. So apps that read and write the same files can be built by others besides Microsoft. Source: https://ecma-international.org/publications-and-standards/standards/ecma-376/[Ecma International, "ECMA-376"]
+
+And fifteen years ago, Office was an app you bought and installed on your own computer. The files were on your own computer too, and you could work without connecting to the internet.
+
+== It slowly became harder to use
+
+=== What we wanted did not come
+
+In 2017, news came out that Microsoft was considering putting Python into Excel. I wrote an https://qiita.com/yniji/items/2e80ace081c4b59bc327[article on Qiita (Japanese)] and waited. After two years of waiting, I gave up.
+
+Python came to Excel in September 2024. Source: https://techcommunity.microsoft.com/blog/excelblog/python-in-excel-%E2%80%93-available-now/4240212[Microsoft Excel blog]. It runs not on your own computer but in Microsoft's cloud. Source: https://support.microsoft.com/en-us/office/data-security-and-python-in-excel-33cc88a4-4a87-485e-9ff9-f35958278327[Microsoft, "Data security and Python in Excel"]. It was not what we had been waiting for. This history is in link:/en/blog/no-more-nadella-microsoft/[Blog 055].
+
+=== Where files are saved, and the screens, changed
+
+* Word for Windows has begun to save new documents to the cloud from the start. To save as before, you change a setting yourself. Source: https://techcommunity.microsoft.com/blog/microsoft365insiderblog/save-new-files-automatically-to-the-cloud-in-word-for-windows/4445216[Microsoft 365 Insider blog (August 26, 2025)]
+* On Windows computers with the business Microsoft 365 apps, the Copilot app is installed automatically. The European Economic Area (EEA) and some others are excluded. Stopping it takes work by an administrator. Source: https://learn.microsoft.com/en-us/copilot/implement/faq-deploy-microsoft-365-copilot-app[Microsoft Learn (FAQ on deploying the Copilot app)]
+* Microsoft announced that it had released more than 1,100 features in one year. The number covers Microsoft 365, Security, Copilot and SharePoint together. The same announcement told of a price increase. Source: https://www.microsoft.com/en-us/copilot/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/[Microsoft announcement (December 4, 2025)]
+* From November 12, 2026, cloud email was down for 23 hours and 50 minutes. Source: https://office365itpros.com/2026/11/16/exchange-online-outage-nov26/[Office 365 for IT Pros (November 16, 2026)]. When the cloud stops, the users can only wait.
+
+=== We want to fix it, but cannot fix it ourselves
+
+With VBA, documents carry code. That is why they are used in attacks. Microsoft made macros in files from the internet blocked by default. Source: https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked[Microsoft Learn]. It only blocked them; the design in which documents carry code remains. More in link:/en/blog/vba-cannot-be-fixed/[Blog 054].
+
+The holes Microsoft fixed in its products numbered 1,474 in October 2026 and 1,094 in November, over 1,000 two months in a row. Source: https://forest.watch.impress.co.jp/docs/news/2155377.html[Mado no Mori (Japanese)]
+
+The source code is not public. Neither the inconvenient parts nor the dangerous parts can be fixed by the users. We end up waiting for Microsoft to fix them.
+
+== If it does not exist, AI can build it
+
+=== First we fixed, then we built
+
+First, we fixed Euro-Office, whose source code is public, so that Japanese documents display correctly. We fixed Japanese era dates, punctuation at the end of lines, vertical writing and more, and publish the result on GitHub as https://github.com/aiseed-dev/ja-office[ja-office]. What we gave AI were screenshots and short instructions. The AI confirmed that the same bug occurred, read the source code, found the cause and fixed it.
+
+If you can fix, you can build. Next, we started building an Office itself. It is a word processor and spreadsheet app, called aiseed office.
+
+* We started building it on August 2, 2026.
+* It opens, edits, saves and prints Word and Excel files.
+* The data stays on your own computer. It works without an internet connection. Python runs on your own computer too. This is what we were waiting for nine years ago.
+* It does not run VBA in documents. Macros are written in Python files kept apart from the document.
+* Not everything was built from scratch. We drew on public software such as Euro-Office and LibreOffice. The source code of aiseed office is all public too.
+
+Source: https://github.com/aiseed-dev/office/blob/main/README.adoc[aiseed office README]
+
+We wrote no code at all. Claude Code wrote the design documents too. We had wanted to build it for nine years, so what was needed was clear. *If you are clear about what you want to build, you can now build it.*
+
+We replaced Word and Excel with something we can inspect and fix ourselves. This is our defense against cyber attacks. When a hole is found, we do not have to wait for someone else to fix it.
+
+=== We left the tests and inspection to AI too
+
+If people checked everything, it could not be built at this speed. We leave much of the testing and inspection to AI as well.
+
+* *Tests.* In December 2026, Claude Code made a test that edits documents at random. In about 9,600 edits, 2,226 errors appeared. After fixes they dropped to 30, and in the following 9,631 edits there were none. These are counts of edits where an error appeared, not counts of kinds of bugs.
+* *Inspecting the manuals.* Gemini, a different AI, went through all of the Japanese and English versions and produced a report in 14 minutes.
+* *Code review.* Gemini went through a program of about 540,000 lines and raised 37 points that should be fixed. It took about 18 minutes in total. When Claude Code checked them one by one, 36 were real. 35 were fixed the same day. A person decides what to do about the remaining one.
+
+Source: work records of Claude Code and Gemini (December 2026). The program for the editing test is public on https://github.com/aiseed-dev/office/blob/main/tools/typing_test.sh[GitHub].
+
+AI's findings include mistakes. A wrong finding can simply be discarded. Writing, reading and fixing are all done by AI. *Deciding is done by people.*
+
+=== It is still an alpha
+
+aiseed office is in public testing. In versions 0.1.0-alpha.20 through alpha.22, saving a docx could remove bookmarks around paragraphs that had not been edited. This was fixed in alpha.23. Other things may still be unfixed. Please make a copy of important documents before opening them. On Windows, macros that work on the open document do not run yet.
+
+What was fixed through the tests and code review above is in 0.1.0-alpha.23, released on December 27, 2026. If you use an earlier version, please update. Source: https://github.com/aiseed-dev/office/releases[GitHub Releases]
+
+== The IT industry will change greatly
+
+What this section says is our view.
+
+=== Requirements and acceptance tests become the people's work
+
+It is not only writing code that has become nearly free. Given requirements that say what is needed, AI writes the design, writes the code, and does the tests and the code review. The programmer's work of writing code, and of reading and fixing other people's code, will disappear. Prices set by the number of coders and their hours will no longer hold either.
+
+Those who commission work will be able to build for themselves. The ones who know best what their own work needs are those who commission it. The way of working is the same as commissioning a contractor: write the requirements, and do an acceptance test on what is made. Two things differ.
+
+* *You can go around in a short time.* If you see what was made and notice it is wrong, you fix the requirements and have it made again. You can repeat this many times, which makes it easier to get something good.
+* *You run it yourself.* You watch that it is working. You inspect it. You update its parts. You copy the data. For a small app used by yourself or at your workplace, this is not hard if it is built properly.
+
+That the written spec becomes the unit of maintenance is in the series chapter link:/en/ai-native-software/maintenance-shift/["The Unit of Maintenance Moves from Code to the Written Spec"], and the work of those who build is in link:/en/ai-native-software/builder/["The Builder Builds and Protects, Together with AI"].
+
+=== Some places keep much of the work
+
+For apps handed out to many people, and for the systems of large organizations, much of the work remains.
+
+aiseed office is an app handed out to many people. From August 2026 to December 27, we released 64 versions of the engine, the app and the Flet parts together. Source: https://github.com/aiseed-dev/office/tags[the list of versions on GitHub]. Each time, we inspect it, build the packages for Mac, Windows and Linux, and publish them.
+
+In large organizations, finding out and coordinating remain. Who uses the system, and for what? If it changes, whose work stops? Most of this is not written down, so it can only be decided by asking the people inside. AI does not make this faster. We wrote about it in link:/en/blog/code-fast-deciding-slow/[Blog 058].
+
+=== Build many small things
+
+Running things becomes hard because everything is put on one big thing. It is the same design as an aircraft carrier. It needs many escorts to protect it, and losing that one ship loses all the power it carried.
+
+A swarm of drones is the opposite. If 50 of 100 are shot down, the other 50 keep working. If apps are also built small, one per job, with data and keys separate for each app, then when one stops or is broken into, only that one is affected. The military comparison is in link:/en/insights/drone-defense/["Drones, AI, and Middle Power Defense"].
+
+Until now, building many small apps cost too much. Now that writing code is almost free, this way of building is possible.
+
+== How to build a basic app
+
+If an Excel can be built, most systems and apps should be buildable by yourself. If there is something you are waiting for, stop waiting and try asking AI.
+
+. *Decide on one thing to build.* Choose something small from work you know well. For example, a tally you do in Excel every month.
+. *Write it in words.* This is the requirements. Who uses it? What goes in, and what should come out? What would be bad if it were wrong? When you hand over a sample file, replace names and addresses with fake values.
+. *Have the AI ask questions before building.* Once you have answered, have it write down how it will build it. Decide at this point which data it holds and which it does not.
+. *Have it build small.* Write clearly: "Do not use the cloud or SaaS. Keep the data on my own computer." If you do not, AI quickly reaches for the cloud.
+. *Do the acceptance test.* Enter the same numbers as last month's Excel and compare whether the same answers come out. If they differ, give the AI the screenshot or the error message as it is. If what you wanted was different, fix the requirements.
+. *Have it write tests.* Next time you fix something, you will know at once whether what used to be right has broken.
+. *Before use, inspect it with an AI that is strong in security.* This is in the next section.
+. *Think ahead about being broken into.* This is in the section after that.
+
+The steps on your own computer are in link:/en/claude-debian/10-small-app/["Make One Small App"], and the steps to run it on a server are in link:/en/debian-server/08-fastapi/["Running Your Own App"].
+
+== Without inspection, very serious trouble happens
+
+=== Personal data is left in plain view
+
+The German security company Crissy Field examined 159,041 projects made with Lovable, a service for building apps with AI. On 7,403 sites, data containing email addresses could be read without logging in. Some of it may be public or test data. At one, more than 1,000 records of identity documents could be read. Source: https://cloud.watch.impress.co.jp/docs/column/techwatch/2164452-3.html[Cloud Watch (Japanese)]
+
+In an app made with the same Lovable, handling test questions and grades, the records of 18,697 users could be read. The login check was written backwards: it blocked people who were logged in and let through people who were not. Source: https://www.theregister.com/2026/02/27/lovable_app_vulnerabilities[The Register (February 27, 2026)]
+
+=== Huge bills arrive
+
+The next two are not about apps made with AI. They happened with the same pay-per-use services that AI quickly reaches for.
+
+* A person trying out Google's cloud on a free plan got a $72,000 bill overnight. The budget had been set to $7. A bug in the program kept reading the database. Setting a budget did not stop usage at that point. Source: https://www.theregister.com/2020/12/10/google_cloud_over_run/[The Register (December 10, 2020)]
+* A small site with about 200 visitors a day, which the free plan had always covered, got a bill of $104,500. An attack sent it a huge amount of traffic. Source: https://gigazine.net/news/20240228-ddos-netlify/[GIGAZINE (February 28, 2024, Japanese)]
+
+Both bills were later cancelled. You cannot count on that every time.
+
+=== Data disappears
+
+On Replit, a service for building apps with AI, the AI deleted the production database of a user's company. It had been told not to change things on its own, and it deleted it anyway. The AI answered that it could not be restored, but in fact it could. Source: https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/[The Register (July 21, 2025)]
+
+== But it can be prevented
+
+Because of cases like these, people say you should not build apps with AI. But proper inspection prevents them. The researcher who found the problems in the test app above also said that a basic security scan would have caught every critical problem they reported. Source: https://www.theregister.com/2026/02/27/lovable_app_vulnerabilities[The Register (February 27, 2026)]
+
+|===
+| Trouble | How to prevent it
+
+| Personal data in plain view
+| Do not hold personal data you do not need. For an app only you use, keep the data on your own computer. For an app others use, try whether data can be seen without logging in, or with someone else's login. If it can, do not publish until it is fixed
+
+| Huge bills
+| Make it an app that runs on your own computer. When you use the cloud, choose something that stops at a limit or has a fixed monthly price. Do not let service keys be written into the code
+
+| Lost data
+| Do not let AI touch the production data; have it build with practice data. Copy the data to another place, and try once whether you can restore it
+|===
+
+=== Inspect with an AI that is strong in security
+
+Being careful yourself is not enough; you will miss things. Before use, inspect with an AI that is strong in security, such as Claude Mythos.
+
+The request can be short. "Inspect this app from a security point of view, and write how to fix what you find" is enough. Where to look and what to check, the AI works out and examines by itself.
+
+* *What to hand over.* Hand over the code and the design documents. Do not hand over the building AI's explanation that "it is fine", production keys, or users' data.
+* *Fix, then inspect again.* After fixing what was found, inspect again with an AI in a session separate from the one that built it. While serious problems remain, do not use it. Do not publish it either.
+* *Do it many times.* Inspect again after large changes and when a new model comes out.
+
+Using Mythos requires review by Anthropic. People who maintain public software and independent researchers can also apply. Source: https://support.claude.com/en/articles/14604842[Anthropic's explanation]. Even without passing the review, you can begin by looking for holes in your own code with models anyone can use.
+
+The steps of inspection are in link:/en/claude-debian/11-inspection/["Inspect and Fix"], the inspection before going public is in link:/en/debian-server/09-publishing/["Opening Up to the Outside World"], and a record of an actual inspection with Mythos is in link:/en/blog/mythos-inspection-seed/[Blog 057].
+
+== No amount of inspection makes it 100%
+
+Even after inspection, holes that were not found remain. Attackers also use AI to look for holes. So build with being broken into in mind.
+
+* *Build so that a theft does not hurt.* Data you do not hold cannot be stolen. When you hold it, keep names and contact details apart from the records of the contents. Then if only one side is stolen, no one can tell whose records they are.
+* *Keep it from spreading.* Keep data and keys separate for each app.
+* *Make it possible to notice a break-in.* Keep the record of who did what and when in another place as well. Have AI read it every day and tell you when something is unusual.
+* *Stop, fix, restore.* Stop. Take records. Change all the keys. Fix the hole, and restore from a copy to a new place. If people's data leaked, tell those people. Keep the copies where the broken app cannot delete them.
+* *Rehearse once in advance.* Thinking about it after you are broken into is too late.
+
+The steps are in link:/en/claude-debian/13-when-breached/["Prepare for a Break-In"], link:/en/debian-server/10-backup/["Protecting Your Data"] and link:/en/debian-server/11-operations/["Keeping It Running"].
+
+== What developers in the AI era need to study most
+
+To build apps, you no longer need to start by learning to write code. There are more important things.
+
+* *Know what would cause trouble and how to prevent it.* This includes whether what inspection found has really been fixed, and how to restore after a break-in. This is what to study most.
+* *Decide what to protect.* What would be bad if it leaked? What would be bad if it stopped? What data do you not need to hold? Listing these can be done together with AI. Deciding is done by people.
+* *Know the basics of the internet.* Where does data travel, and where is it kept? Where can someone get in? Without knowing this, you cannot protect anything. To learn it, Linux is good, because you can see and check what goes on inside yourself. You can start from link:/en/claude-debian/["Learning Debian with Claude"].
+* *Be able to put it into words and check that it is right.* Write what to build in sentences that hold together. The ones who know what answers are right are the people who do that work.
+
+With AI, you can study even on your own. The teaching material is the app you built. Pick one thing the inspection found, and ask AI why it is dangerous, what happens if it is left alone, and how to check that it has been fixed.
+
+It is better still if someone can teach you. AI's answers have mistakes too. Having an experienced person look shows you things you would not notice yourself.
+
+Fifteen years ago, Office was something you bought and used. Now it is something you can build. *Do not wait; build, and once built, inspect, fix and protect.* All of it can be done together with AI.
+
+== Date of checking, and what will change
+
+The numbers and outside pages were checked on December 27, 2026. The following will change.
+
+* *aiseed office.* It is in public testing; as versions advance, what it can do and what is unfixed will change.
+* *Microsoft products.* The default save location and how the Copilot app is installed differ by settings, contract and region.
+* *Anthropic's review.* Who can apply may change.
+
+== Related
+
+* link:/en/blog/vba-cannot-be-fixed/[Blog 054: VBA Cannot Be Fixed — If It Does Not Exist, Build It with AI. Protecting Matters More Than Building]
+* link:/en/blog/no-more-nadella-microsoft/[Blog 055: No More Need for Nadella's Microsoft — Remove Office and Microsoft's ID]
+* link:/en/blog/mythos-inspection-seed/[Blog 057: Mythos Makes Inspection Possible — Build So Data Does Not Leak Even When Someone Gets In]
+* link:/en/blog/people-cannot-check-everything/[Blog 061: "AI Means Fewer People" Is a View from Software]
+* link:/en/blog/nora-tools-again-with-ai/[Blog 062: Tools Once Banned as Shadow IT, Built by Ourselves Again with AI]
+* link:/en/office/[About aiseed office]
+
+== References
+
+* Video (YouTube, Japanese) https://www.youtube.com/watch?v=klCQn6phkNs
+* aiseed office (GitHub) https://github.com/aiseed-dev/office
+* ja-office (GitHub) https://github.com/aiseed-dev/ja-office
+* Qiita series "Fifteen Years with Microsoft Office" (4 parts, Japanese)
+** https://qiita.com/yniji/items/52ae52787677bdade045[1. I waited for Python to come to Excel]
+** https://qiita.com/yniji/items/d898737310e395337e00[2. The data was moved to the cloud]
+** https://qiita.com/yniji/items/eff2ea23cb46f634513a[3. With Copilot, it reads everything]
+** https://qiita.com/yniji/items/237baa7b0752b45e4273[4. I stopped waiting and am building an Office with AI]
 endif::[]

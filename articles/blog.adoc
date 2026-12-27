@@ -19999,7 +19999,7 @@ Python が Excel に入ったのは、2024 年 9 月である。元: https://tec
 * Windows の Word は、新しい文書を初めからクラウドに保存する様に、変わり始めた。前の様に保存するには、自分で設定を変える。元: https://techcommunity.microsoft.com/blog/microsoft365insiderblog/save-new-files-automatically-to-the-cloud-in-word-for-windows/4445216[Microsoft 365 Insider のブログ(2025 年 8 月 26 日)]
 * 会社向けの Microsoft 365 のアプリが入った Windows のパソコンには、Copilot のアプリが自動で入る。欧州経済領域(EEA)などは除かれる。止めるには、管理者の作業が要る。元: https://learn.microsoft.com/en-us/copilot/implement/faq-deploy-microsoft-365-copilot-app[Microsoft Learn(Copilot のアプリの配り方の FAQ)]
 * Microsoft は、1 年で 1,100 を超える機能を出した、と発表した。Microsoft 365、セキュリティ、Copilot、SharePoint を合わせた数である。値上げも同じ発表で伝えた。元: https://www.microsoft.com/en-us/copilot/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/[Microsoft の発表(2025 年 12 月 4 日)]
-* 2026 年 11 月 12 日から、クラウドのメールが止まった。止まった長さは、Microsoft の報告では 23 時間 50 分、元の記事の筆者の所では 18 時間近くだった。元: https://office365itpros.com/2026/11/16/exchange-online-outage-nov26/[Office 365 for IT Pros(2026 年 11 月 16 日)]。クラウドが止まると、使う側は待つしかない。
+* 2026 年 11 月 12 日から、クラウドのメールが止まった。止まった長さは、Microsoft の 11 月 16 日の暫定の事後報告では 23 時間 50 分、元の記事の筆者の所では 18 時間近くだった。元: https://office365itpros.com/2026/11/16/exchange-online-outage-nov26/[Office 365 for IT Pros(2026 年 11 月 16 日)]。クラウドが止まると、使う側は待つしかない。
 
 === 直したくても、自分では直せない
 
@@ -20243,7 +20243,7 @@ Python came to Excel in September 2024. Source: https://techcommunity.microsoft.
 * Word for Windows has begun to save new documents to the cloud from the start. To save as before, you change a setting yourself. Source: https://techcommunity.microsoft.com/blog/microsoft365insiderblog/save-new-files-automatically-to-the-cloud-in-word-for-windows/4445216[Microsoft 365 Insider blog (August 26, 2025)]
 * On Windows computers with the business Microsoft 365 apps, the Copilot app is installed automatically. The European Economic Area (EEA) and some others are excluded. Stopping it takes work by an administrator. Source: https://learn.microsoft.com/en-us/copilot/implement/faq-deploy-microsoft-365-copilot-app[Microsoft Learn (FAQ on deploying the Copilot app)]
 * Microsoft announced that it had released more than 1,100 features in one year. The number covers Microsoft 365, Security, Copilot and SharePoint together. The same announcement told of a price increase. Source: https://www.microsoft.com/en-us/copilot/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/[Microsoft announcement (December 4, 2025)]
-* From November 12, 2026, cloud email was down. By Microsoft's report it lasted 23 hours and 50 minutes; for the author of the source article it lasted nearly 18 hours. Source: https://office365itpros.com/2026/11/16/exchange-online-outage-nov26/[Office 365 for IT Pros (November 16, 2026)]. When the cloud stops, the users can only wait.
+* From November 12, 2026, cloud email was down. By Microsoft's preliminary post-incident report of November 16 it lasted 23 hours and 50 minutes; for the author of the source article it lasted nearly 18 hours. Source: https://office365itpros.com/2026/11/16/exchange-online-outage-nov26/[Office 365 for IT Pros (November 16, 2026)]. When the cloud stops, the users can only wait.
 
 === We want to fix it, but cannot fix it ourselves
 

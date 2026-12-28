@@ -20630,8 +20630,8 @@ title.en: The US Struck Cuba — The Bombs Hit Four Warehouses, but the Whole Co
 subtitle.ja: 2026 年 12 月 28 日、米軍がハバナ港を空から攻撃した。地上部隊の侵攻ではない。無人機が米国を脅かしたという証拠は、まだ示されていない。人の暮らしを壊しているのは、1 月から続く燃料の封鎖である
 subtitle.en: On December 28, 2026, US forces struck the Port of Havana from the air. It was not a ground invasion. No evidence has been shown yet that Cuban drones threatened the United States. What is breaking people's lives is the fuel blockade that began in January
 date: 2026.12.28
-description.ja: 2026 年 12 月 28 日、米軍がキューバのハバナ港の倉庫を空から攻撃した。トランプ大統領は、米国を脅かす無人機とミサイルの計画を壊したと言う。キューバは、そんな兵器は無いと言う。28 日の時点で、地上部隊の侵攻は確かめられていない。米国の政府は、無人機が米国に届くという証拠を示していない。一方、1 月から続く燃料の封鎖は、キューバの電気、水、医療、食料を止めてきた。各国の反応を、政府の発表と海外の報道で確かめ、非難、支持、判断を示さない国に分けた。燃料と食料の多くを輸入する日本に、何が言えるかを書く。
-description.en: On December 28, 2026, US forces struck warehouses in Cuba's Port of Havana from the air. President Trump says they destroyed a drone and missile program that threatened the United States. Cuba says it has no such weapons. As of December 28, no ground invasion has been confirmed, and the US government has shown no evidence that the drones could reach the United States. Meanwhile, the fuel blockade that began in January has been stopping Cuba's electricity, water, medicine and food. We checked each country's reaction in government statements and reporting from abroad, and sorted them into those that condemned the strike, those that backed it, and those that gave no judgment. We then write what this means for Japan, which imports most of its fuel and food.
+description.ja: 2026 年 12 月 28 日、米軍がキューバのハバナ港の倉庫を空から攻撃した。トランプ大統領は、米国を脅かす無人機とミサイルの計画を壊したと言う。キューバは、そんな兵器は無いと言う。28 日の時点で、地上部隊の侵攻は確かめられていない。米国の政府は、無人機が米国に届くという証拠を示していない。大統領自身も会見で、キューバが攻撃しようとしていた証拠は無いと認めた。一方、1 月から続く燃料の封鎖は、キューバの電気、水、医療、食料を止めてきた。各国の反応を、政府の発表と海外の報道で確かめ、非難、支持、判断を示さない国に分けた。燃料と食料の多くを輸入する日本に、何が言えるかを書く。
+description.en: On December 28, 2026, US forces struck warehouses in Cuba's Port of Havana from the air. President Trump says they destroyed a drone and missile program that threatened the United States. Cuba says it has no such weapons. As of December 28, no ground invasion has been confirmed, and the US government has shown no evidence that the drones could reach the United States. At a press conference, the president himself acknowledged there was no evidence that Cuba was about to attack. Meanwhile, the fuel blockade that began in January has been stopping Cuba's electricity, water, medicine and food. We checked each country's reaction in government statements and reporting from abroad, and sorted them into those that condemned the strike, those that backed it, and those that gave no judgment. We then write what this means for Japan, which imports most of its fuel and food.
 label: Blog
 category.ja: 構造分析ノート
 category.en: Structural Analysis Notes
@@ -20641,12 +20641,12 @@ ifdef::lang-ja[]
 
 2026 年 12 月 28 日の未明、米軍がキューバの首都ハバナの港を、空から攻撃した。1961 年のピッグス湾の侵攻より後で、米国がキューバに対して取った一番直接の軍事行動である(link:https://www.reviewjournal.com/news/nation-and-world/heres-what-to-know-about-the-us-military-strikes-on-cuba-3932044/[AP])。
 
-この記事は、28 日の時点で出ている事実で書いた。両方の政府の言い分は、言い分として書く。
+この記事は、米国時間の 28 日の昼過ぎ(日本時間の 29 日の未明)までに出ている事実で書いた。両方の政府の言い分は、言い分として書く。
 
 == 結論
 
 * 確かめられるのは、空からの攻撃である。地上部隊の侵攻ではない。
-* 攻撃の理由とされた無人機が、米国を脅かしていたという証拠は、まだ示されていない。
+* 攻撃の理由とされた無人機が、米国を脅かしていたという証拠は、まだ示されていない。トランプ大統領自身も、キューバが攻撃しようとしていた証拠は無いと認めた。
 * キューバの人の暮らしを一番壊しているのは、この爆弾ではなく、1 月から続く燃料の封鎖である。ここは、私たちの考えである。
 * 日本も、燃料と食料の多くを輸入している。燃料が止まると、畑、水、病院が一緒に止まる。キューバで起きた事は、日本にも関係がある。ここも、私たちの考えである。
 
@@ -20657,16 +20657,24 @@ ifdef::lang-ja[]
 |===
 | 事 | 米国の政府の言い分 | キューバの政府の言い分 | ほかから分かる事
 | 当たった物 | 無人機を作り、試していた軍の施設と造船所 | 軍の系列の会社の施設 | 米国の当局者は CBS に、四つの倉庫に当たったと話した
-| 使った物 | F-35 戦闘機。誘導爆弾 32 発 | 米軍機による攻撃 | AFP の記者は、ハバナで 6 回の爆発を聞いた
-| 被害 | 攻撃用の兵器を全部壊した | 1 人がけがをし、施設が壊れた。小さな火事は消した | AP の記者が門の外から見た時、煙も壊れた所も見えなかった
+| 使った物 | F-35 戦闘機 4 機。誘導爆弾 32 発 | 米軍機による攻撃 | AFP の記者は、ハバナで 6 回の爆発を聞いた
+| 被害 | 攻撃用の兵器を全部壊した | 1 人がけがをし、施設が壊れた。小さな火事は消した | 夜明け前に門の外にいた AP の記者には、壊れた所は見えなかった。その後に AP などが撮った写真には、壊れた屋根と、穴の開いた壁が写っている(link:https://www.npr.org/2026/12/28/g-s1-161324/photos-see-aftermath-reaction-us-strikes-cuba[NPR])
 | 地上部隊 | 使っていない | ─ | 地上戦の報道は無い
 |===
 
 元は、link:https://www.cbsnews.com/news/cuba-us-military-strikes/[CBS]、link:https://www.aljazeera.com/news/2026/12/28/cuba-warns-it-will-respond-forcefully-to-any-further-us-attacks[アルジャジーラ]、link:https://www.reviewjournal.com/news/nation-and-world/heres-what-to-know-about-the-us-military-strikes-on-cuba-3932044/[AP]、link:https://en.wikipedia.org/wiki/2026_United_States_attack_on_Cuba[AFP などの報道をまとめたウィキペディアの項目]である。
 
-米国は、攻撃をキューバの指導部に前もって知らせていた。攻撃が限られた物だと伝えるためである(link:https://abcnews.com/International/us-launches-precision-strike-cuba-trump/story?id=139204908[ABC])。
+米国は、攻撃をキューバの指導部に前もって知らせていた。攻撃が限られた物だと伝えるためである、と報じられた(link:https://abcnews.com/International/us-launches-precision-strike-cuba-trump/story?id=139204908[ABC])。キューバの国連大使は、攻撃の前にも後にも、米国との接触は無かったと言っている(link:https://en.ilsole24ore.com/art/trump-attacks-cuba-cbs-says-no-further-operations-are-planned-AJMYxeyC[Il Sole 24 Ore])。
 
 次の攻撃については、トランプ大統領の言葉が揺れている。ウォール・ストリート・ジャーナルには「求めていない」と答え(link:https://www.euronews.com/2026/12/28/trump-says-us-launched-precision-strike-against-cuba[ユーロニュース])、NBC には「まだあるかもしれない」と答えた(link:https://www.abc.net.au/news/2026-12-28/trump-launches-a-precision-strike-against-cuba/107541404[オーストラリア放送協会])。キューバは、米国との国交を断つと発表した(同)。
+
+攻撃の約 8 時間後の会見では、言葉がさらに強くなった。
+
+* 「第 1 段階は、終わりではない」(link:https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709[NBC])
+* 「最後までやるかもしれない」「キューバは自由になる」(link:https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/[CBS])
+* 話し合いには短い間だけ応じるが、「その後は行動する」(link:https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html[CNBC])
+
+一方、共和党のジョンソン下院議長は「一度きりの攻撃」だと説明した(CBS)。ルビオ国務長官も、今の所は次の攻撃の予定は無いと、民主党のクーンズ上院議員に話したという(Il Sole 24 Ore)。大統領と周りの人の説明は、合っていない。
 
 == 攻撃の理由は、確かめられていない
 
@@ -20674,9 +20682,11 @@ ifdef::lang-ja[]
 
 * *数。* 5 月に Axios は、米国の機密の情報を元に、キューバがロシアとイランから 300 機を超える無人機を手に入れたと報じた。ところが 12 月には、攻撃を検討した米国の当局者自身が、数は少ないと見ている、と報じられた(link:https://clashreport.com/defense/articles/cuba-thought-to-have-acquired-drones-from-iran-and-russia-says-washington-post-qvk60eib8gb[Clash Report がまとめた各紙の報道])。
 * *届く距離。* トランプ大統領が出した写真には、潜水艇らしい物と、小さな無人機が 2 機写っていた。米国の本土に届くかどうかは、写真からは分からない(link:https://www.reviewjournal.com/news/nation-and-world/heres-what-to-know-about-the-us-military-strikes-on-cuba-3932044/[AP])。無人機に詳しい研究者のファビアン・ヒンツは、写真の機体を、イランの長距離の無人機より小さく、短い距離で使う物だと見ている(link:https://www.egyptindependent.com/soviet-era-missiles-short-range-drones-experts-describe-cubas-military-prowess-might-as-limited/[CNN の記事の転載])。
-* *攻撃する計画。* 米国の当局者は、キューバが今にも米国を攻撃しようとしていたという証拠を示していない(link:https://abcnews.com/International/us-launches-precision-strike-cuba-trump/story?id=139204908[ABC])。米国の政府の国家安全保障戦略と国家防衛戦略も、キューバの無人機を脅威として挙げていない(AP)。
+* *攻撃する計画。* トランプ大統領は会見で、「攻撃する」というキューバ側の言葉を見つけたのかと自分で問い、「無い」と答えた。その上で、武器がたまっていたので「いつかは何かが起きた」と言った(link:https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html[CNBC])。米国の情報機関が毎年出す脅威の評価も、過去 5 年、キューバを大きな脅威に挙げていない(link:https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709[NBC])。米国の政府の国家安全保障戦略と国家防衛戦略も、キューバの無人機を脅威として挙げていない(AP)。
 
 キューバの言い分も、そのまま事実にはしない。外相は「米国の領土を攻撃するための」兵器は無いと言ったが、軍の物が何かあったのかには答えなかった(link:https://www.cbsnews.com/miami/live-updates/cuba-military-strike-updates-south-florida-reactions/[CBS マイアミ])。
+
+武器をどこから手に入れたのかも、大統領は「これから調べる」と答えた(NBC)。
 
 分かっているのは、無人機が何機かあったらしい、という所までである。それが米国を脅かしたという事は、確かめられていない。
 
@@ -20691,6 +20701,8 @@ ifdef::lang-ja[]
 経緯の元は、link:https://en.wikipedia.org/wiki/2026_Cuban_crisis[報道をまとめたウィキペディアの項目]と、link:https://www.jiji.com/jc/article?k=2026122800675&g=int[時事通信]である。
 
 計画に近い人は、この攻撃を、キューバを交渉の席に戻らせるための「警告の一発」だと話している(link:https://www.ms.now/liveblog/us-strikes-cuba-trump-live-updates[MS NOW])。
+
+会見で、キューバの指導部に何を求めるのかと聞かれた大統領は、「彼らは、我々の言う通りにする」と答えた(link:https://www.yahoo.com/news/politics/live/trump-says-he-ordered-us-to-launch-precision-strike-on-cuba-live-updates-143038679.html[Yahoo ニュース、米国])。
 
 指導部を替えるための圧力が一年続き、その中で爆弾が落ちた。無人機は、今回の攻撃の理由とされたが、圧力の目的の全部ではない。ここは、私たちの考えである。
 
@@ -20731,12 +20743,15 @@ ifdef::lang-ja[]
 | 非難した | 中国 | 国際法への重大な違反だとし、軍事行動と封鎖をやめる様に求めた(link:https://www.mfa.gov.cn/fyrbt_673021/202612/t20261228_12087544.shtml[中国外務省])
 | 非難した | ロシア、イラン、南アフリカ | ロシアは「挑発の無い侵略」と呼び、南アフリカは国連憲章を無視していると言った(link:https://www.aljazeera.com/news/2026/12/28/world-reacts-to-us-military-attack-on-cuba[アルジャジーラ])
 | 反対した | メキシコ、ウルグアイ | メキシコの大統領は「力は法の代わりにならない」と書き、人道支援を続けると言った(link:https://eluniversal.com.mx/nacion/ataque-de-eu-a-cuba-mexico-siempre-sera-un-puente-de-dialogo-indica-sheinbaum-se-mantendra-la-ayuda-humanitaria-asegura[El Universal]、link:https://www.lanacion.com.ar/estados-unidos/america-latina-reacciona-de-forma-dividida-al-ataque-de-eeuu-en-cuba-nid28122026/[La Nación])
-| 国際法違反だと言った | フランス、ベルギー | フランスの大統領は米国に自制を求め、キューバの政府にも、自由を求める国民の声を聞く様に求めた(link:https://www.abc.net.au/news/2026-12-28/trump-launches-a-precision-strike-against-cuba/107541404[オーストラリア放送協会])
+| 国際法違反だと言った | フランス、ベルギー、グアテマラ | フランスの大統領は米国に自制を求め、キューバの政府にも、自由を求める国民の声を聞く様に求めた(link:https://www.abc.net.au/news/2026-12-28/trump-launches-a-precision-strike-against-cuba/107541404[オーストラリア放送協会])
+| 法の根拠を疑った | 欧州連合(EU) | 外交の代表は「法の根拠に重大な疑問がある」と言い、キューバには政治犯の釈放を求めた(link:https://en.ilsole24ore.com/art/trump-attacks-cuba-cbs-says-no-further-operations-are-planned-AJMYxeyC[Il Sole 24 Ore])
 | 根拠が足りないと言った | ドイツ | 国際法に合うと言えるだけの情報は、まだ無いとした。キューバの政府の人権侵害も批判した(link:https://de.nachrichten.yahoo.com/us-angriff-kuba-bundesregierung-bezweifelt-122020254.html[ドイツ語の報道])
 | 懸念を示した | カナダ、英国、イタリア | カナダの首相は、国連憲章を「どの国も例外なく」守る様に求めた。英国は、作戦に加わっていないと言った(オーストラリア放送協会、アルジャジーラ)
 | 支持した | コロンビア、アルゼンチン | コロンビアの大統領は「拍手を送る」と書いた。アルゼンチンの大統領は、攻撃を支持する投稿を「素晴らしい」と紹介した(La Nación、link:https://www.baenegocios.com/mundo/el-ataque-de-estados-unidos-a-cuba-dividio-las-reacciones-internacionales-los-respaldos-y-oposiciones/[BAE Negocios])
 | 判断を示さなかった | 日本 | 国際法で正当化されるかを聞かれ、首相は「情報収集に努めている」と答えた(link:https://www.kantei.go.jp/jp/105/statement/2026/1228kaiken2.html[首相官邸])
 |===
+
+国連のグテーレス事務総長は、「国際法に違反するこの攻撃を非難する」と述べ、両国に話し合いを求めた(link:https://webtv.un.org/en/asset/k15/k15qcy0gac[国連の映像と記録])。トランプ大統領は、国際法違反だという批判は「聞いていない」と答え、違反しているのはキューバの方だと言った(CBS)。
 
 この表から、二つの事が言える。
 
@@ -20748,12 +20763,14 @@ ifdef::lang-ja[]
 
 == 法の上では、どうなるか
 
-* *国連憲章。* 第 2 条は、ほかの国への武力の行使を禁じている。例外は、第 51 条の自衛と、安全保障理事会の決定である。自衛は「武力攻撃が発生した場合」と書かれている(link:https://www.un.org/en/about-us/un-charter/full-text[国連憲章])。28 日の時点で、キューバが米国を攻撃したという発表は無い。安全保障理事会の決定も無い。
+* *国連憲章。* 第 2 条は、ほかの国への武力の行使を禁じている。例外は、第 51 条の自衛と、安全保障理事会の決定である。自衛は「武力攻撃が発生した場合」と書かれている(link:https://www.un.org/en/about-us/un-charter/full-text[国連憲章])。28 日の時点で、キューバが米国を攻撃したという発表は無い。攻撃しようとしていた証拠も無いと、大統領自身が言った。安全保障理事会の決定も無い。
 * *米国の法。* 戦争権限法は、軍を戦闘に入れた時、大統領に 48 時間の内の報告を求める(link:https://www.law.cornell.edu/uscode/text/50/1543[第 1543 条])。議会の承認が無ければ、原則として 60 日で終わらせる事も求めている(link:https://www.law.cornell.edu/uscode/text/50/1544[第 1544 条])。
 
-共和党のマイク・リー上院議員も、なぜ議会に承認を求めなかったのかを問うている(CBS)。1 月 3 日に始まる新しい議会では、民主党が上下両院の多数を取る。
+大統領は「議会には伝えた」と言う。民主党のシューマー上院院内総務は、相談は無かったと言う。共和党の中でも、リー上院議員はなぜ議会に承認を求めなかったのかを問い(link:https://www.cbsnews.com/news/cuba-us-military-strikes/[CBS])、フィッツパトリック下院議員は戦争権限法に違反したと言った(link:https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/[CBS])。
 
-キューバは、安全保障理事会の緊急の会合を求めた(link:https://en.apa.az/america/cuba-calls-for-emergency-un-security-council-meeting-545031[APA])。ただし、米国には拒否権がある。理事会が米国を止める決定を出すとは考えにくい。ここは、私たちの考えである。
+1 月 3 日に始まる新しい議会では、民主党が上下両院の多数を取る。民主党は、軍をキューバとの戦闘から引かせる決議をすぐに出すと言っている(同)。
+
+キューバ、ロシア、中国は、安全保障理事会の緊急の会合を求めた。会合は 29 日に開かれる見込みだが、決まってはいない(link:https://www.yahoo.com/news/us/articles/cuba-calls-emergency-meeting-un-165323732.html[ロイター]、Il Sole 24 Ore)。ただし、米国には拒否権がある。理事会が米国を止める決定を出すとは考えにくい。ここは、私たちの考えである。
 
 == 日本にとって、何が問題か
 
@@ -20769,6 +20786,8 @@ ifdef::lang-ja[]
 
 == これから見る所
 
+* 安全保障理事会が 29 日に開かれるか。開かれたら、同盟国が何を言うか。
+* 米国とキューバの話し合いがあるか。大統領は、ルビオ国務長官が 28 日と 29 日に話すと言ったが、キューバの外相は話し合いを否定している(NBC)。
 * キューバが、国交を断つほかに、何かをするか。トランプ大統領は、反撃があれば「はるかに強力な」攻撃をすると言っている。
 * 米国の政府が、無人機の証拠と、法の根拠を示すか。
 * 1 月 3 日からの議会が、軍事行動を縛る決議を採るか。
@@ -20776,12 +20795,11 @@ ifdef::lang-ja[]
 
 == 確かめた日と、分からない事
 
-2026 年 12 月 28 日に確かめた。
+2026 年 12 月 29 日の未明(日本時間)に確かめた。
 
-* トランプ大統領は、日本時間の 28 日の夜に会見を開いた。その中身は、この記事にはまだ入っていない。
-* 攻撃から一日たっていない。被害と、壊れた物の中身は、独立して確かめられていない。
+* 攻撃から一日たっていない。建物が壊れた事は写真で分かる。中に無人機があったのか、何が壊れたのかは、独立して確かめられていない。
+* 会見の発言は、報道が引いた物で読んだ。全部の記録は読んでいない。
 * ニューヨーク・タイムズ、ウォール・ストリート・ジャーナル、Axios の元の記事は開いていない。転載か、それを引いた記事で読んだ。
-* 国連の事務総長が、攻撃の後に出した声明は、見つけられなかった。23 日には、強い言葉のやり取りに深い懸念を示していた。
 * 再生可能エネルギーの割合は、キューバの政府の数である。ほかの元では確かめていない。
 
 == 関連
@@ -20795,12 +20813,12 @@ ifdef::lang-en[]
 
 Before dawn on December 28, 2026, US forces struck the port of Havana, Cuba's capital, from the air. It is the most direct US military action against Cuba since the Bay of Pigs invasion of 1961 (link:https://www.reviewjournal.com/news/nation-and-world/heres-what-to-know-about-the-us-military-strikes-on-cuba-3932044/[AP]).
 
-This article is written from the facts available as of December 28. What each government says is written as that government's claim.
+This article is written from the facts available up to early afternoon on December 28, US time. What each government says is written as that government's claim.
 
 == Conclusion
 
 * What can be confirmed is a strike from the air. It was not an invasion by ground troops.
-* No evidence has been shown yet that the drones given as the reason threatened the United States.
+* No evidence has been shown yet that the drones given as the reason threatened the United States. President Trump himself acknowledged there was no evidence that Cuba was about to attack.
 * What is breaking the lives of people in Cuba most is not these bombs but the fuel blockade that began in January. This part is our view.
 * Japan, too, imports most of its fuel and food. When fuel stops, fields, water and hospitals stop with it. What happened in Cuba matters to Japan. This, too, is our view.
 
@@ -20811,16 +20829,24 @@ The strike began at 2 a.m. US Eastern time (4 p.m. in Japan). Here is what each 
 |===
 | Item | What the US government says | What the Cuban government says | What is known from others
 | What was hit | A military facility and shipyard where drones were built and tested | A facility of a company belonging to the armed forces | US officials told CBS that four warehouses were hit
-| What was used | F-35 fighter jets. 32 guided bombs | An attack by US military aircraft | An AFP reporter heard six explosions in Havana
-| Damage | All offensive weapons were destroyed | One person was injured and the facility was damaged. A small fire was put out | AP reporters looking from outside the gate saw no smoke or damage
+| What was used | Four F-35 fighter jets. 32 guided bombs | An attack by US military aircraft | An AFP reporter heard six explosions in Havana
+| Damage | All offensive weapons were destroyed | One person was injured and the facility was damaged. A small fire was put out | AP reporters outside the gate before dawn saw no damage. Photos taken later by AP and others show damaged roofs and a wall full of holes (link:https://www.npr.org/2026/12/28/g-s1-161324/photos-see-aftermath-reaction-us-strikes-cuba[NPR])
 | Ground troops | Not used | — | No reports of ground fighting
 |===
 
 The sources are link:https://www.cbsnews.com/news/cuba-us-military-strikes/[CBS], link:https://www.aljazeera.com/news/2026/12/28/cuba-warns-it-will-respond-forcefully-to-any-further-us-attacks[Al Jazeera], link:https://www.reviewjournal.com/news/nation-and-world/heres-what-to-know-about-the-us-military-strikes-on-cuba-3932044/[AP] and link:https://en.wikipedia.org/wiki/2026_United_States_attack_on_Cuba[the Wikipedia entry that collects reports from AFP and others].
 
-The US told Cuba's leaders about the strike beforehand, to convey that it was limited (link:https://abcnews.com/International/us-launches-precision-strike-cuba-trump/story?id=139204908[ABC]).
+The US was reported to have told Cuba's leaders about the strike beforehand, to convey that it was limited (link:https://abcnews.com/International/us-launches-precision-strike-cuba-trump/story?id=139204908[ABC]). Cuba's ambassador to the UN says there was no contact with the US before or after it (link:https://en.ilsole24ore.com/art/trump-attacks-cuba-cbs-says-no-further-operations-are-planned-AJMYxeyC[Il Sole 24 Ore]).
 
 President Trump's words about further strikes have wavered. He told the Wall Street Journal he was "not looking" to strike again (link:https://www.euronews.com/2026/12/28/trump-says-us-launched-precision-strike-against-cuba[Euronews]), and told NBC "there could be more" (link:https://www.abc.net.au/news/2026-12-28/trump-launches-a-precision-strike-against-cuba/107541404[Australian Broadcasting Corporation]). Cuba announced that it is severing diplomatic relations with the United States (same source).
+
+At a press conference about eight hours after the strike, his words became stronger.
+
+* "Phase 1 is not the end" (link:https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709[NBC])
+* "We may go all the way." "Cuba will be free" (link:https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/[CBS])
+* The US is willing to talk "for a short period of time. But then we're going to act" (link:https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html[CNBC])
+
+Republican House Speaker Mike Johnson, on the other hand, described it as "a one-time strike" (CBS). Secretary of State Rubio, too, is said to have told Democratic Senator Chris Coons that no further strikes are planned at present (Il Sole 24 Ore). The president and the people around him do not give the same account.
 
 == The reason given has not been confirmed
 
@@ -20828,9 +20854,11 @@ President Trump says Cuba's drones "could directly threaten the United States." 
 
 * *The number.* In May, Axios reported from classified US intelligence that Cuba had obtained more than 300 drones from Russia and Iran. In December, however, US officials who had discussed the strike were themselves reported to think the number is small (link:https://clashreport.com/defense/articles/cuba-thought-to-have-acquired-drones-from-iran-and-russia-says-washington-post-qvk60eib8gb[Clash Report's summary of newspaper reports]).
 * *The range.* The photos President Trump posted showed what looks like a submersible and two small drones. They do not show whether these can reach the US mainland (link:https://www.reviewjournal.com/news/nation-and-world/heres-what-to-know-about-the-us-military-strikes-on-cuba-3932044/[AP]). Fabian Hinz, an analyst of drones, judges those in the photos to be smaller than Iran's long-range drones and meant for short distances (link:https://www.egyptindependent.com/soviet-era-missiles-short-range-drones-experts-describe-cubas-military-prowess-might-as-limited/[reprint of a CNN article]).
-* *A plan to attack.* US officials have shown no evidence that Cuba was about to attack the United States (link:https://abcnews.com/International/us-launches-precision-strike-cuba-trump/story?id=139204908[ABC]). The US government's own National Security Strategy and National Defense Strategy do not list Cuban drones as a threat (AP).
+* *A plan to attack.* At the press conference, President Trump asked himself whether the US had found a Cuban statement saying "they will be attacking," and answered "No." He then said that, given the weapons that had built up, "something would have happened at some point" (link:https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html[CNBC]). The annual threat assessment by US intelligence agencies has not listed Cuba as a major threat for the past five years either (link:https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709[NBC]). The US government's own National Security Strategy and National Defense Strategy do not list Cuban drones as a threat (AP).
 
 We do not take Cuba's claim as fact either. Its foreign minister said there were no weapons "aimed at attacking the territory of the United States," but did not say whether any military material was there (link:https://www.cbsnews.com/miami/live-updates/cuba-military-strike-updates-south-florida-reactions/[CBS Miami]).
+
+Asked where Cuba got the weapons, the president said "we will find out" (NBC).
 
 What is known goes only as far as this: there seem to have been some drones. That they threatened the United States has not been confirmed.
 
@@ -20845,6 +20873,8 @@ What is known goes only as far as this: there seem to have been some drones. Tha
 The sources for this timeline are link:https://en.wikipedia.org/wiki/2026_Cuban_crisis[the Wikipedia entry that collects the reports] and link:https://www.jiji.com/jc/article?k=2026122800675&g=int[Jiji Press].
 
 A source close to the planning described the strike as a "warning shot" meant to bring Cuba back to the negotiating table (link:https://www.ms.now/liveblog/us-strikes-cuba-trump-live-updates[MS NOW]).
+
+Asked at the press conference what he wants from Cuba's leaders, the president answered, "they will do as we say" (link:https://www.yahoo.com/news/politics/live/trump-says-he-ordered-us-to-launch-precision-strike-on-cuba-live-updates-143038679.html[Yahoo News]).
 
 Pressure to replace the leadership went on for a year, and the bombs fell in the middle of it. Drones were given as the reason for this strike, but they are not the whole purpose of the pressure. This part is our view.
 
@@ -20885,12 +20915,15 @@ We checked each country's reaction in government statements and in reporting fro
 | Condemned it | China | Called it a serious violation of international law and urged the US to end military action and the blockade (link:https://www.mfa.gov.cn/fyrbt_673021/202612/t20261228_12087544.shtml[Chinese foreign ministry])
 | Condemned it | Russia, Iran, South Africa | Russia called it "unprovoked aggression," and South Africa said it disregards the UN Charter (link:https://www.aljazeera.com/news/2026/12/28/world-reacts-to-us-military-attack-on-cuba[Al Jazeera])
 | Opposed it | Mexico, Uruguay | Mexico's president wrote that "force cannot replace law" and said humanitarian aid will continue (link:https://eluniversal.com.mx/nacion/ataque-de-eu-a-cuba-mexico-siempre-sera-un-puente-de-dialogo-indica-sheinbaum-se-mantendra-la-ayuda-humanitaria-asegura[El Universal], link:https://www.lanacion.com.ar/estados-unidos/america-latina-reacciona-de-forma-dividida-al-ataque-de-eeuu-en-cuba-nid28122026/[La Nación])
-| Called it a violation of international law | France, Belgium | France's president urged the US to show restraint, and also urged Cuba's government to listen to its people's wish for freedom (link:https://www.abc.net.au/news/2026-12-28/trump-launches-a-precision-strike-against-cuba/107541404[Australian Broadcasting Corporation])
+| Called it a violation of international law | France, Belgium, Guatemala | France's president urged the US to show restraint, and also urged Cuba's government to listen to its people's wish for freedom (link:https://www.abc.net.au/news/2026-12-28/trump-launches-a-precision-strike-against-cuba/107541404[Australian Broadcasting Corporation])
+| Questioned the legal basis | European Union | Its top diplomat said the strike raises "serious questions" about its legal basis, and called on Cuba to release political prisoners (link:https://en.ilsole24ore.com/art/trump-attacks-cuba-cbs-says-no-further-operations-are-planned-AJMYxeyC[Il Sole 24 Ore])
 | Said the grounds are insufficient | Germany | Said it does not yet have enough information to consider the strike in line with international law. Also criticized the Cuban government's human rights violations (link:https://de.nachrichten.yahoo.com/us-angriff-kuba-bundesregierung-bezweifelt-122020254.html[report in German])
 | Expressed concern | Canada, UK, Italy | Canada's prime minister called on all states, "without exception," to uphold the UN Charter. The UK said it was not involved in the operation (Australian Broadcasting Corporation, Al Jazeera)
 | Backed it | Colombia, Argentina | Colombia's president wrote "I applaud." Argentina's president shared a post backing the strike and called it "excellent" (La Nación, link:https://www.baenegocios.com/mundo/el-ataque-de-estados-unidos-a-cuba-dividio-las-reacciones-internacionales-los-respaldos-y-oposiciones/[BAE Negocios])
 | Gave no judgment | Japan | Asked whether it is justified under international law, the prime minister answered that the government is "working to gather information" (link:https://www.kantei.go.jp/jp/105/statement/2026/1228kaiken2.html[Prime Minister's Office of Japan])
 |===
+
+UN Secretary-General António Guterres said, "I condemn this attack which is in violation of international law," and urged the two countries to talk (link:https://webtv.un.org/en/asset/k15/k15qcy0gac[UN video and transcript]). President Trump said he "hadn't heard" the accusation that it violated international law, and said it is Cuba that violates it (CBS).
 
 Two things can be said from this table.
 
@@ -20902,12 +20935,14 @@ Support for Cuba had been falling before the strike. Every year, the UN General 
 
 == What the law says
 
-* *The UN Charter.* Article 2 forbids the use of force against other states. The exceptions are self-defense under Article 51 and decisions of the Security Council. Article 51 speaks of self-defense "if an armed attack occurs" (link:https://www.un.org/en/about-us/un-charter/full-text[UN Charter]). As of December 28, no one has announced that Cuba attacked the United States. There is no Security Council decision either.
+* *The UN Charter.* Article 2 forbids the use of force against other states. The exceptions are self-defense under Article 51 and decisions of the Security Council. Article 51 speaks of self-defense "if an armed attack occurs" (link:https://www.un.org/en/about-us/un-charter/full-text[UN Charter]). As of December 28, no one has announced that Cuba attacked the United States. The president himself said there was no evidence that it was about to. There is no Security Council decision either.
 * *US law.* The War Powers Resolution requires the president to report within 48 hours when forces are put into hostilities (link:https://www.law.cornell.edu/uscode/text/50/1543[section 1543]). Without approval by Congress, it also requires, in principle, that they end within 60 days (link:https://www.law.cornell.edu/uscode/text/50/1544[section 1544]).
 
-Republican Senator Mike Lee, too, asks why approval was not sought from Congress (CBS). In the new Congress that begins on January 3, Democrats will hold majorities in both houses.
+The president says "we told Congress." Senate Democratic leader Chuck Schumer says Congress was not consulted. Among Republicans, too, Senator Mike Lee asks why approval was not sought (link:https://www.cbsnews.com/news/cuba-us-military-strikes/[CBS]), and Representative Brian Fitzpatrick said the War Powers Act was violated (link:https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/[CBS]).
 
-Cuba has called for an emergency meeting of the Security Council (link:https://en.apa.az/america/cuba-calls-for-emergency-un-security-council-meeting-545031[APA]). But the United States has a veto. It is hard to imagine the Council deciding to stop the United States. This part is our view.
+In the new Congress that begins on January 3, Democrats will hold majorities in both houses. They say they will immediately file a resolution to remove US forces from hostilities with Cuba (same source).
+
+Cuba, Russia and China have called for an emergency meeting of the Security Council. It is expected on December 29 but not confirmed (link:https://www.yahoo.com/news/us/articles/cuba-calls-emergency-meeting-un-165323732.html[Reuters], Il Sole 24 Ore). But the United States has a veto. It is hard to imagine the Council deciding to stop the United States. This part is our view.
 
 == What this means for Japan
 
@@ -20923,6 +20958,8 @@ In our view, what Japan should do is make electricity nearby, starting with the 
 
 == What to watch next
 
+* Whether the Security Council meets on December 29, and if so, what US allies say there.
+* Whether the US and Cuba talk. The president said Secretary of State Rubio would speak with Cuban leaders on December 28 and 29, but Cuba's foreign minister denies holding talks (NBC).
 * Whether Cuba does anything beyond severing relations. President Trump says a counterattack would bring a "much more powerful" strike.
 * Whether the US government shows its evidence on the drones and its legal grounds.
 * Whether the Congress that begins on January 3 adopts a resolution limiting military action.
@@ -20930,12 +20967,11 @@ In our view, what Japan should do is make electricity nearby, starting with the 
 
 == Date of checking, and what is not known
 
-Checked on December 28, 2026.
+Checked in the early hours of December 29, 2026, Japan time.
 
-* President Trump held a press conference on Monday morning in Florida. What he said there is not yet in this article.
-* Less than a day has passed since the strike. The damage, and what was destroyed, have not been independently confirmed.
+* Less than a day has passed since the strike. Photos show that buildings were damaged. Whether drones were inside, and what was destroyed, have not been independently confirmed.
+* We read the press conference remarks as quoted in news reports. We have not read a full transcript.
 * We did not open the original articles of The New York Times, The Wall Street Journal or Axios. We read them in reprints or in articles that cite them.
-* We found no statement by the UN Secretary-General issued after the strike. On December 23, he had expressed deep concern over the heightened rhetoric.
 * The share of renewables is the Cuban government's figure. We have not confirmed it from another source.
 
 == Related

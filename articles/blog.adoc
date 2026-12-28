@@ -20664,7 +20664,7 @@ ifdef::lang-ja[]
 
 元は、link:https://www.cbsnews.com/news/cuba-us-military-strikes/[CBS]、link:https://www.aljazeera.com/news/2026/12/28/cuba-warns-it-will-respond-forcefully-to-any-further-us-attacks[アルジャジーラ]、link:https://www.reviewjournal.com/news/nation-and-world/heres-what-to-know-about-the-us-military-strikes-on-cuba-3932044/[AP]と、表の中のリンクである。
 
-米国は、攻撃をキューバの指導部に前もって知らせていた。攻撃が限られた物だと伝えるためである、と報じられた(link:https://abcnews.com/International/us-launches-precision-strike-cuba-trump/story?id=139204908[ABC])。キューバの国連大使は、攻撃の前にも後にも、米国との接触は無かったと言っている(link:https://en.ilsole24ore.com/art/trump-attacks-cuba-cbs-says-no-further-operations-are-planned-AJMYxeyC[Il Sole 24 Ore])。
+米国は、攻撃が限られた物だと伝えるために、キューバの指導部に前もって知らせていたと報じられた(link:https://abcnews.com/International/us-launches-precision-strike-cuba-trump/story?id=139204908[ABC])。キューバの国連大使は、攻撃の前にも後にも、米国との接触は無かったと言っている(link:https://en.ilsole24ore.com/art/trump-attacks-cuba-cbs-says-no-further-operations-are-planned-AJMYxeyC[Il Sole 24 Ore])。
 
 次の攻撃については、トランプ大統領の言葉が揺れている。ウォール・ストリート・ジャーナルには「求めていない」と答え(link:https://www.euronews.com/2026/12/28/trump-says-us-launched-precision-strike-against-cuba[ユーロニュース])、NBC には「まだあるかもしれない」と答えた(link:https://www.abc.net.au/news/2026-12-28/trump-launches-a-precision-strike-against-cuba/107541404[オーストラリア放送協会])。キューバは、米国との国交を断つと発表した(同)。
 
@@ -20684,9 +20684,9 @@ ifdef::lang-ja[]
 * *届く距離。* トランプ大統領が出した写真には、潜水艇らしい物と、小さな無人機が 2 機写っていた。米国の本土に届くかどうかは、写真からは分からない(link:https://www.reviewjournal.com/news/nation-and-world/heres-what-to-know-about-the-us-military-strikes-on-cuba-3932044/[AP])。無人機に詳しい研究者のファビアン・ヒンツは、写真の機体を、イランの長距離の無人機より小さく、短い距離で使う物だと見ている(link:https://www.egyptindependent.com/soviet-era-missiles-short-range-drones-experts-describe-cubas-military-prowess-might-as-limited/[CNN の記事の転載])。
 * *攻撃する計画。* トランプ大統領は会見で、「攻撃する」というキューバ側の言葉を見つけたのかと自分で問い、「無い」と答えた。その上で、武器がたまっていたので「いつかは何かが起きた」と言った(link:https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html[CNBC])。米国の情報機関が毎年出す脅威の評価も、過去 5 年、キューバを大きな脅威に挙げていない(link:https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709[NBC])。米国の政府の国家安全保障戦略と国家防衛戦略も、キューバの無人機を脅威として挙げていない(AP)。
 
-キューバの言い分も、そのまま事実にはしない。外相は「米国の領土を攻撃するための」兵器は無いと言ったが、軍の物が何かあったのかには答えなかった(link:https://www.cbsnews.com/miami/live-updates/cuba-military-strike-updates-south-florida-reactions/[CBS マイアミ])。
+キューバが武器をどこから手に入れたのかについても、大統領は「これから調べる」と答えた(link:https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709[NBC])。
 
-武器をどこから手に入れたのかも、大統領は「これから調べる」と答えた(link:https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709[NBC])。
+キューバの説明にも、足りない所がある。外相は、攻撃された施設に、米国の領土を攻撃するための兵器は無かったと言った。しかし、それ以外の兵器や軍の装備があったのかは、明らかにしなかった(link:https://www.cbsnews.com/miami/live-updates/cuba-military-strike-updates-south-florida-reactions/[CBS マイアミ])。
 
 分かっているのは、無人機が何機かあったらしい、という所までである。それが米国を脅かしたという事は、確かめられていない。
 
@@ -20726,7 +20726,7 @@ ifdef::lang-ja[]
 
 === 誰の責任か
 
-米国の国務省は、食料と電気の危機はキューバの政府の腐敗と失政のせいで、封鎖のせいではないと言う。キューバの農業省は、食料の生産は崩れていないと言う。どちらも、そのままは受け取れない。
+米国の国務省は、食料と電気の危機はキューバの政府の腐敗と失政のせいで、封鎖のせいではないと言う。キューバの農業省は、食料の生産は崩れていないと言う。どちらの説明も、起きている事の一部しか言っていない。
 
 * キューバの農業は、封鎖の前から弱っていた。国が安い値段で買い上げるので、農家には多く作る理由が無かった。2014 年から 2024 年に、国は農業の 10 倍を超えるお金を観光に投資した。
 * その上で、燃料が止まった。農家は、今年の生産は去年より 40% 減ると見ている。国連の人権の事務所は、60% 減ったという報告を引いている。数は違うが、大きく減った事は同じである。
@@ -20855,9 +20855,9 @@ President Trump says Cuba's drones "could directly threaten the United States." 
 * *The range.* The photos President Trump posted showed what looks like a submersible and two small drones. They do not show whether these can reach the US mainland (link:https://www.reviewjournal.com/news/nation-and-world/heres-what-to-know-about-the-us-military-strikes-on-cuba-3932044/[AP]). Fabian Hinz, an analyst of drones, judges those in the photos to be smaller than Iran's long-range drones and meant for short distances (link:https://www.egyptindependent.com/soviet-era-missiles-short-range-drones-experts-describe-cubas-military-prowess-might-as-limited/[reprint of a CNN article]).
 * *A plan to attack.* At the press conference, President Trump asked himself whether the US had found a Cuban statement saying "they will be attacking," and answered "No." He then said that, given the weapons that had built up, "something would have happened at some point" (link:https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html[CNBC]). The annual threat assessment by US intelligence agencies has not listed Cuba as a major threat for the past five years either (link:https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709[NBC]). The US government's own National Security Strategy and National Defense Strategy do not list Cuban drones as a threat (AP).
 
-We do not take Cuba's claim as fact either. Its foreign minister said there were no weapons "aimed at attacking the territory of the United States," but did not say whether any military material was there (link:https://www.cbsnews.com/miami/live-updates/cuba-military-strike-updates-south-florida-reactions/[CBS Miami]).
+On where Cuba got the weapons, too, the president said only "we will find out" (link:https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709[NBC]).
 
-Asked where Cuba got the weapons, the president said "we will find out" (link:https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709[NBC]).
+Cuba's account also leaves something out. Its foreign minister said the facility that was hit held no weapons for attacking the territory of the United States. But the minister did not say whether other weapons or military equipment were there (link:https://www.cbsnews.com/miami/live-updates/cuba-military-strike-updates-south-florida-reactions/[CBS Miami]).
 
 What is known goes only as far as this: there seem to have been some drones. That they threatened the United States has not been confirmed.
 
@@ -20897,7 +20897,7 @@ The New York Times spent six months asking farmers what happened in the fields (
 
 === Whose responsibility is it?
 
-The US State Department says the food and power crisis comes from the Cuban government's corruption and mismanagement, not from the blockade. Cuba's agriculture ministry says food production has not collapsed. Neither can be taken as it is.
+The US State Department says the food and power crisis comes from the Cuban government's corruption and mismanagement, not from the blockade. Cuba's agriculture ministry says food production has not collapsed. Each account tells only part of what is happening.
 
 * Cuban farming was weak before the blockade. The state bought crops at low prices, so farmers had no reason to grow more. From 2014 to 2024, the state invested more than ten times as much in tourism as in farming.
 * Then the fuel stopped. Farmers expect this year's production to be 40% below last year's. The UN human rights office cites a report of a 60% fall. The figures differ, but both show a large fall.

@@ -20652,17 +20652,17 @@ ifdef::lang-ja[]
 
 == 何が起きたか
 
-攻撃は、米国東部時間の午前 2 時(日本時間の午後 4 時)に始まった。両方の政府の言い分と、ほかから分かる事を並べる。
+爆弾が落ちたのは、米国東部時間の午前 1 時 57 分である(link:https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html[CNBC])。キューバの時計では午前 2 時 57 分、日本時間では午後 3 時 57 分に当たる。キューバは今年の冬、電気が足りないので夏時間のまま時計を戻さず、米国の東部より 1 時間進んでいる(link:https://www.telemundo51.com/noticias/local/cambio-de-hora-en-miami-pero-no-en-cuba-como-afectara-llamadas-viajes-y-remesas/2840585/[テレムンド])。報道で「午前 2 時」と「午前 3 時前」の両方が出るのは、このためである。両方の政府の言い分と、ほかから分かる事を並べる。
 
 |===
 | 事 | 米国の政府の言い分 | キューバの政府の言い分 | ほかから分かる事
-| 当たった物 | 無人機を作り、試していた軍の施設と造船所 | 軍の系列の会社の施設 | 米国の当局者は CBS に、四つの倉庫に当たったと話した
-| 使った物 | F-35 戦闘機 4 機。誘導爆弾 32 発 | 米軍機による攻撃 | AFP の記者は、ハバナで 6 回の爆発を聞いた
-| 被害 | 攻撃用の兵器を全部壊した | 1 人がけがをし、施設が壊れた。小さな火事は消した | 夜明け前に門の外にいた AP の記者には、壊れた所は見えなかった。その後に AP などが撮った写真には、壊れた屋根と、穴の開いた壁が写っている(link:https://www.npr.org/2026/12/28/g-s1-161324/photos-see-aftermath-reaction-us-strikes-cuba[NPR])
+| 当たった物 | 無人機を作り、試していた軍の施設と造船所。当局者は CBS に、四つの倉庫に当たったと話した | 軍の系列の会社の施設 | ハバナ湾の東岸、カサブランカ地区にある海軍の造船所(link:https://talcualdigital.com/noticias/eeuu-bombardea-instalaciones-militares-en-la-habana-con-aviones-f-35/[TalCual])。後の写真に、壊れた屋根と、穴の開いた壁が写っている(link:https://www.npr.org/2026/12/28/g-s1-161324/photos-see-aftermath-reaction-us-strikes-cuba[NPR])
+| 使った物 | F-35 戦闘機 4 機。誘導爆弾 32 発 | 米軍機による攻撃 | AFP の記者は、ハバナで 6 回の爆発を聞いた(link:https://english.nv.ua/nation/cuba-hit-by-u-s-strike-targets-damage-photos-and-videos-online-50671354.html[NV])
+| 被害 | 攻撃用の兵器を全部壊した | 1 人がけがをし、施設が壊れた。小さな火事は消した | 周りには約 6,000 人が住む。窓が割れたと話す人もいる(link:https://www.military.com/awoken-by-the-sounds-of-explosions-cubans-fear-what-will-come-next-after-us-attack-on-havana[AP])。EFE の記者も、近くの家が壊れているのを見た(TalCual)
 | 地上部隊 | 使っていない | ─ | 地上戦の報道は無い
 |===
 
-元は、link:https://www.cbsnews.com/news/cuba-us-military-strikes/[CBS]、link:https://www.aljazeera.com/news/2026/12/28/cuba-warns-it-will-respond-forcefully-to-any-further-us-attacks[アルジャジーラ]、link:https://www.reviewjournal.com/news/nation-and-world/heres-what-to-know-about-the-us-military-strikes-on-cuba-3932044/[AP]、link:https://en.wikipedia.org/wiki/2026_United_States_attack_on_Cuba[AFP などの報道をまとめたウィキペディアの項目]である。
+元は、link:https://www.cbsnews.com/news/cuba-us-military-strikes/[CBS]、link:https://www.aljazeera.com/news/2026/12/28/cuba-warns-it-will-respond-forcefully-to-any-further-us-attacks[アルジャジーラ]、link:https://www.reviewjournal.com/news/nation-and-world/heres-what-to-know-about-the-us-military-strikes-on-cuba-3932044/[AP]と、表の中のリンクである。
 
 米国は、攻撃をキューバの指導部に前もって知らせていた。攻撃が限られた物だと伝えるためである、と報じられた(link:https://abcnews.com/International/us-launches-precision-strike-cuba-trump/story?id=139204908[ABC])。キューバの国連大使は、攻撃の前にも後にも、米国との接触は無かったと言っている(link:https://en.ilsole24ore.com/art/trump-attacks-cuba-cbs-says-no-further-operations-are-planned-AJMYxeyC[Il Sole 24 Ore])。
 
@@ -20674,7 +20674,7 @@ ifdef::lang-ja[]
 * 「最後までやるかもしれない」「キューバは自由になる」(link:https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/[CBS])
 * 話し合いには短い間だけ応じるが、「その後は行動する」(link:https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html[CNBC])
 
-一方、共和党のジョンソン下院議長は「一度きりの攻撃」だと説明した(CBS)。ルビオ国務長官も、今の所は次の攻撃の予定は無いと、民主党のクーンズ上院議員に話したという(Il Sole 24 Ore)。大統領と周りの人の説明は、合っていない。
+一方、共和党のジョンソン下院議長は「一度きりの攻撃」だと説明した(link:https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/[CBS])。ルビオ国務長官も、今の所は次の攻撃の予定は無いと、民主党のクーンズ上院議員に話したという(link:https://en.ilsole24ore.com/art/trump-attacks-cuba-cbs-says-no-further-operations-are-planned-AJMYxeyC[Il Sole 24 Ore])。大統領と周りの人の説明は、合っていない。
 
 == 攻撃の理由は、確かめられていない
 
@@ -20686,23 +20686,23 @@ ifdef::lang-ja[]
 
 キューバの言い分も、そのまま事実にはしない。外相は「米国の領土を攻撃するための」兵器は無いと言ったが、軍の物が何かあったのかには答えなかった(link:https://www.cbsnews.com/miami/live-updates/cuba-military-strike-updates-south-florida-reactions/[CBS マイアミ])。
 
-武器をどこから手に入れたのかも、大統領は「これから調べる」と答えた(NBC)。
+武器をどこから手に入れたのかも、大統領は「これから調べる」と答えた(link:https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709[NBC])。
 
 分かっているのは、無人機が何機かあったらしい、という所までである。それが米国を脅かしたという事は、確かめられていない。
 
 == 攻撃の前に、一年の圧力があった
 
-* *1 月 3 日。* 米軍がベネズエラでマドゥロ大統領を捕らえた。キューバに来ていたベネズエラの石油が止まった。
-* *1 月 29 日。* トランプ大統領が、キューバに石油を売る国に関税をかけられる様にする大統領令に署名した。2 月から、キューバに向かう石油の船を止めた。
+* *1 月 3 日。* 米軍がベネズエラでマドゥロ大統領を捕らえた。キューバに来ていたベネズエラの石油が止まった(link:https://www.aljazeera.com/news/2026/12/12/why-is-trump-ramping-up-pressure-on-cuba-and-where-does-turkiye-fit[アルジャジーラ])。
+* *1 月 29 日。* トランプ大統領が、キューバに石油を売る国に関税をかけられる様にする大統領令に署名した(link:https://www.pbs.org/newshour/politics/trump-threatens-tariffs-on-any-country-that-sells-oil-to-cuba-putting-pressure-on-mexico[AP])。この年、米国はキューバに石油が入らない様にし続けた。11 月には、キューバの石油の船と海運の会社への制裁も足した(link:https://qz.com/how-us-pressure-on-cuba-escalated-to-military-planning[Quartz])。
 * *4 月 28 日。* 上院で、キューバでの軍事行動に議会の承認を求める決議が、51 対 47 で止められた。その日、ホワイトハウスは、米軍はキューバと戦闘をしていないと書いた(link:https://granitestatereport.com/2026/12/28/us-strike-cuba-december-28-2026-war-powers-resolution-48-hours-60-days-senate-vote-108-shaheen-hassan-sjres-124/[Granite State Report])。
-* *12 月 11 日。* 米国が、キューバの指導部にトルコへの亡命を持ちかけたと、ニューヨーク・タイムズが報じた。
-* *12 月 27 日。* カリブ共同体が仲介を申し出た。攻撃は、その次の日である。
-
-経緯の元は、link:https://en.wikipedia.org/wiki/2026_Cuban_crisis[報道をまとめたウィキペディアの項目]と、link:https://www.jiji.com/jc/article?k=2026122800675&g=int[時事通信]である。
+* *12 月 11 日。* 米国が、キューバの指導部にトルコへの亡命を持ちかけたと、ニューヨーク・タイムズが報じた(link:https://www.aljazeera.com/news/2026/12/12/why-is-trump-ramping-up-pressure-on-cuba-and-where-does-turkiye-fit[アルジャジーラ])。
+* *12 月 27 日。* カリブ共同体が仲介を申し出た。攻撃は、その次の日である(link:https://www.aljazeera.com/news/2026/12/28/world-reacts-to-us-military-attack-on-cuba[アルジャジーラ]、link:https://www.jiji.com/jc/article?k=2026122800675&g=int[時事通信])。
 
 計画に近い人は、この攻撃を、キューバを交渉の席に戻らせるための「警告の一発」だと話している(link:https://www.ms.now/liveblog/us-strikes-cuba-trump-live-updates[MS NOW])。
 
 会見で、キューバの指導部に何を求めるのかと聞かれた大統領は、「彼らは、我々の言う通りにする」と答えた(link:https://www.yahoo.com/news/politics/live/trump-says-he-ordered-us-to-launch-precision-strike-on-cuba-live-updates-143038679.html[Yahoo ニュース、米国])。
+
+攻撃の数時間後、キューバの治安当局は、反体制派のマヌエル・クエスタ・モルアを自宅で拘束した(link:https://www.swissinfo.ch/spa/cuba-detiene-al-opositor-cuesta-mor%C3%BAa-horas-despu%C3%A9s-de-los-ataques-de-eeuu/92605257[EFE])。この人は、民主化は国の中から、外の介入なしに進めるべきだと話してきた人である。緊張した時に反体制派を拘束するのは、前からある事である(同)。爆弾は、キューバの人を自由にする前に、国の中から変えようとする人への締め付けを招いた。ここは、私たちの考えである。
 
 指導部を替えるための圧力が一年続き、その中で爆弾が落ちた。無人機は、今回の攻撃の理由とされたが、圧力の目的の全部ではない。ここは、私たちの考えである。
 
@@ -20747,11 +20747,11 @@ ifdef::lang-ja[]
 | 法の根拠を疑った | 欧州連合(EU) | 外交の代表は「法の根拠に重大な疑問がある」と言い、キューバには政治犯の釈放を求めた(link:https://en.ilsole24ore.com/art/trump-attacks-cuba-cbs-says-no-further-operations-are-planned-AJMYxeyC[Il Sole 24 Ore])
 | 根拠が足りないと言った | ドイツ | 国際法に合うと言えるだけの情報は、まだ無いとした。キューバの政府の人権侵害も批判した(link:https://de.nachrichten.yahoo.com/us-angriff-kuba-bundesregierung-bezweifelt-122020254.html[ドイツ語の報道])
 | 懸念を示した | カナダ、英国、イタリア | カナダの首相は、国連憲章を「どの国も例外なく」守る様に求めた。英国は、作戦に加わっていないと言った(オーストラリア放送協会、アルジャジーラ)
-| 支持した | コロンビア、アルゼンチン | コロンビアの大統領は「拍手を送る」と書いた。アルゼンチンの大統領は、攻撃を支持する投稿を「素晴らしい」と紹介した(La Nación、link:https://www.baenegocios.com/mundo/el-ataque-de-estados-unidos-a-cuba-dividio-las-reacciones-internacionales-los-respaldos-y-oposiciones/[BAE Negocios])
+| 支持した | コロンビア、アルゼンチン | コロンビアの、今年の選挙でトランプ大統領の支持を受けたデ・ラ・エスプリエジャ大統領は「拍手を送る」と書いた。アルゼンチンの大統領は、攻撃を支持する投稿を「素晴らしい」と紹介した(La Nación、link:https://www.baenegocios.com/mundo/el-ataque-de-estados-unidos-a-cuba-dividio-las-reacciones-internacionales-los-respaldos-y-oposiciones/[BAE Negocios])
 | 判断を示さなかった | 日本 | 国際法で正当化されるかを聞かれ、首相は「情報収集に努めている」と答えた(link:https://www.kantei.go.jp/jp/105/statement/2026/1228kaiken2.html[首相官邸])
 |===
 
-国連のグテーレス事務総長は、「国際法に違反するこの攻撃を非難する」と述べ、両国に話し合いを求めた(link:https://webtv.un.org/en/asset/k15/k15qcy0gac[国連の映像と記録])。トランプ大統領は、国際法違反だという批判は「聞いていない」と答え、違反しているのはキューバの方だと言った(CBS)。
+国連のグテーレス事務総長は、「国際法に違反するこの攻撃を非難する」と述べ、両国に話し合いを求めた(link:https://webtv.un.org/en/asset/k15/k15qcy0gac[国連の映像と記録])。トランプ大統領は、国際法違反だという批判は「聞いていない」と答え、違反しているのはキューバの方だと言った(link:https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/[CBS])。
 
 この表から、二つの事が言える。
 
@@ -20768,29 +20768,28 @@ ifdef::lang-ja[]
 
 大統領は「議会には伝えた」と言う。民主党のシューマー上院院内総務は、相談は無かったと言う。共和党の中でも、リー上院議員はなぜ議会に承認を求めなかったのかを問い(link:https://www.cbsnews.com/news/cuba-us-military-strikes/[CBS])、フィッツパトリック下院議員は戦争権限法に違反したと言った(link:https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/[CBS])。
 
-1 月 3 日に始まる新しい議会では、民主党が上下両院の多数を取る。民主党は、軍をキューバとの戦闘から引かせる決議をすぐに出すと言っている(同)。
+2027 年 1 月 3 日に始まる新しい議会では、民主党が上下両院の多数を取る。民主党は、軍をキューバとの戦闘から引かせる決議をすぐに出すと言っている(同)。ただし、大統領は決議を拒否出来る。それを覆すには、両院の 3 分の 2 が要る(link:https://www.law.cornell.edu/constitution/articlei[合衆国憲法 第 1 条])。多数を取っただけでは、大統領を止められない。
 
-キューバ、ロシア、中国は、安全保障理事会の緊急の会合を求めた。会合は 29 日に開かれる見込みだが、決まってはいない(link:https://www.yahoo.com/news/us/articles/cuba-calls-emergency-meeting-un-165323732.html[ロイター]、Il Sole 24 Ore)。ただし、米国には拒否権がある。理事会が米国を止める決定を出すとは考えにくい。ここは、私たちの考えである。
+国連も、米国を止められない。キューバ、ロシア、中国は安全保障理事会の緊急の会合を求めた(link:https://www.yahoo.com/news/us/articles/cuba-calls-emergency-meeting-un-165323732.html[ロイター]、link:https://en.ilsole24ore.com/art/trump-attacks-cuba-cbs-says-no-further-operations-are-planned-AJMYxeyC[Il Sole 24 Ore])が、米国には拒否権がある。会合が開かれても、米国を止める決定は出ない。ここは、私たちの考えである。
 
 == 日本にとって、何が問題か
 
 日本のエネルギーの自給率は 16.4%(2024 年度、link:https://www5.cao.go.jp/keizai3/shihyo/2026/0309/1405.pdf[内閣府])、食料の自給率は熱量で 37%(2025 年度、link:https://www.maff.go.jp/j/zyukyu/zikyu_ritu/011.html[農林水産省])である。
 
-日本がキューバと同じ様に封鎖される、と言うのではない。日本には、備蓄も、お金も、買う先もある。見るべきなのは、燃料が止まった時に、何が一緒に止まるかである。
+日本がキューバと同じ様に封鎖される、と言うのではない。日本には、備蓄も、お金も、買う先もある。それでも、海の道が戦争で止まる事や、大きな災害で燃料が届かなくなる事は起き得る。見るべきなのは、燃料が止まった時に、何が一緒に止まるかである。
 
 * *農業は、燃料で動いている。* 肥料を減らし、牛で耕しても、水を上げるポンプが止まれば米は取れない。運ぶ燃料と冷やす電気が無ければ、取れた物も腐る。
-* *近くで作る電気は、止められにくい。* キューバの政府の数では、発電に占める再生可能エネルギーの割合は、1 年半で 4% から 21% に増えた(国連ニュース、12 月)。太陽の光は、船を止めても止まらない。
+* *近くで作る電気は、止められにくい。* キューバの政府の数では、発電に占める再生可能エネルギーの割合は、1 年半で 4% から 21% に増えた(国連ニュース、12 月)。主に太陽光が増えたためだが、燃料が無くて全体の発電が減ったので、割合が大きく見える分もある(link:https://batinfo.com/en/actuality/In-Cuba--solar-power-is-being-deployed-at-breakneck-speed-in-the-face-of-fuel-shortages_38363[AFP を引いた Batinfo])。停電も続いている。それでも、太陽の光は、船を止めても止まらない。
 * *平時に変える方がよい。* キューバは、燃料が止まってから、農家が自由に売り、外国と直接取り引き出来る様に決まりを変えた。燃料が無いので、その効き目が出ない。
 
 私たちの考えでは、日本がする事は、ポンプ、冷蔵、井戸、診療所の様に、止まると困る所から、近くで電気を作れる様にする事である。
 
 == これから見る所
 
-* 安全保障理事会が 29 日に開かれるか。開かれたら、同盟国が何を言うか。
-* 米国とキューバの話し合いがあるか。大統領は、ルビオ国務長官が 28 日と 29 日に話すと言ったが、キューバの外相は話し合いを否定している(NBC)。
+* 米国とキューバの話し合いがあるか。大統領は、ルビオ国務長官が 28 日と 29 日に話すと言ったが、キューバの外相は話し合いを否定している(link:https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709[NBC])。
 * キューバが、国交を断つほかに、何かをするか。トランプ大統領は、反撃があれば「はるかに強力な」攻撃をすると言っている。
 * 米国の政府が、無人機の証拠と、法の根拠を示すか。
-* 1 月 3 日からの議会が、軍事行動を縛る決議を採るか。
+* 2027 年 1 月 3 日からの議会が、軍事行動を縛る決議を採るか。大統領の拒否を覆すだけの共和党の議員が加わるか。
 * 燃料の封鎖が続くか。暮らしへの影響は、ここで一番大きく変わる。
 
 == 確かめた日と、分からない事
@@ -20824,17 +20823,17 @@ This article is written from the facts available up to early afternoon on Decemb
 
 == What happened
 
-The strike began at 2 a.m. US Eastern time (4 p.m. in Japan). Here is what each government says, next to what is known from others.
+The bombs fell at 1:57 a.m. US Eastern time (link:https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html[CNBC]). That is 2:57 a.m. by Cuban clocks and 3:57 p.m. in Japan. Because it is short of electricity, Cuba stayed on summer time this winter, so its clocks run one hour ahead of the US East Coast (link:https://www.telemundo51.com/noticias/local/cambio-de-hora-en-miami-pero-no-en-cuba-como-afectara-llamadas-viajes-y-remesas/2840585/[Telemundo]). This is why reports give both "2 a.m." and "just before 3 a.m." Here is what each government says, next to what is known from others.
 
 |===
 | Item | What the US government says | What the Cuban government says | What is known from others
-| What was hit | A military facility and shipyard where drones were built and tested | A facility of a company belonging to the armed forces | US officials told CBS that four warehouses were hit
-| What was used | Four F-35 fighter jets. 32 guided bombs | An attack by US military aircraft | An AFP reporter heard six explosions in Havana
-| Damage | All offensive weapons were destroyed | One person was injured and the facility was damaged. A small fire was put out | AP reporters outside the gate before dawn saw no damage. Photos taken later by AP and others show damaged roofs and a wall full of holes (link:https://www.npr.org/2026/12/28/g-s1-161324/photos-see-aftermath-reaction-us-strikes-cuba[NPR])
+| What was hit | A military facility and shipyard where drones were built and tested. Officials told CBS that four warehouses were hit | A facility of a company belonging to the armed forces | A naval shipyard in the Casablanca district, on the east side of Havana Bay (link:https://talcualdigital.com/noticias/eeuu-bombardea-instalaciones-militares-en-la-habana-con-aviones-f-35/[TalCual]). Later photos show damaged roofs and a wall full of holes (link:https://www.npr.org/2026/12/28/g-s1-161324/photos-see-aftermath-reaction-us-strikes-cuba[NPR])
+| What was used | Four F-35 fighter jets. 32 guided bombs | An attack by US military aircraft | An AFP reporter heard six explosions in Havana (link:https://english.nv.ua/nation/cuba-hit-by-u-s-strike-targets-damage-photos-and-videos-online-50671354.html[NV])
+| Damage | All offensive weapons were destroyed | One person was injured and the facility was damaged. A small fire was put out | About 6,000 people live around it, and some reported broken windows (link:https://www.military.com/awoken-by-the-sounds-of-explosions-cubans-fear-what-will-come-next-after-us-attack-on-havana[AP]). EFE reporters also saw damage to nearby homes (TalCual)
 | Ground troops | Not used | — | No reports of ground fighting
 |===
 
-The sources are link:https://www.cbsnews.com/news/cuba-us-military-strikes/[CBS], link:https://www.aljazeera.com/news/2026/12/28/cuba-warns-it-will-respond-forcefully-to-any-further-us-attacks[Al Jazeera], link:https://www.reviewjournal.com/news/nation-and-world/heres-what-to-know-about-the-us-military-strikes-on-cuba-3932044/[AP] and link:https://en.wikipedia.org/wiki/2026_United_States_attack_on_Cuba[the Wikipedia entry that collects reports from AFP and others].
+The sources are link:https://www.cbsnews.com/news/cuba-us-military-strikes/[CBS], link:https://www.aljazeera.com/news/2026/12/28/cuba-warns-it-will-respond-forcefully-to-any-further-us-attacks[Al Jazeera], link:https://www.reviewjournal.com/news/nation-and-world/heres-what-to-know-about-the-us-military-strikes-on-cuba-3932044/[AP] and the links inside the table.
 
 The US was reported to have told Cuba's leaders about the strike beforehand, to convey that it was limited (link:https://abcnews.com/International/us-launches-precision-strike-cuba-trump/story?id=139204908[ABC]). Cuba's ambassador to the UN says there was no contact with the US before or after it (link:https://en.ilsole24ore.com/art/trump-attacks-cuba-cbs-says-no-further-operations-are-planned-AJMYxeyC[Il Sole 24 Ore]).
 
@@ -20846,7 +20845,7 @@ At a press conference about eight hours after the strike, his words became stron
 * "We may go all the way." "Cuba will be free" (link:https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/[CBS])
 * The US is willing to talk "for a short period of time. But then we're going to act" (link:https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html[CNBC])
 
-Republican House Speaker Mike Johnson, on the other hand, described it as "a one-time strike" (CBS). Secretary of State Rubio, too, is said to have told Democratic Senator Chris Coons that no further strikes are planned at present (Il Sole 24 Ore). The president and the people around him do not give the same account.
+Republican House Speaker Mike Johnson, on the other hand, described it as "a one-time strike" (link:https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/[CBS]). Secretary of State Rubio, too, is said to have told Democratic Senator Chris Coons that no further strikes are planned at present (link:https://en.ilsole24ore.com/art/trump-attacks-cuba-cbs-says-no-further-operations-are-planned-AJMYxeyC[Il Sole 24 Ore]). The president and the people around him do not give the same account.
 
 == The reason given has not been confirmed
 
@@ -20858,23 +20857,23 @@ President Trump says Cuba's drones "could directly threaten the United States." 
 
 We do not take Cuba's claim as fact either. Its foreign minister said there were no weapons "aimed at attacking the territory of the United States," but did not say whether any military material was there (link:https://www.cbsnews.com/miami/live-updates/cuba-military-strike-updates-south-florida-reactions/[CBS Miami]).
 
-Asked where Cuba got the weapons, the president said "we will find out" (NBC).
+Asked where Cuba got the weapons, the president said "we will find out" (link:https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709[NBC]).
 
 What is known goes only as far as this: there seem to have been some drones. That they threatened the United States has not been confirmed.
 
 == A year of pressure came before the strike
 
-* *January 3.* US forces captured President Maduro in Venezuela. The Venezuelan oil that had been going to Cuba stopped.
-* *January 29.* President Trump signed an executive order allowing tariffs on countries that sell oil to Cuba. From February, the US stopped oil ships heading for Cuba.
+* *January 3.* US forces captured President Maduro in Venezuela. The Venezuelan oil that had been going to Cuba stopped (link:https://www.aljazeera.com/news/2026/12/12/why-is-trump-ramping-up-pressure-on-cuba-and-where-does-turkiye-fit[Al Jazeera]).
+* *January 29.* President Trump signed an executive order allowing tariffs on countries that sell oil to Cuba (link:https://www.pbs.org/newshour/politics/trump-threatens-tariffs-on-any-country-that-sells-oil-to-cuba-putting-pressure-on-mexico[AP]). Through the year, the US kept oil from reaching Cuba. In November it added sanctions on Cuban oil tankers and shipping companies (link:https://qz.com/how-us-pressure-on-cuba-escalated-to-military-planning[Quartz]).
 * *April 28.* In the Senate, a resolution requiring approval by Congress for military action in Cuba was blocked, 51 to 47. The same day, the White House wrote that US forces were not engaged in hostilities against Cuba (link:https://granitestatereport.com/2026/12/28/us-strike-cuba-december-28-2026-war-powers-resolution-48-hours-60-days-senate-vote-108-shaheen-hassan-sjres-124/[Granite State Report]).
-* *December 11.* The New York Times reported that the US had offered Cuba's leaders exile in Turkey.
-* *December 27.* The Caribbean Community offered to mediate. The strike came the next day.
-
-The sources for this timeline are link:https://en.wikipedia.org/wiki/2026_Cuban_crisis[the Wikipedia entry that collects the reports] and link:https://www.jiji.com/jc/article?k=2026122800675&g=int[Jiji Press].
+* *December 11.* The New York Times reported that the US had offered Cuba's leaders exile in Turkey (link:https://www.aljazeera.com/news/2026/12/12/why-is-trump-ramping-up-pressure-on-cuba-and-where-does-turkiye-fit[Al Jazeera]).
+* *December 27.* The Caribbean Community offered to mediate. The strike came the next day (link:https://www.aljazeera.com/news/2026/12/28/world-reacts-to-us-military-attack-on-cuba[Al Jazeera], link:https://www.jiji.com/jc/article?k=2026122800675&g=int[Jiji Press]).
 
 A source close to the planning described the strike as a "warning shot" meant to bring Cuba back to the negotiating table (link:https://www.ms.now/liveblog/us-strikes-cuba-trump-live-updates[MS NOW]).
 
 Asked at the press conference what he wants from Cuba's leaders, the president answered, "they will do as we say" (link:https://www.yahoo.com/news/politics/live/trump-says-he-ordered-us-to-launch-precision-strike-on-cuba-live-updates-143038679.html[Yahoo News]).
+
+Hours after the strike, Cuban security agents detained the dissident Manuel Cuesta Morúa at home (link:https://www.swissinfo.ch/spa/cuba-detiene-al-opositor-cuesta-mor%C3%BAa-horas-despu%C3%A9s-de-los-ataques-de-eeuu/92605257[EFE]). Cuesta Morúa has argued that democracy should come from inside the country, without outside intervention. Detaining dissidents at tense moments is something the authorities have long done (same source). Before setting anyone in Cuba free, the bombs brought pressure on those who try to change the country from within. This part is our view.
 
 Pressure to replace the leadership went on for a year, and the bombs fell in the middle of it. Drones were given as the reason for this strike, but they are not the whole purpose of the pressure. This part is our view.
 
@@ -20919,11 +20918,11 @@ We checked each country's reaction in government statements and in reporting fro
 | Questioned the legal basis | European Union | Its top diplomat said the strike raises "serious questions" about its legal basis, and called on Cuba to release political prisoners (link:https://en.ilsole24ore.com/art/trump-attacks-cuba-cbs-says-no-further-operations-are-planned-AJMYxeyC[Il Sole 24 Ore])
 | Said the grounds are insufficient | Germany | Said it does not yet have enough information to consider the strike in line with international law. Also criticized the Cuban government's human rights violations (link:https://de.nachrichten.yahoo.com/us-angriff-kuba-bundesregierung-bezweifelt-122020254.html[report in German])
 | Expressed concern | Canada, UK, Italy | Canada's prime minister called on all states, "without exception," to uphold the UN Charter. The UK said it was not involved in the operation (Australian Broadcasting Corporation, Al Jazeera)
-| Backed it | Colombia, Argentina | Colombia's president wrote "I applaud." Argentina's president shared a post backing the strike and called it "excellent" (La Nación, link:https://www.baenegocios.com/mundo/el-ataque-de-estados-unidos-a-cuba-dividio-las-reacciones-internacionales-los-respaldos-y-oposiciones/[BAE Negocios])
+| Backed it | Colombia, Argentina | Colombia's president, Abelardo de la Espriella, whom Trump endorsed in this year's election, wrote "I applaud." Argentina's president shared a post backing the strike and called it "excellent" (La Nación, link:https://www.baenegocios.com/mundo/el-ataque-de-estados-unidos-a-cuba-dividio-las-reacciones-internacionales-los-respaldos-y-oposiciones/[BAE Negocios])
 | Gave no judgment | Japan | Asked whether it is justified under international law, the prime minister answered that the government is "working to gather information" (link:https://www.kantei.go.jp/jp/105/statement/2026/1228kaiken2.html[Prime Minister's Office of Japan])
 |===
 
-UN Secretary-General António Guterres said, "I condemn this attack which is in violation of international law," and urged the two countries to talk (link:https://webtv.un.org/en/asset/k15/k15qcy0gac[UN video and transcript]). President Trump said he "hadn't heard" the accusation that it violated international law, and said it is Cuba that violates it (CBS).
+UN Secretary-General António Guterres said, "I condemn this attack which is in violation of international law," and urged the two countries to talk (link:https://webtv.un.org/en/asset/k15/k15qcy0gac[UN video and transcript]). President Trump said he "hadn't heard" the accusation that it violated international law, and said it is Cuba that violates it (link:https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/[CBS]).
 
 Two things can be said from this table.
 
@@ -20940,29 +20939,28 @@ Support for Cuba had been falling before the strike. Every year, the UN General 
 
 The president says "we told Congress." Senate Democratic leader Chuck Schumer says Congress was not consulted. Among Republicans, too, Senator Mike Lee asks why approval was not sought (link:https://www.cbsnews.com/news/cuba-us-military-strikes/[CBS]), and Representative Brian Fitzpatrick said the War Powers Act was violated (link:https://www.cbsnews.com/live-updates/cuba-trump-us-military-strikes-havana/[CBS]).
 
-In the new Congress that begins on January 3, Democrats will hold majorities in both houses. They say they will immediately file a resolution to remove US forces from hostilities with Cuba (same source).
+In the new Congress that begins on January 3, 2027, Democrats will hold majorities in both houses. They say they will immediately file a resolution to remove US forces from hostilities with Cuba (same source). But the president can veto it, and overriding a veto takes two-thirds of both houses (link:https://www.law.cornell.edu/constitution/articlei[US Constitution, Article I]). A majority alone cannot stop the president.
 
-Cuba, Russia and China have called for an emergency meeting of the Security Council. It is expected on December 29 but not confirmed (link:https://www.yahoo.com/news/us/articles/cuba-calls-emergency-meeting-un-165323732.html[Reuters], Il Sole 24 Ore). But the United States has a veto. It is hard to imagine the Council deciding to stop the United States. This part is our view.
+The United Nations cannot stop the United States either. Cuba, Russia and China have called for an emergency meeting of the Security Council (link:https://www.yahoo.com/news/us/articles/cuba-calls-emergency-meeting-un-165323732.html[Reuters], link:https://en.ilsole24ore.com/art/trump-attacks-cuba-cbs-says-no-further-operations-are-planned-AJMYxeyC[Il Sole 24 Ore]), but the United States has a veto. Even if the Council meets, no decision to stop the United States will come out of it. This part is our view.
 
 == What this means for Japan
 
 Japan's energy self-sufficiency is 16.4% (fiscal 2024, link:https://www5.cao.go.jp/keizai3/shihyo/2026/0309/1405.pdf[Cabinet Office]), and its food self-sufficiency is 37% by calories (fiscal 2025, link:https://www.maff.go.jp/j/zyukyu/zikyu_ritu/011.html[Ministry of Agriculture, Forestry and Fisheries]).
 
-We are not saying Japan will be blockaded like Cuba. Japan has reserves, money and places to buy from. What to look at is what stops along with fuel when fuel stops.
+We are not saying Japan will be blockaded like Cuba. Japan has reserves, money and places to buy from. Even so, a war can close a sea route, and a major disaster can keep fuel from arriving. What to look at is what stops along with fuel when fuel stops.
 
 * *Farming runs on fuel.* Even with less fertilizer and with oxen to plow, there is no rice if the water pump stops. Without fuel to carry it and electricity to cool it, what is harvested rots too.
-* *Electricity made nearby is harder to cut off.* By the Cuban government's figures, the share of renewables in power generation rose from 4% to 21% in a year and a half (UN News, December). Stopping ships does not stop sunlight.
+* *Electricity made nearby is harder to cut off.* By the Cuban government's figures, the share of renewables in power generation rose from 4% to 21% in a year and a half (UN News, December). This is mainly because solar power grew, but total generation also fell for lack of fuel, which makes the share look larger (link:https://batinfo.com/en/actuality/In-Cuba--solar-power-is-being-deployed-at-breakneck-speed-in-the-face-of-fuel-shortages_38363[Batinfo, citing AFP]). Blackouts continue. Even so, stopping ships does not stop sunlight.
 * *It is better to change in normal times.* Only after the fuel stopped did Cuba change its rules so that farmers can sell freely and trade directly with other countries. Without fuel, the change cannot take effect.
 
 In our view, what Japan should do is make electricity nearby, starting with the places that cannot be allowed to stop, such as pumps, cold storage, wells and clinics.
 
 == What to watch next
 
-* Whether the Security Council meets on December 29, and if so, what US allies say there.
-* Whether the US and Cuba talk. The president said Secretary of State Rubio would speak with Cuban leaders on December 28 and 29, but Cuba's foreign minister denies holding talks (NBC).
+* Whether the US and Cuba talk. The president said Secretary of State Rubio would speak with Cuban leaders on December 28 and 29, but Cuba's foreign minister denies holding talks (link:https://www.nbcnews.com/world/cuba/live-blog/live-updates-us-launches-precision-strike-cuba-trump-rcna616709[NBC]).
 * Whether Cuba does anything beyond severing relations. President Trump says a counterattack would bring a "much more powerful" strike.
 * Whether the US government shows its evidence on the drones and its legal grounds.
-* Whether the Congress that begins on January 3 adopts a resolution limiting military action.
+* Whether the Congress that begins on January 3, 2027 adopts a resolution limiting military action, and whether enough Republicans join to override a veto.
 * Whether the fuel blockade continues. This is what will change people's lives the most.
 
 == Date of checking, and what is not known

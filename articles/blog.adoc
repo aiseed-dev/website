@@ -20978,3 +20978,288 @@ Checked in the early hours of December 29, 2026, Japan time.
 * link:/en/blog/grid-attack-naphtha/[Blog 001: What If Trump Destroys Iran's Power Plants]
 * link:/en/blog/middle-east-power-water-taboo/[Blog 002: What Destroying Power Plants in the Middle East Really Means]
 endif::[]
+
+// ===== article: 067-learning-after-breaking =====
+---
+slug: learning-after-breaking
+title.ja: 人類は、壊れた後に学んできた ── ヘーゲルで読む 2026 年のアメリカ
+title.en: Humanity Has Learned After Things Broke — Reading America in 2026 Through Hegel
+subtitle.ja: 米国のキューバ攻撃は、新しい秩序ではない。1945 年より前のやり方が戻ってきた物である。ヘーゲルは、国は歴史から何も学ばないと言った。それでも人類は、大きな戦争の後に、制度を作り直してきた
+subtitle.en: The US strike on Cuba is not a new order. It is a way of acting from before 1945 that has come back. Hegel said that governments never learn from history. Even so, after great wars, humanity has rebuilt its institutions
+date: 2026.12.29
+description.ja: 2026 年 12 月 28 日、米国はキューバを空から攻撃した。戦後の決まりに代わる新しい秩序が生まれる前の、混乱の時代なのか。ヘーゲルの原典に当たって考えた。ヘーゲルは、民族と政府は歴史から何も学ばなかったと言い、国の上に立つ裁判官はいないと書いた。一方で、三十年戦争の後の条約、国際連盟、国連は、どれも大きな戦争の後に、前の失敗を直そうとして作られた。人類は前もっては学ばないが、壊れた後には学んできた。ただし、次も学べる保証は無い。「理性の狡知」に当てはまる事と当てはまらない事を並べ、何が起きたら学んだと言えるのかを先に決めておく。
+description.en: On December 28, 2026, the United States struck Cuba from the air. Is this a time of confusion before a new order replaces the postwar rules? We went back to Hegel's own texts. Hegel said that peoples and governments have never learned anything from history, and wrote that no judge stands above states. Yet the treaties after the Thirty Years' War, the League of Nations and the United Nations were each made after a great war, to repair an earlier failure. Humanity does not learn in advance, but it has learned after things broke. There is no guarantee it will do so again. We set out what fits the "cunning of reason" and what does not, and decide beforehand what would count as having learned.
+label: Blog
+category.ja: 構造分析ノート
+category.en: Structural Analysis Notes
+---
+ifdef::lang-ja[]
+= 人類は、壊れた後に学んできた
+
+2026 年 12 月 28 日、米国はキューバを空から攻撃した。何が起きたかは、link:/blog/us-strikes-cuba/[ブログ 066] に書いた。
+
+戦後の決まりが守られなくなっている。これは、新しい秩序が生まれる前の混乱なのか。人類は、ここから何かを学ぶのか。この記事では、200 年前の哲学者ヘーゲルの原典に当たって考える。
+
+== 結論
+
+* 今起きている事は、新しい秩序ではない。1945 年より前の、大国が周りの国を力で従わせるやり方が戻ってきた物である。
+* ヘーゲルは、国は歴史から何も学ばないと言った。前もって学ばないという点では、当たっている。
+* しかし人類は、大きな戦争の後に、前の失敗を直す制度を作ってきた。壊れた後には、学んできた。
+* 次も学べる保証は無い。学ぶために人が死んでよい、という事にもならない。
+
+どれも、私たちの考えである。その理由を、順に書く。
+
+== 新しい秩序ではなく、古いやり方が戻っている
+
+攻撃の後の会見で、ヘグセス国防長官は、モンロー主義の「トランプ版」が生きている証拠だと言った。キューバの指導部に何を求めるのかと聞かれたトランプ大統領は、「彼らは、我々の言う通りにする」と答えた(link:https://www.yahoo.com/news/politics/live/trump-says-he-ordered-us-to-launch-precision-strike-on-cuba-live-updates-143038679.html[Yahoo ニュース、米国])。
+
+モンロー主義は、1823 年に、欧州の国に西半球へ手を出すなと求めた物である。1904 年にはセオドア・ルーズベルト大統領が、米国には西半球で「国際的な警察の力」を使う権利があると広げた。その後、米国の海兵隊はサントドミンゴ、ニカラグア、ハイチに送られた(link:https://www.archives.gov/milestone-documents/monroe-doctrine[米国国立公文書館])。
+
+国連憲章が武力の行使を禁じたのは、1945 年である。今の米国のやり方は、それより古い。
+
+カナダのカーニー首相は 1 月のダボス会議で、今は移り変わりではなく断絶の中にあり、古い秩序は戻らないと話した。決まりに基づく秩序は、強い国が都合の良い時に自分を例外にする、一部は作り話だったとも認めている(link:https://www.cbc.ca/news/politics/mark-carney-speech-davos-rules-based-order-9.7053350[CBC、演説の全文])。
+
+古い秩序は壊れかけている。しかし、代わりの秩序はまだ無い。あるのは、力の強い国が決めるという、秩序が出来る前のやり方である。
+
+== ヘーゲルは、国は学ばないと言った
+
+ヘーゲルは、歴史の講義の初めの方で、こう話している。
+
+____
+経験と歴史が教えるのは、民族と政府が歴史から何かを学んだ事も、歴史から引き出した教えに従って動いた事も、一度も無かったという事である。
+____
+
+時代ごとに事情が違うので、大きな出来事の中では、昔の教えは役に立たない、というのがその理由である(link:https://www.marxists.org/reference/archive/hegel/works/hi/introduction-lectures.htm[『歴史哲学講義』序論、英訳])。
+
+国と国の間の決まりについても、厳しい見方をしている。国の上に立つ裁判官はいない。だから国際法は「そうあるべき」という形に留まり、国の意思がぶつかって折り合えなければ、戦争で決まる。カントが考えた、国の連盟で平和を保つ案も、結局はそれぞれの国の意思しだいだと退けた(link:https://www.marxists.org/reference/archive/hegel/works/pr/prstate.htm[『法の哲学』第 330 節から第 334 節、英訳])。
+
+この見方は、今の国連によく当てはまる。安全保障理事会は、拒否権を持つ米国を止められない。
+
+ヘーゲルは、アメリカを「未来の国」とも呼んだ。その将来に、世界の歴史の重い役が現れるだろう、おそらくは北アメリカと南アメリカの争いの中で、と話している(『歴史哲学講義』序論)。予言として読むべきではない。しかし、2026 年に米国がベネズエラとキューバに軍を使った事を思うと、目を引く一文である。
+
+== それでも、壊れた後には制度を作ってきた
+
+ヘーゲルの言葉に反する事実もある。大きな戦争の後に、人は前の失敗を直そうとしてきた。
+
+|===
+| 何が壊れたか | 後に作った物 | 直した所 | 残った問題
+| 三十年戦争(1618〜1648 年) | ウェストファリアの条約 | 神聖ローマ帝国の議会で、宗教の争いを多数決で決めるのをやめ、二つの宗派の話し合いにした(link:https://germanhistorydocs.org/en/from-the-reformations-to-the-thirty-years-war-1500-1648/peace-treaties-of-westphalia-october-14-24-1648[ドイツ史の史料集]) | 国と国の戦争は、無くならなかった
+| 第一次世界大戦 | 国際連盟 | 争いを話し合う常設の場を作った | 米国の上院が 49 対 35 で退け、米国は入らなかった(link:https://history.state.gov/milestones/1914-1920/league[米国国務省])
+| 第二次世界大戦 | 国際連合 | 武力の行使を禁じた。米国の議会を初めから加え、上院は 89 対 2 で認めた(link:https://history.state.gov/milestones/1937-1945/un[米国国務省]) | 拒否権を持つ五つの国は、止められない
+|===
+
+国務省の歴史の頁によると、当時のフランクリン・ルーズベルト政権は、国際連盟の時のウィルソン大統領の失敗を避けようと努めた。これは、歴史から学んだ例である。国連憲章の前文も、一生の内に二度も戦争の悲しみを受けた、という所から始まる(link:https://www.un.org/en/about-us/un-charter/preamble[国連])。
+
+ここから言える事は、二つある。
+
+* 人類は、前もっては学ばない。大きく壊れた後に、制度の形で学ぶ。
+* 作った制度には、毎回、解けない問題が残る。次に壊れるのは、そこからである。今回の問題は、拒否権を持つ国自身が決まりを破った時に、止める手が無い事である。
+
+ここは、私たちの考えである。
+
+== 「理性の狡知」は、どこまで当てはまるか
+
+ヘーゲルに「理性の狡知」という考えがある。人は自分の欲と情熱で動くが、その結果、本人が目指していなかった大きな変化が起きる、という見方である。5 月の link:/blog/nadella-hegel-cunning-of-reason/[ブログ 020] と 7 月の link:/blog/hegel-july-2026/[ブログ 041] では、この考えで Microsoft とトランプ大統領を読んだ。
+
+この考えには、弱い所がある。後から見れば、どんな結果にも当てはめられる。前の二つの記事では、当てはまる事を主に並べた。今回は、当てはまらない事も並べる。
+
+|===
+| 当てはまる事 | 当てはまらない事
+| 中間選挙で、民主党が上下両院の多数を取った。下院は 1992 年以来の多さで、上院は 56 議席である(link:https://www.yahoo.com/news/politics/article/final-2026-midterm-election-results-democrats-reach-258-house-seats-their-most-since-1992-as-foxx-concedes-in-north-carolina-what-they-can-and-cant-do-next-182515399.html[Yahoo ニュース、米国]) | 選挙に負けた後に、大統領は議会の承認を得ずにキューバを攻撃した
+| フランスは国際法違反だと言い、ドイツは根拠が足りないと言った。同盟国が、米国から離れて判断した | コロンビアとアルゼンチンは攻撃を支持した。日本は判断を示さなかった
+| 燃料を止められたキューバで、太陽光の発電が増えた | 米国の禁輸をやめる様に求める国連の決議で、賛成が 187 か国(2024 年)から 130 か国(2026 年)に減った
+| キューバの指導部は、一年の封鎖でも替わらなかった | 外の介入に反対してきた反体制派の人が、攻撃の数時間後に拘束された
+|===
+
+キューバと各国の反応の元は、ブログ 066 にある。
+
+左の列だけを見れば、力で押すほど反対の結果になる、と言える。右の列を見ると、そうは言い切れない。力で押したまま、周りの国が慣れていく道もある。どちらに進むかは、まだ決まっていない。
+
+== ヘーゲルを、そのまま使ってはいけない所
+
+ヘーゲルは、都合の良い所だけを引くと危ない。
+
+* *犠牲を認めてしまう。* ヘーゲルは歴史を、民族の幸せが犠牲にされてきた「屠殺台」と呼んだ。そして、理性の狡知の中で個人は「犠牲にされ、捨てられる」と話した(『歴史哲学講義』序論)。断水の中にいるキューバの人に、これは歴史の進歩のためだと言う事は出来ない。私たちは、この部分を採らない。
+* *アジアを低く見ている。* ヘーゲルは、歴史を自由の意識が進む道だとした。初めは一人だけが自由、次に何人かが自由、最後に全ての人が自由だと知る、という順である。その初めの段階を「東洋」に当てはめた。これも採らない。
+
+一方で、力を振るう側を批判する言葉も残している。
+
+* 一人だけが自由な所では、その一人の自由は気まぐれにすぎない、と話した(同)。28 日の攻撃は、大統領が午前 1 時 25 分に命令し、32 分後に爆弾が落ちた(link:https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html[CNBC])。議会は承認していない。この言葉は、東洋ではなく、今の米国に当てはまる。
+* 戦争の中でも平和に戻れる道を残し、家族の暮らしや、一人一人の人に戦争を向けてはならない、と書いた(『法の哲学』第 338 節)。水と薬と電気を止める燃料の封鎖は、ヘーゲルの基準でも認められない。
+* 世界の歴史は、ただの力が下す判決ではない、とも書いた(同 第 342 節)。勝った側が正しい、という意味ではない。
+
+当てはめと評価は、私たちの考えである。
+
+== 何が起きたら、学んだと言えるか
+
+ヘーゲルは、哲学が時代を理解するのは、その時代が終わる頃だと書いた。ミネルヴァの梟は、日が暮れてから飛び立つ、という言葉である(link:https://www.marxists.org/reference/archive/hegel/works/pr/preface.htm[『法の哲学』序文、英訳])。今の私たちにも、この混乱がどこへ向かうかは分からない。
+
+そこで、後から都合よく読まない様に、何が起きたら学んだと言えるのかを先に決めておく。
+
+* *米国の議会が、戦争を始める権限を取り戻す。* 決議を出すだけでなく、大統領の拒否を覆すか、法律そのものを直す所まで進む。
+* *同盟国が、同じ基準で判断する。* 敵の国がした時と同じ言葉で、米国の武力の行使を判断する。
+* *拒否権の問題を小さくする。* 拒否権を持つ国が自分で武力を使った時の扱いを、国連の中か外で決める。
+* *燃料や食料を、脅しに使われにくくする。* 一つの国や一つの道に頼る国が減る。
+
+反対に、国連の決議の賛成がさらに減り、次の攻撃にも各国が慣れていけば、学んでいない事になる。その時は、この記事の見方が外れたと書く。
+
+== 日本と、私たちに出来る事
+
+国は、壊れた後にしか学んでこなかった。しかし、よその国で壊れた物を見て、自分の所を直す事は出来る。これは、国の全部が動くのを待たなくてよい。
+
+* *国が出来る事。* 誰がしたかで言葉を変えない。カーニー首相は、同盟国にも競争相手にも同じ基準を当てはめるべきだと話した(CBC)。日本の首相は、米国の攻撃が国際法で正当化されるかを聞かれ、情報収集中だと答えた。情報が集まった後に、何と言うかが問われる。
+* *町や家が出来る事。* キューバで止まった物は、日本で備える物の一覧になる。水を上げるポンプ、薬の冷蔵、井戸、診療所である。そこから順に、近くで電気を作れる様にする。
+
+人類は勉強をしている。ただし、いつも高い代償を払った後である。よその国が払った代償から学べれば、同じ代償を払わなくて済む。ここは、私たちの考えである。
+
+== 確かめた日と、分からない事
+
+2026 年 12 月 29 日に確かめた。
+
+* ヘーゲルの言葉は、英訳で読んだ。引用の日本語は、私たちが英訳から訳した。ドイツ語の原文とは比べていない。
+* 『歴史哲学講義』は、ヘーゲルが死んだ後に、講義を聞いた人の記録と、本人の原稿から作られた本である。本人が書いた言葉と同じとは限らない。
+* 三つの制度が作られた理由は、ほかにもある。ここでは、前の失敗を直したと言える所だけを取り上げた。
+* キューバの攻撃から、まだ一日ほどしかたっていない。
+
+== 関連
+
+* link:/blog/us-strikes-cuba/[ブログ 066: 米国がキューバを攻撃した]
+* link:/blog/midterms-miller/[ブログ 049: 議会を失っても、戦争と関税は大統領が決める]
+* link:/blog/hegel-july-2026/[ブログ 041: ヘーゲルで読む 2026 年 7 月]
+* link:/blog/nadella-hegel-cunning-of-reason/[ブログ 020: Microsoft のナデラ CEO とヘーゲルの哲学]
+endif::[]
+ifdef::lang-en[]
+= Humanity Has Learned After Things Broke
+
+On December 28, 2026, the United States struck Cuba from the air. We wrote about what happened in link:/en/blog/us-strikes-cuba/[Blog 066].
+
+The postwar rules are no longer being kept. Is this the confusion before a new order is born? Will humanity learn something from it? This article goes back to the texts of Hegel, a philosopher of 200 years ago, to think about it.
+
+== Conclusion
+
+* What is happening now is not a new order. It is the way of acting from before 1945, in which a great power makes its neighbors obey by force, coming back.
+* Hegel said that states never learn anything from history. In the sense that they do not learn in advance, he was right.
+* But after great wars, humanity has made institutions to repair the earlier failure. It has learned after things broke.
+* There is no guarantee that it will learn again. Nor does it follow that people may die so that others can learn.
+
+All of these are our views. We give the reasons in order.
+
+== Not a new order, but an old way coming back
+
+At the press conference after the strike, Defense Secretary Hegseth called it proof that the "Trump corollary" to the Monroe Doctrine is alive. Asked what he wants from Cuba's leaders, President Trump answered, "they will do as we say" (link:https://www.yahoo.com/news/politics/live/trump-says-he-ordered-us-to-launch-precision-strike-on-cuba-live-updates-143038679.html[Yahoo News]).
+
+The Monroe Doctrine of 1823 told European powers to keep out of the Western Hemisphere. In 1904, President Theodore Roosevelt widened it, claiming a US right to use an "international police power" there. US Marines were then sent into Santo Domingo, Nicaragua and Haiti (link:https://www.archives.gov/milestone-documents/monroe-doctrine[US National Archives]).
+
+The UN Charter banned the use of force in 1945. The way the United States is acting now is older than that.
+
+At Davos in January, Canadian Prime Minister Mark Carney said that we are in a rupture, not a transition, and that the old order is not coming back. Carney also admitted that the rules-based order was partly a fiction, in which the strongest exempted themselves when it suited them (link:https://www.cbc.ca/news/politics/mark-carney-speech-davos-rules-based-order-9.7053350[CBC, full speech]).
+
+The old order is breaking. But there is no order yet to replace it. What we have is the way things were done before there was an order: the strong decide.
+
+== Hegel said that states do not learn
+
+Near the beginning of his lectures on history, Hegel says this.
+
+____
+What experience and history teach is this, that peoples and governments never have learned anything from history, or acted on principles deduced from it.
+____
+
+His reason is that each period has its own circumstances, so in the middle of great events the lessons of the past are no help (link:https://www.marxists.org/reference/archive/hegel/works/hi/introduction-lectures.htm[Lectures on the Philosophy of History, Introduction, English translation]).
+
+He is just as severe about rules between states. No judge stands above them. International law therefore stays at the level of what ought to be, and when the wills of states collide and cannot be reconciled, war settles it. He also rejected Kant's plan to keep peace through a league of states, because in the end it depends on the will of each state (link:https://www.marxists.org/reference/archive/hegel/works/pr/prstate.htm[Philosophy of Right, sections 330 to 334, English translation]).
+
+This fits today's United Nations well. The Security Council cannot stop the United States, which holds a veto.
+
+Hegel also called America "the land of the future." He said that a weighty part of world history would show itself there in ages to come, "perhaps in a contest between North and South America" (Lectures on the Philosophy of History, Introduction). It should not be read as a prophecy. But in a year when the United States used its forces in Venezuela and Cuba, the line catches the eye.
+
+== Even so, institutions were built after things broke
+
+There are also facts that go against Hegel's words. After great wars, people have tried to repair the earlier failure.
+
+|===
+| What broke | What was made afterward | What it repaired | The problem that remained
+| Thirty Years' War (1618–1648) | Treaties of Westphalia | The diet of the Holy Roman Empire stopped settling religious disputes by majority vote and left them to talks between two confessional groups (link:https://germanhistorydocs.org/en/from-the-reformations-to-the-thirty-years-war-1500-1648/peace-treaties-of-westphalia-october-14-24-1648[German History in Documents and Images]) | Wars between states did not end
+| First World War | League of Nations | It created a standing place to talk over disputes | The US Senate rejected it, 49 to 35, and the US never joined (link:https://history.state.gov/milestones/1914-1920/league[US State Department])
+| Second World War | United Nations | It banned the use of force. The US Congress was brought in from the start, and the Senate approved it 89 to 2 (link:https://history.state.gov/milestones/1937-1945/un[US State Department]) | The five states with a veto cannot be stopped
+|===
+
+According to the State Department's history page, the administration of Franklin Roosevelt strove to avoid the mistakes President Wilson had made with the League. That is a case of learning from history. The preamble of the UN Charter, too, starts from the sorrow that war had brought twice in one lifetime (link:https://www.un.org/en/about-us/un-charter/preamble[United Nations]).
+
+Two things can be said from this.
+
+* Humanity does not learn in advance. It learns after a great break, in the form of institutions.
+* Every institution it makes leaves a problem unsolved, and the next break starts there. This time the problem is that nothing can stop a state with a veto when that state itself breaks the rules.
+
+This part is our view.
+
+== How far does the "cunning of reason" fit?
+
+Hegel has an idea called the "cunning of reason." People act from their own desires and passions, but the result is a large change they were not aiming for. In link:/en/blog/nadella-hegel-cunning-of-reason/[Blog 020] in May and link:/en/blog/hegel-july-2026/[Blog 041] in July, we used it to read Microsoft and President Trump.
+
+The idea has a weak point. Looking back, it can be made to fit any result. In those two articles we mainly listed what fits. This time we also list what does not.
+
+|===
+| What fits | What does not fit
+| In the midterms, Democrats won majorities in both houses: their largest in the House since 1992, and 56 seats in the Senate (link:https://www.yahoo.com/news/politics/article/final-2026-midterm-election-results-democrats-reach-258-house-seats-their-most-since-1992-as-foxx-concedes-in-north-carolina-what-they-can-and-cant-do-next-182515399.html[Yahoo News]) | After losing the election, the president struck Cuba without approval from Congress
+| France called it a violation of international law, and Germany said the grounds are insufficient. Allies judged for themselves, apart from the United States | Colombia and Argentina backed the strike. Japan gave no judgment
+| In Cuba, cut off from fuel, solar power grew | On the UN resolution calling for an end to the US embargo, votes in favor fell from 187 countries (2024) to 130 (2026)
+| Cuba's leadership did not change even after a year of blockade | A dissident who had opposed outside intervention was detained hours after the strike
+|===
+
+The sources on Cuba and on each country's reaction are in Blog 066.
+
+Looking only at the left column, one could say that the harder force pushes, the more it brings the opposite result. The right column shows that this cannot be said for certain. There is also a path in which force keeps pushing and other countries get used to it. Which way it goes has not been decided.
+
+== Where Hegel must not be used as he is
+
+It is dangerous to quote only the convenient parts of Hegel.
+
+* *He accepts the victims.* Hegel called history a "slaughter-bench" on which the happiness of peoples has been sacrificed. And in the cunning of reason, he said, individuals are "sacrificed and abandoned" (Lectures on the Philosophy of History, Introduction). No one can tell people in Cuba living without water that this is for the progress of history. We do not take up this part.
+* *He looks down on Asia.* Hegel saw history as the progress of the consciousness of freedom: first only one is free, then some are free, and at last it is known that all are free. He assigned the first stage to "the Orientals." We do not take this up either.
+
+At the same time, he left words that criticize those who wield force.
+
+* Where only one is free, he said, the freedom of that one is mere caprice (same source). For the strike on December 28, the president gave the order at 1:25 a.m., and the bombs fell 32 minutes later (link:https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html[CNBC]). Congress had not approved it. These words apply not to the East but to the United States today.
+* Even in war, he wrote, the way back to peace must be kept open, and war must not be waged against family life or against private persons (Philosophy of Right, section 338). A fuel blockade that stops water, medicine and electricity cannot be accepted even by Hegel's standard.
+* He also wrote that world history is not a verdict handed down by mere might (same work, section 342). It does not mean that whoever wins is right.
+
+How these words are applied and judged here is our view.
+
+== What would count as having learned?
+
+Hegel wrote that philosophy understands an age only when that age is ending. The owl of Minerva, in his words, takes flight only as night falls (link:https://www.marxists.org/reference/archive/hegel/works/pr/preface.htm[Philosophy of Right, Preface, English translation]). We, too, cannot know where this confusion is heading.
+
+So, to keep ourselves from reading it conveniently afterward, we decide now what would count as having learned.
+
+* *The US Congress takes back the power to start wars.* It goes beyond submitting a resolution, and either overrides a veto or rewrites the law itself.
+* *Allies judge by the same standard.* They judge the US use of force in the same words they use when an enemy does it.
+* *The problem of the veto is made smaller.* Inside or outside the UN, states decide what to do when a country with a veto itself uses force.
+* *Fuel and food become harder to use as threats.* Fewer countries depend on a single country or a single route.
+
+If, on the contrary, votes for the UN resolution keep falling and countries get used to the next strike as well, then humanity has not learned. In that case we will write that the view in this article was wrong.
+
+== What Japan, and we, can do
+
+States have learned only after things broke. But it is possible to look at what broke in another country and repair one's own place. This does not have to wait for the whole state to move.
+
+* *What the state can do.* Do not change the words according to who did it. Prime Minister Carney said the same standards should be applied to allies and rivals (CBC). Asked whether the US strike is justified under international law, Japan's prime minister answered that information is being gathered. What matters is what Japan says once it has been gathered.
+* *What towns and homes can do.* What stopped in Cuba is a list of what to prepare in Japan: pumps that raise water, refrigeration for medicine, wells and clinics. Starting there, make it possible to generate electricity nearby.
+
+Humanity is studying. But it has always done so after paying a high price. If we can learn from the price another country has paid, we need not pay the same one. This part is our view.
+
+== Date of checking, and what is not known
+
+Checked on December 29, 2026.
+
+* We read Hegel in English translation. The Japanese quotation in the Japanese version is our own translation from the English. We have not compared it with the German.
+* The Lectures on the Philosophy of History were put together after Hegel's death, from notes taken by those who attended and from his own manuscripts. The words are not necessarily the ones he wrote.
+* There were other reasons, too, why the three institutions were made. Here we took up only the parts that can be called repairs of an earlier failure.
+* Only about a day has passed since the strike on Cuba.
+
+== Related
+
+* link:/en/blog/us-strikes-cuba/[Blog 066: The US Struck Cuba]
+* link:/en/blog/midterms-miller/[Blog 049: Losing Congress, the President Still Decides War and Tariffs]
+* link:/en/blog/hegel-july-2026/[Blog 041: Reading July 2026 Through Hegel]
+* link:/en/blog/nadella-hegel-cunning-of-reason/[Blog 020: Microsoft's Nadella and Hegel's Philosophy]
+endif::[]

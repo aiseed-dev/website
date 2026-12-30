@@ -21263,3 +21263,378 @@ Checked on December 29, 2026.
 * link:/en/blog/hegel-july-2026/[Blog 041: Reading July 2026 Through Hegel]
 * link:/en/blog/nadella-hegel-cunning-of-reason/[Blog 020: Microsoft's Nadella and Hegel's Philosophy]
 endif::[]
+
+// ===== article: 068-fake-google-login-from-ad =====
+---
+slug: fake-google-login-from-ad
+title.ja: Google の検索広告(Google Ads)が、偽のログイン画面につながっていた ── 私のアカウントに他人が入り、AI を使った
+title.en: A Google Ads Search Ad Led to a Fake Login Page — Someone Got Into My Account and Used AI
+subtitle.ja: 私は「google cloud」と検索して、広告を開いた。2 段階認証は有効だったが、他人にログインされ、約 73 万円の AI の使用料が出た。何が起きて、どう止めて、どう原因を見つけたかを、時刻の順に書く
+subtitle.en: I searched for "google cloud" and opened an ad. 2-Step Verification was on, but someone else logged in, and an AI bill of about 730,000 yen followed. What happened, how it was stopped, and how the cause was found, in order of time
+date: 2026.12.30
+description.ja: 2026 年 12 月 28 日、Google の検索の広告が、偽の Google のログイン画面につながっていた。私のアカウントに他人が入り、Google Cloud で AI を使った。使用料は約 73 万円である。2 段階認証は有効で、パスキーも登録してあったが、防げなかった。止めた手順、原因の見つけ方、今日から出来る防ぎ方を、実際の記録から書く。返金の審査は、まだ終わっていない。
+description.en: On December 28, 2026, a Google search ad led to a fake Google login page. Someone got into my account and used AI on Google Cloud. The bill is about 730,000 yen. 2-Step Verification was on and a passkey was registered, but they did not stop it. From the actual records, this article sets out how it was stopped, how the cause was found, and what you can do today. The refund review is not finished.
+label: Blog
+category.ja: 構造分析ノート
+category.en: Structural Analysis Notes
+---
+ifdef::lang-ja[]
+= Google の検索広告(Google Ads)が、偽のログイン画面につながっていた
+
+2026 年 12 月 28 日の夜、私は Google で「google cloud」と検索し、広告を開いた。その広告は、偽の Google のログイン画面につながっていた。
+
+私のアカウントに他人が入り、Google Cloud で AI を使った。使用料は約 73 万円になった。私が気付いたのは、翌日である。
+
+同じ手口の被害は、ほかにも報告されている。実際の記録から、起きた事と、私がした事を書く。時刻は日本時間である。
+
+== 結論
+
+* *入口は、Google の検索の広告だった。* 「google cloud」と検索して広告を開いたら、偽の Google のログイン画面に着いた。
+* *2 段階認証だけでは、防げなかった。* 偽の画面は、2 段階認証の画面まで出してきた。
+* *パスキーは、登録してあるだけでは防げない。* パスワードでも入れるままなら、偽の画面はパスワードの方を聞いてくる。
+* *作られた鍵は、パスワードとは別に止める。* 入った人が Google Cloud の中に作った鍵は、パスワードを変えるだけでは止まらない。
+* *今日から出来る事は、管理画面を検索から開かない事である。* ブックマークから開く。
+
+== 起きた事
+
+私は、Google Cloud の管理画面を開こうとしていた。Chrome の閲覧履歴には、次の順で残っていた。
+
+|===
+| 時刻 | 出来事
+| 21:13:27 | 「google cloud」と検索し、広告から開いた。この時は、本物だった
+| 21:33:07 | もう一度、「google cloud」と検索した
+| 21:33:23 | 広告を開いた。偽のサイトを通って、偽の Google のログイン画面に着いた
+| 21:34:05 | 偽の、パスワードの画面
+| 21:34:21 | 偽の、2 段階認証の画面。スマホでの確認を待つ種類で、約 100 秒表示されていた
+| 21:35 | Google の記録に「Windows での新しいログイン」が残った。私の端末ではない
+| 21:35:59 | 本物の Google Cloud のページに移された
+|===
+
+私が偽の画面にいたのは、2 分半ほどである。最後は本物の画面に移るので、普通にログインした様に見える。私は、翌日に記録を見るまで、偽物だったとは思っていなかった。
+
+使われた偽サイトの名前は、`goglewh[.]com` と `gqooek[.]com` である。間違って開かない様に、点を `[.]` と書いた。ドメインの登録の記録(RDAP)を見ると、1 つ目は、使われた日の午前 0 時 26 分に登録された物だった。
+
+== なぜ、2 段階認証で防げなかったのか
+
+偽の画面が、打った物をその場で本物の Google に送っていた、と見ている。次の 1 から 5 は、その見立てである。
+
+. 私が、偽の画面にパスワードを入れる
+. 相手が、それを本物の Google に入れる
+. 本物の Google が、2 段階認証を求める
+. 偽の画面が、同じ 2 段階認証の画面を私に見せる
+. 確認が通ると、ログインするのは相手の Windows になる
+
+中継する所を直に見た訳ではない。根拠は、偽の 2 段階認証の画面を開いている間に、知らない Windows のログインが記録された事である。私には、スマホで確認を押した覚えが無い。確認がどう通ったのかは、分かっていない。
+
+この様な中継は、ほかでも見つかっている。セキュリティの会社 Material Security が調べた別の攻撃では、本物の Google のログイン画面との間に相手のサーバーが入り、SMS の番号も、認証アプリの番号も、スマホで「はい」を押す確認も、そのまま中継していた(link:https://www.bleepingcomputer.com/news/security/google-calendar-phishing-campaign-hijacks-sessions-bypasses-mfa/[BleepingComputer])。
+
+== 同じ手口は、前から報告されていた
+
+クラウドのセキュリティの会社 Wiz は、2026 年 10 月 20 日に、よく似た攻撃を報告していた。「google cloud」や「gcp」の検索に広告を出し、偽の Google のログイン画面に送り、入った後は AI を大量に使う。Wiz が調べた件では、入られてから 24 時間から 48 時間の内に、数万ドルから数十万ドルの請求になった(link:https://www.wiz.io/blog/from-phishing-to-llmjacking[Wiz])。
+
+同じ 10 月には、「cloud console」と検索して広告から入った技術者が、偽の Google のログイン画面に送られた件も報じられている(link:https://ppc.land/analytics-engineer-phished-through-google-ad-for-google-cloud-console/[PPC Land])。
+
+二つとも、今回の件の 2 か月ほど前の報告である。
+
+== 入った後に、相手がした事
+
+Google Cloud の監査ログに、相手の操作が残っていた。
+
+|===
+| 時刻 | 操作
+| 12 月 28 日 21:41 | プロジェクトの一覧を見た
+| 21:52 | AI のサービス(Vertex AI)など、20 を超える API を有効にした
+| 21:55〜21:57 | AI の処理の枠を先に買う契約(Provisioned Throughput)を注文した。1 か月の契約が 1 件、通った
+| 12 月 29 日 0:18 | プログラムから使うための鍵を作った
+| 1 時頃〜15 時頃 | AI を、約 35,000 回呼び出した
+|===
+
+入ってから 20 分ほどで、費用の掛かる注文まで進んでいる。
+
+この契約は、期間の途中では取り消せない、と Google の説明にある。間違えて買った時は、Google Cloud の担当者に連絡する様に書いてある(link:https://docs.cloud.google.com/vertex-ai/generative-ai/docs/provisioned-throughput/purchase-provisioned-throughput[Google Cloud「Purchase Provisioned Throughput」])。
+
+使用料は約 73 万円になった。Google Cloud の支払いは、以前は 1 か月分をまとめて払う形だった。今回は、使った額が決まった線に届くたびに、カードから引き落とされた。線は、支払いが通ると自動で上がる(link:https://docs.cloud.google.com/billing/docs/how-to/billing-cycle?hl=en[Google Cloud「Cloud Billing account type and charging cycle」])。引き落としは 1 万円から始まり、何回かに分かれて上がっていった。20 万円の段階で、カード会社が止めた。
+
+それまでの引き落としのメールは、合計で 18 万円だった。Google からは、支払いが出来ていないというメールも来ている。実際に払った額は、まだ確かめている所である。
+
+== 私がした事
+
+私が気付いたのは、費用が急に増えたと知らせる Google からのメールを見た時である。そこから、私は AI(Claude)に 1 つずつ確かめながら進めた。
+
+. *AI のサービスを止めた。* Vertex AI の API を無効にした(29 日 14:54)
+. *鍵を使えなくした。* 相手が鍵を作ったサービスアカウントを無効にした(15:00)
+. *相手をログアウトさせた。* 知らない Windows をログアウトし、パスワードを変えた(15:29)
+. *記録を保存した。* 監査ログを手元に写した
+. *相手に使われたプロジェクトを消した。* 記録を保存した後である。サポートの説明では、消しても、済んだ請求と契約は消えない
+. *Google の請求サポートに届けた。* 契約の取り消しと、返金を求めた
+. *ほかに細工が無いかを見た。* ほかのプロジェクト、API キー、Gmail の転送とフィルター、メールを読める人の設定、再設定用の連絡先を見た。細工は見つからなかった
+. *請求先アカウントを見た。* 権限を持つ人と、つながっているプロジェクトを見た。細工は見つからなかった。ここは初めは見落としていて、後から確かめた
+
+順番は、直す所がある。サービスを止めてから 30 分ほど、相手はログインしたままだった。その間に、止めた物を戻す事も出来た。今なら、相手のログアウトとパスワードの変更を一番先にする。これは、私の考えである。
+
+== 原因は、閲覧履歴で分かった
+
+原因は、初めは分からなかった。AI は初め、API の鍵が漏れたのではないかと見たが、違った。PC に何かが入った跡も、見つからなかった。
+
+分かったのは、Google に残った「新しいログイン」の時刻と、Chrome の閲覧履歴を並べた時である。21 時 35 分の直前に、知らない名前のサイトが並んでいた。
+
+閲覧履歴は、消さずに残しておくと良い。入られた時は、ログインの時刻の前の数分を見る。
+
+== 防ぎ方
+
+=== 管理画面は、検索から開かない
+
+Google Cloud、銀行、カード会社、メールなど、入られると困る所は、ブックマークから開く。検索で上に出る物が、本物とは限らない。私の場合、20 分前の同じ検索では、広告は本物だった。
+
+=== パスキーで入る。パスワードを聞かれたら、止まる
+
+パスキーは、登録したサイトでしか働かない(link:https://developers.google.com/identity/passkeys[Google「Passkeys」])。偽のサイトでは、使えない。
+
+ただし、Google アカウントにパスキーを足しても、前からあるログインの方法は消えない(link:https://support.google.com/accounts/answer/13548313?hl=en[Google アカウント ヘルプ])。私もパスキーを登録していたが、偽の画面で使われたのはパスワードだった。
+
+だから、いつもパスキーで入る様にして、パスワードを聞かれたら、手を止めてアドレスを見る。
+
+=== パスワードだけでは入れない様にする
+
+Google には「高度な保護機能プログラム」がある。登録すると、ログインにパスキーかセキュリティキーが必ず要る様になる。パスワードを使う時も、セキュリティキーが要る(link:https://support.google.com/accounts/answer/7539956?hl=en[Google アカウント ヘルプ])。
+
+人が気を付けるのではなく、偽の画面にパスワードを入れてしまっても入られにくい形にする。今回の件には、これが一番合っている。これは、私の考えである。鍵を無くすと入り直すのに日数が掛かるので、パスキーかセキュリティキーは二つ以上用意しておく。
+
+=== さっきまで使えていたのに、またログインを求められたら、疑う
+
+私は、20 分前まで同じ Chrome で管理画面を使っていた。それなのに、ログインを求められた。ここでアドレスを見ていれば、気付けたかもしれない。
+
+=== 使用料に、上限を付ける
+
+Google Cloud には、決めた額を超えると、そのサービスを自動で止める予算の設定がある。Gemini API と、Vertex AI(今の名前は Gemini Enterprise Agent Platform)も対象である(link:https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps?hl=en[Google Cloud「Manage spend cap budgets」])。メールで知らせるだけの予算とは、別の物である。
+
+これも万全ではない。1 つの予算で止められるのは、1 つのプロジェクトの 1 つのサービスだけで、すぐに止まるとも限らない。この二つは、Google の説明に書いてある。先に枠を買う契約(Provisioned Throughput)も、この設定では止まらない(link:https://itbrief.co.uk/story/google-cloud-adds-automated-spend-caps-for-budgets[IT Brief])。管理者の権限で入った相手なら、設定を外す事も出来る、と考えておく。
+
+使っていないプロジェクトは、消すか、請求先を外しておく。
+
+== 入られたと思ったら
+
+. 知らない端末をログアウトし、パスワードを変える。`myaccount.google.com/device-activity` で、ログインしている端末が見える
+. 費用の掛かるサービスを止め、知らない鍵を無効にする
+. 請求先アカウントを見る。知らない管理者や、知らないプロジェクトがつながっていれば外す
+. 記録を保存してから、消す物を消す
+. サービスの会社に届けて、番号をもらう
+. カード会社に連絡する
+. メールの転送とフィルター、ほかのプロジェクト、連携しているアプリを見る
+
+3 番目は、見落としやすい。Wiz が調べた件では、相手は自分のプロジェクトを、被害者の請求先につないでいた。この形だと、使用料は被害者に付くのに、AI を使った記録は被害者のログに出ない。
+
+どの頁も、検索ではなく、アドレスを直に打って開く。急いでいる時に検索すると、また偽の画面に入る恐れがある。
+
+== 役に立った事
+
+次に同じ事が起きた時のために、被害を抑えるのに役に立った事を書いておく。
+
+* *調べる順番を、AI に聞きながら進めた。* 費用が急に増えたというメールを AI に見せたのが 14 時 46 分、AI のサービスを止めたのが 14 時 54 分である。
+* *閲覧履歴を残していた。* 原因は、気付いた日の内に、閲覧履歴から分かった。
+* *カード会社が、請求を止めていた。* 私が気付く前の 9 時 24 分に、カード会社が 20 万円の請求を止めていた。引き落としが小さい額から分かれていたので、途中で止まった。
+* *Google の支払いの形も、変わっていた。* 2026 年 11 月頃から、Google Cloud は、月にまとめて払う形から、決まった額に届くたびに払う形へ、アカウントを移している。Google からの知らせには、悪用を減らすための取り組みだと書いてあった、と二人の利用者が書いている(link:https://blog.jreyesr.com/posts/2026-12-02/[jreyesr]、link:https://apievangelist.com/2026/11/17/google-cloud-is-moving-accounts-to-threshold-billing-and-what-that-says-about-pricing-in-the-ai-age/[API Evangelist])。1 か月分がたまる前に、異常が見える。
+* *見落としを、別の AI が見つけた。* 初めに対応を進めた AI は、請求先アカウントを見ていなかった。この記事の事実を確かめていた別の AI が、Wiz の報告を読んで気付いた。作業をする役と、確かめる役は、分けた方が良い。
+* *ほかには広がっていなかった。* Gmail、ほかのプロジェクト、請求先アカウント、使っている AI のアカウントを見た。細工も、知らないログインも、見つからなかった。
+
+== まだ終わっていない事
+
+返金と、契約の取り消しは、審査の途中である。通るかどうかは、まだ分からない。結果が出たら、この記事に書き足す。
+
+今回は、いつもの言葉で検索し、いつもの様にログインした中で起きた。注意だけに頼らず、間違えても入られにくい形にしておく事が要る、と考えている。
+
+== 参考
+
+* Wiz「From Phishing to LLMjacking」 https://www.wiz.io/blog/from-phishing-to-llmjacking
+* BleepingComputer(Google のログインを中継する攻撃) https://www.bleepingcomputer.com/news/security/google-calendar-phishing-campaign-hijacks-sessions-bypasses-mfa/
+* PPC Land「Analytics engineer phished through Google ad for Google Cloud Console」 https://ppc.land/analytics-engineer-phished-through-google-ad-for-google-cloud-console/
+* Google Cloud「Purchase Provisioned Throughput」 https://docs.cloud.google.com/vertex-ai/generative-ai/docs/provisioned-throughput/purchase-provisioned-throughput
+* Google Cloud「Manage spend cap budgets」 https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps?hl=en
+* Google Cloud「Cloud Billing account type and charging cycle」 https://docs.cloud.google.com/billing/docs/how-to/billing-cycle?hl=en
+* IT Brief「Google Cloud adds automated spend caps for budgets」 https://itbrief.co.uk/story/google-cloud-adds-automated-spend-caps-for-budgets
+* jreyesr「Why are cloud providers suddenly messing with payment methods?」 https://blog.jreyesr.com/posts/2026-12-02/
+* API Evangelist「Google Cloud Is Moving Accounts To Threshold Billing, And What That Says About Pricing In The AI Age」 https://apievangelist.com/2026/11/17/google-cloud-is-moving-accounts-to-threshold-billing-and-what-that-says-about-pricing-in-the-ai-age/
+* Google「Passkeys」 https://developers.google.com/identity/passkeys
+* Google アカウント ヘルプ「Sign in with a passkey instead of a password」 https://support.google.com/accounts/answer/13548313?hl=en
+* Google アカウント ヘルプ「Common questions with Advanced Protection Program」 https://support.google.com/accounts/answer/7539956?hl=en
+endif::[]
+ifdef::lang-en[]
+= A Google Ads Search Ad Led to a Fake Login Page
+
+On the night of December 28, 2026, I searched Google for "google cloud" and opened an ad. The ad led to a fake Google login page.
+
+Someone got into my account and used AI on Google Cloud. The bill came to about 730,000 yen. I noticed the next day.
+
+Others have reported the same kind of attack. From the actual records, I set out what happened and what I did. All times are Japan time.
+
+== Conclusion
+
+* *The way in was a Google search ad.* I searched for "google cloud," opened an ad, and arrived at a fake Google login page.
+* *2-Step Verification alone did not prevent it.* The fake site went as far as showing a 2-Step Verification screen.
+* *A passkey does not protect you just by being registered.* As long as a password also works, the fake page asks for the password.
+* *Keys that were created have to be stopped separately.* Changing the password alone does not stop a key that the intruder created inside Google Cloud.
+* *What you can do today is stop opening admin consoles from search.* Open them from a bookmark.
+
+== What happened
+
+I was trying to open the Google Cloud console. Chrome's browsing history showed the following, in this order.
+
+|===
+| Time | Event
+| 21:13:27 | Searched for "google cloud" and opened it from an ad. This time it was the real one
+| 21:33:07 | Searched for "google cloud" again
+| 21:33:23 | Opened an ad. It passed through a fake site and arrived at a fake Google login page
+| 21:34:05 | The fake password page
+| 21:34:21 | The fake 2-Step Verification page. It was the kind that waits for confirmation on a phone, and it stayed up for about 100 seconds
+| 21:35 | Google's records show "new sign-in on Windows." It was not my device
+| 21:35:59 | I was sent on to the real Google Cloud page
+|===
+
+I was on the fake pages for about two and a half minutes. Because it ends on the real page, it looks like an ordinary login. Until I looked at the records the next day, I did not think it had been fake.
+
+The fake sites were named `goglewh[.]com` and `gqooek[.]com`. The dots are written as `[.]` so that nobody opens them by mistake. According to the domain registration record (RDAP), the first had been registered at 0:26 a.m. on the very day it was used.
+
+== Why 2-Step Verification did not stop it
+
+My reading is that the fake page was passing what I typed to the real Google on the spot. Steps 1 to 5 below are that reading.
+
+. I type my password into the fake page
+. The attacker enters it into the real Google
+. The real Google asks for 2-Step Verification
+. The fake page shows me the same 2-Step Verification screen
+. Once the confirmation goes through, it is the attacker's Windows machine that is logged in
+
+I did not see the relay directly. The basis is that a sign-in from an unknown Windows machine was recorded while the fake 2-Step Verification page was open. I have no memory of tapping a confirmation on my phone. How the confirmation went through is not known.
+
+Relays like this have been found elsewhere. In a different campaign studied by the security company Material Security, the attacker's server sat in front of the real Google sign-in page and passed along SMS codes, authenticator app codes and the "Yes" tap on a phone (link:https://www.bleepingcomputer.com/news/security/google-calendar-phishing-campaign-hijacks-sessions-bypasses-mfa/[BleepingComputer]).
+
+== The same method had already been reported
+
+On October 20, 2026, the cloud security company Wiz reported a very similar attack. The attackers buy ads on searches such as "google cloud" and "gcp," send people to a fake Google login page, and once inside use AI in large volumes. In the cases Wiz investigated, charges reached tens to hundreds of thousands of dollars within 24 to 48 hours of the break-in (link:https://www.wiz.io/blog/from-phishing-to-llmjacking[Wiz]).
+
+Also in October, it was reported that an engineer who searched for "cloud console" and went in through an ad was sent to a fake Google login page (link:https://ppc.land/analytics-engineer-phished-through-google-ad-for-google-cloud-console/[PPC Land]).
+
+Both came out about two months before this case.
+
+== What the attacker did after getting in
+
+The attacker's operations were left in the Google Cloud audit logs.
+
+|===
+| Time | Operation
+| December 28, 21:41 | Viewed the list of projects
+| 21:52 | Enabled more than 20 APIs, including the AI service (Vertex AI)
+| 21:55–21:57 | Ordered contracts that buy AI processing capacity in advance (Provisioned Throughput). One one-month contract went through
+| December 29, 0:18 | Created a key for use from programs
+| About 1:00–15:00 | Called the AI about 35,000 times
+|===
+
+About 20 minutes after getting in, the attacker was already placing orders that cost money.
+
+Google's documentation says that this contract cannot be canceled in the middle of its term. For an accidental purchase, it says to contact a Google Cloud account representative (link:https://docs.cloud.google.com/vertex-ai/generative-ai/docs/provisioned-throughput/purchase-provisioned-throughput[Google Cloud, "Purchase Provisioned Throughput"]).
+
+The bill came to about 730,000 yen. I used to pay Google Cloud for a whole month at once. This time the card was charged each time usage reached a set threshold, and the threshold rises automatically as payments go through (link:https://docs.cloud.google.com/billing/docs/how-to/billing-cycle?hl=en[Google Cloud, "Cloud Billing account type and charging cycle"]). The charges started at 10,000 yen and went up over several payments. At the 200,000 yen stage the card company stopped it.
+
+The emails about charges up to that point came to 180,000 yen in total. Google has also sent an email saying that the payment has not gone through. How much was actually paid is still being confirmed.
+
+== What I did
+
+I noticed because of an email from Google saying that costs had risen sharply. From there I went step by step, checking each one with an AI (Claude).
+
+. *Stopped the AI service.* Disabled the Vertex AI API (December 29, 14:54)
+. *Made the key unusable.* Disabled the service account for which the attacker had created a key (15:00)
+. *Logged the attacker out.* Signed out the unknown Windows machine and changed the password (15:29)
+. *Saved the records.* Copied the audit logs to my own machine
+. *Deleted the project that had been misused.* This was after saving the records. According to support, deleting it does not remove past charges or the contract
+. *Reported it to Google's billing support.* Asked for the contract to be canceled and for a refund
+. *Checked for anything else that had been tampered with.* Looked at the other projects, API keys, Gmail forwarding and filters, the setting for who can read the mail, and the recovery contacts. Found nothing tampered with
+. *Checked the billing account.* Looked at who has permissions and which projects are linked. Found nothing tampered with. I had overlooked this at first, and checked it later
+
+The order should have been different. For about 30 minutes after the service was stopped, the attacker was still logged in, and could have turned back on what had been stopped. Now I would log the attacker out and change the password first. This is my view.
+
+== The browsing history showed the cause
+
+At first the cause was unknown. The AI first suspected that an API key had leaked, but that was wrong. There was also no sign that anything had gotten into the PC.
+
+It became clear when the time of the "new sign-in" in Google's records was set beside Chrome's browsing history. Just before 21:35, there was a row of sites with unfamiliar names.
+
+It is good to keep the browsing history rather than delete it. If someone gets in, look at the few minutes before the time of the sign-in.
+
+== How to prevent it
+
+=== Do not open admin consoles from search
+
+Open Google Cloud, banks, card companies, mail and anywhere else you cannot afford to have broken into from a bookmark. What appears at the top of a search is not always the real one. In my case, the ad on the same search 20 minutes earlier had been real.
+
+=== Sign in with a passkey. If asked for a password, stop
+
+A passkey works only on the site where it was registered (link:https://developers.google.com/identity/passkeys[Google, "Passkeys"]). It cannot be used on a fake site.
+
+However, adding a passkey to a Google account does not remove the sign-in methods that were already there (link:https://support.google.com/accounts/answer/13548313?hl=en[Google Account Help]). I had a passkey registered too, but what the fake page used was the password.
+
+So always sign in with the passkey, and if you are asked for a password, stop and look at the address.
+
+=== Make it impossible to get in with a password alone
+
+Google has an "Advanced Protection Program." Once enrolled, signing in always requires a passkey or a security key. Even when you use a password, a security key is needed (link:https://support.google.com/accounts/answer/7539956?hl=en[Google Account Help]).
+
+Rather than relying on people to be careful, it makes the account hard to enter even if the password has been typed into a fake page. For this case, it is the best fit. This is my view. If you lose the key, getting back in takes days, so prepare two or more passkeys or security keys.
+
+=== If it was working a moment ago and asks you to log in again, be suspicious
+
+Until 20 minutes earlier I had been using the console in the same Chrome. Even so, I was asked to log in. Had I looked at the address at this point, I might have noticed.
+
+=== Put a cap on spending
+
+Google Cloud has a budget setting that automatically stops a service once it passes an amount you set. It covers the Gemini API and Vertex AI, now named Gemini Enterprise Agent Platform (link:https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps?hl=en[Google Cloud, "Manage spend cap budgets"]). It is separate from a budget that only sends email alerts.
+
+This is not complete protection either. One budget can stop only one service in one project, and it does not necessarily stop at once. Google's documentation says both. Contracts that buy capacity in advance (Provisioned Throughput) are not stopped by this setting either (link:https://itbrief.co.uk/story/google-cloud-adds-automated-spend-caps-for-budgets[IT Brief]). Assume that an attacker who gets in with administrator rights can also remove the setting.
+
+Delete projects you are not using, or detach them from billing.
+
+== If you think someone has gotten in
+
+. Sign out unknown devices and change the password. `myaccount.google.com/device-activity` shows the devices that are signed in
+. Stop services that cost money, and disable unknown keys
+. Look at the billing account. If there is an administrator or a linked project you do not know, remove it
+. Save the records first, then delete what should be deleted
+. Report it to the service provider and get a case number
+. Contact the card company
+. Check mail forwarding and filters, your other projects, and connected apps
+
+The third is easy to miss. In the cases Wiz investigated, the attackers linked their own projects to the victim's billing account. The victim is then charged, while nothing about the usage appears in the victim's logs.
+
+Open every page by typing the address directly, not by searching. Searching in a hurry may take you to a fake page again.
+
+== What helped
+
+For the next time something like this happens, I write down what helped to limit the damage.
+
+* *I worked through the steps with an AI.* I showed the AI the email about the sharp rise in costs at 14:46, and the AI service was stopped at 14:54.
+* *The browsing history had been kept.* It showed the cause on the same day I noticed.
+* *The card company had stopped a charge.* At 9:24, before I noticed, the card company had stopped a charge of 200,000 yen. Because the charges were split up, starting from small amounts, they stopped partway.
+* *Google's way of charging had changed, too.* Since around November 2026, Google Cloud has been moving accounts from paying once a month to paying each time a set amount is reached. Two users write that Google's notice described this as part of an effort to mitigate abuse (link:https://blog.jreyesr.com/posts/2026-12-02/[jreyesr], link:https://apievangelist.com/2026/11/17/google-cloud-is-moving-accounts-to-threshold-billing-and-what-that-says-about-pricing-in-the-ai-age/[API Evangelist]). Something abnormal shows up before a whole month has built up.
+* *A different AI found what had been overlooked.* The AI that first handled the response had not looked at the billing account. Another AI, which was checking the facts in this article, read the Wiz report and noticed. It is better to separate the one who does the work from the one who checks it.
+* *It had not spread elsewhere.* I looked at Gmail, the other projects, the billing account and the accounts of the AI services I use. I found no tampering and no unknown sign-ins.
+
+== What is not finished
+
+The refund and the cancellation of the contract are still under review. Whether they will be granted is not yet known. When there is a result, I will add it to this article.
+
+This happened while I was searching with my usual words and logging in as usual. I think we should not rely on care alone, but set things up so that a mistake does not easily let someone in.
+
+== References
+
+* Wiz, "From Phishing to LLMjacking" https://www.wiz.io/blog/from-phishing-to-llmjacking
+* BleepingComputer (an attack that relays Google sign-ins) https://www.bleepingcomputer.com/news/security/google-calendar-phishing-campaign-hijacks-sessions-bypasses-mfa/
+* PPC Land, "Analytics engineer phished through Google ad for Google Cloud Console" https://ppc.land/analytics-engineer-phished-through-google-ad-for-google-cloud-console/
+* Google Cloud, "Purchase Provisioned Throughput" https://docs.cloud.google.com/vertex-ai/generative-ai/docs/provisioned-throughput/purchase-provisioned-throughput
+* Google Cloud, "Manage spend cap budgets" https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps?hl=en
+* Google Cloud, "Cloud Billing account type and charging cycle" https://docs.cloud.google.com/billing/docs/how-to/billing-cycle?hl=en
+* IT Brief, "Google Cloud adds automated spend caps for budgets" https://itbrief.co.uk/story/google-cloud-adds-automated-spend-caps-for-budgets
+* jreyesr, "Why are cloud providers suddenly messing with payment methods?" https://blog.jreyesr.com/posts/2026-12-02/
+* API Evangelist, "Google Cloud Is Moving Accounts To Threshold Billing, And What That Says About Pricing In The AI Age" https://apievangelist.com/2026/11/17/google-cloud-is-moving-accounts-to-threshold-billing-and-what-that-says-about-pricing-in-the-ai-age/
+* Google, "Passkeys" https://developers.google.com/identity/passkeys
+* Google Account Help, "Sign in with a passkey instead of a password" https://support.google.com/accounts/answer/13548313?hl=en
+* Google Account Help, "Common questions with Advanced Protection Program" https://support.google.com/accounts/answer/7539956?hl=en
+endif::[]

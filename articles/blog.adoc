@@ -21369,6 +21369,7 @@ Google Cloud の監査ログに、相手の操作が残っていた。
 . *Google の請求サポートに届けた。* 契約の取り消しと、返金を求めた
 . *ほかに細工が無いかを見た。* ほかのプロジェクト、API キー、Gmail の転送とフィルター、メールを読める人の設定、再設定用の連絡先を見た。細工は見つからなかった
 . *請求先アカウントを見た。* 権限を持つ人と、つながっているプロジェクトを見た。細工は見つからなかった。ここは初めは見落としていて、後から確かめた
+. *GitHub と Cloudflare の記録を見た。* どちらも私の Google アカウントとつながっているので、相手が入れた恐れがあった。知らない変更は見つからなかった。Google の記録にも、アプリへの許可が足された跡は無かった。ここも見落としていて、30 日に確かめた
 
 順番は、直す所がある。サービスを止めてから 30 分ほど、相手はログインしたままだった。その間に、止めた物を戻す事も出来た。今なら、相手のログアウトとパスワードの変更を一番先にする。これは、私の考えである。
 
@@ -21421,8 +21422,11 @@ Google Cloud には、決めた額を超えると、そのサービスを自動�
 . サービスの会社に届けて、番号をもらう
 . カード会社に連絡する
 . メールの転送とフィルター、ほかのプロジェクト、連携しているアプリを見る
+. 「Google でログイン」を使っているサービスの記録を見る。知らないログイン、変更、鍵が無いかを確かめる
 
 3 番目は、見落としやすい。Wiz が調べた件では、相手は自分のプロジェクトを、被害者の請求先につないでいた。この形だと、使用料は被害者に付くのに、AI を使った記録は被害者のログに出ない。
+
+8 番目も、見落としやすい。Google のアカウントに入った相手は、「Google でログイン」を使っているほかのサービスにも、入れる恐れがある。つながっているサービスの一覧は、`myaccount.google.com/connections` で見える。
 
 どの頁も、検索ではなく、アドレスを直に打って開く。急いでいる時に検索すると、また偽の画面に入る恐れがある。
 
@@ -21435,7 +21439,7 @@ Google Cloud には、決めた額を超えると、そのサービスを自動�
 * *カード会社が、請求を止めていた。* 私が気付く前の 9 時 24 分に、カード会社が 20 万円の請求を止めていた。引き落としが小さい額から分かれていたので、途中で止まった。
 * *Google の支払いの形も、変わっていた。* 2026 年 11 月頃から、Google Cloud は、月にまとめて払う形から、決まった額に届くたびに払う形へ、アカウントを移している。Google からの知らせには、悪用を減らすための取り組みだと書いてあった、と二人の利用者が書いている(link:https://blog.jreyesr.com/posts/2026-12-02/[jreyesr]、link:https://apievangelist.com/2026/11/17/google-cloud-is-moving-accounts-to-threshold-billing-and-what-that-says-about-pricing-in-the-ai-age/[API Evangelist])。1 か月分がたまる前に、異常が見える。
 * *見落としを、別の AI が見つけた。* 初めに対応を進めた AI は、請求先アカウントを見ていなかった。この記事の事実を確かめていた別の AI が、Wiz の報告を読んで気付いた。作業をする役と、確かめる役は、分けた方が良い。
-* *見た所には、広がっていなかった。* Gmail、ほかのプロジェクト、請求先アカウントに、細工は見つからなかった。使っている AI(Claude)のアカウントでは、今ログインしている端末に、知らない物は無かった。
+* *見た所には、広がっていなかった。* Gmail、ほかのプロジェクト、請求先アカウントに、細工は見つからなかった。使っている AI(Claude)のアカウントでは、今ログインしている端末に、知らない物は無かった。GitHub と Cloudflare の記録にも、知らない変更は見つからなかった。
 
 == まだ終わっていない事
 
@@ -21549,6 +21553,7 @@ I noticed because of an email from Google saying that costs had risen sharply. F
 . *Reported it to Google's billing support.* Asked for the contract to be canceled and for a refund
 . *Checked for anything else that had been tampered with.* Looked at the other projects, API keys, Gmail forwarding and filters, the setting for who can read the mail, and the recovery contacts. Found nothing tampered with
 . *Checked the billing account.* Looked at who has permissions and which projects are linked. Found nothing tampered with. I had overlooked this at first, and checked it later
+. *Checked the records of GitHub and Cloudflare.* Both are connected to my Google account, so the attacker might have been able to get in. I found no unknown changes. Google's own records showed no sign of an app having been given access, either. I had overlooked this too, and checked it on December 30
 
 The order should have been different. For about 30 minutes after the service was stopped, the attacker was still logged in, and could have turned back on what had been stopped. Now I would log the attacker out and change the password first. This is my view.
 
@@ -21601,8 +21606,11 @@ Delete projects you are not using, or detach them from billing.
 . Report it to the service provider and get a case number
 . Contact the card company
 . Check mail forwarding and filters, your other projects, and connected apps
+. Look at the records of the services where you use "Sign in with Google." Check for sign-ins, changes and keys you do not know
 
 The third is easy to miss. In the cases Wiz investigated, the attackers linked their own projects to the victim's billing account. The victim is then charged, while nothing about the usage appears in the victim's logs.
+
+The eighth is easy to miss, too. Someone who has gotten into your Google account may also be able to get into other services where you use "Sign in with Google." The list of connected services is at `myaccount.google.com/connections`.
 
 Open every page by typing the address directly, not by searching. Searching in a hurry may take you to a fake page again.
 
@@ -21615,7 +21623,7 @@ For the next time something like this happens, I write down what helped to limit
 * *The card company had stopped a charge.* At 9:24, before I noticed, the card company had stopped a charge of 200,000 yen. Because the charges were split up, starting from small amounts, they stopped partway.
 * *Google's way of charging had changed, too.* Since around November 2026, Google Cloud has been moving accounts from paying once a month to paying each time a set amount is reached. Two users write that Google's notice described this as part of an effort to mitigate abuse (link:https://blog.jreyesr.com/posts/2026-12-02/[jreyesr], link:https://apievangelist.com/2026/11/17/google-cloud-is-moving-accounts-to-threshold-billing-and-what-that-says-about-pricing-in-the-ai-age/[API Evangelist]). Something abnormal shows up before a whole month has built up.
 * *A different AI found what had been overlooked.* The AI that first handled the response had not looked at the billing account. Another AI, which was checking the facts in this article, read the Wiz report and noticed. It is better to separate the one who does the work from the one who checks it.
-* *It had not spread to the places I checked.* I found no tampering in Gmail, the other projects or the billing account. In the account of the AI I use (Claude), there was no unknown device among those now signed in.
+* *It had not spread to the places I checked.* I found no tampering in Gmail, the other projects or the billing account. In the account of the AI I use (Claude), there was no unknown device among those now signed in. The records of GitHub and Cloudflare showed no unknown changes, either.
 
 == What is not finished
 

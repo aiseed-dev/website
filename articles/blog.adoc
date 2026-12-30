@@ -21435,7 +21435,7 @@ Google Cloud には、決めた額を超えると、そのサービスを自動�
 * *カード会社が、請求を止めていた。* 私が気付く前の 9 時 24 分に、カード会社が 20 万円の請求を止めていた。引き落としが小さい額から分かれていたので、途中で止まった。
 * *Google の支払いの形も、変わっていた。* 2026 年 11 月頃から、Google Cloud は、月にまとめて払う形から、決まった額に届くたびに払う形へ、アカウントを移している。Google からの知らせには、悪用を減らすための取り組みだと書いてあった、と二人の利用者が書いている(link:https://blog.jreyesr.com/posts/2026-12-02/[jreyesr]、link:https://apievangelist.com/2026/11/17/google-cloud-is-moving-accounts-to-threshold-billing-and-what-that-says-about-pricing-in-the-ai-age/[API Evangelist])。1 か月分がたまる前に、異常が見える。
 * *見落としを、別の AI が見つけた。* 初めに対応を進めた AI は、請求先アカウントを見ていなかった。この記事の事実を確かめていた別の AI が、Wiz の報告を読んで気付いた。作業をする役と、確かめる役は、分けた方が良い。
-* *ほかには広がっていなかった。* Gmail、ほかのプロジェクト、請求先アカウント、使っている AI のアカウントを見た。細工も、知らないログインも、見つからなかった。
+* *見た所には、広がっていなかった。* Gmail、ほかのプロジェクト、請求先アカウントに、細工は見つからなかった。使っている AI(Claude)のアカウントでは、今ログインしている端末に、知らない物は無かった。
 
 == まだ終わっていない事
 
@@ -21615,7 +21615,7 @@ For the next time something like this happens, I write down what helped to limit
 * *The card company had stopped a charge.* At 9:24, before I noticed, the card company had stopped a charge of 200,000 yen. Because the charges were split up, starting from small amounts, they stopped partway.
 * *Google's way of charging had changed, too.* Since around November 2026, Google Cloud has been moving accounts from paying once a month to paying each time a set amount is reached. Two users write that Google's notice described this as part of an effort to mitigate abuse (link:https://blog.jreyesr.com/posts/2026-12-02/[jreyesr], link:https://apievangelist.com/2026/11/17/google-cloud-is-moving-accounts-to-threshold-billing-and-what-that-says-about-pricing-in-the-ai-age/[API Evangelist]). Something abnormal shows up before a whole month has built up.
 * *A different AI found what had been overlooked.* The AI that first handled the response had not looked at the billing account. Another AI, which was checking the facts in this article, read the Wiz report and noticed. It is better to separate the one who does the work from the one who checks it.
-* *It had not spread elsewhere.* I looked at Gmail, the other projects, the billing account and the accounts of the AI services I use. I found no tampering and no unknown sign-ins.
+* *It had not spread to the places I checked.* I found no tampering in Gmail, the other projects or the billing account. In the account of the AI I use (Claude), there was no unknown device among those now signed in.
 
 == What is not finished
 

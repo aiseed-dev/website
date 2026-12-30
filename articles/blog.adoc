@@ -20985,7 +20985,7 @@ slug: learning-after-breaking
 title.ja: 人類は、壊れた後に学んできた ── ヘーゲルで読む 2026 年のアメリカ
 title.en: Humanity Has Learned After Things Broke — Reading America in 2026 Through Hegel
 subtitle.ja: 米国のキューバ攻撃は、新しい秩序ではない。1945 年より前のやり方が戻ってきた物である。ヘーゲルは、国は歴史から何も学ばないと言った。それでも人類は、大きな戦争の後に、制度を作り直してきた
-subtitle.en: The US strike on Cuba is not a new order. It is a way of acting from before 1945 that has come back. Hegel said that governments never learn from history. Even so, after great wars, humanity has rebuilt its institutions
+subtitle.en: The US strike on Cuba is not a new order. It is a way of acting from before 1945 that has come back. Hegel said that states never learn from history. Even so, after great wars, humanity has rebuilt its institutions
 date: 2026.12.29
 description.ja: 2026 年 12 月 28 日、米国はキューバを空から攻撃した。戦後の決まりに代わる新しい秩序が生まれる前の、混乱の時代なのか。ヘーゲルの原典に当たって考えた。ヘーゲルは、民族と政府は歴史から何も学ばなかったと言い、国の上に立つ裁判官はいないと書いた。一方で、三十年戦争の後の条約、国際連盟、国連は、どれも大きな戦争の後に、前の失敗を直そうとして作られた。人類は前もっては学ばないが、壊れた後には学んできた。ただし、次も学べる保証は無い。「理性の狡知」に当てはまる事と当てはまらない事を並べ、何が起きたら学んだと言えるのかを先に決めておく。
 description.en: On December 28, 2026, the United States struck Cuba from the air. Is this a time of confusion before a new order replaces the postwar rules? We went back to Hegel's own texts. Hegel said that peoples and governments have never learned anything from history, and wrote that no judge stands above states. Yet the treaties after the Thirty Years' War, the League of Nations and the United Nations were each made after a great war, to repair an earlier failure. Humanity does not learn in advance, but it has learned after things broke. There is no guarantee it will do so again. We set out what fits the "cunning of reason" and what does not, and decide beforehand what would count as having learned.
@@ -21044,7 +21044,7 @@ ____
 |===
 | 何が壊れたか | 後に作った物 | 直した所 | 残った問題
 | 三十年戦争(1618〜1648 年) | ウェストファリアの条約 | 神聖ローマ帝国の議会で、宗教の争いを多数決で決めるのをやめ、二つの宗派の話し合いにした(link:https://germanhistorydocs.org/en/from-the-reformations-to-the-thirty-years-war-1500-1648/peace-treaties-of-westphalia-october-14-24-1648[ドイツ史の史料集]) | 国と国の戦争は、無くならなかった
-| 第一次世界大戦 | 国際連盟 | 争いを話し合う常設の場を作った | 米国の上院が 49 対 35 で退け、米国は入らなかった(link:https://history.state.gov/milestones/1914-1920/league[米国国務省])
+| 第一次世界大戦 | 国際連盟 | 争いを話し合う常設の場を作った | 米国の上院では、賛成 49、反対 35 で、必要な 3 分の 2 に届かず、米国は入らなかった(link:https://history.state.gov/milestones/1914-1920/league[米国国務省]、link:https://www.cfr.org/articles/the-senate-rejects-the-treaty-of-versailles[米国の外交問題評議会])
 | 第二次世界大戦 | 国際連合 | 武力の行使を禁じた。米国の議会を初めから加え、上院は 89 対 2 で認めた(link:https://history.state.gov/milestones/1937-1945/un[米国国務省]) | 拒否権を持つ五つの国は、止められない
 |===
 
@@ -21061,14 +21061,13 @@ ____
 
 ヘーゲルに「理性の狡知」という考えがある。人は自分の欲と情熱で動くが、その結果、本人が目指していなかった大きな変化が起きる、という見方である。5 月の link:/blog/nadella-hegel-cunning-of-reason/[ブログ 020] と 7 月の link:/blog/hegel-july-2026/[ブログ 041] では、この考えで Microsoft とトランプ大統領を読んだ。
 
-この考えには、弱い所がある。後から見れば、どんな結果にも当てはめられる。前の二つの記事では、当てはまる事を主に並べた。今回は、当てはまらない事も並べる。
+この考えには、弱い所がある。後から見れば、どんな結果にも当てはめられる。前の二つの記事では、当てはまる事を主に並べた。今回は、当てはまらない事も並べる。左は、力で押した側が目指していなかった変化が起きた事である。右は、押した側の思い通りに進んだ事や、周りの国が受け入れた事である。
 
 |===
 | 当てはまる事 | 当てはまらない事
 | 中間選挙で、民主党が上下両院の多数を取った。下院は 1992 年以来の多さで、上院は 56 議席である(link:https://www.yahoo.com/news/politics/article/final-2026-midterm-election-results-democrats-reach-258-house-seats-their-most-since-1992-as-foxx-concedes-in-north-carolina-what-they-can-and-cant-do-next-182515399.html[Yahoo ニュース、米国]) | 選挙に負けた後に、大統領は議会の承認を得ずにキューバを攻撃した
 | フランスは国際法違反だと言い、ドイツは根拠が足りないと言った。同盟国が、米国から離れて判断した | コロンビアとアルゼンチンは攻撃を支持した。日本は判断を示さなかった
 | 燃料を止められたキューバで、太陽光の発電が増えた | 米国の禁輸をやめる様に求める国連の決議で、賛成が 187 か国(2024 年)から 130 か国(2026 年)に減った
-| キューバの指導部は、一年の封鎖でも替わらなかった | 外の介入に反対してきた反体制派の人が、攻撃の数時間後に拘束された
 |===
 
 キューバと各国の反応の元は、ブログ 066 にある。
@@ -21084,7 +21083,7 @@ ____
 
 一方で、力を振るう側を批判する言葉も残している。
 
-* 一人だけが自由な所では、その一人の自由は気まぐれにすぎない、と話した(同)。28 日の攻撃は、大統領が午前 1 時 25 分に命令し、32 分後に爆弾が落ちた(link:https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html[CNBC])。議会は承認していない。この言葉は、東洋ではなく、今の米国に当てはまる。
+* 一人だけが自由な所では、その一人の自由は気まぐれにすぎない、と話した(同)。28 日の攻撃は、大統領が米国東部時間の午前 1 時 25 分に命令し、32 分後に爆弾が落ちた(link:https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html[CNBC])。議会は承認していない。戦争を始める事を一人で決めた点で、この言葉は、東洋ではなく、今の米国に当てはまる。
 * 戦争の中でも平和に戻れる道を残し、家族の暮らしや、一人一人の人に戦争を向けてはならない、と書いた(『法の哲学』第 338 節)。水と薬と電気を止める燃料の封鎖は、ヘーゲルの基準でも認められない。
 * 世界の歴史は、ただの力が下す判決ではない、とも書いた(同 第 342 節)。勝った側が正しい、という意味ではない。
 
@@ -21092,7 +21091,7 @@ ____
 
 == 何が起きたら、学んだと言えるか
 
-ヘーゲルは、哲学が時代を理解するのは、その時代が終わる頃だと書いた。ミネルヴァの梟は、日が暮れてから飛び立つ、という言葉である(link:https://www.marxists.org/reference/archive/hegel/works/pr/preface.htm[『法の哲学』序文、英訳])。今の私たちにも、この混乱がどこへ向かうかは分からない。
+ヘーゲルは、哲学が時代を理解するのは、その時代が終わる頃だと書いた。ミネルヴァの梟は、夕暮れになってから飛び立つ、という言葉である(link:https://www.marxists.org/reference/archive/hegel/works/pr/preface.htm[『法の哲学』序文、英訳])。今の私たちにも、この混乱がどこへ向かうかは分からない。
 
 そこで、後から都合よく読まない様に、何が起きたら学んだと言えるのかを先に決めておく。
 
@@ -21179,7 +21178,7 @@ There are also facts that go against Hegel's words. After great wars, people hav
 |===
 | What broke | What was made afterward | What it repaired | The problem that remained
 | Thirty Years' War (1618–1648) | Treaties of Westphalia | The diet of the Holy Roman Empire stopped settling religious disputes by majority vote and left them to talks between two confessional groups (link:https://germanhistorydocs.org/en/from-the-reformations-to-the-thirty-years-war-1500-1648/peace-treaties-of-westphalia-october-14-24-1648[German History in Documents and Images]) | Wars between states did not end
-| First World War | League of Nations | It created a standing place to talk over disputes | The US Senate rejected it, 49 to 35, and the US never joined (link:https://history.state.gov/milestones/1914-1920/league[US State Department])
+| First World War | League of Nations | It created a standing place to talk over disputes | In the US Senate the vote was 49 in favor and 35 against, short of the two-thirds needed, and the US never joined (link:https://history.state.gov/milestones/1914-1920/league[US State Department], link:https://www.cfr.org/articles/the-senate-rejects-the-treaty-of-versailles[Council on Foreign Relations])
 | Second World War | United Nations | It banned the use of force. The US Congress was brought in from the start, and the Senate approved it 89 to 2 (link:https://history.state.gov/milestones/1937-1945/un[US State Department]) | The five states with a veto cannot be stopped
 |===
 
@@ -21196,14 +21195,13 @@ This part is our view.
 
 Hegel has an idea called the "cunning of reason." People act from their own desires and passions, but the result is a large change they were not aiming for. In link:/en/blog/nadella-hegel-cunning-of-reason/[Blog 020] in May and link:/en/blog/hegel-july-2026/[Blog 041] in July, we used it to read Microsoft and President Trump.
 
-The idea has a weak point. Looking back, it can be made to fit any result. In those two articles we mainly listed what fits. This time we also list what does not.
+The idea has a weak point. Looking back, it can be made to fit any result. In those two articles we mainly listed what fits. This time we also list what does not. The left column has changes that the side using force was not aiming for. The right column has cases where things went as that side wished, or where other countries accepted it.
 
 |===
 | What fits | What does not fit
 | In the midterms, Democrats won majorities in both houses: their largest in the House since 1992, and 56 seats in the Senate (link:https://www.yahoo.com/news/politics/article/final-2026-midterm-election-results-democrats-reach-258-house-seats-their-most-since-1992-as-foxx-concedes-in-north-carolina-what-they-can-and-cant-do-next-182515399.html[Yahoo News]) | After losing the election, the president struck Cuba without approval from Congress
 | France called it a violation of international law, and Germany said the grounds are insufficient. Allies judged for themselves, apart from the United States | Colombia and Argentina backed the strike. Japan gave no judgment
 | In Cuba, cut off from fuel, solar power grew | On the UN resolution calling for an end to the US embargo, votes in favor fell from 187 countries (2024) to 130 (2026)
-| Cuba's leadership did not change even after a year of blockade | A dissident who had opposed outside intervention was detained hours after the strike
 |===
 
 The sources on Cuba and on each country's reaction are in Blog 066.
@@ -21219,7 +21217,7 @@ It is dangerous to quote only the convenient parts of Hegel.
 
 At the same time, he left words that criticize those who wield force.
 
-* Where only one is free, he said, the freedom of that one is mere caprice (same source). For the strike on December 28, the president gave the order at 1:25 a.m., and the bombs fell 32 minutes later (link:https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html[CNBC]). Congress had not approved it. These words apply not to the East but to the United States today.
+* Where only one is free, he said, the freedom of that one is mere caprice (same source). For the strike on December 28, the president gave the order at 1:25 a.m. US Eastern time, and the bombs fell 32 minutes later (link:https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html[CNBC]). Congress had not approved it. In that one person decided to start an act of war, these words apply not to the East but to the United States today.
 * Even in war, he wrote, the way back to peace must be kept open, and war must not be waged against family life or against private persons (Philosophy of Right, section 338). A fuel blockade that stops water, medicine and electricity cannot be accepted even by Hegel's standard.
 * He also wrote that world history is not a verdict handed down by mere might (same work, section 342). It does not mean that whoever wins is right.
 
@@ -21227,7 +21225,7 @@ How these words are applied and judged here is our view.
 
 == What would count as having learned?
 
-Hegel wrote that philosophy understands an age only when that age is ending. The owl of Minerva, in his words, takes flight only as night falls (link:https://www.marxists.org/reference/archive/hegel/works/pr/preface.htm[Philosophy of Right, Preface, English translation]). We, too, cannot know where this confusion is heading.
+Hegel wrote that philosophy understands an age only when that age is ending. The owl of Minerva, in his words, takes flight only as dusk falls (link:https://www.marxists.org/reference/archive/hegel/works/pr/preface.htm[Philosophy of Right, Preface, English translation]). We, too, cannot know where this confusion is heading.
 
 So, to keep ourselves from reading it conveniently afterward, we decide now what would count as having learned.
 

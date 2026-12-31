@@ -21956,3 +21956,439 @@ We checked on the evening of December 30, 2026, and again before noon on Decembe
 * link:/en/blog/defense-cost-rises/[Blog 065: The Cost of Defense Is Rising]
 * link:/en/blog/open-weights-dilemma/[Blog 040: The Open-Weight Dilemma]
 endif::[]
+
+// ===== article: 070-find-out-who-did-it =====
+---
+slug: find-out-who-did-it
+title.ja: サイバー攻撃で、国がやるべき事は捜査である ── 誰がやったかを突き止める
+title.en: What the State Should Do About Cyberattacks Is Investigate — Find Out Who Did It
+subtitle.ja: 鍵を掛けるのは、管理者の仕事である。入られたら、すぐ連絡する。国は、誰がやったかを突き止める。犯罪者なら捕まえ、国がやった事なら、武力攻撃と同じに扱う
+subtitle.en: Locking up is the administrator's job. If someone gets in, report it at once. The state finds out who did it. If it was a criminal, arrest them. If it was a state, treat it the same as an armed attack
+date: 2026.12.31
+description.ja: 守るだけでは、サイバー攻撃は減らない。捕まえると、被害は減る。鍵の管理は管理者、捜査は国、と分けて考える。被害をすぐ連絡できる窓口が捜査のために要る事、捜査が届かない国はまず遮断し、抜け道も塞ぐ事、国が後ろにいる攻撃は武力攻撃と同じに扱うべき事を、警察庁の数字と一緒に書く。
+description.en: Defense alone does not reduce cyberattacks. Arrests do. Administrators manage the keys, and the state investigates. With figures from Japan's National Police Agency, this article sets out why a place to report damage at once is needed for investigation, why countries that investigation cannot reach should be cut off first and the ways around closed too, and why attacks with a state behind them should be treated the same as armed attacks.
+label: Blog
+category.ja: 構造分析ノート
+category.en: Structural Analysis Notes
+---
+ifdef::lang-ja[]
+= サイバー攻撃で、国がやるべき事は捜査である
+
+AI の進化は止められない。攻撃する側も AI を使う。だから、守る側が先に使い、自分の機械の穴を直しておく。
+
+しかし、守るだけでは、攻撃は減らない。犯人が捕まらなければ、同じ人がまた攻撃する。会社や個人は、自分の機械を守る事は出来るが、犯人を捕まえる事は出来ない。それが出来るのは、国だけである。
+
+== 結論
+
+* *鍵を掛けるのは、管理者の仕事である。* 直していない穴と、漏れた認証情報は、国には塞げない。
+* *入られたら、すぐ連絡する。* 助けてもらうためではなく、捜査のためである。
+* *国は、誰がやったかを突き止める。* 国境を越える捜査を、すぐ出来る様にする。
+* *犯罪者なら、捕まえる。国がやった事なら、武力攻撃と同じに扱う。*
+* *ゼロには出来ない。しかし、普通の犯罪なみにして、殆どの人が普通に生活できる様には出来るはずである。*
+
+これは、私たちの考えである。理由を、順に書く。
+
+== 捜査は、追い付いていない
+
+|===
+| 何の数か | 認知 | 検挙
+| 不正アクセス(2025 年) | 7,190 件 | 431 件。前の年より 132 件少ない
+| 特殊詐欺(2026 年 1 月から 11 月、暫定値) | 40,530 件。被害は 3,118 億円 | 8,179 件。前の年の同じ時期より 1,733 件多い
+|===
+
+元は、警察白書(link:https://www.npa.go.jp/hakusyo/r08/honbun/html/cc3311000.html[警察庁])と、特殊詐欺の統計(link:https://www.npa.go.jp/bureau/safetylife/sos47/new-topics/261224/01.html[警察庁])である。認知と検挙は、同じ事件を数えた物ではない。割り算をしても、正しい検挙率にはならない。それでも、差が大きい事は分かる。
+
+国が掛けている人とお金も、多くはない。2026 年度の定員は、警察庁のサイバー警察局が 265 人、国境を越える事件を追う、関東管区警察局のサイバー特別捜査部が 227 人である。サイバー空間の脅威に対処するための警察庁の当初予算は、66 億 7,900 万円である。ほかに、前の年度の補正予算が 39 億 6,400 万円ある(link:https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf[警察庁])。都道府県の警察の人は、これとは別にいる。人も予算も増えてはいるが、被害の大きさには見合っていない。
+
+== 捕まえると、被害は減る
+
+警察庁は、2026 年上半期の報告書に、二つの例を載せている(link:https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf[警察庁])。
+
+* *サポート詐欺。* 2025 年 5 月、日本とインドの共同捜査で、インドにいた 6 人が逮捕された。偽の警告についての相談は、5 月の 438 件から、6 月は 85 件に減った。
+* *ランサムウェア。* 国際共同捜査の後、Phobos/8Base の被害の報告は、2024 年の 23 件から、2025 年は 1 件に減った。LockBit は、31 件から 19 件に減った。
+
+減った理由が検挙だ、というのは警察庁の見方である。警察は自分の成果を書く側なので、割り引いて読む必要がある。ただ、数を数えたのは、相談の方は警察ではなく、IPA(情報処理推進機構)である。
+
+二つとも、国境を越えた捜査だった。犯人が外国にいても、証拠を集めて一緒に動けば、捕まえられる。
+
+== 鍵を掛けるのは、管理者の仕事である
+
+警察庁が、ランサムウェアの被害を受けた組織に聞いた所、侵入経路の約 5 割は VPN 機器だった。使われたのは、直していない穴や、漏れた認証情報である(上の報告書)。
+
+システムを守る責任は、管理者が持つしかない。家や事務所や工場を守るのと同じである。鍵の管理も、変わらない。
+
+|===
+| 家や事務所の鍵 | 機械と認証情報
+| 誰が鍵を持っているかを決めておく | 誰が入れるかを決めておく
+| 辞めた人から、鍵を返してもらう | 辞めた人のアカウントを止める
+| 鍵を無くしたら、錠を替える | 認証情報が漏れたら、使えなくして作り直す
+| 壊れた錠は、すぐ直す | 穴が見つかったら、直した版をすぐ入れる
+| 使わない裏口は、閉めておく | 使わない入口は、閉じておく
+|===
+
+どれも、事務所では普通にしている事である。鍵を誰が持っているか分からない事務所は、まず無い。しかし、サーバーや VPN 機器では、「業者に任せているので分からない」が起きる。仕事を業者に頼む事は出来ても、責任は管理者に残る。警察が、一軒ずつ鍵を掛けて回る事も出来ない。
+
+しかし、管理者がどれだけ守っても、犯罪を相手に守り切る事は出来ない。鍵を掛けた家にも、窓を割って入る泥棒はいる。だから、家や事務所や工場にも、警察が要る。システムも同じである。
+
+== 入られたら、すぐ連絡する。捜査のためである
+
+泥棒に入られたら、110 番に電話する。サイバー攻撃にも、同じ様に、すぐ連絡できる所が要る。
+
+目的は、被害を受けた所を守る事ではない。捜査である。通信の記録は消える。お金は移される。偽のサイトは閉じられる。連絡が遅れると、犯人を見つける手がかりが減る。
+
+今の窓口は、そうなっていない。警察庁には、全国で共通の、オンラインの受付がある。警視庁の案内では、受け付けるのは平日の 8 時 30 分から 17 時 15 分までである。土日、祝日と、12 月 29 日から 1 月 3 日までに送った物は、次の執務日以降の受付になる。110 番は、命や体の危険がある時など、急ぐ時の物とされている(link:https://www.keishicho.metro.tokyo.lg.jp/kurashi/cyber/sodan_tsuho/cyber_sodan.html[警視庁])。東京の会社には、時間外もつながる電話がある。全国の会社と個人に、これが要る。
+
+捜査のための窓口には、次の四つが要る。
+
+. *24 時間受ける。* 攻撃は、夜も休みの日も来る。
+. *最初に、証拠を残す。* 被害を受けた人に、記録を消さない様に伝える。事業者と、外国の警察に、記録の保存をすぐ求める。
+. *小さな被害も受ける。* 一件では小さくても、集めれば同じ犯人が見える。
+. *責めない。* 警察庁も、評判が落ちる事などを心配して、被害を受けた人が連絡をためらうと書いている。
+
+管理者にも、する事がある。急いで機械を消して作り直すと、証拠も消える。直す前に、記録を写しておく。
+
+== ロシアの様な国は、まず遮断する。それでも、犯人は抜け道を探す
+
+ロシアには、捜査が届きにくい。セキュリティの会社 Recorded Future は、ロシアの政府は、役に立たない犯罪者は捕まえるが、国の役に立つ犯罪者の集まりは守っている、と見ている(link:https://www.recordedfuture.com/research/dark-covenant-3-controlled-impunity-and-russias-cybercriminals[Recorded Future])。国が犯人を守るなら、外から頼んでも捕まえてもらえない。だから、まず、その国からの通信を遮断する。管理者は、自分のサーバーで断る。国は、攻撃の元になっている通信を止める。
+
+遮断すれば、攻撃は減る。警察庁が見つけた不審なアクセスは、大部分が海外から来ている。残った記録も見やすくなる。
+
+しかし、犯人は抜け道を探す。抜け道は、もう使われている。
+
+* 警察庁が見つけた不審なアクセスの送信元は、2026 年上半期は、アメリカ、オランダ、ブルガリア、英国、ドイツの順に多かった。これは、通信が出た場所である。犯人のいる場所ではない。
+* 日本の家庭の回線も使われる。乗っ取った家庭の機器を通せば、海外からのアクセスを断っているサーバーにも入れる、と警察庁は書いている。
+* 2025 年のネットバンキングの不正送金では、少なくとも 737 件、約 13.9 億円で、家庭の回線を通すやり方が使われた。
+
+どれも、上の報告書による。遮断したから守れた、と思ってはいけない。遮断した後に、抜け道と、犯人のお金と道具も断つ。
+
+|===
+| 断つ物 | 誰がするか
+| 要らない入口 | 管理者
+| 抜け道に使われる、乗っ取られた家庭の機器 | 持ち主、売る会社、通信会社
+| お金の流れ。犯人の口座と、お金の出所を隠すサービス | 国と金融機関
+| 道具。攻撃に使うサーバー、偽のサイト、偽の広告 | 国と事業者
+|===
+
+捕まえる機会も、無くなる訳ではない。警察庁によると、Phobos/8Base の事件では、運営者とみられるロシア人を含む 5 人が検挙され、その内 3 人は、日本のサイバー特別捜査部の捜査で特定された。誰がやったかを突き止めておけば、国の外に出た時に捕まえられる。
+
+== 国境を見張るのと同じ様に、捜査の届かない国との通信を見張る
+
+攻めて来る恐れのある国との国境は、国が見張る。サイバー攻撃にも、同じ見張りが要る。見張るのは、意図して攻撃をする国と、犯人を守る国との、通信の出入りである。
+
+意図して攻撃をする国には、止めてくれと頼んでも止まらない。捜査を頼んでも、答えは返って来ない。その国に対しては、監視するしかない。
+
+どの国を見張るかは、好き嫌いで決めない。その国が攻撃をした証拠で決め、証拠を公表する。ここでも、誰がやったかを突き止める捜査が元になる。
+
+見張りが要るのは、抜け道を見つけるためである。一つの会社からは、自分の所に来た通信しか見えない。多くの所に来た攻撃を並べて見る事は、国にしか出来ない。
+
+見張ってはいけない物もある。
+
+* *国の中の通信は、見張らない。* 国民を見張る事になる。
+* *民主主義の国どうしの通信も、見張らない。* 仲の良い国との国境に、兵を並べないのと同じである。
+* *メールや電話の中身は、見ない。* 見るのは、どこから、どこへ、いつ、どれだけの通信があったかである。
+
+これを守っているかは、見張る役所とは別の人が確かめ、結果を公表する。守らなければ、国民を見張る国と同じになる。それでは、守る物が無くなる。
+
+では、犯人がオランダやアメリカの機械を通って来たら、どうするか。民主主義の国どうしは、見張り合うのではなく、知らせ合う。それぞれの国が、捜査の届かない国との出入りを見張り、見つけた攻撃をすぐ知らせる。自分の国の機械が使われていると知らされた国は、その機械を調べて止める。民主主義の国の間なら、捜査が届くからである。
+
+見張りで見つからない攻撃もある。その時は、被害の連絡から逆に辿る。攻撃に使われた機械がどの国にあるかを調べ、その国にすぐ止めてもらう。ここでも、すぐ連絡できる窓口が要る。
+
+国は、見つけた攻撃の相手を、管理者にもすぐ知らせる。管理者は、そこからの通信を断つ。
+
+日本でも、似た仕組みが動き始めた。2025 年に成立したサイバー対処能力強化法は、電気や通信や金融などの基幹の事業者に、攻撃を受けた時の報告を義務付けた。国が、中身を見ずに通信を調べ、独立した委員会が確かめる事も決めている。通信を調べる部分は、2027 年秋に始まる予定である(link:https://internet.watch.impress.co.jp/docs/column/keyword/2148826.html[INTERNET Watch])。
+
+しかし、これは、暮らしの元になる事業が止まらない様に守るための仕組みである。一般の会社や個人が、捜査のためにすぐ連絡できる所は、別に要る。見張る相手を、攻撃をした証拠のある国と、犯人を守る国に絞る事も、私たちの考えで、この法律の決まりではない。
+
+== 国がやった攻撃は、武力攻撃と同じである
+
+国が後ろにいる攻撃もある。同じ報告書は、2024 年に北朝鮮を背景とするグループが、日本の事業者から約 482 億円相当の暗号資産を盗んだと書いている。2026 年 4 月には、米国の政府機関が、イランのグループが重要インフラの制御装置を攻撃し、働きを妨げていると警告した。
+
+国が、ほかの国の電気、水、病院、通信を止めれば、使った物が爆弾でもプログラムでも、人が受ける害は同じである。それなのに、今の扱いは違いすぎる。病院を例にする。
+
+|===
+| 爆弾で病院が止まったら | サイバー攻撃で病院が止まったら
+| 国がすぐに動く | 病院が連絡先を探し、自分で直す。直す費用も自分で払う
+| 攻撃した国が責められる | 守りが足りなかったと、病院が責められる
+| 誰がやったかを、国が調べて公表する | 誰がやったか分からないまま、終わる事が多い
+|===
+
+これは、私たちの見方である。同じ害なら、武力攻撃と同じに扱うべきである。
+
+同じに扱うと、禁止も同じになる。病院を爆撃してはいけないなら、病院のコンピューターを止めてもいけない。自分の国から攻撃が出ているのを知っていて止めない国にも、責任がある。
+
+対応も、同じ順番になる。武力攻撃を受けた国は、まず攻めて来る道を塞ぐ。次に、抜け道を見張る。誰が攻めたかを確かめ、ほかの国と一緒に止める。サイバー攻撃でも、まず遮断し、抜け道を塞ぎ、誰がやったかを突き止め、ほかの国と一緒に止める。
+
+ただし、何でも武力攻撃にしてはいけない。詐欺のメール一通が、戦争の理由になってしまう。次の二つを見て決める。
+
+* *害の大きさ。* 人の命や、暮らしに要る物が、大きく損なわれたか。
+* *誰がやったか。* 国が命じたか、知っていて手を貸したか。国と関わりの無い犯罪者なら、捜査して捕まえる。
+
+二つ目が、特に難しい。攻撃は、ほかの国の機械を通って来る。相手を間違えて反撃すれば、こちらが戦争を始めた事になる。「攻撃された」と言うだけで軍を動かせるなら、攻め込む口実にもなる。だから、先に証拠を集め、ほかの国にも見せて確かめる。
+
+== 初めは、どちらか分からない
+
+被害を受けた時には、犯人が泥棒なのか、国なのかは分からない。分かるのは、捜査をした後である。
+
+だから、犯罪でも武力攻撃でも、初めにする事は同じになる。すぐ連絡してもらい、証拠を残し、誰がやったかを突き止める。
+
+|===
+| 誰が | する事
+| 管理者 | 鍵を掛け、自分の所の出入りを見張る。入られたら、記録を残し、すぐ連絡する
+| 国 | 捜査の届かない国との通信を見張る。いつでも連絡を受ける。証拠を押さえ、国境を越えて、誰がやったかを突き止める
+| 国(犯罪者だった時) | 捕まえる。届かない時は、お金と道具を断つ
+| 国(国がやった事だった時) | 武力攻撃と同じに扱う。遮断し、証拠を見せ、ほかの国と一緒に止める
+|===
+
+国は、管理者の代わりに鍵を掛ける事が出来ない。管理者は、犯人を捕まえる事が出来ない。それぞれが、自分にしか出来ない事をする。
+
+== 警察も、法律を作る人も、AI を先に使う
+
+初めに、守る側が AI を先に使う、と書いた。守る側には、警察も、法律を作る人も入る。
+
+人が足りない、時間が無い、という所は、AI が助ける。
+
+* *警察。* 夜でも連絡を受け、残すべき記録を伝える。大量の通信の記録を読む。全国の小さな被害を並べて、同じ犯人の跡を探す。外国の警察に送る書類を訳す。警察庁も、不正なプログラムの働きを調べる事に、AI を使い始めている(先に挙げた報告書)。
+* *法律を作る人。* 今の法律とぶつかる所を探す。条文の案を作り、抜け道が無いかを試す。作った後に起きた問題を集め、早く直す。
+
+決めるのは、人である。AI は間違える。誰が犯人か、何を禁止するかは、人が証拠を確かめて決め、責任を持つ。
+
+AI だからといって、特別な話ではない。鍵を掛け、通報し、捜査し、国境を見張る。どれも、前からしている事である。ただ、影響が大きいので、2、3 年は大きく混乱すると、私たちは見ている。
+
+== ゼロには出来ない。しかし、普通に生活できる様には出来る
+
+サイバー攻撃を、ゼロにする事は出来ない。普通の犯罪も、なかなか減らない。日本で警察が認知した刑法の犯罪は、2002 年の 285 万 3,739 件から、2021 年には 56 万 8,104 件まで減ったが、その後また増えて、2025 年は 77 万 4,142 件だった(link:https://www.npa.go.jp/toukei/seianki/R07/r07keihouhantoukeisiryou.pdf[警察庁])。
+
+それでも、殆どの人は、普通に生活できている。鍵を掛けて出かけ、店を開き、夜は眠る。泥棒がいるからといって、家に閉じこもってはいない。鍵を掛けるのが当たり前で、何かあればすぐ通報でき、警察が捜査し、捕まる見込みがあるからである。
+
+サイバー攻撃は、まだそうなっていない。警察庁の調べでは、2026 年上半期にランサムウェアの被害を受けた組織のうち、1 か月未満で復旧できたのは 5 割弱だった(先に挙げた報告書)。通報の窓口も、捜査も、国の間の協力も足りない。
+
+システムを守るのは、管理者の仕事である。国も、サイバー犯罪に対して、自分の仕事をするべきである。初めから全部は出来なくても良い。まず、夜でも休みの日でも連絡を受ける。証拠を押さえる。犯人を追う。どれも、普通の犯罪では、国が毎日している仕事である。国は、ほかの事に手を広げなくて良い。まず、国にしか出来ない、この仕事をしてほしい。
+
+足りない物は、分かっている。揃えれば、サイバー攻撃も、普通の犯罪なみには出来るはずである。攻撃があっても、殆どの人が普通に生活できる。目指すのは、そこである。
+
+== 確かめた日と、分からない事
+
+2026 年 12 月 31 日に確かめた。
+
+* 特殊詐欺の数は、2026 年 11 月末までの暫定値である。後で変わる事がある。
+* 相談や被害が減った理由が検挙だという事は、警察庁の見方である。ほかの理由があるかは、分からない。
+* 「2、3 年は大きく混乱する」は、私たちの見通しで、元になる数は無い。
+* この記事の調べと下書きには、Anthropic の AI(Claude)を使った。AI を使う様に勧める記事なので、書いておく。
+
+== 関連
+
+* link:/blog/fake-google-login-from-ad/[ブログ 068: Google の検索広告(Google Ads)が、偽のログイン画面につながっていた]
+* link:/blog/learning-after-breaking/[ブログ 067: 人類は、壊れた後に学んできた]
+* link:/blog/defense-cost-rises/[ブログ 065: 守りの費用が増える]
+endif::[]
+
+ifdef::lang-en[]
+= What the State Should Do About Cyberattacks Is Investigate
+
+The progress of AI cannot be stopped. Attackers use AI too. So defenders should use it first, and fix the holes in their own machines.
+
+But defense alone does not reduce attacks. If the people behind them are not caught, the same people attack again. Companies and individuals can protect their own machines, but they cannot arrest anyone. Only the state can do that.
+
+== Conclusion
+
+* *Locking up is the administrator's job.* The state cannot close unfixed holes or cancel leaked credentials.
+* *If someone gets in, report it at once.* This is for the investigation, not to be rescued.
+* *The state finds out who did it.* It should be able to investigate across borders without delay.
+* *If it was a criminal, arrest them. If it was a state, treat it the same as an armed attack.*
+* *Attacks cannot be brought to zero. But it should be possible to bring them to the level of ordinary crime, where most people can live normal lives.*
+
+This is our view. The reasons follow, in order.
+
+== Investigation is not keeping up
+
+|===
+| What is counted | Cases known to police | Cases cleared
+| Unauthorized access (2025) | 7,190 | 431, down 132 from the year before
+| "Special fraud," meaning scams by phone, social media and the like (January to November 2026, provisional) | 40,530, with losses of 311.8 billion yen | 8,179, up 1,733 from the same period the year before
+|===
+
+The figures are from the police white paper (link:https://www.npa.go.jp/hakusyo/r08/honbun/html/cc3311000.html[National Police Agency, in Japanese]) and the fraud statistics (link:https://www.npa.go.jp/bureau/safetylife/sos47/new-topics/261224/01.html[National Police Agency, in Japanese]). The cases known and the cases cleared are not the same set of cases. Dividing one by the other does not give a correct clearance rate. Even so, it is clear that the gap is large.
+
+The people and money the state puts in are not large either. For fiscal 2026, the National Police Agency's Cyber Affairs Bureau has 265 posts, and the Cyber Special Investigation Department of the Kanto Regional Police Bureau, which pursues cases across borders, has 227. The agency's initial budget for dealing with threats in cyberspace is 6.679 billion yen. A supplementary budget from the year before adds 3.964 billion yen (link:https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf[National Police Agency, in Japanese]). Prefectural police have their own staff besides these. Both people and budget are growing, but they do not match the size of the damage.
+
+== When people are arrested, damage falls
+
+In its report for the first half of 2026, the National Police Agency gives two examples (link:https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf[National Police Agency, in Japanese]).
+
+* *Tech support scams.* In May 2025, a joint investigation by Japan and India led to the arrest of six people in India. Consultations about fake warnings fell from 438 in May to 85 in June.
+* *Ransomware.* After international joint investigations, reports of damage from Phobos/8Base fell from 23 in 2024 to 1 in 2025. LockBit fell from 31 to 19.
+
+That the arrests are the reason for the fall is the police agency's reading. The police are writing about their own results, so this needs to be read with some caution. But the consultations were counted not by the police but by IPA, the Information-technology Promotion Agency.
+
+Both were investigations across borders. Even when the people behind an attack are abroad, they can be caught if countries gather evidence and act together.
+
+== Locking up is the administrator's job
+
+When the police agency surveyed organizations hit by ransomware, about half said the way in was a VPN device. What was used were unfixed holes and leaked credentials (the report above).
+
+The responsibility for protecting a system can only be held by its administrator. It is the same as protecting a home, an office or a factory. Managing the keys is no different.
+
+|===
+| Keys to a home or office | Machines and credentials
+| Decide who holds a key | Decide who can get in
+| Get the key back from people who leave | Shut off the accounts of people who leave
+| If a key is lost, change the lock | If a credential leaks, cancel it and make a new one
+| Fix a broken lock right away | When a hole is found, install the fixed version right away
+| Keep an unused back door shut | Keep unused ways in closed
+|===
+
+Offices do all of this as a matter of course. There is hardly an office that does not know who holds its keys. But with servers and VPN devices, "we leave it to a contractor, so we don't know" does happen. The work can be given to a contractor, but the responsibility stays with the administrator. Nor can the police go from door to door locking up.
+
+But however well administrators protect their systems, they cannot hold out completely against crime. Even when the door is locked, some burglars break a window to get in. That is why homes, offices and factories need the police. Systems are the same.
+
+== If someone gets in, report it at once, for the investigation
+
+If a burglar gets in, you call the police emergency number, 110 in Japan. Cyberattacks need a place that can be reached at once in the same way.
+
+The purpose is not to protect the place that was hit. It is to investigate. Communication records disappear. Money is moved. Fake sites are closed. The later the report, the fewer clues are left for finding who did it.
+
+Today's reporting desk does not work like that. The police agency has an online desk shared by the whole country. According to the Tokyo police, it accepts reports on weekdays from 8:30 to 17:15. Anything sent on a weekend, on a holiday, or from December 29 to January 3 is accepted on the next working day or later. The emergency number 110 is said to be for urgent cases, such as danger to life or body (link:https://www.keishicho.metro.tokyo.lg.jp/kurashi/cyber/sodan_tsuho/cyber_sodan.html[Tokyo Metropolitan Police, in Japanese]). Companies in Tokyo have a phone line that can be reached after hours. Companies and individuals all over the country need this.
+
+A desk for investigation needs four things.
+
+. *Open 24 hours.* Attacks come at night and on holidays too.
+. *Save the evidence first.* Tell the person who was hit not to erase records. Ask service providers and foreign police at once to preserve theirs.
+. *Take small cases too.* One case may be small, but put together they show the same person behind them.
+. *Do not blame.* The police agency itself writes that people who were hit hesitate to report, out of worry about their reputation and other things.
+
+Administrators have something to do as well. If you rush to wipe and rebuild a machine, the evidence is wiped too. Copy the records before you fix it.
+
+== Cut off countries like Russia first. Attackers will still look for a way around
+
+Investigation has a hard time reaching Russia. The security company Recorded Future takes the view that the Russian government arrests criminals it has no use for, while protecting criminal networks that are useful to the state (link:https://www.recordedfuture.com/research/dark-covenant-3-controlled-impunity-and-russias-cybercriminals[Recorded Future]). If a state protects the attackers, asking from outside will not get them arrested. So first, cut off traffic from that country. Administrators refuse it at their own servers. The state stops the traffic that attacks come from.
+
+Cutting it off reduces attacks. Most of the suspicious access detected by the police agency comes from abroad. The records that remain also become easier to read.
+
+But attackers look for ways around, and those ways are already in use.
+
+* The most common sources of suspicious access detected by the police agency in the first half of 2026 were the United States, the Netherlands, Bulgaria, the United Kingdom and Germany, in that order. This is where the traffic came from. It is not where the attackers are.
+* Home internet lines in Japan are used too. The police agency writes that by going through a hijacked device in a home, an attacker can reach even servers that refuse access from abroad.
+* In unauthorized online banking transfers in 2025, going through home lines was used in at least 737 cases, worth about 1.39 billion yen.
+
+All of these are from the report above. Do not think that cutting off a country has made you safe. After that, cut off the ways around, and the attackers' money and tools.
+
+|===
+| What to cut off | Who does it
+| Ways in that are not needed | Administrators
+| Hijacked home devices used as a way around | Owners, the companies that sell them, and internet providers
+| The flow of money: the attackers' accounts, and services that hide where money came from | The state and financial institutions
+| Tools: servers used for attacks, fake sites, fake ads | The state and service providers
+|===
+
+The chance of an arrest does not go away either. According to the police agency, five people were caught in the Phobos/8Base case, including a Russian believed to have run it, and three of them were identified by Japan's own Cyber Special Investigation Department. If it is known who did it, they can be arrested when they leave the country.
+
+== Watch traffic with countries investigation cannot reach, just as borders are watched
+
+The state watches the border with a country that may attack. Cyberattacks need the same kind of watch. What should be watched is the traffic in and out with countries that attack on purpose, and with countries that protect attackers.
+
+A country that attacks on purpose does not stop when asked to. If asked to investigate, it gives no answer. With such a country, there is no choice but to watch.
+
+Which countries to watch is not decided by likes and dislikes. It is decided by evidence that the country attacked, and the evidence is published. Here too, the basis is the investigation that finds out who did it.
+
+The watch is needed to find the ways around. A single company can see only the traffic that comes to it. Only the state can lay attacks on many places side by side and look at them together.
+
+There are also things that must not be watched.
+
+* *Do not watch traffic inside the country.* That would be watching the people.
+* *Do not watch traffic between democracies either.* It is the same as not lining up soldiers on the border with a friendly country.
+* *Do not look at what is said in emails and phone calls.* What is looked at is where traffic came from, where it went, when, and how much.
+
+People separate from the office that does the watching check that this is kept to, and publish the results. If it is not kept to, we become the same as a state that watches its own people. Then there is nothing left to protect.
+
+Then what if attackers come through machines in the Netherlands or the United States? Democracies do not watch each other. They tell each other. Each country watches its traffic with countries that investigation cannot reach, and tells the others at once about the attacks it finds. A country told that machines on its soil are being used examines those machines and stops them. Between democracies, investigation can reach.
+
+Some attacks will not be found by watching. In that case, trace them back from the report of the damage. Find out which country the machines used in the attack are in, and have that country stop them at once. Here too, a place to report at once is needed.
+
+The state also tells administrators at once which attackers it has found. Administrators cut off traffic from them.
+
+In Japan, a similar system has begun to work. A law passed in 2025 to strengthen the response to cyberattacks requires operators of key infrastructure such as electricity, communications and finance to report when they are attacked. It also provides for the state to examine traffic without looking at what is said, with an independent commission checking. The part that examines traffic is due to start in autumn 2027 (link:https://internet.watch.impress.co.jp/docs/column/keyword/2148826.html[INTERNET Watch, in Japanese]).
+
+But this is a system for keeping the services people live by from stopping. A place where ordinary companies and individuals can report at once, for investigation, is needed separately. Limiting who is watched to countries with evidence of attacks and countries that protect attackers is also our view, not what this law sets out.
+
+== An attack by a state is the same as an armed attack
+
+Some attacks have a state behind them. The same report says that in 2024 a group backed by North Korea stole crypto-assets worth about 48.2 billion yen from a Japanese business. In April 2026, US government agencies warned that an Iranian group was attacking control devices in critical infrastructure and disrupting how they work.
+
+If a state stops another country's electricity, water, hospitals or communications, the harm to people is the same whether it used a bomb or a program. Yet today the two are treated far too differently. Take a hospital as an example.
+
+|===
+| If a bomb shuts down a hospital | If a cyberattack shuts down a hospital
+| The state acts at once | The hospital looks for someone to contact, and repairs things itself. It also pays for the repairs
+| The country that attacked is blamed | The hospital is blamed for not having defended itself well enough
+| The state investigates and announces who did it | It often ends without anyone knowing who did it
+|===
+
+This is how we see it. If the harm is the same, it should be treated the same as an armed attack.
+
+If it is treated the same, what is forbidden becomes the same too. If hospitals must not be bombed, then hospital computers must not be shut down either. A state that knows attacks are coming from its own territory and does not stop them is also responsible.
+
+The response follows the same order too. A country under armed attack first closes the route the attack is coming by. Next, it watches for ways around. It confirms who attacked, and stops them together with other countries. With a cyberattack as well, cut off the traffic first, close the ways around, find out who did it, and stop them together with other countries.
+
+But not everything should be called an armed attack. A single scam email would then become a reason for war. Two things decide it.
+
+* *How great the harm is.* Were lives, or the things people need to live, seriously damaged?
+* *Who did it.* Did a state order it, or knowingly help? If it was a criminal with no ties to a state, investigate and arrest them.
+
+The second is especially hard. Attacks come through machines in other countries. If we strike back at the wrong party, we are the ones who started a war. If saying "we were attacked" is enough to move an army, it also becomes a pretext for invasion. So gather the evidence first, and show it to other countries so that they can check it.
+
+== At first, no one knows which it is
+
+At the time of the damage, no one knows whether it was a thief or a state. That is known only after an investigation.
+
+So whether it is a crime or an armed attack, the first steps are the same. Have it reported at once, save the evidence, and find out who did it.
+
+|===
+| Who | What they do
+| Administrators | Lock up, and watch their own traffic in and out. If someone gets in, keep the records and report it at once
+| The state | Watch traffic with countries that investigation cannot reach. Take reports at any hour. Secure the evidence, and find out across borders who did it
+| The state (if it was a criminal) | Arrest them. If out of reach, cut off their money and tools
+| The state (if it was another state) | Treat it the same as an armed attack. Cut off the traffic, show the evidence, and stop it together with other countries
+|===
+
+The state cannot lock up in place of the administrator. Administrators cannot arrest anyone. Each does what only they can do.
+
+== The police and lawmakers should use AI first too
+
+At the start, we wrote that defenders should use AI first. Defenders include the police, and the people who make laws.
+
+Where there are not enough people or not enough time, AI helps.
+
+* *The police.* Take reports even at night, and tell people which records to keep. Read large amounts of communication records. Lay small cases from all over the country side by side and look for traces of the same person. Translate documents to send to police abroad. The National Police Agency, too, has begun using AI to examine how malicious programs work (the report cited earlier).
+* *Lawmakers.* Look for places that conflict with existing laws. Draft provisions, and test them for loopholes. Gather the problems that come up after a law is made, and fix them quickly.
+
+People are the ones who decide. AI makes mistakes. Who did it, and what to forbid, are decided by people who check the evidence and take responsibility.
+
+This is not a special story just because it is about AI. Lock up, report, investigate, watch the border. All of these have been done before. But the impact is large, so we expect two or three years of great confusion.
+
+== It cannot be brought to zero, but people can live normal lives
+
+Cyberattacks cannot be brought to zero. Ordinary crime does not go down easily either. In Japan, the number of Penal Code offenses known to the police fell from 2,853,739 in 2002 to 568,104 in 2021, but it has risen again since, to 774,142 in 2025 (link:https://www.npa.go.jp/toukei/seianki/R07/r07keihouhantoukeisiryou.pdf[National Police Agency, in Japanese]).
+
+Even so, most people live normal lives. They lock the door and go out, open their shops, and sleep at night. They do not shut themselves indoors because there are burglars. That is because locking up is a matter of course, anything that happens can be reported at once, the police investigate, and there is a real chance of being caught.
+
+Cyberattacks are not like that yet. According to the police agency, of the organizations hit by ransomware in the first half of 2026, a little under half recovered in less than a month (the report cited earlier). The reporting desk, the investigation and the cooperation between countries all fall short.
+
+Protecting systems is the administrator's job. The state should do its own job against cybercrime too. It does not have to do everything from the start. First, take reports at night and on holidays. Secure the evidence. Pursue the people who did it. With ordinary crime, the state does all of this every day. The state does not need to spread itself over other things. First, we want it to do this job, which only the state can do.
+
+We know what is missing. If it is put in place, it should be possible to bring cyberattacks to the level of ordinary crime. Even with attacks, most people can live normal lives. That is the goal.
+
+== When we checked, and what we do not know
+
+We checked on December 31, 2026.
+
+* The fraud figures are provisional, up to the end of November 2026. They may change later.
+* That arrests are the reason consultations and damage fell is the police agency's reading. We do not know whether there were other reasons.
+* "Two or three years of great confusion" is our outlook. There is no figure behind it.
+* An AI made by Anthropic (Claude) was used for the research and the draft of this article. We say so because the article recommends using AI.
+
+== Related
+
+* link:/en/blog/fake-google-login-from-ad/[Blog 068: A Google Ads Search Ad Led to a Fake Login Page]
+* link:/en/blog/learning-after-breaking/[Blog 067: Humanity Has Learned After Things Broke]
+* link:/en/blog/defense-cost-rises/[Blog 065: The Cost of Defense Is Rising]
+endif::[]

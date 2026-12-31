@@ -21739,38 +21739,34 @@ Fireworks AI の例は、もう一つの事を教えている。10 月の発表�
 
 守りに慣れた大きな会社でも、入られた。強いモデルが、いつか止める仕組みの無い形で攻撃する側に渡る事を、先に考えておく方が良い。その時に頼れるのは、AI の会社の止め方ではなく、一つ一つの機械とソフトウェアの穴を直しておく事である。ここは、私たちの考えである。
 
-== 強すぎる能力を誰にでも渡す事は、法律で制限しても良い
+== AI の法律は追い付かない。取り締まるのは、犯罪である
 
 今回の事件は、閉じた所から盗まれた話である。しかし、その前に考える事がある。強すぎる能力を、誰にでも使える形で出して良いのか。
 
-多くの人の仕事に、システムに入り込む力までは要らない。必要を大きく超えた能力の AI を、誰にでも渡す事は、法律で禁止しても良い。
+本当は、銃と同じ様に決めたい所である。日本では、銃は、持つ事が初めから禁止されている。狩りや競技などに使う人だけが、一丁ごとに、都道府県の公安委員会の許可を受けて持つ。無くしたり盗まれたりしたら、直ちに警察に届ける(link:https://laws.e-gov.go.jp/law/333AC0000000006[銃砲刀剣類所持等取締法])。その銃の許可を持つ人でも、爆弾まで持つのは異常である。AI でも、一人の指示で、多くの病院や電気を一度に止められる様な能力は、爆弾と同じである。
 
-日本の銃の決まりと同じである。銃は、持つ事が初めから禁止されている。狩りや競技などに使う人だけが、一丁ごとに、都道府県の公安委員会の許可を受けて持つ。猟銃は、原則として 20 歳に満たない人には許可を出してはならない。クロスボウも、今は同じ扱いである(link:https://laws.e-gov.go.jp/law/333AC0000000006[銃砲刀剣類所持等取締法])。危ない物を渡す相手を、売る側だけに決めさせない、という考え方である。
+しかし、AI には、銃と同じ決まりは作れない。
 
-AI に当てはめると、次の様になる。
+* *変わるのが速い。* 「この能力を超えたら禁止」と決めても、法律が出来る頃には、その線は古くなっている。
+* *写せる。* 銃は物なので、作る所や運ぶ所で止められ、見つければ取り上げられる。AI は写せるし、作り方も伝わる。いつまでも秘密にはしておけず、いずれ広がる。
+* *攻撃と守りが、同じ能力である。* 穴を見つける力は、攻撃にも、穴を直す事にも使う。
 
-|===
-| 銃 | 強すぎる能力の AI
-| 誰でも持って良い物ではない | 攻撃に使える能力は、誰でも使える形では出さない
-| 使い道と、持つ人を確かめて許可する | 使い道と、使う人を確かめて渡す。穴を探して直す人には、渡す
-| 盗まれない様に保管する | 重みを、盗まれない様に守る
-| 無くしたら、届ける | 盗まれたら、何を盗まれたかをすぐ知らせる
-|===
-
-許可があっても、渡してはいけない物もある。銃の許可を持つ人でも、爆弾まで持つのは異常である。AI でも、一人の指示で、多くの病院や電気を一度に止められる様な能力は、爆弾と同じである。身元を確かめても、個人や普通の会社に渡す物ではない。使うとしても、穴を探して直す目的に限り、決まった場所で、記録を残し、ほかの人が見ている所で使う。
-
-逆に、規制しすぎるのも問題である。これも、日本の銃で起きている。
+無理に線を引くと、守る人が困る。これは、日本の銃で起きている。
 
 * *守った人が、銃を取り上げられた。* 北海道砂川市で、市の求めでヒグマを撃った猟友会の人が、建物に危険があったとして、銃の許可を取り消された。最高裁は 2026 年 3 月、この取り消しを違法とした。それまでに 7 年近くかかり、地元の猟友会は、その間、銃でのクマの駆除を断っていた(link:https://www.ben54.jp/news/3354[弁護士JPニュース])。
 * *守る人が、道具を持ちにくくなった。* 2025 年 3 月から、クマやシカの駆除に使われるハーフライフル銃は、散弾銃を 10 年以上持った人でなければ、原則として許可されなくなった。駆除に支障が出ない様に、特例が別に作られた(link:https://www.pref.hokkaido.lg.jp/ks/skn/syuryo/214545.html[北海道])。
 
-規制しすぎると、困るのは犯罪者ではなく、守る人である。犯罪者は、初めから許可を取らない。
+規制しすぎると、困るのは犯罪者ではなく、守る人である。犯罪者は、初めから許可を取らない。AI も同じである。守る人から取り上げれば、穴は開いたまま残る。穴を見つけて知らせた人を罰すれば、次からは誰も知らせなくなる。
 
-AI も同じである。穴を見つける力は、攻撃にも、穴を直す事にも使う。守る人から取り上げれば、穴は開いたまま残る。穴を見つけて知らせた人を罰すれば、次からは誰も知らせなくなる。だから、能力を全部禁止するのではなく、守る人には早く渡し、正しく使った人を罰しない様に決める。
+では、法律に出来る事は何か。犯罪を取り締まる事である。
 
-ただし、銃と AI には、違う所がある。広がるのを止めやすいのは、銃の方である。銃は物なので、作る所や運ぶ所で止められ、見つければ取り上げられる。AI は写せるし、作り方も伝わる。いつまでも秘密にはしておけず、いずれ広がる。
+|===
+| すぐに古くなる決まり | 古くならない決まり
+| AI の能力で線を引く | 盗む、入り込む、壊す、だます、という行いを罰する
+| 新しい AI が出る度に、許可する物を決める | 危ない物を渡して害を出した会社に、責任を取らせる
+|===
 
-だから、法律で AI の進化は止まらない。法律の役目は、犯罪を取り締まる事である。AI を盗む事、攻撃に使う事、危ない能力を決まりを破って渡す事を犯罪とし、した人を捕まえる。AI が広がっても、犯罪は犯罪である。国がやるべき捜査については、link:/blog/find-out-who-did-it/[ブログ 070]に書いた。
+AI が変わっても、した事が犯罪である事は変わらない。国は、AI を追いかけるのではなく、犯罪をした人を追いかければ良い。国がやるべき捜査については、link:/blog/find-out-who-did-it/[ブログ 070]に書いた。
 
 ここは、私たちの考えである。
 
@@ -21889,38 +21885,34 @@ In 2024 the research organization RAND wrote that in many leading AI labs, hundr
 
 Even a large company used to defending itself was broken into. It is better to assume in advance that a strong model will someday reach attackers in a form with nothing to stop it. What can be relied on then is not the AI companies' way of stopping misuse, but having fixed the holes in each machine and each piece of software. This part is our view.
 
-== The law may restrict giving excessive ability to just anyone
+== Laws about AI cannot keep up. What to crack down on is crime
 
 This incident is about theft from a closed place. But there is something to think about before that. Is it all right to release excessive ability in a form anyone can use?
 
-Most people's work does not need the power to break into systems. The law may forbid giving AI whose ability goes far beyond what is needed to just anyone.
+Ideally, it would be decided the same way as guns. In Japan, possessing a gun is forbidden to begin with. Only people who use one for hunting, competition and the like may have it, with a permit from the prefectural public safety commission for each gun. If it is lost or stolen, it must be reported to the police immediately (link:https://laws.e-gov.go.jp/law/333AC0000000006[Firearms and Swords Control Act, in Japanese]). Even for someone with that gun permit, having bombs as well is not normal. With AI too, an ability that would let one person's instructions stop many hospitals or much of the electricity at once is the same as a bomb.
 
-It is the same as Japan's rules on guns. Possessing a gun is forbidden to begin with. Only people who use one for hunting, competition and the like may have it, with a permit from the prefectural public safety commission for each gun. A permit for a hunting gun must not, as a rule, be given to anyone under 20. Crossbows are now treated the same way (link:https://laws.e-gov.go.jp/law/333AC0000000006[Firearms and Swords Control Act, in Japanese]). The idea is that the seller alone does not decide who is given something dangerous.
+But the same rules as for guns cannot be made for AI.
 
-Applied to AI, it looks like this.
+* *It changes fast.* Even if a law says "anything above this ability is forbidden," the line is out of date by the time the law is made.
+* *It can be copied.* A gun is a physical object, so it can be stopped where it is made or carried, and taken away when it is found. AI can be copied, and the way to make it gets passed on. It cannot be kept secret forever, and sooner or later it will spread.
+* *Attack and defense use the same ability.* The power to find holes is used both to attack and to fix them.
 
-|===
-| Guns | AI with excessive ability
-| Not something anyone may have | Ability that can be used for attacks is not released in a form anyone can use
-| Permitted after checking the use and the person | Given after checking the use and the person. It is given to people who look for holes and fix them
-| Stored so that it is not stolen | The weights are protected so that they are not stolen
-| Reported if lost | If stolen, what was taken is made known at once
-|===
-
-Some things must not be given out even with a permit. Even for someone with a gun permit, having bombs as well is not normal. With AI too, an ability that would let one person's instructions stop many hospitals or much of the electricity at once is the same as a bomb. It is not something to give to individuals or ordinary companies, even after checking who they are. If it is used at all, it should be only to find holes and fix them, in a set place, with records kept, and with other people watching.
-
-On the other hand, too much regulation is also a problem. This too is happening with guns in Japan.
+If a line is forced, those who protect others are the ones in trouble. This is happening with guns in Japan.
 
 * *Someone who protected others had their gun taken away.* In Sunagawa, Hokkaido, a member of the local hunters' association shot a brown bear at the city's request, and had their gun permit revoked on the grounds that buildings had been put in danger. In March 2026 the Supreme Court ruled the revocation unlawful. That took nearly seven years, and during that time the local association refused to cull bears with guns (link:https://www.ben54.jp/news/3354[Bengoshi JP News, in Japanese]).
 * *Those who protect others found it harder to have the tools.* Since March 2025, half-rifled guns, which are used to cull bears and deer, are in principle permitted only to people who have held a shotgun for ten years or more. A separate exception was made so that culling would not be hindered (link:https://www.pref.hokkaido.lg.jp/ks/skn/syuryo/214545.html[Hokkaido, in Japanese]).
 
-When regulation goes too far, the ones in trouble are not criminals but those who protect others. Criminals never apply for a permit in the first place.
+When regulation goes too far, the ones in trouble are not criminals but those who protect others. Criminals never apply for a permit in the first place. AI is the same. Take it away from defenders, and the holes stay open. Punish people who find a hole and report it, and next time nobody will report.
 
-AI is the same. The power to find holes is used both to attack and to fix them. Take it away from defenders, and the holes stay open. Punish people who find a hole and report it, and next time nobody will report. So instead of forbidding the ability altogether, the rules should give it to defenders quickly and not punish people who use it properly.
+Then what can the law do? It can crack down on crime.
 
-But guns and AI differ in one way. Guns are the easier of the two to keep from spreading. A gun is a physical object, so it can be stopped where it is made or carried, and taken away when it is found. AI can be copied, and the way to make it gets passed on. It cannot be kept secret forever, and sooner or later it will spread.
+|===
+| Rules that soon go out of date | Rules that do not go out of date
+| Drawing a line by what AI is able to do | Punishing acts: stealing, breaking in, destroying, deceiving
+| Deciding what to permit each time a new AI comes out | Holding a company responsible if it hands over something dangerous and harm results
+|===
 
-So the law will not stop the progress of AI. The job of the law is to crack down on crime. Make it a crime to steal AI, to use it for attacks, and to hand over dangerous ability against the rules, and arrest those who do it. Even if AI spreads, a crime is a crime. The investigation the state should do is set out in link:/en/blog/find-out-who-did-it/[Blog 070].
+Even if AI changes, what was done is still a crime. The state does not need to chase AI. It needs to chase the people who commit crimes. The investigation the state should do is set out in link:/en/blog/find-out-who-did-it/[Blog 070].
 
 This part is our view.
 

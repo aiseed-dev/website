@@ -21770,7 +21770,7 @@ AI も同じである。穴を見つける力は、攻撃にも、穴を直す�
 
 ただし、銃と AI には、違う所がある。広がるのを止めやすいのは、銃の方である。銃は物なので、作る所や運ぶ所で止められ、見つければ取り上げられる。AI は写せるし、作り方も伝わる。いつまでも秘密にはしておけず、いずれ広がる。
 
-だから、法律で AI の進化は止まらない。守らない国や犯罪者もいる。法律に出来るのは、広がるのを遅らせ、守る側が先に穴を直す時間を作る事である。それでも、誰にでも渡して良い、という事にはならない。
+だから、法律で AI の進化は止まらない。法律の役目は、犯罪を取り締まる事である。AI を盗む事、攻撃に使う事、危ない能力を決まりを破って渡す事を犯罪とし、した人を捕まえる。AI が広がっても、犯罪は犯罪である。国がやるべき捜査については、link:/blog/find-out-who-did-it/[ブログ 070]に書いた。
 
 ここは、私たちの考えである。
 
@@ -21920,7 +21920,7 @@ AI is the same. The power to find holes is used both to attack and to fix them. 
 
 But guns and AI differ in one way. Guns are the easier of the two to keep from spreading. A gun is a physical object, so it can be stopped where it is made or carried, and taken away when it is found. AI can be copied, and the way to make it gets passed on. It cannot be kept secret forever, and sooner or later it will spread.
 
-So the law will not stop the progress of AI. Some countries and criminals will not obey it. What the law can do is slow the spread, and make time for defenders to fix the holes first. Even so, that does not mean it may be given to just anyone.
+So the law will not stop the progress of AI. The job of the law is to crack down on crime. Make it a crime to steal AI, to use it for attacks, and to hand over dangerous ability against the rules, and arrest those who do it. Even if AI spreads, a crime is a crime. The investigation the state should do is set out in link:/en/blog/find-out-who-did-it/[Blog 070].
 
 This part is our view.
 

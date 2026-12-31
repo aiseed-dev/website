@@ -21793,10 +21793,9 @@ AI も同じである。穴を見つける力は、攻撃にも、穴を直す�
 
 == 確かめた日と、分からない事
 
-2026 年 12 月 30 日の夕方に確かめ、31 日の昼前にもう一度確かめた(日本時間)。31 日の時点で、Google の発表の文は変わっておらず、重みについての新しい発表も見つからなかった。
+2026 年 12 月 30 日の夕方に確かめ、31 日の昼前にもう一度確かめた(日本時間)。31 日の時点でも、Google は重みに言及していない。
 
 * Google の発表は、原文を読んだ。証券取引委員会への届け出は開けなかったので、ロイターと CyberScoop(link:https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach[CyberScoop])の記事で読んだ。
-* 「公開しているモデルの重みは無事だと Google が言っている」と書いた報道がある(link:https://www.tomshardware.com/tech-industry/cyber-security/google-reports-that-hackers-got-their-hands-on-copies-of-code-related-to-its-latest-gemini-4-models-company-stops-short-of-saying-that-crucial-model-weights-were-stolen[Tom's Hardware])。Google の発表の原文に、その文は無い。
 * フィナンシャル・タイムズの元の記事は開いていない。それを引いた記事で読んだ。
 * X の投稿は、直には見ていない。出回っているというファイルも、探していないし、開いていない。
 * この記事の調べと下書きには、Anthropic の AI(Claude)を使った。Anthropic は、Google と競う会社である。
@@ -21942,10 +21941,9 @@ We do not count images, or the number of people who saw them, as evidence.
 
 == Date of checking, and what is not known
 
-We checked on the evening of December 30, 2026, and again before noon on December 31 (Japan time). As of the 31st, the text of Google's announcement had not changed, and we found no new announcement about the weights.
+We checked on the evening of December 30, 2026, and again before noon on December 31 (Japan time). As of the 31st, Google still had not mentioned the weights.
 
 * We read Google's announcement in the original. We could not open the filing to the Securities and Exchange Commission, so we read about it in Reuters and CyberScoop (link:https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach[CyberScoop]).
-* One report says that Google said the weights of its public models are unaffected (link:https://www.tomshardware.com/tech-industry/cyber-security/google-reports-that-hackers-got-their-hands-on-copies-of-code-related-to-its-latest-gemini-4-models-company-stops-short-of-saying-that-crucial-model-weights-were-stolen[Tom's Hardware]). That sentence is not in the text of Google's announcement.
 * We have not opened the original Financial Times article. We read it through an article that cites it.
 * We have not seen the posts on X directly. We have neither looked for nor opened the file said to be circulating.
 * An AI made by Anthropic (Claude) was used for the research and the draft of this article. Anthropic is a competitor of Google.

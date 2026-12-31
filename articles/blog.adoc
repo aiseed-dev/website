@@ -21644,3 +21644,315 @@ This happened while I was searching with my usual words and logging in as usual.
 * Google Account Help, "Sign in with a passkey instead of a password" https://support.google.com/accounts/answer/13548313?hl=en
 * Google Account Help, "Common questions with Advanced Protection Program" https://support.google.com/accounts/answer/7539956?hl=en
 endif::[]
+
+// ===== article: 069-gemini-4-code-theft =====
+---
+slug: gemini-4-code-theft
+title.ja: Gemini 4 の「コード」が盗まれた ── 重みが公開されたという話は、確かめられない
+title.en: The "Code" of Gemini 4 Was Stolen — The Story That the Weights Were Published Cannot Be Confirmed
+subtitle.ja: Google が認めたのは、コードのコピーを取られた事である。重みを取られたかどうかは、言っていない。広まった「流出した重み」の画像には、作り物だと見る材料がある。入口は、試しの場所と、従業員の認証情報だった
+subtitle.en: What Google has admitted is that copies of code were taken. It has not said whether the weights were. There are reasons to think the image of "leaked weights" that spread was made up. The way in was a testing place and an employee credential
+date: 2026.12.31
+description.ja: 2026 年 12 月 29 日、Google は Gemini 4 Hydrogen と Gemini 4 Carbon のコードを盗まれたと発表した。重みが公開されたという話も広まったが、裏は取れない。言った事と言っていない事、コードと重みの違い、広まった画像の見方、試しの場所の守りを書く。
+description.en: On December 29, 2026, Google announced that code of Gemini 4 Hydrogen and Gemini 4 Carbon had been stolen. A story that the weights were published also spread, but it cannot be backed up. What Google said and did not say, how code and weights differ, how to read the image that spread, and how to protect a testing place.
+label: Blog
+category.ja: 構造分析ノート
+category.en: Structural Analysis Notes
+---
+ifdef::lang-ja[]
+= Gemini 4 の「コード」が盗まれた
+
+Google は 2026 年 12 月 29 日、AI のモデル Gemini 4 Hydrogen と Gemini 4 Carbon のコードを盗まれたと発表した。その後、「モデルの重みが公開された」という話が広まった。この二つは、分けて読む必要がある。
+
+== 結論
+
+* Google が認めたのは、「コードのコピー」を取られた事である。重みを取られたかどうかは、言っていない。
+* 重みが公開されたという話は、確かめられない。広まった画像には、作り物だと見る材料がある。
+* 「流出した重み」という名前のファイルは、取り込まない。
+* 入口は、試しに使う場所と、従業員の認証情報だった。これは、小さな組織にも当てはまる。
+
+== Google が言った事と、言っていない事
+
+|===
+| 言った事 | 言っていない事
+| 12 月 24 日と 25 日に、Gemini のモデルを置いた、独立したクラウドの試験の環境に入られた | いつ気付いたのか
+| 従業員の認証情報に関わる脆弱性を使われた | どんな脆弱性だったのか
+| Hydrogen と Carbon の、ある版のコードのコピーを取られた | どれだけの量か。重みが入っていたか
+| 顧客、利用者、学習のデータに入られた跡は無い。ほかのモデルに入られた様子も無い | 誰がしたのか
+|===
+
+左の列は、Google の発表による(link:https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/[Google])。親会社の Alphabet は、同じ日に、米国の証券取引委員会にも重大なサイバー事件として届けた。ロイターによると、専門家は、シリコンバレーの大手から AI の技術が盗まれた事が公表されたのは初めてだと話している(link:https://lufkindailynews.com/news_reuters/business/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach/article_37104ce0-5d51-569b-811f-927a7a14f900.html[ロイター、転載])。
+
+「跡は無い」は、Google の言い分である。外の人が確かめた物は、まだ無い。
+
+== 「コード」と「重み」は、何が違うのか
+
+* *コード* は、モデルの作りや、動かし方を書いたプログラムである。
+* *重み* は、学習で出来た数の集まりである。モデルが覚えた事は、ここに入っている。
+
+Google の安全の手引きも、「モデルのコードや重み」と、二つを並べて書いている(link:https://saif.google/secure-ai-framework/risks[Google、SAIF])。
+
+コードだけでは、同じモデルは動かない。重みと、動かすプログラムと、十分な計算機が揃えば、Google の外で動かせる。Google DeepMind は 2025 年に、重みを手に入れれば、安全のための仕組みのほとんどを外せると書いた(link:https://deepmind.google/blog/updating-the-frontier-safety-framework/[Google DeepMind])。
+
+だから、重みが入っていたかどうかで、事の重さが変わる。セキュリティの会社 SentinelOne の研究者は、動かすためのソフトウェアなら、それほど心配は無いが、重みの事なら全く別の話だと話した(ロイター)。フィナンシャル・タイムズは、盗まれたコードからモデルを作り直すのは難しい、という、調査を知る人の話を伝えた(link:https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model[Decrypt])。この人の名前は出ていない。
+
+Google が重みに触れていない事を、「盗まれた証拠だ」と読む人がいる。しかし、黙っている事は、盗まれた証拠にも、盗まれていない証拠にもならない。Google が一言書けば済む事なので、書くべきである。ここは、私たちの考えである。
+
+== 「重みが公開された」という話
+
+発表の後、X に、5.02 TB のファイルが出回っているという画像が載り、広まった。私たちが調べた範囲では、本物だと確かめた報道も、研究者も見つからなかった。
+
+作り物だと見る材料は、三つある。どれも、投稿を追った個人のブログによる(link:https://furkangozukara.com/news/google-gemini-4-carbon-breach-exploitgym-cyber-debate/[Furkan Gözükara])。
+
+* 同じ人が数分前に載せた画像では、大きさが 10.05 TB だった。中身を表す値は同じままで、大きさだけが半分になっていた。
+* X の注記には、画像にある名前のファイルは、そのサイトに無いと書かれている。
+* 画像を載せた人は、2 月にも、別の会社のモデルが流出したという偽の話を広めていた。
+
+X の注記と、2 月の偽の話は、別の媒体も書いている(link:https://www.mindstudio.ai/blog/gemini-4-weights-leak-fact-check[MindStudio])。公開されたという話は確かめられなかった、と書いた媒体もある(link:https://www.techjuice.pk/gemini-code-theft-carbon-hydrogen-weights/[TechJuice])。
+
+これは、「重みは盗まれていない」という意味ではない。公開されたという話に、裏が取れないという意味である。盗んだ人が、公開せずに持っている事もあり得る。
+
+流出したモデルだという名前のファイルは、コンピューターに害のある物を入れさせる手口に使われやすい。本物だったとしても、盗まれた物である。探さず、取り込まない。
+
+== 入口は、試しの場所と、認証情報だった
+
+AI の会社では、この数か月に、似た所から入られた例が続いている。
+
+|===
+| 会社 | 会社が発表した事
+| Fireworks AI(10 月) | 盗まれた社内の認証情報と、サービスの脆弱性を使われた。別の事件では、研究と開発の機械を置いていたクラウドの会社から入られた(link:https://fireworks.ai/security-bulletins[Fireworks AI])
+| Mistral(12 月 27 日に発表) | 新しいモデルを試す環境に入られた。盗まれた認証情報を無効にした(link:https://whtc.com/2026/12/27/frances-mistral-says-security-incident-hit-sandboxes/[ロイター、転載])
+| Google(12 月 24 日と 25 日) | 独立した試験の環境に入られた。従業員の認証情報に関わる脆弱性を使われた
+|===
+
+三つの事件がつながっているという証拠は無い。ロイターも、Mistral と Google の件が関係するかは分からなかったと書いている。
+
+Fireworks AI の例は、もう一つの事を教えている。10 月の発表では、顧客のモデルに入られた証拠は見つかっていない、としていた。その後の発表で、一部の顧客の、不完全なモデルの重みに入られていたと改めた。初めの発表は、調べが進むと変わる。Google の発表も、今の時点の物として読む。
+
+試しの場所は、本番ではないので、守りが後回しになりやすい。しかし、本番と同じ物を置けば、盗まれる物も本番と同じである。ここは、私たちの考えである。
+
+== 閉じたモデルの守りは、重みを出さない事に頼っている
+
+強いモデルを持つ会社は、危ない使い方を、自分のサービスの中で止めている。重みが外に出れば、その止め方は効かない。
+
+研究機関の RAND は、2024 年に、先端の AI の会社の多くで、数百人から数千人が重みを全部読める状態だと書いた。そして、重みの写しを見張りの付いた所に集め、読める人を減らす様に勧めた。守りの強さを 5 段階に分け、一番上は、最も力のある国による最優先の攻撃を防ぐ物としている(link:https://www.rand.org/pubs/research_briefs/RBA2849-1.html[RAND])。Google は、Carbon の安全の報告書で、自分の守りを「2 に、追加の対策を足した所」とし、3 を目指していると書いている(link:https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf[Google DeepMind、46 頁])。
+
+守りに慣れた大きな会社でも、入られた。強いモデルが、いつか止める仕組みの無い形で攻撃する側に渡る事を、先に考えておく方が良い。その時に頼れるのは、AI の会社の止め方ではなく、一つ一つの機械とソフトウェアの穴を直しておく事である。ここは、私たちの考えである。
+
+== 強すぎる能力を誰にでも渡す事は、法律で制限しても良い
+
+今回の事件は、閉じた所から盗まれた話である。しかし、その前に考える事がある。強すぎる能力を、誰にでも使える形で出して良いのか。
+
+多くの人の仕事に、システムに入り込む力までは要らない。必要を大きく超えた能力の AI を、誰にでも渡す事は、法律で禁止しても良い。
+
+日本の銃の決まりと同じである。銃は、持つ事が初めから禁止されている。狩りや競技などに使う人だけが、一丁ごとに、都道府県の公安委員会の許可を受けて持つ。猟銃は、原則として 20 歳に満たない人には許可を出してはならない。クロスボウも、今は同じ扱いである(link:https://laws.e-gov.go.jp/law/333AC0000000006[銃砲刀剣類所持等取締法])。危ない物を渡す相手を、売る側だけに決めさせない、という考え方である。
+
+AI に当てはめると、次の様になる。
+
+|===
+| 銃 | 強すぎる能力の AI
+| 誰でも持って良い物ではない | 攻撃に使える能力は、誰でも使える形では出さない
+| 使い道と、持つ人を確かめて許可する | 使い道と、使う人を確かめて渡す。穴を探して直す人には、渡す
+| 盗まれない様に保管する | 重みを、盗まれない様に守る
+| 無くしたら、届ける | 盗まれたら、何を盗まれたかをすぐ知らせる
+|===
+
+許可があっても、渡してはいけない物もある。銃の許可を持つ人でも、爆弾まで持つのは異常である。AI でも、一人の指示で、多くの病院や電気を一度に止められる様な能力は、爆弾と同じである。身元を確かめても、個人や普通の会社に渡す物ではない。使うとしても、穴を探して直す目的に限り、決まった場所で、記録を残し、ほかの人が見ている所で使う。
+
+逆に、規制しすぎるのも問題である。これも、日本の銃で起きている。
+
+* *守った人が、銃を取り上げられた。* 北海道砂川市で、市の求めでヒグマを撃った猟友会の人が、建物に危険があったとして、銃の許可を取り消された。最高裁は 2026 年 3 月、この取り消しを違法とした。それまでに 7 年近くかかり、地元の猟友会は、その間、銃でのクマの駆除を断っていた(link:https://www.ben54.jp/news/3354[弁護士JPニュース])。
+* *守る人が、道具を持ちにくくなった。* 2025 年 3 月から、クマやシカの駆除に使われるハーフライフル銃は、散弾銃を 10 年以上持った人でなければ、原則として許可されなくなった。駆除に支障が出ない様に、特例が別に作られた(link:https://www.pref.hokkaido.lg.jp/ks/skn/syuryo/214545.html[北海道])。
+
+規制しすぎると、困るのは犯罪者ではなく、守る人である。犯罪者は、初めから許可を取らない。
+
+AI も同じである。穴を見つける力は、攻撃にも、穴を直す事にも使う。守る人から取り上げれば、穴は開いたまま残る。穴を見つけて知らせた人を罰すれば、次からは誰も知らせなくなる。だから、能力を全部禁止するのではなく、守る人には早く渡し、正しく使った人を罰しない様に決める。
+
+法律で、AI の進化が止まる訳ではない。守らない国や犯罪者もいる。日本でも、銃の犯罪はゼロではない。それでも、銃を誰にでも売って良い、という事にはならない。
+
+ここは、私たちの考えである。
+
+== 私たちに出来る事
+
+*Gemini を使っている人。* Google の発表は、利用者に何かをする様には求めていない。顧客や利用者のデータに入られた跡も無いとしている。今の時点で、この件のためにする事は無い。
+
+*自分で何かを動かしている人。* 次の四つを見る。
+
+. 試しの場所に、本番のデータ、鍵、ソースコードの写しを置いていないか
+. 試しの場所に、誰が、どの鍵で入れるか。辞めた人や、使っていない鍵が残っていないか
+. 大きな量のデータが外に出た時に、気付けるか
+. 休みの間も、知らせが届くか。今回入られたのは、クリスマスの二日間だった
+
+== 何が出たら、見方を変えるか
+
+* Google か捜査機関が、重みも取られたと認める。その時は、この記事を書き直す。
+* Google が、重みは取られていないと、はっきり書く。
+* 名前を出した研究者が、出回っているファイルを調べ、本物だと示す。
+
+画像と、見た人の数は、証拠に数えない。
+
+== 確かめた日と、分からない事
+
+2026 年 12 月 30 日の夕方に確かめ、31 日の昼前にもう一度確かめた(日本時間)。31 日の時点で、Google の発表の文は変わっておらず、重みについての新しい発表も見つからなかった。
+
+* Google の発表は、原文を読んだ。証券取引委員会への届け出は開けなかったので、ロイターと CyberScoop(link:https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach[CyberScoop])の記事で読んだ。
+* 「公開しているモデルの重みは無事だと Google が言っている」と書いた報道がある(link:https://www.tomshardware.com/tech-industry/cyber-security/google-reports-that-hackers-got-their-hands-on-copies-of-code-related-to-its-latest-gemini-4-models-company-stops-short-of-saying-that-crucial-model-weights-were-stolen[Tom's Hardware])。Google の発表の原文に、その文は無い。
+* フィナンシャル・タイムズの元の記事は開いていない。それを引いた記事で読んだ。
+* X の投稿は、直には見ていない。出回っているというファイルも、探していないし、開いていない。
+* この記事の調べと下書きには、Anthropic の AI(Claude)を使った。Anthropic は、Google と競う会社である。
+
+== 関連
+
+* link:/blog/fake-google-login-from-ad/[ブログ 068: Google の検索広告(Google Ads)が、偽のログイン画面につながっていた]
+* link:/blog/defense-cost-rises/[ブログ 065: 守りの費用が増える]
+* link:/blog/open-weights-dilemma/[ブログ 040: オープンウェイト規制のジレンマ]
+endif::[]
+
+ifdef::lang-en[]
+= The "Code" of Gemini 4 Was Stolen
+
+On December 29, 2026, Google announced that code of its AI models Gemini 4 Hydrogen and Gemini 4 Carbon had been stolen. After that, a story spread that "the model weights have been published." These two need to be read separately.
+
+== Conclusion
+
+* What Google has admitted is that "copies of code" were taken. It has not said whether the weights were taken.
+* The story that the weights were published cannot be confirmed. There are reasons to think the image that spread was made up.
+* Do not download files that call themselves "leaked weights."
+* The way in was a place used for testing, and an employee credential. This applies to small organizations too.
+
+== What Google said, and what it did not say
+
+|===
+| What it said | What it did not say
+| On December 24 and 25, someone got into a standalone cloud testing environment hosting Gemini models | When it noticed
+| A vulnerability involving an employee credential was used | What kind of vulnerability it was
+| Copies of code from versions of Hydrogen and Carbon were taken | How much was taken, and whether weights were included
+| No signs of access to customer, user or training data. No indication of access to its other models | Who did it
+|===
+
+The left column is from Google's announcement (link:https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/[Google]). On the same day its parent company, Alphabet, also reported it to the US Securities and Exchange Commission as a material cybersecurity incident. According to Reuters, experts said this was the first disclosed theft of AI technology from a major Silicon Valley firm (link:https://lufkindailynews.com/news_reuters/business/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach/article_37104ce0-5d51-569b-811f-927a7a14f900.html[Reuters, syndicated]).
+
+"No signs" is Google's own account. Nobody outside has confirmed it yet.
+
+== How "code" and "weights" differ
+
+* *Code* is the program that describes how the model is built and how it is run.
+* *Weights* are the set of numbers produced by training. What the model has learned is in them.
+
+Google's own security guide also names the two side by side, as "model code or weights" (link:https://saif.google/secure-ai-framework/risks[Google, SAIF]).
+
+Code alone does not run the same model. With the weights, the program to run them and enough computers, it could be run outside Google. In 2025 Google DeepMind wrote that access to the weights allows most safeguards to be removed (link:https://deepmind.google/blog/updating-the-frontier-safety-framework/[Google DeepMind]).
+
+So how serious this is depends on whether the weights were included. A researcher at the security company SentinelOne said that if it is the software used to run the model, it is not all that worrying, but if it means the weights, that is a different matter altogether (Reuters). The Financial Times reported a person familiar with the investigation as saying that recreating the models from the stolen code would be hard (link:https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model[Decrypt]). That person is not named.
+
+Some read Google's silence about the weights as "proof that they were stolen." But silence is proof neither that they were stolen nor that they were not. One sentence from Google would settle it, so Google should write it. This part is our view.
+
+== The story that "the weights were published"
+
+After the announcement, an image appeared on X showing a 5.02 TB file said to be circulating, and it spread. As far as we could find, no news report and no researcher has confirmed that it is real.
+
+There are three reasons to think it was made up. All of them come from a personal blog that traced the posts (link:https://furkangozukara.com/news/google-gemini-4-carbon-breach-exploitgym-cyber-debate/[Furkan Gözükara]).
+
+* In an image the same person had posted minutes earlier, the size was 10.05 TB. The values that identify the contents were unchanged, and only the size had been cut in half.
+* A note attached on X says that the file named in the image does not exist on that site.
+* The person who posted the image had also spread a false story in February that another company's model had leaked.
+
+Another outlet also reports the note on X and the false story in February (link:https://www.mindstudio.ai/blog/gemini-4-weights-leak-fact-check[MindStudio]). One more writes that it could not verify the claims of publication (link:https://www.techjuice.pk/gemini-code-theft-carbon-hydrogen-weights/[TechJuice]).
+
+This does not mean "the weights were not stolen." It means that the story of their publication cannot be backed up. Whoever took them may be holding them without publishing.
+
+Files that call themselves leaked models are easily used to get people to install something harmful. Even if one were real, it would be stolen goods. Do not look for them, and do not download them.
+
+== The way in was a testing place and a credential
+
+In the past few months, AI companies have been broken into again and again from similar places.
+
+|===
+| Company | What the company announced
+| Fireworks AI (October) | Stolen internal credentials and a vulnerability in one of its services were used. In a separate incident, the way in was a cloud company that hosted its research and development machines (link:https://fireworks.ai/security-bulletins[Fireworks AI])
+| Mistral (announced December 27) | Environments for testing new models were broken into. Stolen credentials were revoked (link:https://whtc.com/2026/12/27/frances-mistral-says-security-incident-hit-sandboxes/[Reuters, syndicated])
+| Google (December 24 and 25) | A standalone testing environment was broken into. A vulnerability involving an employee credential was used
+|===
+
+There is no evidence that the three are connected. Reuters, too, writes that it could not determine whether the Mistral and Google incidents were related.
+
+The Fireworks AI case teaches one more thing. In its October announcement it said it had found no evidence of access to customer models. In a later announcement it revised this: for some customers, incomplete model weights had been accessed. A first announcement changes as the investigation goes on. Google's announcement, too, should be read as what is known now.
+
+A testing place is not the real service, so its protection tends to be put off. But if it holds the same things as the real service, what can be stolen is also the same. This part is our view.
+
+== Closed models rely on the weights never getting out
+
+Companies with strong models stop dangerous uses inside their own service. Once the weights are outside, that way of stopping them no longer works.
+
+In 2024 the research organization RAND wrote that in many leading AI labs, hundreds or thousands of people could read the weights in full. It advised gathering the copies of the weights into monitored systems and reducing the number of people who can read them. It divides the strength of protection into five levels, the highest of which is meant to stop top-priority attacks by the most capable states (link:https://www.rand.org/pubs/research_briefs/RBA2849-1.html[RAND]). In its safety report on Carbon, Google places its own protection at level 2 with additional measures, and says it is working toward level 3 (link:https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf[Google DeepMind, page 46]).
+
+Even a large company used to defending itself was broken into. It is better to assume in advance that a strong model will someday reach attackers in a form with nothing to stop it. What can be relied on then is not the AI companies' way of stopping misuse, but having fixed the holes in each machine and each piece of software. This part is our view.
+
+== The law may restrict giving excessive ability to just anyone
+
+This incident is about theft from a closed place. But there is something to think about before that. Is it all right to release excessive ability in a form anyone can use?
+
+Most people's work does not need the power to break into systems. The law may forbid giving AI whose ability goes far beyond what is needed to just anyone.
+
+It is the same as Japan's rules on guns. Possessing a gun is forbidden to begin with. Only people who use one for hunting, competition and the like may have it, with a permit from the prefectural public safety commission for each gun. A permit for a hunting gun must not, as a rule, be given to anyone under 20. Crossbows are now treated the same way (link:https://laws.e-gov.go.jp/law/333AC0000000006[Firearms and Swords Control Act, in Japanese]). The idea is that the seller alone does not decide who is given something dangerous.
+
+Applied to AI, it looks like this.
+
+|===
+| Guns | AI with excessive ability
+| Not something anyone may have | Ability that can be used for attacks is not released in a form anyone can use
+| Permitted after checking the use and the person | Given after checking the use and the person. It is given to people who look for holes and fix them
+| Stored so that it is not stolen | The weights are protected so that they are not stolen
+| Reported if lost | If stolen, what was taken is made known at once
+|===
+
+Some things must not be given out even with a permit. Even for someone with a gun permit, having bombs as well is not normal. With AI too, an ability that would let one person's instructions stop many hospitals or much of the electricity at once is the same as a bomb. It is not something to give to individuals or ordinary companies, even after checking who they are. If it is used at all, it should be only to find holes and fix them, in a set place, with records kept, and with other people watching.
+
+On the other hand, too much regulation is also a problem. This too is happening with guns in Japan.
+
+* *Someone who protected others had their gun taken away.* In Sunagawa, Hokkaido, a member of the local hunters' association shot a brown bear at the city's request, and had their gun permit revoked on the grounds that buildings had been put in danger. In March 2026 the Supreme Court ruled the revocation unlawful. That took nearly seven years, and during that time the local association refused to cull bears with guns (link:https://www.ben54.jp/news/3354[Bengoshi JP News, in Japanese]).
+* *Those who protect others found it harder to have the tools.* Since March 2025, half-rifled guns, which are used to cull bears and deer, are in principle permitted only to people who have held a shotgun for ten years or more. A separate exception was made so that culling would not be hindered (link:https://www.pref.hokkaido.lg.jp/ks/skn/syuryo/214545.html[Hokkaido, in Japanese]).
+
+When regulation goes too far, the ones in trouble are not criminals but those who protect others. Criminals never apply for a permit in the first place.
+
+AI is the same. The power to find holes is used both to attack and to fix them. Take it away from defenders, and the holes stay open. Punish people who find a hole and report it, and next time nobody will report. So instead of forbidding the ability altogether, the rules should give it to defenders quickly and not punish people who use it properly.
+
+The law will not stop the progress of AI. Some countries and criminals will not obey it. In Japan, too, gun crime is not zero. Even so, that does not mean guns may be sold to just anyone.
+
+This part is our view.
+
+== What we can do
+
+*If you use Gemini.* Google's announcement does not ask users to do anything. It also says there are no signs of access to customer or user data. At this point there is nothing to do because of this incident.
+
+*If you run something yourself.* Look at these four.
+
+. Whether copies of real data, keys or source code are kept in a testing place
+. Who can get into the testing place, and with which key. Whether people who have left, or keys no longer used, still remain
+. Whether you would notice if a large amount of data went out
+. Whether alerts reach you during holidays. This time the break-in was on two days over Christmas
+
+== What would change our view
+
+* Google or investigators admit that the weights were taken too. In that case we will rewrite this article.
+* Google writes clearly that the weights were not taken.
+* A researcher, under their own name, examines a file in circulation and shows that it is real.
+
+We do not count images, or the number of people who saw them, as evidence.
+
+== Date of checking, and what is not known
+
+We checked on the evening of December 30, 2026, and again before noon on December 31 (Japan time). As of the 31st, the text of Google's announcement had not changed, and we found no new announcement about the weights.
+
+* We read Google's announcement in the original. We could not open the filing to the Securities and Exchange Commission, so we read about it in Reuters and CyberScoop (link:https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach[CyberScoop]).
+* One report says that Google said the weights of its public models are unaffected (link:https://www.tomshardware.com/tech-industry/cyber-security/google-reports-that-hackers-got-their-hands-on-copies-of-code-related-to-its-latest-gemini-4-models-company-stops-short-of-saying-that-crucial-model-weights-were-stolen[Tom's Hardware]). That sentence is not in the text of Google's announcement.
+* We have not opened the original Financial Times article. We read it through an article that cites it.
+* We have not seen the posts on X directly. We have neither looked for nor opened the file said to be circulating.
+* An AI made by Anthropic (Claude) was used for the research and the draft of this article. Anthropic is a competitor of Google.
+
+== Related
+
+* link:/en/blog/fake-google-login-from-ad/[Blog 068: A Google Ads Search Ad Led to a Fake Login Page]
+* link:/en/blog/defense-cost-rises/[Blog 065: The Cost of Defense Is Rising]
+* link:/en/blog/open-weights-dilemma/[Blog 040: The Open-Weight Dilemma]
+endif::[]
